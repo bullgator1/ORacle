@@ -104,3 +104,6 @@ See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for the source inventory 
 
 ## Evidence provenance audit — second verification batch
 Reviewed PAUSE, BRIDGE, RE-VERSE AD, POISE-3 and selected pediatric medication sources. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for source verification and scope. Corrected elective DOAC and dabigatran guidance, and removed unverified automatic acetaminophen, gentamicin and droperidol dosing pending clinical/pharmacy sign-off. Static JS syntax passed; browser and full cross-module clinical regression pending. No new local details, no merge/deployment, no changes to the test-build warning. Broader evidence review and local confirmation remain open.
+
+## Evidence provenance audit — third verification batch
+Updated pediatric calcium references, ventilation, PONV and selected caps; clarified Procedures awareness, INVICTUS/CAST and TXA study interpretation. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static script syntax passed. Device, pediatric MTP and pharmacy protocols not confirmed; browser and clinician review still required. No deployment.
