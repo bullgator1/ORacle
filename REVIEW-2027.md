@@ -113,3 +113,6 @@ See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for individual source-to-
 
 ## Evidence provenance audit — fifth verification batch
 Reconciled overlapping Pre-op potassium and insulin pages and beta-blocker evidence; see [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static script checks passed; no local policy or clinical calculation validation inferred. All release gates remain open.
+
+## Metropolitan ESRD/HD memorandum — local evidence clarification
+Owner supplied the text of “Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures” (enactment date TBD); owner reports local adoption of the seven-hour spacing rule after a clinical event prompted literature review. Added the supplied elective HD potassium bands, ECG and day-of testing workflow, and same-day HD timing. The app distinguishes an owner-reported adopted practice and the supplied draft memo from verified enacted institutional policy; formal enactment/current version is still to be confirmed. Scope is elective maintenance-HD patients, not all hyperkalemia or urgent surgery. No case-specific details stored. See evidence audit for the supporting study, limitations, and separate larger 2022 cohort. No deployment.
