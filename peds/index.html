@@ -2356,7 +2356,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Packed RBCs', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 700, 350, 'u') });
     drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k', custom: w == null ? '—' : capRangeU(Math.round(w * 5), Math.round(w * 10), 300, 300, 'u') });
     drug({ name: 'Fresh frozen plasma', dose: '10–15 mL/kg', sub: 'Factor levels ↑ 15–20%', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 500, 250, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
+    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. Metropolitan cryo is reported to be requested separately from the MTP cooler; pediatric-specific workflow and pool size remain unconfirmed. No automatic pool or volume calculation until local component confirmed.' });
   }
   registerStep('eq-fluids', 'Fluids & blood', renderFluids, ['Home', 'Equipment']);
 
@@ -2777,7 +2777,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Packed RBC', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 700, 350, 'u') });
     drug({ name: 'FFP', dose: '10–15 mL/kg', sub: '↑ factors 15–20%; goal INR <1.5', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 500, 250, 'u') });
     drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k; goal >50k (or >100k if intracranial/spinal)', custom: w == null ? '—' : capRangeU(Math.round(w*5), Math.round(w*10), 300, 300, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
+    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. Metropolitan cryo is reported to be requested separately from the MTP cooler; pediatric-specific workflow and pool size remain unconfirmed. No automatic pool or volume calculation until local component confirmed.' });
 
     sectionHead('Balanced ratio (MTP)');
     note('<strong>1:1:1 PRBC : FFP : plt</strong> in volumes. Practical peds: every 10–15 mL/kg PRBC, give 10–15 mL/kg FFP + 5–10 mL/kg plt. Activate institutional Massive Transfusion Protocol (MTP) early — don\'t wait for it to be definitely needed.', 'info');
