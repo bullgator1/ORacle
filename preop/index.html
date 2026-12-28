@@ -1944,6 +1944,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderDoSMetab() {
     title('Metabolic — day-of changes');
+    rec({tone:"warn",label:"Metropolitan HD memo — pending enactment confirmation",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local proposed criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Metropolitan HD: timing",render:renderESRDTiming}]});
     rec({tone:"warn", label:"Hyperglycemia on arrival", main:"Assess the patient and procedure rather than treating an isolated number.", detail:"General perioperative target 100–180 mg/dL; for selected adult ambulatory patients SAMBA permits 180–250 mg/dL. A higher value requires individualized assessment, monitoring and a plan, not a universal 300 mg/dL target. Assess for DKA/HHS when indicated, preserve basal coverage and use the hospital insulin order set if correction is needed.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Full hyperglycemia management",render:renderHyperG},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
     rec({tone:'danger', label:'Hypoglycemia (&lt;70 mg/dL)',
       main:'Treat immediately. Identify cause. Delay induction until stable AND cause known.',
@@ -1962,7 +1963,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Consider hemolysis, AKI, medications, tissue injury, acidosis and baseline potassium. Chronic dialysis status may inform interpretation but does not establish a safe cutoff. Obtain ECG and treat significant hyperkalemia per emergency protocol; defer elective surgery until clinically significant unresolved abnormalities are addressed. Avoid succinylcholine when hyperkalemia or exaggerated potassium release is a concern.',
       related:[
         {label:'⚡ Full hyperkalemia management — doses, routes, timing', render:renderHyperK},
-        {label:'ESRD-specific K+ tolerance', render:renderESRDLabs}
+        {label:'Metropolitan HD potassium criteria and general guidance', render:renderESRDLabs}
       ]});
     rec({tone:'warn', label:'Day-of labs showing other new electrolyte derangement',
       main:'Na, Mg, Ca, glucose — assess clinical significance',
@@ -2077,6 +2078,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderQProceed() {
     title('Can I proceed today?');
+    rec({tone:"warn",label:"Metropolitan HD memo — pending enactment confirmation",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local proposed criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Metropolitan HD: timing",render:renderESRDTiming}]});
     rec({tone:'info', label:'Scope of this page — day-of decisions only',
       main:'These thresholds answer "should I proceed right now?" — they are NOT the right thresholds for pre-op optimization decisions weeks in advance',
       detail:'Day-of decisions and advance optimization differ in urgency and opportunity to correct abnormalities. Both require clinical context, the risks of delay, and the approved institutional policy; neither a normal ECG nor chronic CKD establishes anesthetic clearance.'});
@@ -2367,13 +2369,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderTestBMP() {
     title('BMP / chem — when?');
+    rec({tone:"warn",label:"Metropolitan HD memo — pending enactment confirmation",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local proposed criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Metropolitan HD: timing",render:renderESRDTiming}]});
     rec({tone:'success', label:'Reasonable',
       main:'CKD · DM · HTN on diuretics or RAS inhibitors · age &gt;65 · anticipated significant fluid shifts · diuretic use',
       detail:'Higher pre-test probability of abnormality + result actionable = order it.'});
     rec({tone:'warn', label:'Not routinely needed',
       main:'Young healthy patient on no relevant medications undergoing minor surgery',
       detail:'Yield is very low (&lt;1% clinically meaningful findings) in healthy asymptomatic patients.'});
-    rec({tone:'info', label:'Potassium — local clearance criteria require confirmation',
+    rec({tone:'info', label:'Potassium — general clinical guidance',
       main:'Baseline, trajectory, ECG, renal function and operative urgency matter; no universal ESRD clearance threshold.',
       detail:'Investigate elevated potassium and address clinically significant abnormalities before elective surgery. Review medication and sampling factors, renal function and acid-base status. Urgent surgery requires an individualized monitored plan and appropriate nephrology support. See acute hyperkalemia guidance.',
       related:[
@@ -3328,6 +3331,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderHyperK() {
     title("Hyperkalemia — adult bedside reference","Reference guidance, not a patient-specific order set.");
+    rec({tone:"info",label:"Metropolitan elective HD criteria are separate",main:"For elective maintenance-HD patients, see the supplied local memo (enactment date TBD).",detail:"Do not apply its proceed/reschedule bands to acute hyperkalemia treatment, non-HD or urgent/emergency surgery.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Metropolitan HD: timing",render:renderESRDTiming}]});
     rec({"tone":"danger","label":"Established guidance — emergency evaluation","main":"Assess severity and ECG; stabilize, shift, remove, then reassess.","detail":"Confirm a suspicious sample without delaying emergency treatment. A normal ECG does not exclude dangerous hyperkalemia. Avoid succinylcholine when hyperkalemia or exaggerated potassium release is a concern.","cite":"UK Kidney Association 2023 adult acute hyperkalemia guideline: https://guidelines.ukkidney.org/hyperkalaemia/"});
     rec({"tone":"warn","label":"Medication safety","main":"Insulin can cause delayed hypoglycemia.","detail":"Use the verified local insulin/glucose order set, independent dose check, baseline glucose, serial glucose and potassium monitoring. No automatic 5-unit/10-unit selection or dextrose omission.","cite":"UK Kidney Association 2023 adult acute hyperkalemia guideline: https://guidelines.ukkidney.org/hyperkalaemia/"});
     stage.appendChild(optGrid([
@@ -3782,7 +3786,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Dialysis / ESRD', 'Pick a topic.');
     stage.appendChild(optGrid([
       {title:'HD timing pre-op', sub:'Last HD, missed HD', onClick:()=>go('Timing','t',renderESRDTiming)},
-      {title:'Pre-op labs in ESRD', sub:'K+, bicarbonate, Hgb thresholds — chronic adaptation', onClick:()=>go('Labs','l',renderESRDLabs)},
+      {title:'Pre-op labs in ESRD', sub:'Metropolitan HD potassium/testing memo + general lab considerations', onClick:()=>go('Labs','l',renderESRDLabs)},
       {title:'Volume / hemodynamics', onClick:()=>go('Volume','v',renderESRDVolume)},
       {title:'AV fistula / IV access', sub:'Site selection, BP cuff placement', onClick:()=>go('Access','a',renderESRDAccess)}
     ]));
@@ -3793,9 +3797,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderESRDTiming() {
     title('HD timing pre-op');
-    rec({tone:'success', label:'Ideal: dialyzed within 24 h pre-op',
-      main:'Optimizes volume, K+, acid-base — without residual heparin or hypovolemia',
-      detail:'<ul><li>Standard ESRD on HD M-W-F: schedule surgery on Tue/Thu/Sat morning</li><li>Last HD &gt;48 h ago = check K+ and volume; may need HD before</li><li>Last HD &lt;6 h ago = residual heparin (esp. for neuraxial); volume may be low</li></ul>'});
+    rec({tone:"warn",label:"Local practice — seven-hour interval reported adopted; memo enactment date TBD",main:"Between dialysis sessions when possible; same-day HD: at least 7 hours before surgery when medically feasible.",detail:"Memo examples: the day before or the day after dialysis. If HD is on surgery day, allow at least 7 hours from completion of HD to start of surgery when medically feasible. Assess actual dialysis anticoagulation, volume, electrolytes and neuraxial safety separately.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD potassium and testing",render:renderESRDLabs}]});
+    rec({tone:"info",label:"Research evidence — retrospective pilot study (2014)",main:"Seven-hour signal: postoperative hypotension after major surgery, not a universal safety cutoff.",detail:"Deng, Lenart &amp; Applegate reviewed 238 chronic-HD patients undergoing general anesthesia; 198 were included after exclusions. For more substantial operations (Johns Hopkins categories 3–5), treated hypotension within 48 hours occurred in 63.6% when HD-to-induction was under 7 hours, 17.3% at 7–23.9 hours, and 9.2% beyond 24 hours. The study did not detect this association in minor surgery. Small retrospective cohort, possible confounding, and limited emergency cases: hypothesis-generating evidence, not an RCT or proof that 7 hours guarantees safety.",cite:"Deng J, Lenart J, Applegate RL. Heart Lung Vessel. 2014;6:52–59. PMID 24800198. https://pmc.ncbi.nlm.nih.gov/articles/PMC4009597/"});
+    rec({tone:"info",label:"Research evidence — large retrospective cohort (2022)",main:"A longer dialysis-to-surgery interval measured in days was associated with higher 90-day mortality.",detail:"Fielding-Singh et al. evaluated 1,147,846 procedures among 346,828 Medicare beneficiaries on HD. Two- and three-day intervals had higher adjusted mortality hazards than one day. The study lacked time-of-day data and could not establish whether same-day HD occurred before or after surgery. It does not validate or refute a seven-hour minimum. The two studies address different outcomes and time scales.",cite:"Fielding-Singh et al. JAMA 2022. PMID 36326747. https://pmc.ncbi.nlm.nih.gov/articles/PMC9634601/"});
     rec({tone:'warn', label:'Missed HD',
       main:'K+, volume status, ECG — usually need HD before elective surgery',
       detail:'Assess potassium, ECG, volume and acid-base status; consult nephrology and arrange dialysis when indicated. Defer elective surgery for clinically significant unresolved abnormalities.',
@@ -3808,8 +3812,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderESRDLabs() {
-    title('Pre-op labs in ESRD — individualized assessment');
-    rec({tone:'info', label:'K+ — no universal perioperative cutoff',
+    title('Pre-op labs in ESRD — Metropolitan HD memo and general guidance');
+    rec({tone:"warn",label:"Metropolitan HD guideline — enactment date TBD",main:"Every elective maintenance-hemodialysis patient: check potassium on the day of surgery.",detail:"User-supplied memorandum, not yet verified as enacted. Applies to elective surgery at Metropolitan, not non-HD patients or urgent/emergency procedures. Potassium criteria do not supersede assessment of overall fitness, missed dialysis, volume status or evolving illness.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified."});
+    rec({tone:"info",label:"K+ 3.5–5.1 mEq/L",main:"Memo: no potassium intervention required; may proceed.",detail:"Provided other perioperative requirements are met. Values below 3.5 are outside the supplied memo; assess separately.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified."});
+    rec({tone:"warn",label:"K+ 5.2–6.0 mEq/L",main:"Memo: obtain a 12-lead ECG in the 11th Floor Ambulatory Surgery Area.",detail:"May proceed under the memo only if asymptomatic and no ECG changes consistent with hyperkalemia. A normal ECG alone is not proof of safety; evaluate unexpected or rising potassium and other clinical concerns.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified."});
+    rec({tone:"danger",label:"K+ &gt;6.0 mEq/L",main:"Memo: reschedule the elective procedure; consider ED transfer for evaluation and management.",detail:"Assess urgently for symptoms, ECG toxicity, dialysis needs and clinical instability; use acute hyperkalemia pathway as indicated.",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Adult acute hyperkalemia",render:renderHyperK}]});
+    rec({tone:"info",label:"Testing ownership — Metropolitan workflow",main:"Surgeon of record generally orders potassium or BMP.",detail:"For 7:30 AM cases (9:00 AM Wednesdays) with result not available, the overnight call or day-of anesthesia team obtains potassium via point-of-care testing (e.g., i-STAT).",cite:"Metropolitan Hospital Center, Clinical Guidelines for ESRD Patients Undergoing Surgical Procedures — user-supplied memorandum; enactment date TBD, approval/current status not yet verified.",related:[{label:"Metropolitan HD timing",render:renderESRDTiming}]});
+    rec({tone:'info', label:'General clinical guidance — separate from local elective HD memo',
       main:'Assess baseline, trend, ECG, dialysis timing and clinical status before anesthesia.',
       detail:'Chronic hyperkalemia does not establish safety at a specific potassium concentration. Confirm the sample when appropriate; involve nephrology for significant hyperkalemia, missed dialysis, volume overload or severe acidosis. Defer elective surgery for unresolved clinically significant abnormalities; urgent surgery is a coordinated decision with treatment and rescue capacity.',
       cite:'Review: Fielding-Singh et al. 2025 https://doi.org/10.1097/ALN.0000000000005581 ; acute management: UKKA 2023 https://guidelines.ukkidney.org/hyperkalaemia/',
