@@ -318,11 +318,39 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
   /* Inside ORacle on phones, the shell bar hosts the menu button — drop our own top bar */
   @media (max-width: 640px){ .topbar-mobile { display: none; } .main-inner { padding-top: 20px; } }
+
+/* Standalone test warning (hidden only when the ORacle shell already displays it). */
+.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:5px 12px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:600 12px/1.35 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.oracle-module-notice[hidden]{display:none!important}
+
+/* Keep standalone warning above Procedures navigation and out of the scrollable layout. */
+html.oracle-standalone-test .sidebar{top:var(--oracle-notice-height,0px);height:calc(100vh - var(--oracle-notice-height,0px))}
+html.oracle-standalone-test .topbar-mobile{top:var(--oracle-notice-height,0px)}
 </style>
 <script>window.__ORACLE_APP='proc';</script>
 <script src="../xref.js"></script>
 </head>
 <body>
+<div id="oracle-module-notice" class="oracle-module-notice" role="note">2027 test build · Interface testing only — not approved for clinical decision-making.</div>
+<script>
+(function(){
+  var notice=document.getElementById('oracle-module-notice');
+  // Default to visible, including if the shell is an older cached version without its warning.
+  try {
+    var frame=window.frameElement;
+    var shellNotice=window.parent!==window && window.parent.document.querySelector('.test-build-notice');
+    if(frame && /^if-(preop|proc|peds|ob)$/.test(frame.id) && shellNotice && shellNotice.getClientRects().length){
+      notice.hidden=true; return;
+    }
+  } catch(e) {}
+  document.documentElement.classList.add('oracle-standalone-test');
+  function syncHeight(){document.documentElement.style.setProperty('--oracle-notice-height',notice.getBoundingClientRect().height+'px');}
+  syncHeight();
+  if(window.ResizeObserver){new ResizeObserver(syncHeight).observe(notice);}
+  else window.addEventListener('resize',syncHeight);
+})();
+</script>
+
 <div id="oracle-boot-error" role="alert" style="display:none;position:fixed;inset:0;z-index:99999;background:#3d1414;color:#fff;font-family:-apple-system,system-ui,sans-serif;padding:28px 22px;overflow:auto;-webkit-overflow-scrolling:touch">
   <div style="max-width:560px;margin:0 auto">
     <h2 style="margin:0 0 10px;font-size:20px">This screen didn’t load fully</h2>
@@ -15374,17 +15402,6 @@ const hash = (location.hash || "").replace('#','');
 if(hash && PROCEDURES.find(p => p.id === hash)){ selectProcedure(hash); }
 else { renderWelcome(); }
 </script>
-<!-- Service-worker registration. No-ops on file:// so double-click still works.
-     sw.js is content-agnostic and never needs editing — content updates itself online. -->
-<script>
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  var h = location.hostname;
-  if (location.protocol !== 'https:' && h !== 'localhost' && h !== '127.0.0.1') return;
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
-})();
-</script>
+<!-- The main ORacle shell registers the root service worker; no module-relative registration. -->
 </body>
 </html>

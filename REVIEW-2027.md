@@ -34,8 +34,8 @@ The owner supplied a browser audit of the current release, including the unresol
 
 ### Follow-up engineering changes
 - Restored the persistent test-build notice in the app shell (commit 8e330a3). The separate OB disclaimer remains at the bottom of that module.
-- Fixed 13 obsolete `navPath` calls affecting 12 Pre-op renderers (commit a7b70c2); the related-link renderer already ignores the removed field. All 185 registrations remain. JavaScript parse and isolated execution of the 12 affected render functions passed; a real-browser regression test is still required.
-- Fixed `tools/check-xref.js` (commit 3f18d2d) to check OB and both quoted/unquoted registry forms against actual registered IDs. 162 anchor occurrences across 70 topic rows passed; an injected nonexistent OB target correctly failed. This is not an embedded click-through test.
+- Fixed 13 obsolete `navPath` calls affecting 12 Pre-op renderers (commit a7b70c2); the related-link renderer already ignores the removed field. All 185 registrations remain. JavaScript parse and isolated execution of the 12 affected render functions passed; the owner's subsequent browser audit confirmed all 185 pages render, with related-topic links working on five formerly affected pages.
+- Fixed `tools/check-xref.js` (commit 3f18d2d) to check OB and both quoted/unquoted registry forms against actual registered IDs. 162 anchor occurrences across 70 topic rows passed; an injected nonexistent OB target correctly failed. The owner's subsequent browser audit confirmed the 162-anchor count and successful embedded cross-links.
 - Shared adult local anesthetic redosing/catheter reference (commit 85fd325) is now accessible across modules; not a new approved order set.
 
 ### Outstanding findings reported by the browser audit (pending independent verification unless noted)
@@ -43,14 +43,17 @@ The owner supplied a browser audit of the current release, including the unresol
 | --- | --- | --- |
 | Procedures | Missing ABG / alpha-stat / pH-stat card identified on backup branch | Confirmed absent from main; restore and review before release |
 | Peds | Premedication atropine now carries PALS bradycardia label/minimum | Open — separate indications |
-| Peds | ETT depth for infants/toddlers, cryoprecipitate guidance, dexmedetomidine measurable volumes, IM ketamine concentration, mobile input overflow | Open — priority review |
+| Peds | ETT depth for infants/toddlers, cryoprecipitate guidance, dexmedetomidine measurable volumes, IM ketamine concentration | Open — priority review |
 | Procedures | Neonatal atropine, trauma TXA regimen | Open — verify indication and age-specific guidance |
 | Peds | Droperidol, gentamicin, inconsistent calcium ranges/dose caps, ventilation tidal volume | Open — clinical verification and consistency |
 | Pre-op | Steroid stress dosing, COVID timing, ertugliflozin, metformin, enoxaparin restart, ICD interrogation, andexanet withdrawal rationale | Open — clinical verification and consistency |
 | Procedures | Coagulopathy reversal and previous ranitidine references | Open — clinical verification |
 | OB | ASA staging URLs | Open — replace with verified official canonical references |
-| Code | Procedures standalone service-worker path | Confirmed relative path points to missing file; fix and test root scope |
+| Code | Procedures standalone service-worker path | Removed redundant module-relative registration; shell remains responsible for root scope; browser retest pending |
 | Content | Repetitive glucose cards / bedside insulin warning | Open — consolidate without losing safety guidance |
 | Governance | Publicly accessible local practice and resource details | Owner/institution decision required; banner alone does not restrict access |
 
 Reported resolved October items: Rule of Six, A-OK, glucose target. Other harmonizations reported: ASRA fifth edition, GLP-1, and SGLT2 in Procedures. Treat reported fixes as candidates for regression validation, not release acceptance. Do not remove the test-build notice until the five gates are closed and the owner accepts release.
+
+### Second browser audit and technical follow-up
+The owner reported successful real-browser checks of all 185 Pre-op pages, the 162 anchor occurrences, the shell warning at phone width, and no regressions in Peds or OB. Directly opened modules lacked a persistent warning; all four now contain default-visible static test-build notices hidden only when embedded in a shell that actually displays its own notice (including a fallback for an older cached shell). Peds input rows now allow their input to shrink at narrow widths; the redundant Procedures module-relative service-worker registration was removed. New changes require a browser retest. No clinical dosing guidance was changed in this patch; all clinical release gates remain open.
