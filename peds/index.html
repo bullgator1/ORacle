@@ -306,6 +306,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     line-height: 1.5;
   }
   .note.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .estimate-opt-in { display:flex; align-items:flex-start; gap:8px; box-sizing:border-box; max-width:100%; }
+  .estimate-opt-in input { flex:0 0 auto; margin:3px 0 0; }
+  .estimate-opt-in span { min-width:0; overflow-wrap:anywhere; }
   .note.danger { background: var(--danger-bg); color: var(--danger-fg); }
   .note.info { background: var(--info-bg); color: var(--info-fg); }
   .note strong { font-weight: 600; }
@@ -1503,16 +1506,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     input('Weight — kg', 'weightKg', 'kg (preferred)');
     input('Weight — lb', 'weightLb', 'lb');
     container.appendChild(form);
-    const estLabel=el('label', 'note warn'); estLabel.appendChild(estCheck); estLabel.appendChild(document.createTextNode(' Emergency only: use age estimate if measured weight unavailable')); container.appendChild(estLabel);
+    const estLabel=el('label', 'note warn estimate-opt-in'); estLabel.appendChild(estCheck); estLabel.appendChild(el('span', null, 'Emergency only: use age estimate if measured weight unavailable')); container.appendChild(estLabel);
     container.appendChild(est);
     renderEst();
   }
   function renderPatientInput() {
-    title('Patient', 'Enter age and weight. Real weight beats age estimate. Both fields are optional but at least one is needed.');
+    title('Patient', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
     buildPatientFields(stage);
     const done = el('button', 'btn-primary', 'Done');
     done.onclick = function() {
-      if (!hasAnyPatient()) { alert('Enter at least an age or a weight.'); return; }
+      if (!hasAnyPatient()) { alert('Enter a valid weight, or in an emergency enter age and check the Emergency only box.'); return; }
       goHome();
     };
     stage.appendChild(done);
@@ -1528,15 +1531,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderHome() {
     if (!hasAnyPatient()) {
       document.body.classList.add('home-empty');  // hide the redundant top banner — the fields below are the single prompt
-      title('Welcome', 'Enter age and/or weight to begin — everything downstream uses these.');
+      title('Welcome', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
       buildPatientFields(stage);
       const done = el('button', 'btn-primary', 'Done →');
       done.onclick = function() {
-        if (!hasAnyPatient()) { alert('Enter at least an age or a weight.'); return; }
+        if (!hasAnyPatient()) { alert('Enter a valid weight, or in an emergency enter age and check the Emergency only box.'); return; }
         goHome();
       };
       stage.appendChild(done);
-      stage.appendChild(el('div', 'note', '<strong>Tip:</strong> If you only have an age, the APLS/Luscombe formula will estimate weight as a fallback (<12mo: 0.5·mo+4 · 12–24mo: 2·yr+8 · 1–5yr: 2·yr+8 · >5yr: 3·yr+7). Doses still calculate — flagged as estimated.'));
+      stage.appendChild(el('div', 'note', '<strong>Tip:</strong> Age alone does not enable weight-based dosing. Prefer measured weight or a resuscitation length-based estimate. If neither is available in an emergency, enter age and check the Emergency only box to enable the age-based estimate. Doses are flagged as estimated. Editing age or weight clears this confirmation.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
