@@ -2772,6 +2772,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function showReversal(drug) {
     title('Reversal — ' + drug);
+    if (['warfarin','oral-Xa','dabigatran'].includes(drug)) rec({tone:'warn',label:'Metropolitan stock — unconfirmed',main:'Kcentra (4F-PCC) may be stocked; Praxbind availability unknown.',detail:'Clinician-reported possibility, not a verified pharmacy inventory. Confirm current availability, product, pathway and turnaround urgently with pharmacy/hematology when reversal is indicated; do not assume stock or delay other indicated measures.'});
     if (drug === 'warfarin') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'4-factor PCC (Kcentra) 25-50 U/kg IV (dose by INR) + IV vitamin K 5-10 mg',
