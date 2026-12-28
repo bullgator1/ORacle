@@ -110,3 +110,6 @@ Updated pediatric calcium references, ventilation, PONV and selected caps; clari
 
 ## Evidence provenance audit — fourth verification batch
 See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for individual source-to-claim checks and a consolidated release-blocker queue. Updated adult DKA, hyperkalemia, HbA1c, pediatric arrest/anaphylaxis/hypoglycemia/hyperkalemia/MH/status epilepticus, and selected Procedures SCD, hip fracture, MH/anaphylaxis and TXA references. Some unverified automatic dosing pathways are intentionally withheld pending validated local protocols. All inline scripts parse; 162 cross-link anchors across 70 topic rows pass static checks. No browser or clinical calculator validation, local protocol confirmation, clinical sign-off, merge, or deployment. Full source-to-claim audit remains open; test-build warning unchanged.
+
+## Evidence provenance audit — fifth verification batch
+Reconciled overlapping Pre-op potassium and insulin pages and beta-blocker evidence; see [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static script checks passed; no local policy or clinical calculation validation inferred. All release gates remain open.
