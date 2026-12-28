@@ -585,7 +585,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
     All recommendations require verification against current guidelines and patient-specific factors. Sources cited inline.<br>
-    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 4th Consensus PONV (Gan 2020), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
+    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 5th Consensus PONV (Gan 2026), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
   </div>
 </div>
 
@@ -4699,24 +4699,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('PONV risk & prophylaxis');
     rec({tone:'info', label:'Apfel simplified risk score',
       main:'1 point each: female sex · nonsmoker · history of PONV / motion sickness · expected postop opioids',
-      detail:'Predicted PONV incidence by number of factors present:<ul><li>0 factors ≈ 10%</li><li>1 ≈ 20%</li><li>2 ≈ 40%</li><li>3 ≈ 60%</li><li>4 ≈ 80%</li></ul>0–1 = low · 2 = medium · ≥3 = high. (Koivuranta adds surgery &gt;60 min as a 5th factor.)',
-      cite:'Apfel; 4th Consensus (Gan 2020).'});
+      detail:'Predicted PONV incidence by number of factors present:<ul><li>0 factors ≈ 10%</li><li>1 ≈ 20%</li><li>2 ≈ 40%</li><li>3 ≈ 60%</li><li>4 ≈ 80%</li></ul>0 = low · 1–2 = medium · ≥3 = high. (Koivuranta adds surgery &gt;60 min as a 5th factor.)',
+      cite:'Apfel; 5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'success', label:'Reduce baseline risk first',
       main:'Anesthetic technique changes lower PONV before any drug is given',
-      detail:'<ul><li>Propofol TIVA; avoid volatiles and N₂O where practical</li><li>Minimize peri-op opioids — multimodal/regional analgesia, IV acetaminophen, NSAIDs, blocks</li><li>Adequate hydration (liberal fluids)</li><li>Avoid high-dose neostigmine</li></ul>',
-      cite:'4th Consensus (Gan 2020).'});
+      detail:'<ul><li>Propofol TIVA; avoid volatiles and N₂O where practical</li><li>Minimize peri-op opioids — multimodal/regional analgesia, IV acetaminophen, NSAIDs, blocks</li><li>Adequate hydration, individualized to comorbidity and procedure</li><li>Avoid high-dose neostigmine</li></ul>',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'info', label:'Prophylaxis — give ≥2 agents from different classes',
       main:'Current guidance favors liberal multimodal prophylaxis rather than strict risk-count gating',
-      detail:'Combine agents acting on <strong>different receptors</strong> (e.g. 5-HT₃ antagonist + dexamethasone ± a dopamine antagonist). Higher-risk patients warrant 3–4 interventions including agents effective after PACU discharge.<br><br><strong>Antiemetic doses & timing (adults):</strong><ul><li>Ondansetron 4 mg IV (8 mg PO/ODT) — end of surgery</li><li>Dexamethasone 4–8 mg IV — at induction</li><li>Aprepitant 40 mg PO — at induction (long-acting, 48–72 h)</li><li>Amisulpride 5 mg IV — at induction</li><li>Haloperidol 0.5 to &lt;2 mg IM/IV</li><li>Droperidol 0.625 mg IV — end of surgery (QT/black-box)</li><li>Palonosetron 0.075 mg IV; granisetron 0.35–3 mg IV</li><li>Scopolamine transdermal — prior evening or 2 h pre-op</li><li>Metoclopramide 10 mg; promethazine 6.25 mg</li></ul>',
-      cite:'4th Consensus (Gan 2020), Table 4.'});
+      detail:'Combine agents acting on <strong>different receptors</strong> (e.g. 5-HT₃ antagonist + dexamethasone ± a dopamine antagonist). Patients with ≥3 risk factors warrant intensified prophylaxis (3–4 interventions), including long-acting agents if post-discharge risk is high.<br><br><strong>Antiemetic doses & timing (adults):</strong><ul><li>Ondansetron 4 mg IV — end of surgery</li><li>Dexamethasone 4–8 mg IV — at induction</li><li>Aprepitant 40 mg PO — at induction (long-acting, 48–72 h)</li><li>Amisulpride 5 mg IV — at induction</li><li>Haloperidol 0.5 to &lt;2 mg IM/IV</li><li>Droperidol 0.625 mg IV — end of surgery (QT/black-box)</li><li>Palonosetron 0.075 mg IV; granisetron 0.35–3 mg IV</li><li>Scopolamine transdermal — prior evening or 2 h pre-op</li><li>Metoclopramide 10 mg; promethazine 6.25 mg</li></ul>',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816; verify product-specific dosing.'});
     rec({tone:'warn', label:'Rescue treatment',
       main:'If PONV occurs, treat with an agent from a DIFFERENT class than what was given for prophylaxis',
-      detail:'Repeating the <strong>same class</strong> within 6 h confers no additional benefit. If a 5-HT₃ antagonist was used for prophylaxis, rescue with dexamethasone, a dopamine antagonist, or an NK-1 antagonist instead.',
-      cite:'4th Consensus (Gan 2020).'});
+      detail:'Use another class after failed prophylaxis; consider prior dosing, time, contraindications and long-acting agents. If a 5-HT₃ antagonist was used for prophylaxis, rescue with dexamethasone, a dopamine antagonist, or an NK-1 antagonist instead.',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'info', label:'Non-pharmacologic',
       main:'P6 (Neiguan) acupoint stimulation reduces PONV with efficacy similar to a single antiemetic',
       detail:'Can be combined with drug prophylaxis. Reasonable adjunct in patients where minimizing antiemetic side effects matters.',
-      cite:'4th Consensus (Gan 2020).'});
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
   }
 
   // ============ HERBALS / SUPPLEMENTS ============
