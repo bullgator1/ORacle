@@ -1,71 +1,55 @@
 #!/usr/bin/env node
-/* ORacle cross-link integrity checker.
- *
- * Parses the REG registry + PEDS_CARDS in xref.js and confirms every anchor it
- * references still exists in the corresponding app file. Run this before deploying
- * after any content edit — a renamed step key or procedure id silently kills a
- * cross-link otherwise.
- *
- *   node tools/check-xref.js
- *
- * Exit code 0 = all good, 1 = at least one dangling anchor.
+/* Validate every registered cross-link against actual app IDs.
+ * Run: node tools/check-xref.js
+ * Static check only; does not establish browser rendering or clinical validity.
  */
 const fs = require('fs');
 const path = require('path');
-
+const vm = require('vm');
 const root = path.resolve(__dirname, '..');
-const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const xref = read('xref.js');
 const files = {
   preop: read('preop/index.html'),
-  proc:  read('procedures/index.html'),
-  peds:  read('peds/index.html'),
+  proc: read('procedures/index.html'),
+  peds: read('peds/index.html'),
+  ob: read('ob/index.html'),
 };
-
-// An anchor "exists" if it appears as a quoted token in the app file.
-// - step apps register keys via registerStep('key', ...)  -> 'key'
-// - procedures stores ids via  id: "proc-id"              -> "proc-id"
-function anchorExists(app, anchor) {
-  const f = files[app];
-  return f.includes("'" + anchor + "'") || f.includes('"' + anchor + '"');
+function literal(name){
+  const m = xref.match(new RegExp('\\bvar\\s+' + name + '\\s*=\\s*(\\[[\\s\\S]*?\\n?\\s*\\]);'));
+  if (!m) throw new Error('Missing or malformed registry: ' + name);
+  const result = vm.runInNewContext('(' + m[1] + ')', Object.create(null), {timeout: 1000});
+  if (!Array.isArray(result) || result.length === 0) throw new Error('Empty registry: ' + name);
+  return result;
 }
-
+function matchedIds(text, re){
+  return new Set(Array.from(text.matchAll(re), m => m[1]));
+}
+const ids = {
+  preop: matchedIds(files.preop, /\bregisterStep\(\s*['"]([^'"]+)['"]/g),
+  proc: matchedIds(files.proc, /(?:^|\n)\s*['"]?id['"]?:\s*['"]([^'"]+)['"]/g),
+  peds: matchedIds(files.peds, /\bregisterStep\(\s*['"]([^'"]+)['"]/g),
+};
+const obSections = files.ob.match(/\bconst\s+sections\s*=\s*(\[[\s\S]*?\]);/);
+if (!obSections) throw new Error('Missing OB section registry');
+ids.ob = new Set(JSON.parse(obSections[1]).map(s => s.id));
+for(const [app,set] of Object.entries(ids)) if (!set.size) throw new Error('No IDs found for ' + app);
 const problems = [];
 let checked = 0;
-
-// ---- REG rows: lines containing {t: ... preop/proc/peds: '...'} ----
-const regStart = xref.indexOf('var REG');
-const regEnd = xref.indexOf('var PEDS_CARDS');
-const regBlock = xref.slice(regStart, regEnd === -1 ? undefined : regEnd);
-regBlock.split('\n').filter(l => l.includes('{t:')).forEach(line => {
-  const t = (line.match(/t:\s*'([^']+)'/) || [])[1] || '(unknown topic)';
-  ['preop', 'proc', 'peds'].forEach(app => {
-    const m = line.match(new RegExp(app + ":\\s*'([^']+)'"));
-    if (m) {
-      checked++;
-      if (!anchorExists(app, m[1])) problems.push({ topic: t, app, anchor: m[1] });
-    }
-  });
-});
-
-// ---- PEDS_CARDS: one-way "Peds dosing" affordance on procedures pediatric cards ----
-const pcStart = xref.indexOf('PEDS_CARDS');
-if (pcStart !== -1) {
-  const pcBlock = xref.slice(pcStart, xref.indexOf('];', pcStart) + 1);
-  (pcBlock.match(/'([^']+)'/g) || []).map(s => s.replace(/'/g, '')).forEach(id => {
-    checked++;
-    if (!anchorExists('proc', id)) problems.push({ topic: '(PEDS_CARDS affordance)', app: 'proc', anchor: id });
-  });
+function check(app, anchor, topic){
+  checked++;
+  if (typeof anchor !== 'string' || !ids[app].has(anchor)) problems.push({app, anchor, topic});
 }
-
-console.log(`ORacle xref check — ${checked} anchors verified across preop / proc / peds`);
-if (problems.length === 0) {
-  console.log('✓ All cross-link targets resolve.');
-  process.exit(0);
-} else {
-  console.log(`\n✗ ${problems.length} dangling cross-link anchor(s):\n`);
-  problems.forEach(p => console.log(`  [${p.app}] "${p.anchor}"  — topic: ${p.topic}`));
-  console.log('\nFix: update the anchor in xref.js REG, or restore the id in the app file.');
-  process.exit(1);
+const rows = literal('REG');
+for(const r of rows){
+  if (!r || typeof r.t !== 'string') throw new Error('Malformed REG row');
+  const apps = Object.keys(r).filter(k=>k !== 't');
+  if (apps.length < 2 || apps.some(a=>!Object.hasOwn(ids,a))) throw new Error('Malformed REG row: ' + r.t);
+  for(const a of apps) check(a,r[a],r.t);
 }
+for(const id of literal('PEDS_CARDS')) check('proc',id,'PEDS_CARDS');
+console.log('ORacle xref check — ' + checked + ' anchors in ' + rows.length + ' topic rows across preop / proc / peds / ob');
+if (problems.length){
+  for(const p of problems) console.error('[' + p.app + '] "' + p.anchor + '" — ' + p.topic);
+  process.exitCode = 1;
+} else console.log('✓ All registered cross-link targets exist. Browser checks still required.');
