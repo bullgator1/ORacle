@@ -2697,8 +2697,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderLAToxicity() {
       title('LAST — Local Anesthetic Systemic Toxicity', 'Stop injection. Call for help. Get the lipid kit.');
           rec({tone:'danger', label:'Intralipid 20% — bolus',
-                  main:'1.5 mL/kg IV over 1 min (lean body weight, cap 100 mL)',
-                          detail:'Follow with 0.25 mL/kg/min infusion. Double rate if refractory. Lipid cap ~12 mL/kg.',
+                  main:'20% lipid: ASRA checklist weight-specific bolus over 2–3 min',
+                          detail:'Over 70 kg: about 100 mL bolus then about 250 mL over 15–20 min. Under 70 kg: 1.5 mL/kg bolus then 0.25 mL/kg/min. Repeat bolus and double infusion if unstable; maximum 12 mL/kg. See ASRA checklist.',
                                   cite:'ASRA 2020 LAST checklist.'});
                                       rec({tone:'warn', label:'Airway + seizures',
                                               main:'100% O₂ · ventilate to normocapnia · benzodiazepines for seizures',
@@ -2964,7 +2964,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       dab: {main:'Hold 4-5 half-lives (renal-dependent)', detail:'Normal renal function: 72 h. Renal impairment: extend per CrCl (CrCl 50-79: 96 h; CrCl 30-49: 120 h; CrCl 15-29: 144 h).', tone:'warn'},
       'lmwh-p': {main:'Hold 12 h (last prophylactic dose)', detail:'LMWH prophylactic dose (40 mg enoxaparin daily, 30 mg BID): 12 h hold before neuraxial placement/removal.', tone:'warn'},
       'lmwh-t': {main:'Hold 24 h (last therapeutic dose)', detail:'LMWH therapeutic dose (1 mg/kg BID, 1.5 mg/kg daily): 24 h hold before neuraxial placement/removal.', tone:'warn'},
-      'hep-l': {main:'No mandatory hold, ≥4 h preferred', detail:'SC UFH ≤5000 U BID/TID: ASRA 2025 allows neuraxial without hold but ≥4 h preferred. Some practices still hold 4-6 h.', tone:'success'},
+      'hep-l': {main:'Hold 4–6 h or assess coagulation', detail:'SC UFH 5,000 U BID/TID: needle placement 4–6 h after dose or normal coagulation status; catheter removal 4–6 h after dose. Consult ASRA fifth edition for restart and higher doses.', tone:'success'},
       'hep-h': {main:'Hold 12 h, check PTT', detail:'SC UFH higher dose (7500-10,000 U BID/TID): 12 h hold AND normalized PTT required.', tone:'warn'},
       fonda: {main:'Hold 36-42 h (prophylactic)', detail:'Fondaparinux prophylactic dosing: 36-42 h hold. Therapeutic dosing: avoid neuraxial entirely or extended hold + anti-Xa monitoring.', tone:'warn'}
     };
