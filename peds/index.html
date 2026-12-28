@@ -1794,6 +1794,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAntiemetics() {
     titleWithFav('Antiemetics', 'PONV prophylaxis + rescue.', 'cat-antiemetics');
+    note('Fifth Consensus Guidelines (2026): if no risk factors, one prophylactic agent unless contraindicated; 1–2 risk factors, two agents (often ondansetron plus dexamethasone); ≥3, at least two agents plus baseline risk mitigation. Evidence for routine third pediatric agent is insufficient. Rescue from a different class. <a href="https://doi.org/10.1213/ANE.0000000000007816" target="_blank" rel="noopener">Guideline</a>.','info');
     drug({ name: 'Ondansetron', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, end of case', perKg: 0.15, cap: 4, conc: 'ondansetron',
       src: 'Cap 4 mg. QT prolongation — caution with other QT-prolonging agents.' });
     drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, after induction', perKg: 0.15, cap: 4, conc: 'dexamethasone',
