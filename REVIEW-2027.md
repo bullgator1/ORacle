@@ -41,10 +41,10 @@ The owner supplied a browser audit of the current release, including the unresol
 ### Outstanding findings reported by the browser audit (pending independent verification unless noted)
 | Area | Item | Status |
 | --- | --- | --- |
-| Procedures | Missing ABG / alpha-stat / pH-stat card identified on backup branch | Confirmed absent from main; restore and review before release |
-| Peds | Premedication atropine now carries PALS bradycardia label/minimum | Open — separate indications |
-| Peds | ETT depth for infants/toddlers, cryoprecipitate guidance, dexmedetomidine measurable volumes, IM ketamine concentration | Open — priority review |
-| Procedures | Neonatal atropine, trauma TXA regimen | Open — verify indication and age-specific guidance |
+| Procedures | Missing ABG / alpha-stat / pH-stat card identified on backup branch | Restored in targeted pediatric/ABG test-build update; clinical release pending |
+| Peds | Premedication atropine now carries PALS bradycardia label/minimum | Corrected in targeted test-build update; independent clinical validation pending |
+| Peds | ETT depth for infants/toddlers, cryoprecipitate guidance, dexmedetomidine measurable volumes, IM ketamine concentration | Corrected in targeted test-build update; cryo blood bank confirmation deferred, IM/IN calculations restricted; independent validation pending |
+| Procedures | Neonatal atropine, trauma TXA regimen | Corrected in targeted test-build update; local trauma/NICU protocol and independent validation pending |
 | Peds | Droperidol, gentamicin, inconsistent calcium ranges/dose caps, ventilation tidal volume | Open — clinical verification and consistency |
 | Pre-op | Steroid stress dosing, COVID timing, ertugliflozin, metformin, enoxaparin restart, ICD interrogation, andexanet withdrawal rationale | Open — clinical verification and consistency |
 | Procedures | Coagulopathy reversal and previous ranitidine references | Open — clinical verification |
@@ -60,3 +60,6 @@ The owner reported successful real-browser checks of all 185 Pre-op pages, the 1
 
 ### Third browser audit — Peds form consistency
 The owner identified a stale welcome tip that implied automatic age-only dose calculation and a checkbox background that did not span wrapped text. Updated the tip, patient-entry subtitles and validation message to reflect the existing emergency-only opt-in; changed the checkbox label to a wrapping flex row. No weight estimation, dose calculation or medication data changed. Retest the form at phone width. The pediatric medication/airway items and restored ABG card require a separate clinical review and explicit sign-off.
+
+### Focused pediatric safety / ABG test-build update — December 28, 2026
+See [REVIEW-PEDS-ABG-2027.md](REVIEW-PEDS-ABG-2027.md) for the corrected items, owner-reported browser results, evidence, and outstanding sign-off checklist. Owner authorized deployment to main as a limited safety correction to the existing test build, not clinical release. Formal clinician/pharmacist sign-off has not been recorded; blood bank confirmation is deferred, no automated cryo pool/volume offered. All broader review items above remain open unless marked otherwise. Retain warning in shell and standalone modules. Next review prioritizes Pre-op steroid stress dosing, COVID timing, ertugliflozin and metformin, followed by remaining Pre-op/Peds/Procedures/OB findings.
