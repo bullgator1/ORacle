@@ -8766,11 +8766,11 @@ const PROCEDURES = [
   },
   {
     id: "anesthesia-essentials-glp1-aspiration",
-    figs: [{src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-glp1-aspiration-oa1.webp", cap: "Algorithm for patients presenting for elective surgery while taking GLP-1 RA (OA Fig 2)", tag: "OpenAnesthesia"}],
+
     name: "GLP-1 Receptor Agonists & Aspiration Risk",
     section: "Anesthesia Essentials",
     page: "OA 2023",
-    tags: ["GLP-1 RA","Delayed gastric emptying","Aspiration","Full stomach","Gastric ultrasound","ASA 2023","Cross-cutting","Reference"],
+    tags: ["GLP-1 RA","Delayed gastric emptying","Aspiration","Full stomach","Gastric ultrasound","Multi-society 2024","Cross-cutting","Reference"],
     snapshot: {
       position: "—",
       time: "—",
@@ -8781,17 +8781,17 @@ const PROCEDURES = [
     },
     flags: [
       "**GLP-1 receptor agonists delay gastric emptying — a patient can have a full stomach despite following fasting guidelines.** Semaglutide/tirzepatide/liraglutide/exenatide etc. (for T2DM and, since 2021, weight loss). Case reports describe **aspiration and solid food found on endoscopy after >18 h of fasting**; standard ASA fasting times do not reliably empty these stomachs.",
-      "**ASA June-2023 hold guidance, by half-life: hold a DAILY GLP-1 RA on the day of surgery; hold a WEEKLY GLP-1 RA for one week before surgery.** Weigh the aspiration benefit of holding against worsened glycemic control in diabetics on an individual basis.",
-      "**If it was NOT held, treat the patient as a full stomach — plan RSI with cricoid, and consider gastric ultrasound to assess residual contents.** A point-of-care gastric ultrasound showing solid/thick fluid content confirms the risk and supports full-stomach precautions or delay.",
-      "**Delay elective surgery if there are GI symptoms — nausea, vomiting, retching, bloating, or abdominal pain** — which suggest retained gastric contents regardless of the hold interval."
+      "Most low-risk patients may continue GLP-1 therapy. Assess escalation phase, higher dose, GI symptoms and other causes of delayed gastric emptying; shared decision-making.",
+      "High-risk patients: consider liquid-only diet for at least 24 h, gastric ultrasound if available and appropriately trained, aspiration precautions or elective deferral. Not holding alone does not mandate RSI.",
+      "Significant GI symptoms or dose escalation may warrant elective deferral until resolved; individualize based on urgency and aspiration risk."
     ],
     technique: {
-      summary: "Reference card for the rapidly-growing population on GLP-1 receptor agonists — incretin mimetics whose delayed gastric emptying creates an aspiration hazard that ordinary fasting does not eliminate. The anesthetic decisions are whether the drug was appropriately held, whether to treat as a full stomach, and whether to use gastric ultrasound or delay. Reference content (not a Jaffe procedure).",
+      summary: "2024 multi-society guidance: individualized aspiration risk assessment, not routine medication withholding. See linked Pre-op pathway.",
       steps: [
         "Identify the agent and dosing frequency (daily vs weekly) and when the last dose was taken.",
-        "Apply the ASA hold: daily held the day of surgery, weekly held one week prior.",
+        "Most low-risk patients may continue; if shared decision is to hold, optimal duration is unknown, and the 2023 daily/weekly intervals may be used as a fallback.",
         "Screen for GI symptoms (nausea/vomiting/retching/bloating/abdominal pain) → delay elective surgery if present.",
-        "If not held or symptomatic: full-stomach precautions / RSI; gastric ultrasound to assess residual contents; balance against glycemic control."
+        "If increased aspiration risk persists: consider gastric ultrasound, full-stomach precautions or elective deferral; balance glucose control and urgency."
       ]
     },
     physiology: [
@@ -8800,16 +8800,16 @@ const PROCEDURES = [
     ],
     comorbid: [
       "Type 2 diabetes and obesity (often with the comorbid cardiopulmonary disease of those populations); the diabetic patient also needs glycemic management when the drug is held.",
-      "Class cautions/contraindications: history of pancreatitis (contraindication); personal/family history of medullary thyroid carcinoma or MEN 2A/2B (avoid); also associated with cholelithiasis and AKI from GI losses."
+      "Check agent-specific prescribing information for contraindications and pancreatitis, gallbladder disease or dehydration risks."
     ],
     phases: {
       pre: [
-        "Determine agent, frequency, and last dose; apply the ASA hold (daily = day of surgery, weekly = 1 week prior); screen for GI symptoms and delay elective surgery if present.",
+        "Determine agent, frequency, last dose, escalation, dose, symptoms and other conditions slowing gastric emptying.",
         "In diabetics, plan glycemic management for the hold period; weigh aspiration risk vs glucose control individually."
       ],
       intra: [
-        "If not held or symptomatic, treat as full stomach: RSI with cricoid, suction ready; gastric ultrasound can confirm residual contents and guide the airway plan.",
-        "Standard induction is reasonable only when appropriately held, asymptomatic, and otherwise low-risk."
+        "If increased aspiration risk persists: consider gastric ultrasound, full-stomach precautions or elective deferral; balance glucose control and urgency.",
+        "Low-risk asymptomatic patients may proceed with standard aspiration assessment even if the drug was continued."
       ],
       post: [
         "Standard aspiration vigilance on emergence; resume the agent and diabetes regimen per the surgical/endocrine plan."
@@ -8817,17 +8817,17 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "**\u201cHow long to hold a GLP-1 agonist before surgery?\u201d** \u2192 daily = day of surgery; weekly = one week before (ASA 2023, by half-life).",
-        "**\u201cPatient on weekly semaglutide didn't hold it \u2014 now what?\u201d** \u2192 full stomach: RSI, consider gastric ultrasound; delay if GI symptoms.",
+        "GLP-1 hold? Usually continue if low risk; if holding is chosen, optimal duration is unknown. See linked Pre-op pathway.",
+        "Weekly semaglutide continued? Assess escalation, dose, symptoms and other causes of slowed gastric emptying before deciding on precautions or delay.",
         "**\u201cWhy is a fasted GLP-1 patient still at risk?\u201d** \u2192 the drug delays gastric emptying \u2014 solids can remain despite >18 h NPO."
       ],
       pearls: [
         "**Gastric ultrasound** is the bedside tiebreaker for uncertain residual volume in these patients.",
         "**GI symptoms (N/V, retching, bloating, abdominal pain)** override the hold interval \u2014 delay elective surgery.",
-        "**Class flags:** pancreatitis history is a contraindication; avoid with medullary thyroid cancer / MEN 2A-2B history."
+        "Check the specific product label; prior pancreatitis is not a universal absolute contraindication."
       ]
     },
-    source: "OpenAnesthesia: 'Glucagon-Like Peptide 1 Receptor Agonists and Aspiration Risk' (Nunez & Leavitt, updated 2023-08-23), based on the June-2023 ASA consensus-based guidance on preoperative management of patients on GLP-1 receptor agonists and the Henshaw et al. algorithm. Cross-cutting reference (not a Jaffe procedure)."
+    source: "Multi-society clinical practice guidance for safe use of GLP-1 receptor agonists in the perioperative period (2024), https://doi.org/10.1007/s00464-024-11263-2."
   },
   {
     "id": "anesthesia-essentials-glucose-insulin",
@@ -9113,7 +9113,7 @@ const PROCEDURES = [
     tags: ["LAST","Lipid emulsion","Regional","Bupivacaine","Crisis","Cross-cutting","Reference"],
     snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Crisis (regional / infiltration)", mortality: "~1\u20132 / 1000 PNBs in arthroplasty; under-reported" },
     flags: [
-      "**Lipid emulsion early \u2014 don't wait for arrest.** **20% lipid emulsion 1.5 mL/kg (IBW) bolus** (repeat \u00d71\u20132 for persistent instability), then **0.25 mL/kg/min infusion** (double to 0.5 if BP stays low); **cap ~12 mL/kg**. Give as soon as LAST is suspected after the airway is handled \u2014 lipid shuttling works best given early.",
+      "20% lipid emulsion early. Under 70 kg: 1.5 mL/kg bolus over 2–3 min, then 0.25 mL/kg/min. Over 70 kg: approximately 100 mL bolus over 2–3 min then 250 mL over 15–20 min. If unstable, repeat bolus and double infusion. Continue ≥15 min after stability; max total 12 mL/kg (ASRA 2020).",
       "**Airway first \u2014 normocapnia is therapeutic.** Hypoxia, hypercarbia, and acidosis all potentiate LAST and block resuscitation. Secure the airway and ventilate to **normocapnia** (hyperventilation drops cardiac output; hypercarbia raises cerebral LA delivery). Control seizures with **benzodiazepines** (small-dose propofol only if hemodynamically stable \u2014 it is a cardiodepressant).",
       "**Modify the ACLS you know.** **Reduced epinephrine \u22641 mcg/kg** (full 1 mg doses worsen arrhythmias and interfere with lipid); **avoid vasopressin, calcium-channel and beta-blockers, and any further local anesthetic** (no lidocaine/procainamide); **amiodarone** for ventricular arrhythmias. CPR may be needed **\u226560 min** \u2014 good neuro recovery occurs after long LAST arrests \u2014 and **call for ECMO early.**",
       "**Bupivacaine is the most cardiotoxic, and presentation is often atypical or delayed.** Up to 40% are atypical \u2014 **CV signs alone (~24%) or onset >5 min** (even >30 min) after injection. Prevent: ultrasound (\u2193risk ~65%), **incremental 3\u20135 mL aliquots** with aspiration, an epinephrine marker, and the lowest effective dose (lean body weight in obesity). Monitor **\u226530 min** after the block."
@@ -9145,7 +9145,7 @@ const PROCEDURES = [
         "Benzodiazepines for seizures; amiodarone (not lidocaine) for VT."
       ],
       post: [
-        "Monitor \u22654\u20136 h after a CV event, \u22652 h if CNS symptoms only.",
+        "Observe at least 2 h after seizure and 4–6 h after cardiovascular instability; individualize after arrest (ASRA checklist).",
         "Report (LipidRescue / ASRA); review block technique and dosing."
       ]
     },
@@ -9174,7 +9174,7 @@ const PROCEDURES = [
     flags: [
       "**Dantrolene is the treatment \u2014 give it fast through the largest IV.** **2.5 mg/kg initial, repeat until EtCO\u2082 and rigidity fall** (average effective dose ~5 mg/kg); if **>10 mg/kg** with no response, reconsider the diagnosis. **Ryanodex** = 250 mg/vial + 5 mL water (fast); older Dantrium/Revonto = 20 mg/vial + 60 mL water each (slow to mix). Continue **1 mg/kg q6h \u00d724 h** in ICU to prevent recrudescence.",
       "**The earliest, most specific sign is hypercarbia resistant to increased minute ventilation.** Then sinus tachycardia, hypertension, metabolic acidosis, and **masseter/generalized rigidity**; hyperthermia can be early or late. **Stop volatiles and succinylcholine**, hyperventilate **100% O\u2082**, charcoal filters on both limbs + **FGF \u226510 L/min**, call for the MH cart and the **MHAUS hotline 1-800-644-9737**.",
-      "**Treat the metabolic storm aggressively \u2014 hyperkalemia kills.** Hyperkalemia (>5.9 or with ECG changes): **CaCl 10\u201320 mg/kg (max 2 g)** or Ca gluconate 60\u2013100 mg/kg (max 3 g), **insulin 0.1 u/kg + dextrose 0.5 g/kg** (adult 10 u + 25 g D50). Acidosis (base excess >\u22128): **bicarbonate 1\u20132 mEq/kg (max 50)**. **Avoid calcium-channel blockers with dantrolene.** Cool to <38\u00b0C; keep UOP \u22651 mL/kg/h for rhabdomyolysis.",
+      "**Treat the metabolic storm aggressively \u2014 hyperkalemia kills.** Hyperkalemia (>5.9 or with ECG changes): **CaCl 10\u201320 mg/kg (max 2 g)** or Ca gluconate 60\u2013100 mg/kg (max 3 g), **insulin 0.1 u/kg + dextrose 0.5 g/kg** (adult 10 u + 25 g D50). Acidosis (base excess >\u22128): **bicarbonate 1\u20132 mEq/kg (max 50)**. **Avoid calcium-channel blockers with dantrolene.** Actively cool if temperature >39°C or rapidly rising; stop at <38°C; keep UOP \u22651 mL/kg/h for rhabdomyolysis.",
       "**Triggers are volatile agents and succinylcholine \u2014 nothing else.** Safe: propofol, opioids, benzodiazepines, ketamine, N\u2082O, nondepolarizing relaxants, regional. **Duchenne/Becker hyperkalemic rhabdomyolysis with sux/volatiles is anesthesia-induced rhabdomyolysis (a separate entity), not MH.** Known/suspected MHS: flush the machine (charcoal filters cut flush to ~90 s), remove vaporizers + sux, stock the MH cart."
     ],
     technique: {
@@ -9182,7 +9182,7 @@ const PROCEDURES = [
       steps: [
         "Stop triggers; 100% O\u2082, hyperventilate; charcoal filters + high FGF; call MH cart + hotline.",
         "Dantrolene 2.5 mg/kg, repeat to effect; surgeon pauses/finishes ASAP.",
-        "Treat hyperkalemia, acidosis, arrhythmias; cool to <38\u00b0C; diuresis for rhabdo.",
+        "Treat hyperkalemia, acidosis, arrhythmias; cool if >39°C or rapidly rising; stop at <38°C; diuresis for rhabdo.",
         "ICU \u226524 h; dantrolene 1 mg/kg q6h \u00d724 h; AMRA report; refer for genetic testing/CHCT."
       ]
     },
@@ -9201,7 +9201,7 @@ const PROCEDURES = [
       ],
       intra: [
         "Act on unexplained rising EtCO\u2082; stop triggers, dantrolene, supportive care; treat hyperkalemia/acidosis/arrhythmias.",
-        "Avoid calcium-channel blockers with dantrolene; cool actively, stop at 38\u00b0C."
+        "Avoid calcium-channel blockers with dantrolene; cool if >39°C or rapidly rising; stop at <38°C."
       ],
       post: [
         "ICU \u226524 h watching for recrudescence, rhabdomyolysis, DIC; dantrolene 1 mg/kg q6h \u00d724 h.",
@@ -9293,8 +9293,8 @@ const PROCEDURES = [
     flags: [
       "**Confirm a quantitative TOF ratio \u22650.9 at the adductor pollicis before extubation \u2014 clinical signs and a nerve stimulator can't.** 2023 ASA guidance: use **quantitative** monitoring (EMG/AMG), at the **adductor pollicis (not the eye)**. Fade is not palpable until TOFR <0.4; **at TOFC = 4, ~70% of receptors may still be blocked**. Use **PTC** to gauge deep block (TOFC = 0) and **DBS** to detect fade down to ~0.6.",
       "**Succinylcholine: the depolarizer to respect.** It is the only true rapid depolarizing agent but triggers **MH**, causes **bradycardia**, and \u2014 in receptor-upregulation states (**burns, denervation/UMN lesions, prolonged immobilization, sepsis, muscular dystrophy**) \u2014 **life-threatening hyperkalemia**; it is **contraindicated in Duchenne/Becker**. **Pseudocholinesterase deficiency** prolongs block (phase II); dose on total body weight (obesity raises Vd and cholinesterase).",
-      "**Reverse by depth, and know both agents cold.** **Neostigmine 0.015\u20130.07 mg/kg (max ~5 mg) has a ceiling \u2014 it cannot reverse deep block;** wait for **TOFC = 4**, peak is ~10 min, and **co-give glycopyrrolate** (muscarinic effects); overdosing at a light block causes **paradoxical weakness**. **Sugammadex** encapsulates aminosteroids and reverses all depths: **2 mg/kg (moderate, \u22652 twitches), 4 mg/kg (deep, PTC 1\u20132), 16 mg/kg (immediate rescue after rocuronium)**.",
-      "**Sugammadex caveats and the potentiators that prolong block.** Sugammadex works only on **aminosteroids (rocuronium > vecuronium > pancuronium), not benzylisoquinoliniums**; avoid in **renal failure**; counsel **hormonal-contraception failure (use backup \u00d71 week)** and caution in early pregnancy (binds progesterone); can cause bradycardia/anaphylaxis. **Potentiators:** volatiles (**des > sevo > iso > N\u2082O**), **Mg**, aminoglycosides/clindamycin, lithium, hypothermia, acute phenytoin/carbamazepine \u2014 chronic anticonvulsants and burns cause **resistance** to nondepolarizers."
+      "Reverse by quantitative depth: neostigmine is a reasonable alternative at minimal block (TOFR 0.4 to <0.9, dose no more than 0.04 mg/kg; use antimuscarinic). Sugammadex for rocuronium/vecuronium: 2 mg/kg at T2, 4 mg/kg at PTC 1–2 with TOF count zero, actual body weight. 16 mg/kg immediate reversal specifically after a single 1.2 mg/kg rocuronium dose in adults; not studied in children.",
+      "Sugammadex is indicated for rocuronium and vecuronium (not pancuronium or benzylisoquinoliniums); not recommended in severe renal impairment (CrCl <30). Counsel on backup nonhormonal contraception for 7 days when applicable. Monitor for bradycardia/anaphylaxis. Magnesium, volatile agents and some antibiotics potentiate block."
     ],
     technique: {
       summary: "Reference card for the neuromuscular junction and its drugs. Nondepolarizers competitively antagonize ACh at the motor endplate; succinylcholine is an agonist that depolarizes then desensitizes. Reference content (not a Jaffe procedure).",
@@ -9302,7 +9302,7 @@ const PROCEDURES = [
         "Pick the agent for the case (RSI vs maintenance; renal/hepatic; MG/MD).",
         "Dose to 1\u20132 \u00d7 ED95 for intubation; monitor depth quantitatively from the start.",
         "Maintain to surgical need; track depth (TOFC/PTC) to time reversal.",
-        "Reverse by depth (neostigmine at TOFC = 4 vs sugammadex at any depth); confirm TOFR \u2265 0.9 before extubation."
+        "Reverse according to quantitative depth; neostigmine only after minimal block, sugammadex for eligible rocuronium/vecuronium block. Confirm quantitative TOFR ≥0.9 at adductor pollicis."
       ]
     },
     physiology: [
@@ -9330,8 +9330,8 @@ const PROCEDURES = [
     recall: {
       pimps: [
         "**\u201cExtubation criterion for block?\u201d** \u2192 quantitative TOFR \u2265 0.9 at the adductor pollicis.",
-        "**\u201cSugammadex dose by depth?\u201d** \u2192 2 mg/kg moderate, 4 mg/kg deep (PTC 1\u20132), 16 mg/kg immediate rescue.",
-        "**\u201cWhy can't neostigmine reverse deep block?\u201d** \u2192 ceiling effect (max AChE inhibition reached) \u2014 wait for TOFC = 4."
+        "Sugammadex: 2 mg/kg at T2, 4 mg/kg at PTC 1–2 with no TOF twitches; adult 16 mg/kg only for immediate reversal after single rocuronium 1.2 mg/kg.",
+        "Neostigmine has a ceiling effect; four twitches alone are insufficient. Confirm quantitative TOFR 0.4 to <0.9 before using the minimal-block alternative."
       ],
       pearls: [
         "**Sugammadex \u2192 backup contraception \u00d71 week** (binds progestins); not for benzylisoquinoliniums; caution in renal failure.",
@@ -9342,7 +9342,7 @@ const PROCEDURES = [
    "**Pharmacogenetics \u2014 butyrylcholinesterase (pseudocholinesterase) variants** prolong succinylcholine and mivacurium; the dibucaine number identifies atypical genotypes (\u224880 normal, \u224840\u201360 heterozygous, \u224820 homozygous atypical)."
       ]
     },
-    source: "OpenAnesthesia: 'Neuromuscular Blockade: Basics / Nondepolarizing Agents / Effect of Drugs & Conditions / Miscellaneous Topics' (2023), 'Monitoring Depth of Neuromuscular Blockade' (Haberkorn & Faulk, 2023-04-14), and 'Reversal of NMB: Neostigmine / Sugammadex' (Faulk, 2023-04-06), per the 2023 ASA practice guideline for monitoring and antagonism of NMB. Cross-cutting reference (not a Jaffe procedure)."
+    source: "ASA 2023 Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade; FDA BRIDION prescribing information."
   },
 {
     id: "anesthesia-essentials-ponv",
@@ -9722,7 +9722,7 @@ const PROCEDURES = [
       "**A sudden EtCO₂ drop is the earliest sign of arrest in the OR** — the patient can't tell you. Loss of the arterial waveform, an unexplained arrhythmia, or inability to ventilate should trigger the call. **EtCO₂ rise >10 mmHg suggests ROSC**; an a-line diastolic **>20 mmHg** is the coronary-perfusion goal.",
       "**Hunt the perioperative reversible causes immediately** — they differ from a ward arrest: **hemorrhage/hypovolemia, tension pneumothorax, mainstem intubation, PE or CO₂ embolism, tamponade, anaphylaxis (NMBA/antibiotic/latex), local-anesthetic toxicity, hyperkalemia/transfusion reaction, drug overdose.** Stop the volatile, switch to 100% O₂, hand-bag to confirm chest rise.",
       "**Drugs:** epinephrine **1 mg IV q3–5 min** (the only universally indicated drug); amiodarone **300 mg → 150 mg** for refractory VF/pVT; calcium for **hyperkalemia / CCB toxicity / hypocalcemia**; bicarbonate **50–100 mEq** only for pre-existing acidosis, hyperK, or **LAST** (give **lipid emulsion** for LAST); magnesium **2 g** for **torsades**. Routine bicarbonate does not help.",
-      "**Special situations change the plan:** **prone** → compressions over T7–T10 (or turn supine); **pregnancy ≥20 wk** → left uterine displacement + **perimortem cesarean** if no ROSC by ~4 min; **peds** → bradycardia precedes arrest; **hyperkalemia** → CaCl₂ + insulin/dextrose + bicarbonate in parallel; consider **early ECPR (VA-ECMO)** for refractory arrest with a reversible cause (≥10–15 min, low-flow ideally <60 min)."
+      "Special situations: pregnancy with fundus at or above umbilicus — manual left uterine displacement, upper-body access, immediate preparation for resuscitative delivery; if no ROSC, goal delivery by 5 min at site of arrest. Use dedicated maternal arrest, PALS, LAST and hyperkalemia algorithms as applicable."
     ],
     technique: {
       summary: "Reference card for intraoperative cardiac arrest (IOCA) and the perioperative ACLS algorithms (arrest, bradycardia, tachycardia), with the reversible causes, drugs, and special-population modifications relevant to the anesthetized patient. Anchored to the 2025 AHA Guidelines. Reference content (not a Jaffe procedure).",
@@ -9760,7 +9760,7 @@ const PROCEDURES = [
       pimps: [
         "“Earliest monitor sign of intraoperative arrest?” → an abrupt fall in EtCO₂ (and loss of the arterial waveform).",
         "“Which ACLS drug actually improves ROSC?” → epinephrine; antiarrhythmics improve rhythm control but not survival to discharge.",
-        "“Arrest in a parturient ≥20 weeks not responding?” → left uterine displacement and perimortem cesarean by ~4 minutes."
+        "Special situations: pregnancy with fundus at or above umbilicus — manual left uterine displacement, upper-body access, immediate preparation for resuscitative delivery; if no ROSC, goal delivery by 5 min at site of arrest. Use dedicated maternal arrest, PALS, LAST and hyperkalemia algorithms as applicable."
       ],
       pearls: [
         "A single biphasic 200 J shock followed immediately by compressions beats stacked shocks; change the vector (anterior-posterior) before adding energy.",
@@ -11098,7 +11098,7 @@ const PROCEDURES = [
       summary: "Reference card for cardiac arrest in the pregnant patient — the four pregnancy-specific modifications to BLS/ACLS (LUD, perimortem cesarean, airway/oxygenation priority, above-diaphragm access) and the unchanged elements. Reference content (not a Jaffe procedure).",
       steps: [
         "Start standard high-quality BLS/ACLS with the pregnancy modifications layered on; assign a dedicated provider to **manual LUD** whenever the uterus is at/above the umbilicus.",
-        "Prepare for **perimortem cesarean delivery immediately** on recognizing arrest: incision by ~4 min, delivery by 5 min, at the bedside, scalpel-only, CPR continuing through and after delivery; transfer to ICU afterward. Do not delay preparation while treating reversible causes; follow AHA 2025 maternal arrest algorithm.",
+        "Prepare for resuscitative delivery immediately when arrest recognized and fundus at or above umbilicus. If no ROSC, goal delivery by 5 min at arrest site; continue CPR. Remove fetal monitors; do not delay maternal resuscitation.",
         "Airway/oxygenation: anticipate a difficult airway (1:400), most experienced operator, VL first, 6.0–6.5 ETT, no nasal route, SGA after two failed attempts, confirm with ETCO₂.",
         "Compressions/ventilation: midsternal hand position (NOT cephalad), depth 5 cm at 100/min; 30:2 without an advanced airway or 10 breaths/min with one.",
         "Circulation/drugs: vascular access **above the diaphragm**; standard ACLS drugs/doses; defibrillate/cardiovert at standard energies without delay; if receiving magnesium, stop and give calcium.",
@@ -11119,7 +11119,7 @@ const PROCEDURES = [
         "On any peri-arrest parturient: call for help/obstetrics/neonatology early, designate the LUD provider, and ready the PMCD tray and a difficult-airway cart before arrest if deterioration is anticipated."
       ],
       intra: [
-        "Run modified ACLS: manual LUD, above-diaphragm access, experienced-operator VL airway with a smaller ETT, standard drugs/energies; start the PMCD clock at recognition (incision ~4 min, delivery 5 min, at the bedside)."
+        "Run modified ACLS; manual left uterine displacement, upper-body access, experienced airway operator; prepare for resuscitative delivery immediately with goal delivery by 5 min at arrest site."
       ],
       post: [
         "Post-ROSC care as for nonpregnant adults; targeted temperature management can be considered (fetal effects unknown — weigh maternal coagulopathy/fetal bradycardia); continue obstetric/neonatal involvement."
@@ -11128,7 +11128,7 @@ const PROCEDURES = [
     recall: {
       pimps: [
         "“When and how do you relieve aortocaval compression in maternal arrest?” → manual LUD (up and to the left) once the uterus is at/above the umbilicus; not a tilt.",
-        "“Perimortem cesarean timing?” → skin incision by 4 min, deliver by 5 min, at the site of arrest, continue CPR.",
+        "Resuscitative delivery timing? Prepare immediately when fundus at or above umbilicus; if no ROSC, goal delivery by 5 min at site of arrest.",
         "“What changes about ACLS drugs and shocks in pregnancy?” → nothing — same doses and energies; the modifications are LUD, PMCD, airway priority, and above-diaphragm access."
       ],
       pearls: [
@@ -11930,18 +11930,18 @@ const PROCEDURES = [
     },
     flags: [
       "**Fibrinolytics/thrombolytics are a hard stop — ASRA recommends AGAINST neuraxial** (grade 1A); if unavoidable, wait ≥48 h with documented normal coagulation and fibrinogen, and run neuro checks q2h on any in-situ catheter. **Any patient on UFH or LMWH >4 days needs a platelet count** before block or catheter removal (HIT).",
-      "**Heparin timing: IV UFH stop 4–6 h with a normal aPTT;** redose ≥1 h after placement; remove catheter 4–6 h after the last dose and reheparinize ≥1 h after removal. **SC UFH:** low-dose (5,000 U BID/TID) 4–6 h or check coags; higher (7,500–10,000 BID) 12 h; therapeutic (>10,000/dose) 24 h. **LMWH: prophylactic wait 12 h, therapeutic wait 24 h** before the needle.",
-      "**DOAC timing is agent-, dose- and renal-function-specific under ASRA fifth edition (2025). Verify placement, catheter removal and restart separately; do not apply one interval to all DOACs.** **warfarin stop ~5 days with a normalized INR, pull the catheter at INR <1.5.** Parenteral direct thrombin inhibitors (bivalirudin/argatroban) → avoid neuraxial; dabigatran 72–120 h by renal function.",
-      "**Antiplatelets — know the hold intervals.** NSAIDs add no significant risk and don't need holding; **clopidogrel 5–7 d, prasugrel 7–10 d, ticagrelor 5–7 d, ticlopidine 10 d;** GP IIb/IIIa inhibitors → avoid (contraindicated within 4 weeks postop); **aspirin may be continued.** Herbal supplements (garlic/ginkgo/ginseng) do not mandate holding or avoiding neuraxial."
+      "**Heparin timing: IV UFH stop 4–6 h with a normal aPTT;** redose ≥1 h after placement; remove catheter 4–6 h after the last dose and restart IV UFH ≥1 h after removal. **SC UFH:** low-dose (5,000 U BID/TID) 4–6 h or assess normal coagulation status; higher (7,500–10,000 BID) 12 h; therapeutic (>10,000/dose) 24 h. **LMWH: prophylactic wait 12 h, therapeutic wait 24 h** before the needle.",
+      "DOAC timing is agent-, dose- and renal-function-specific. Use the linked Pre-op ASRA fifth-edition pathway and original guideline; distinguish high/low dose, placement, removal and restart.",
+      "**Antiplatelets — know the hold intervals.** NSAIDs add no significant risk and don't need holding; **clopidogrel 5–7 d, prasugrel 7–10 d, ticagrelor 5 d, ticlopidine 10 d;** GP IIb/IIIa inhibitors → avoid (contraindicated within 4 weeks postop); **aspirin may be continued.** Herbal supplements (garlic/ginkgo/ginseng) do not mandate holding or avoiding neuraxial."
     ],
     technique: {
-      summary: "Reference card for the ASRA (4th ed, 2018) neuraxial timing intervals in anticoagulated patients — heparins, DOACs/warfarin, antiplatelets, fibrinolytics, and herbals — for placement, catheter removal, and resumption. Reference content (not a Jaffe procedure). The Obstetric Neuraxial Safety card carries the pregnancy-specific (SOAP) subset.",
+      summary: "ASRA fifth edition (2025): placement, catheter removal and restart are separate decisions. Use linked Pre-op anticoagulation pathway for drug-specific details; pregnancy-specific considerations in OB.",
       steps: [
         "Fibrinolytics/thrombolytics: avoid neuraxial (1A); if exposed, ≥48 h + normal coags/fibrinogen; q2h neuro checks on any catheter; fibrinogen is among the last factors to recover.",
         "Unfractionated heparin: IV stop 4–6 h + normal aPTT, redose ≥1 h post-placement, remove catheter 4–6 h after last dose then reheparinize ≥1 h later; SC by dose (4–6 h low / 12 h intermediate / 24 h therapeutic); platelet count if >4 days (HIT).",
-        "LMWH: prophylactic 12 h / therapeutic 24 h before needle; postop BID-prophylactic first dose ≥12 h after placement and catheter out before initiation (redose ≥4 h after removal); therapeutic resume 24 h (non-high-bleeding) or 48 h (high-bleeding), catheter out 4 h before the first dose.",
-        "DOACs/warfarin: rivaroxaban/apixaban/edoxaban hold 72 h (catheter out 6 h before next dose; betrixaban 72 h); dabigatran 72–120 h by CrCl (avoid if CrCl <30); warfarin stop ~5 d with normal INR, remove catheter at INR <1.5 with ongoing neuro checks ≥24 h.",
-        "Antiplatelets/herbals: NSAIDs no added risk; thienopyridines clopidogrel 5–7 d / prasugrel 7–10 d / ticlopidine 10 d; ticagrelor 5–7 d; GP IIb/IIIa avoid (don't maintain catheters with rapid-onset agents); aspirin continue; garlic/ginkgo/ginseng no mandatory hold."
+        "LMWH: prophylactic 12 h / therapeutic 24 h before needle; postop BID-prophylactic first dose ≥12 h after placement and catheter out before initiation (redose ≥4 h after removal); therapeutic resume 24 h (non-high-bleeding) or 48–72 h (high-bleeding), catheter out 4 h before the first dose.",
+        "DOACs: verify exact drug, dose, renal function, last dose and intended restart in linked Pre-op pathway. Warfarin: stop 5 days and verify normalized INR before placement; remove at INR <1.5, with neurologic monitoring for at least 48 h.",
+        "Antiplatelets/herbals: NSAIDs no added risk; thienopyridines clopidogrel 5–7 d / prasugrel 7–10 d / ticlopidine 10 d; ticagrelor 5 d; GP IIb/IIIa avoid (don't maintain catheters with rapid-onset agents); aspirin continue; garlic/ginkgo/ginseng no mandatory hold."
       ]
     },
     physiology: [
@@ -11960,13 +11960,13 @@ const PROCEDURES = [
         "Use a dilute local-anesthetic infusion to allow motor monitoring; limit needle passes; document attempts and a baseline neuro exam; don't maintain catheters with rapid-onset antiplatelets."
       ],
       post: [
-        "Time the catheter removal and resumption to the same intervals (the two highest-risk moments); continue neuro checks (≥24 h after warfarin-era removal); image/consult urgently for any evolving deficit."
+        "Do not equate placement, removal and resumption intervals. Check the agent-specific ASRA fifth-edition guidance; urgent MRI/spine consultation for evolving neurologic deficits."
       ]
     },
     recall: {
       pimps: [
         "“LMWH hold before neuraxial — prophylactic vs therapeutic?” → 12 h vs 24 h.",
-        "“How long to hold a DOAC (rivaroxaban/apixaban) before neuraxial?” → 72 hours (catheter out 6 h before the next dose).",
+        "DOAC hold? Depends on agent, dose and renal function; see linked Pre-op timing pathway.",
         "“Aspirin and NSAIDs before neuraxial?” → continue; they add no significant hematoma risk on their own."
       ],
       pearls: [
@@ -11975,7 +11975,7 @@ const PROCEDURES = [
         "Fibrinolytics are essentially a no-go; warfarin needs the INR back to <1.5 before the catheter comes out."
       ]
     },
-    source: "OpenAnesthesia: 'Regional Anesthesia in Patients Receiving Antithrombotic or Thrombolytic Therapy: Part 1 & Part 2' (Yang & Kim, 2023-04-06; ASRA 4th ed Horlocker 2018). Cross-cutting reference (not a Jaffe procedure). See the Obstetric Neuraxial Safety (SOAP subset), Neuraxial, and Spinal Anesthesia cards."
+    source: "ASRA Pain Medicine fifth edition, Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (2025), https://doi.org/10.1136/rapm-2024-105766."
   }
   ,
   {
@@ -13969,14 +13969,14 @@ const PROCEDURES = [
   },
   flags: [
     "**AFE classically presents as the triad of acute respiratory distress, hypotension/hemodynamic instability, and coagulopathy** — most often during labor or the immediate postpartum period. It is a clinical diagnosis with **no definitive test** and nonspecific signs, so early recognition and aggressive resuscitation are crucial for maternal and fetal outcomes. **Patients often present in cardiac arrest.**",
-    "**Diagnostic criteria require all of: acute hypotension or cardiac arrest/collapse, acute respiratory compromise, coagulopathy, onset during labor / cesarean / D&E or within 30 minutes postpartum, and absence of another clear cause.** Note AFE may also occur up to **48 hours postdelivery**, and after abdominal trauma, first-trimester abortion, in the second trimester, and during amnioinfusion — so timing alone does not exclude it.",
+    "AFE is a clinical diagnosis, not a checklist diagnosis. Strict research case-definition criteria are designed for research specificity and must not exclude atypical clinical cases. Consider other causes concurrently and treat immediately.",
     "**A biphasic cardiovascular response: within the first 30 minutes, then — if the patient survives — left ventricular failure and pulmonary edema.** Survivors of the first phase concomitantly develop DIC and hemorrhage. **AFE may present atypically as DIC and hemorrhage WITHOUT preceding cardiovascular collapse**, so unexplained peripartum coagulopathy should raise suspicion.",
     "**Treatment is largely supportive — cardiovascular support, treatment of hypoxemia, and aggressive management of hemorrhage/coagulopathy.** For acute RV failure: vasopressors (norepinephrine), inotropes (milrinone or dobutamine), pulmonary vasodilators (inhaled nitric oxide or epoprostenol), and **avoidance of excessive fluid**. If unstable or prolonged CPR despite interventions, **consider ECMO.**"
   ],
   technique: {
     summary: "Reference card for amniotic fluid embolism — a rare, potentially catastrophic obstetric complication in which fetal antigens trigger an inflammatory cascade producing cardiovascular collapse, respiratory failure, and coagulopathy. Framed for rapid recognition and resuscitation by the anesthesiologist. Reference content (not a Jaffe procedure).",
     steps: [
-      "Suspect AFE with sudden respiratory distress, hypotension/hemodynamic instability, and coagulopathy during labor, cesarean, D&E, or within 30 min postpartum (up to 48 h) — diagnose clinically after excluding another clear cause.",
+      "Suspect AFE with unexplained sudden cardiorespiratory compromise or severe coagulopathy during labor or the peripartum period; resuscitate immediately while evaluating alternative causes.",
       "Anticipate cardiac arrest; initiate maternal resuscitation/ACLS adapted for pregnancy and prepare for the biphasic course (early collapse, then LV failure and pulmonary edema).",
       "For acute RV failure: norepinephrine (vasopressor), milrinone or dobutamine (inotrope), inhaled nitric oxide or epoprostenol (pulmonary vasodilator); avoid excessive fluid administration.",
       "Aggressively manage DIC/hemorrhage — amniotic fluid contains tissue factor that binds factor VII and activates the cascade, with coagulopathy from both consumption and hyperfibrinolysis; resuscitate with blood products (RBC, FFP).",
@@ -14008,7 +14008,7 @@ const PROCEDURES = [
       "Note that AFE can present atypically as DIC and hemorrhage without preceding cardiovascular collapse — keep it on the differential for unexplained peripartum coagulopathy."
     ]
   },
-  source: "OpenAnesthesia, 2023 (Amniotic Fluid Embolism). Distilled; figure(s) © as captioned."
+  source: "SMFM Clinical Guideline No. 9: Amniotic fluid embolism: diagnosis and management (2016); SMFM Special Statement: checklist for initial management of amniotic fluid embolism (2021)."
 },
 {
   id: "anesthesia-essentials-awake-fiberoptic",
