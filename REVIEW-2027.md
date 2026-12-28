@@ -1,5 +1,5 @@
 # ORacle 2027 review — release checklist
-**Review date:** December 28, 2026. **Status:** draft for clinician and pharmacy review, not an approved institutional policy or validated dosing system. No production merge.
+**Review date:** December 28, 2026. **Status:** draft for clinician and pharmacy review, not an approved institutional policy or validated dosing system. Published to the existing site solely for owner-directed interface testing; not approved for clinical decision-making. Pre-2027 source preserved on branch backup/pre-2027-2026-12-28.
 
 ## Completed on this branch
 - OB: 19 topics in a fourth module, reported Metropolitan practices marked separately from guidance, unknowns explicitly identified, emergency references and cross-links. No hospital phone directory.
@@ -26,4 +26,4 @@
 - Independently validate every exposed dosing calculator against clinician/pharmacist-approved cases (neonates, adolescents, adult caps, decimal/unit conversion, invalid/missing inputs, reset behavior); finalize peds regional and infusion reference before re-enabling those calculations. Confirm age-specific restrictions, actual vial concentrations, rescue drug and timing consistency.
 - Continue detailed individual procedure-card review; targeted risk-based check was performed, not exhaustive clinical validation of all content. Review legacy diagrams and incidental statements for discrepancies.
 - Test actual desktop/mobile browser navigation, cross-links (standalone and embedded), search, patient reset, all emergency pages, service worker and offline updates. Chromium launcher exists locally but its actual binary is missing; Playwright browser executable is also absent. Static checks only in this run.
-- Clinician and local pharmacy sign-off before clinical release; document review date and owner. Keep existing production app intact until release accepted.
+- Clinician and local pharmacy sign-off before clinical release; document review date and owner. Remove the test-build notice only after release acceptance; roll back to the preserved pre-2027 source if problems arise.
