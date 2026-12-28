@@ -3636,7 +3636,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'When stress testing genuinely helps',
       detail:'<ul><li>Unknown/poor functional capacity + elevated-risk surgery + RCRI ≥1</li><li>Suspected significant CAD without recent evaluation</li><li>Suspected significant valvular disease without recent echo</li><li>Pre-vascular surgery in selected high-risk patients</li></ul>',
       related:[
-        {label:'Severe AS', path: navPath({label:'Red flags', render:renderRedFlags}), render: renderRFSevereAS, title:'Severe AS'}
+        {label:'Severe AS', render: renderRFSevereAS, title:'Severe AS'}
       ]});
     rec({tone:'danger', label:'NOT recommended',
       main:'Routine stress testing in asymptomatic patients · low-risk surgery · good functional capacity · within 1 year of normal study',
@@ -3893,7 +3893,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'See LVAD red flag for full discussion',
       detail:'Continuous-flow device with its own controller. Coordinate with VAD team.',
       related:[
-        {label:'LVAD red flag', path: navPath({label:'Red flags', render:renderRedFlags}), render: renderRFLVAD, title:'LVAD'}
+        {label:'LVAD red flag', render: renderRFLVAD, title:'LVAD'}
       ]});
   }
 
@@ -3908,7 +3908,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'sPAP &gt;70 OR symptomatic RV failure = severe',
       detail:'Periop mortality for severe PHTN: 4-26% depending on surgery type and reserve.',
       related:[
-        {label:'PHTN red flag (full management)', path: navPath({label:'Red flags', render:renderRedFlags}), render: renderRFPHTN, title:'PHTN'}
+        {label:'PHTN red flag (full management)', render: renderRFPHTN, title:'PHTN'}
       ]});
     rec({tone:'info', label:'Pre-op',
       main:'Continue all PHTN-specific therapy through surgery',
@@ -3940,7 +3940,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'K+, volume status, ECG — usually need HD before elective surgery',
       detail:'See day-of metabolic section. K+ ≥ 6.0 or any ECG changes → CANCEL elective, dialyze first.',
       related:[
-        {label:'Missed HD day-of (full)', path: navPath({label:'Day-of', render:renderDayOfRoot}), render: renderDoSMetab, title:'Day-of metabolic'}
+        {label:'Missed HD day-of (full)', render: renderDoSMetab, title:'Day-of metabolic'}
       ]});
     rec({tone:'info', label:'Peritoneal dialysis',
       main:'Drain abdomen pre-op (especially for laparotomy); fewer electrolyte issues than missed HD',
@@ -3954,8 +3954,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'<strong>Why the difference?</strong> Chronic adaptation. ESRD patients adjust to higher resting K+ over months-years. ECG changes occur at higher K+ levels than in an acutely hyperkalemic non-ESRD patient.<br><br><strong>Thresholds (institutional protocols vary):</strong><ul><li><strong>K+ &lt; 5.5</strong>: proceed</li><li><strong>K+ 5.5-5.9</strong>: usually proceed for most surgery if ECG normal and patient asymptomatic; check ECG, recent trend</li><li><strong>K+ 6.0-6.4</strong>: case-by-case — dialyze first for elective; treat (Ca, insulin/dextrose) and proceed for urgent/emergent</li><li><strong>K+ ≥ 6.5 OR any ECG changes</strong>: CANCEL elective; dialyze first</li><li><strong>If sux planned</strong>: stricter threshold (&lt; 5.5) regardless — sux raises K+ 0.5-1.0 mEq/L</li></ul><br><strong>Compare to non-ESRD:</strong> in a non-dialysis patient, K+ ≥ 5.5 is more concerning because it reflects acute physiology (usually ACEi + NSAIDs + AKI). Same number, different meaning.',
       cite:'Fielding-Singh Anesthesiology 2025; institutional protocols.',
       related:[
-        {label:'BMP K+ thresholds (general)', path: navPath({label:'Labs / testing', render:renderLabsRoot}), render: renderTestBMP, title:'BMP'},
-        {label:'Acute hyperkalemia (non-ESRD)', path: navPath({label:'Day-of', render:renderDayOfRoot}), render: renderDoSMetab, title:'Day-of metabolic'}
+        {label:'BMP K+ thresholds (general)', render: renderTestBMP, title:'BMP'},
+        {label:'Acute hyperkalemia (non-ESRD)', render: renderDoSMetab, title:'Day-of metabolic'}
       ]});
     rec({tone:'info', label:'Bicarbonate',
       main:'Chronically low (~20-22) — don\'t over-correct',
@@ -3980,7 +3980,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'ACEi/ARB often held; adjust other doses for ESRD',
       detail:'Many anesthetics need dose adjustment in ESRD (morphine accumulates, gabapentin accumulates, etc.). Cisatracurium and rocuronium relatively spared.',
       related:[
-        {label:'ACEi/ARB perioperative', path: navPath({label:'Other', render:renderOtherRoot}), render: renderACEi, title:'ACEi'}
+        {label:'ACEi/ARB perioperative', render: renderACEi, title:'ACEi'}
       ]});
   }
 
@@ -4051,7 +4051,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Standard ASRA INR threshold (≤1.4) was developed for warfarin reversal — applies imperfectly to cirrhosis',
       detail:'Some institutions accept higher INR (up to ~1.8-2.0) for neuraxial in cirrhosis with normal fibrinogen, platelets ≥75k, and no clinical bleeding history. <strong>This is not universally accepted</strong> — coordinate with attending and surgical team. TEG/ROTEM helpful.<br><br>Note: this is different from warfarin-anticoagulated patients, where the INR genuinely reflects pharmacologic anticoagulation.',
       related:[
-        {label:'Warfarin neuraxial timing', path: navPath({label:'AC / regional', render:renderACUrgency}), render: renderWarfarin, title:'Warfarin'}
+        {label:'Warfarin neuraxial timing', render: renderWarfarin, title:'Warfarin'}
       ]});
     rec({tone:'info', label:'Other measures',
       main:'Fibrinogen target &gt;100-150 · platelets &gt;50k for surgery, &gt;75k for neuraxial',
@@ -4070,7 +4070,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Resume diuretics; SBP prophylaxis if applicable; restrict Na',
       detail:'Worsening ascites postop is common — anticipate. SBP prophylaxis (norfloxacin, rifaximin) for high-risk patients.',
       related:[
-        {label:'Varices (often coexist)', path: navPath({label:'Liver', render:renderLiverRoot}), render: renderLiverVarices, title:'Varices'}
+        {label:'Varices (often coexist)', render: renderLiverVarices, title:'Varices'}
       ]});
   }
 
@@ -4083,7 +4083,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Avoid TEE if recent banding (less than 6 weeks); minimize cough/buck on extubation',
       detail:'NG/OG tubes — pass gently. Some institutions avoid in patients with very recent banding.',
       related:[
-        {label:'Ascites (often coexist)', path: navPath({label:'Liver', render:renderLiverRoot}), render: renderLiverAscites, title:'Ascites'}
+        {label:'Ascites (often coexist)', render: renderLiverAscites, title:'Ascites'}
       ]});
   }
 
@@ -4137,7 +4137,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'<ul><li>Continuing bupe at the patient\'s usual dose is now the standard recommendation</li><li>Higher-dose full agonists (fentanyl, hydromorphone) can overcome partial-agonist effect for breakthrough pain</li><li>Multimodal analgesia: regional, ketamine, acetaminophen, lidocaine infusion, dexmedetomidine</li><li>Avoid mixed agonist-antagonists (nalbuphine, butorphanol) — can precipitate withdrawal</li></ul>',
       cite:'ASRA + Pain consensus 2021/2024 update.',
       related:[
-        {label:'Chronic opioid use (related)', path: navPath({label:'Substances', render:renderSubstanceRoot}), render: renderChronicOpioid, title:'Chronic opioids'}
+        {label:'Chronic opioid use (related)', render: renderChronicOpioid, title:'Chronic opioids'}
       ]});
     rec({tone:'warn', label:'When to consider transition',
       main:'Major surgery with anticipated very high analgesic needs (e.g., open abdominal, complex orthopedic)',
@@ -4170,7 +4170,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Higher anesthetic requirements; smoke inhalation effects similar to tobacco',
       detail:'<ul><li>Heavy users: increased propofol, ketamine, opioid requirements (some studies)</li><li>Smoke: airway hyperreactivity, similar to tobacco</li><li>Tachycardia and BP lability common</li><li>Watch for hyperemesis syndrome (chronic heavy users with cyclic vomiting)</li></ul>',
       related:[
-        {label:'Cannabis hyperemesis (aspiration)', path: navPath({label:'Airway', render:renderAirwayRoot}), render: renderCHS, title:'CHS'}
+        {label:'Cannabis hyperemesis (aspiration)', render: renderCHS, title:'CHS'}
       ]});
     rec({tone:'info', label:'Pre-op counseling',
       main:'Stop ≥72 h before elective surgery; no withdrawal risk',
@@ -4620,7 +4620,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'See airway/aspiration section',
       detail:'Risk-stratify rather than uniformly hold; 24-h clear liquid diet for higher-risk subgroups.',
       related:[
-        {label:'GLP-1 + aspiration', path: navPath({label:'Airway', render:renderAirwayRoot}), render: renderGLP1Aspiration, title:'GLP-1 aspiration'}
+        {label:'GLP-1 + aspiration', render: renderGLP1Aspiration, title:'GLP-1 aspiration'}
       ]});
   }
 
