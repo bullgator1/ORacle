@@ -9016,15 +9016,15 @@ const PROCEDURES = [
       mortality: "eDKA, if unrecognized, → respiratory failure / coma / death"
     },
     flags: [
-      "**Hold SGLT-2 inhibitors ('-flozins') for at least 3 days before surgery — 4 days for ertugliflozin (FDA).** Canagliflozin, dapagliflozin, empagliflozin, ertugliflozin, bexagliflozin, and sotagliflozin are used for type 2 diabetes, CKD, and heart failure (both reduced and preserved EF). Continuing them through surgery is linked to worse outcomes and longer stays.",
-      "**The danger is euglycemic DKA — an anion-gap metabolic acidosis with a NORMAL or near-normal glucose, so a reassuring fingerstick will not catch it.** Surgical stress + fasting drive ketogenesis without hyperglycemia; infection, critical illness, and a prolonged postoperative fast raise the risk further. eDKA is easily treated but frequently missed — keep a high index of suspicion.",
-      "**If the drug was NOT held (or the case is prolonged/septic): screen with blood gases — any unexplained anion-gap metabolic acidosis should trigger a serum ketone measurement, and positive ketones at a normal glucose = eDKA.** Consider it intraoperatively during long cases in a patient who took an SGLT-2 inhibitor as an outpatient.",
-      "**Treat eDKA by correcting dehydration and giving insulin WITH glucose-containing fluids** (the patient is often not hyperglycemic, so dextrose is needed to run insulin and clear ketones), with serial ketones and blood gases. Heart-failure-only patients have a lower eDKA risk than diabetics but the hold recommendation does not differentiate by indication — hold them too."
+      "**Established US guidance (FDA/ACC-AHA/ADA): hold canagliflozin, dapagliflozin and empagliflozin at least 3 days before elective surgery; ertugliflozin at least 4 days.** This includes HF use. Verify the specific agent and label. **Emerging guidance: SPAQI 2026** supports selected continuation based on diabetes, HF/CKD, fasting and procedure risk; no local continuation protocol established here. See Pre-op SGLT2 evidence and hold rationale.",
+      "**The danger is euglycemic DKA — an anion-gap metabolic acidosis with a NORMAL or near-normal glucose, so a reassuring fingerstick will not catch it.** Surgical stress + fasting drive ketogenesis without hyperglycemia; infection, critical illness, and a prolonged postoperative fast raise the risk further. eDKA can be life-threatening and may be missed — keep a high index of suspicion.",
+      "**If recent exposure and higher risk or symptoms: assess glucose, acid-base status and blood beta-hydroxybutyrate.** Ketoacidosis requires ketosis plus metabolic acidosis; isolated ketones or normal glucose do not establish or exclude it. Evaluate other causes of acidosis; plan monitoring for lengthy/high-risk procedures.",
+      "**Treat eDKA by correcting dehydration and giving insulin WITH glucose-containing fluids** (the patient is often not hyperglycemic, so dextrose is needed to run insulin and clear ketones), with serial ketones and blood gases. Check electrolytes and potassium, use an institutional DKA protocol and appropriate level of care. Minimize unnecessary interruption of chronic HF/CKD treatment; restart after recovery and normal intake."
     ],
     technique: {
       summary: "Reference card for the increasingly common SGLT-2 inhibitor patient — the drug class now mentioned in the same breath as GLP-1 agonists, but with a different perioperative hazard: euglycemic DKA rather than aspiration. The anesthetic job is to hold the drug long enough, keep eDKA on the differential for any anion-gap acidosis, and treat it correctly. Reference content (not a Jaffe procedure).",
       steps: [
-        "Identify the '-flozin' and hold it ≥3 days preop (4 days for ertugliflozin), regardless of T2DM vs HF indication.",
+        "Identify agent and indication; FDA/ACC-AHA default is ≥3 days (4 for ertugliflozin). SPAQI 2026 is a risk-stratified alternative requiring an individualized plan.",
         "Keep eDKA on the differential — normal glucose does NOT exclude it.",
         "If not held / prolonged / septic: blood-gas screening; anion-gap metabolic acidosis → check serum ketones.",
         "Treat eDKA: rehydrate + insulin WITH glucose-containing fluids; serial ketones/gases until cleared."
@@ -9035,12 +9035,12 @@ const PROCEDURES = [
       "The same metabolic shift, combined with the fasting/stress of surgery, promotes ketogenesis at normal or near-normal blood glucose — the substrate for euglycemic DKA."
     ],
     comorbid: [
-      "Type 2 diabetes, chronic kidney disease, and heart failure (HFrEF and HFpEF; sotagliflozin is HF-specific without a glycemic indication).",
+      "Type 2 diabetes, chronic kidney disease, and heart failure (HFrEF and HFpEF).",
       "eDKA risk is amplified by infection, critical illness, and a prolonged postoperative fast — and is independent of how good the glucose looks."
     ],
     phases: {
       pre: [
-        "Confirm the agent and hold it ≥3 days (4 for ertugliflozin); this applies to HF-only patients as well, since guidance does not differentiate by indication.",
+        "Confirm the agent, last dose and indication. If missed standard hold, assess symptoms, fasting, insulin deficiency, procedure and monitoring; no automatic cancel or clearance. Defer elective if metabolic risk is elevated or cannot be assessed; if urgent, coordinate a metabolic management plan.",
         "Plan interim glycemic management as needed; flag prolonged or septic cases as higher eDKA risk."
       ],
       intra: [
@@ -9048,23 +9048,23 @@ const PROCEDURES = [
         "During long cases, consider eDKA in an SGLT-2 patient who develops metabolic acidosis even with unremarkable glucose."
       ],
       post: [
-        "If the drug was not held, monitor with regular blood-gas screening; an anion-gap metabolic acidosis prompts serum ketones and, if positive, eDKA treatment.",
+        "For elevated-risk recent exposure, monitor acid-base and ketones as indicated until recovery; if metabolic acidosis and ketonemia are present, evaluate and treat suspected ketoacidosis.",
         "Treat eDKA with rehydration + insulin and glucose-containing fluids, serial ketones/gases; resume the SGLT-2 inhibitor only once eating and metabolically stable."
       ]
     },
     recall: {
       pimps: [
-        "**\u201cHow long to hold an SGLT-2 inhibitor?\u201d** \u2192 \u22653 days (4 days for ertugliflozin) \u2014 to prevent euglycemic DKA.",
+        "**\u201cHow long is the FDA/ACC-AHA default hold for an SGLT-2 inhibitor?\u201d** \u2192 \u22653 days (4 days for ertugliflozin) \u2014 to prevent euglycemic DKA.",
         "**\u201cWhy is SGLT-2 DKA dangerous to miss?\u201d** \u2192 it's euglycemic \u2014 anion-gap acidosis with a normal glucose, so the fingerstick is falsely reassuring; check ketones.",
         "**\u201cHow do you treat eDKA?\u201d** \u2192 fluids + insulin WITH glucose-containing fluids (not hyperglycemic), serial ketones/gases."
       ],
       pearls: [
         "**Normal glucose does NOT rule out DKA** in an SGLT-2 patient \u2014 the defining trap of this class.",
-        "**Hold applies even for heart-failure-only use** (sotagliflozin, empagliflozin) \u2014 guidance isn't indication-specific.",
-        "**Pairs with the GLP-1 card:** both are held preoperatively, but GLP-1 \u2192 aspiration (delayed emptying), SGLT-2 \u2192 euglycemic DKA."
+        "**Guidelines differ:** 2024 ACC/AHA hold includes HF; 2026 SPAQI allows selected continuation, especially for cardiorenal indications, with attention to fasting and metabolic monitoring. Evidence is not uniform; use local approved pathway.",
+        "**Different from GLP-1:** GLP-1 management is guided by aspiration risk; SGLT-2 management balances ketosis risk and cardiorenal benefits."
       ]
     },
-    source: "OpenAnesthesia: 'SGLT-2 Inhibitors' (Smoroda & Selzer, updated 2026-02-13), with FDA preoperative-hold guidance and Madhok & Vanneman (J Cardiothorac Vasc Anesth 2022). Cross-cutting reference (not a Jaffe procedure)."
+    source: "FDA product labels; 2024 ACC/AHA perioperative guideline doi:10.1016/j.jacc.2024.06.013; ADA Standards 2027 §16; SPAQI 2026 consensus doi:10.1016/j.bja.2026.02.031; 2024 adult hyperglycemic crises consensus doi:10.2337/dci24-0032. See Pre-op for MERCURI-2 and EMPEROR evidence. Review draft, not local protocol."
   },
 {
     id: "anesthesia-essentials-rapid-infusion-cell-salvage",

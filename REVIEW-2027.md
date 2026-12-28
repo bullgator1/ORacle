@@ -67,10 +67,34 @@ See [REVIEW-PEDS-ABG-2027.md](REVIEW-PEDS-ABG-2027.md) for the corrected items, 
 ## Pre-op guideline follow-up — draft, December 28, 2026
 Owner-reported browser suite on published commit edda957 passed all 185 Pre-op and 42 Peds registrations, 237 Procedures cards, 162 cross-link anchors and warning behavior. Owner clarified the phone shows the new ETT age-chart text; no cache change made. No change to clinical release status.
 
-This review branch changes Pre-op only (plus these notes), not main. Owner requested first four items:
+This review branch changes Pre-op and the linked Procedures SGLT2 reference (plus these notes), not main. Owner requested first four items:
 - Steroids: replace historical prednisone cutoffs incorrectly attributed to ESE 2024; distinguish exposure risk, known/possible adrenal insufficiency, maintenance, stress coverage and crisis. Suggested adult regimen aligned with joint ESE/Endocrine Society 2024 R3.1/R3.2 and Table 8; acknowledged limited comparative evidence and lower-dose regimens in practice. Verify local pathway and formal clinician review before release. https://doi.org/10.1210/clinem/dgae250
 - COVID: replace outdated fixed ASA 2022 delays in both the day-of and summary cards with the 2023 ASA/APSF timing and shared risk assessment. https://www.apsf.org/news-updates/asa-and-apsf-joint-statement-on-elective-surgery-and-anesthesia-for-patients-after-covid-19-infection/
 - SGLT2: minimum 3 days for empagliflozin/dapagliflozin/canagliflozin, 4 for ertugliflozin; consistent with Procedures. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e6f3e718-bb99-48f1-ab94-b9f0af05fed6 ; https://doi.org/10.2337/dc27-S016 . Also removed the previously cited STOP-SGLT2 2025 RCT claim (could not substantiate after targeted search; not a basis to override current hold guidance). Retained existing page ID; revised missed-hold and ketosis guidance to avoid automatic clearance by one normal lab or automatic DKA diagnosis from ketones alone. No new dosing calculator. Review local missed-hold workflow before release.
 - Metformin: consistent general US ADA day-of hold in oral agents and hyperglycemia med list; individualized resumption, contrast and AKI precautions, not a blanket cancellation rule. ADA 2026 §16 directly verified: https://doi.org/10.2337/dc26-S016 . Other oral medication and insulin regimen differences are outside this focused edit and should be separately reviewed.
 
 Static checks: all scripts parse; 185 Pre-op registration IDs identical in order; Metropolitan references unchanged; old COVID, ertugliflozin 72 h and STOP-SGLT2 claims absent. Browser and clinical review remain required. Other unresolved audit findings (including DKA treatment details, perioperative insulin regimen consistency, enoxaparin restart, ICD interrogation, andexanet, etc.) remain open. No change to warning or service worker; no merge or deployment.
+
+### Evidence provenance and claim verification — additional release requirement
+The owner identified a risk of fabricated or conflated trials and requested explicit evidence-type labeling. The previously cited STOP-SGLT2 claim remains removed; no matching published trial supporting the former statement was verified. Do not substitute similarly named studies.
+
+Use short labels at the point of decision, with expandable source details where appropriate:
+- Established guidance: current regulator labeling or professional society guideline; identify jurisdiction, version, recommendation and strength when available. A guideline is not necessarily backed by high-certainty evidence.
+- Consensus / emerging guidance: expert consensus or newer risk-stratified advice; describe evidence limits and conflicting guidance rather than silently replacing a US safety default.
+- Research evidence: specify randomized trial, systematic review, observational cohort, case report, or ongoing registered study (no results if none verified). Report the actual population, comparison, outcome and limits; do not extrapolate without stating it.
+- Local practice: distinguish an approved institutional protocol (document/version verified) from reported practice or individual preference; mark unconfirmed stock, settings and policies as such.
+- Unverified: withhold unsupported actionable recommendations, doses or study claims pending source confirmation; an uncertainty label is not a substitute for evidence.
+
+Before clinical release, inventory named studies, guideline citations and actionable claims across all four modules. Verify the primary document (title, authors/year, DOI/PMID/registry, actual comparison and finding); verify that it supports the specific claim and population, not just that the link resolves. For guideline statements verify the precise version, recommendation, applicability and whether superseded. Log source, status, review date, and reviewer; separately flag unresolved contradictions and local confirmation. Prioritize emergencies, medication doses/concentrations, pediatric calculations, neuraxial timing, insulin and airway guidance. Browser tests and cross-link checks do not establish clinical correctness. This full evidence audit remains OPEN.
+
+SGLT2 and metformin follow-up: retain FDA/ACC-AHA/ADA elective hold defaults while distinguishing SPAQI's newer conditional recommendations; note indication, type of surgery, carbohydrate restriction and metabolic risk. No local continuation policy inferred. MERCURI-2 is perioperative initiation vs placebo in elective cardiac surgical patients, not a chronic use hold vs continue trial. EMPEROR withdrawal is not a brief perioperative hold study; VA cohort is observational with unknown actual hold duration and a laboratory proxy for euglycemic ketoacidosis; DISCO is registered, not completed evidence. Metformin: ADA hold and ACC/AHA continuation recommendation are distinguished. The affected cards in Pre-op and Procedures were harmonized; no new local facts or calculator changes.
+- SPAQI 2026: https://doi.org/10.1016/j.bja.2026.02.031
+- MERCURI-2: https://doi.org/10.1001/jama.2026.9268
+- EMPEROR withdrawal: https://pubmed.ncbi.nlm.nih.gov/37621153/
+- VA cohort: https://pubmed.ncbi.nlm.nih.gov/40305034/ (doi:10.1001/jamasurg.2025.0940)
+- DISCO: https://clinicaltrials.gov/study/NCT07766109 (registered study; EU record https://euclinicaltrials.eu/ctis-public/view/2025-524395-30-00?lang=en)
+- ACC/AHA 2024: https://doi.org/10.1016/j.jacc.2024.06.013
+- ADA 2027: https://doi.org/10.2337/dc27-S016
+- Adult hyperglycemic crises consensus: https://doi.org/10.2337/dci24-0032
+
+Static JavaScript parse and unchanged registration identifiers checked. No browser retest or additional clinical sign-off performed. All prior release gates and the test-build warning remain. Review branch only; no deployment.

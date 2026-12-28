@@ -2035,7 +2035,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'warn', label:'Surgical site concerns',
       main:'Skin breakdown, cellulitis, drainage near operative site = CANCEL elective for clean procedures',
       detail:'Especially for implant surgery (joint replacement, hardware, vascular grafts, pacemaker) — proceeding with active infection nearby risks catastrophic device infection. Even subtle findings (small abrasion over knee planned for TKA) warrant ID/surgeon discussion before proceeding.'});
-    rec({tone:'warn', label:'Recent COVID-19 infection',
+    rec({tone:'warn', label:'Established guidance · recent COVID-19 infection',
       main:'Elective surgery: no surgery within 2 weeks; risk assessment at 2–7 weeks.',
       detail:'<ul><li>Determine infectiousness separately using a time- and symptom-based approach with infection prevention.</li><li>Within 2 weeks of infection: defer elective surgery.</li><li>At 2–7 weeks: assess age, comorbidity, frailty, severity, ongoing symptoms, vaccination, surgical complexity and consequences of delay. Only low-risk patients having low-risk procedures should be scheduled in this interval after shared decision-making.</li><li>Beyond 7 weeks: consider further delay for ongoing symptoms or other risk factors.</li></ul>Urgent/time-sensitive cases require a separate multidisciplinary risk-benefit decision. Other respiratory infections require their own assessment.',
       cite:'ASA/APSF joint statement, June 2023 (https://www.apsf.org/news-updates/asa-and-apsf-joint-statement-on-elective-surgery-and-anesthesia-for-patients-after-covid-19-infection/).'});
@@ -3039,24 +3039,36 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderSGLT2Hold() {
     title('SGLT2 — standard hold');
-    rec({tone:'warn', label:'Hold 3-4 days before elective surgery',
+    rec({tone:'warn', label:'Established guidance · FDA / ACC-AHA / ADA',
       main:'At least 3 days for empagliflozin, dapagliflozin and canagliflozin; at least 4 days for ertugliflozin.',
-      detail:'FDA perioperative hold guidance applies regardless of whether prescribed for diabetes, HF or CKD. Verify the specific agent, last dose and product label. Do not restart until adequate intake, clinical stability and resolution of ketoacidosis risk factors.',
-      cite:'FDA labels (Steglatro §2.2: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e6f3e718-bb99-48f1-ab94-b9f0af05fed6); ADA Standards 2026/2027 §16.'});
+      detail:'Default FDA/ACC-AHA guidance includes HF indications. Verify specific drug, date of last dose and label. Newer SPAQI guidance differs; see the evidence card before individualized decisions. No local continuation policy is established here.',
+      cite:'FDA Steglatro §2.2; ACC/AHA 2024 (doi:10.1016/j.jacc.2024.06.013); ADA 2027 §16.', related:[{label:'Emerging guidance and evidence',render:renderSGLT2SSTOP}]});
     rec({tone:'info', label:'Why hold',
       main:'Risk of euglycemic DKA in the periop period',
       detail:'SGLT2 inhibitors can cause euglycemic DKA (glucose 100-300 with profound ketoacidosis) during stress, surgery, infection, NPO. The mechanism: continued glucosuria + relative insulinopenia from stress → ketosis without significant hyperglycemia.'});
-    rec({tone:'danger', label:'🛑 HARD STOP — if not held',
-      main:'Check β-OHB on day of surgery — even if glucose normal',
-      detail:'See "If not held" and "Day-of ketone monitoring" pages for the action algorithm.'});
+    rec({tone:'warn', label:'If not held — risk assessment, not automatic clearance',
+      main:'Consider ketone and acid-base testing when indicated even if glucose is normal.',
+      detail:'Use the missed-hold workflow; weigh metabolic risk, urgency, and available monitoring.', related:[{label:'If not held',render:renderSGLT2NotHeld}]});
   }
 
   function renderSGLT2SSTOP() {
-    title('SGLT2 — evidence and hold rationale');
-    rec({tone:'warn', label:'Current US guidance',
-      main:'Continue the FDA agent-specific 3–4 day preoperative hold for elective surgery.',
-      detail:'Perioperative evidence is evolving, but the 2027 ADA Standards retain a conservative hold recommendation. Observational data on emergency surgery do not establish safety of routine continuation. Do not use an unverified trial claim to override the hold.',
-      cite:'ADA Standards 2027 §16 (doi:10.2337/dc27-S016); FDA product labels.'});
+    title('SGLT2 — established vs emerging guidance');
+    rec({tone:'warn', label:'Established guidance · FDA / ACC-AHA / ADA',
+      main:'Default elective hold: at least 3 days; ertugliflozin at least 4.',
+      detail:'ACC/AHA explicitly includes heart failure. Avoid unnecessary prolongation and plan resumption. No universal local exception is established here.',
+      cite:'ACC/AHA 2024 doi:10.1016/j.jacc.2024.06.013; ADA 2027 §16; FDA labels.'});
+    rec({tone:'info', label:'Emerging guidance · SPAQI 2026 multidisciplinary consensus',
+      main:'Risk-stratified continuation is an alternative, especially for cardiorenal indications.',
+      detail:'SPAQI supports selected continuation for minor procedures and for major surgery in adults without diabetes or with T2DM plus HF/CKD when preoperative restriction of carbohydrates is not expected to exceed 12 hours. It also considers continuation in T2DM alone for selected major noncardiac procedures. Type 1 diabetes is outside these recommendations. This is conditional, not a universal instruction: prolonged carbohydrate restriction (including bariatric diets), prolonged postoperative fasting, insulin deficiency and cardiac surgery in T2DM without cardiorenal disease favor holding. Avoid prolonged fasting; use procedure- and patient-specific monitoring. Evidence is largely nonrandomized or expert consensus, particularly for CKD. This is not an approved local protocol; discuss a planned exception with anesthesia, surgical and prescribing teams.',
+      cite:'SPAQI 2026, Br J Anaesth, doi:10.1016/j.bja.2026.02.031 (recommendations 1–10).'});
+    rec({tone:'info', label:'Emerging evidence · randomized cardiac-surgery trial',
+      main:'MERCURI-2 (JAMA 2026): postoperative AKI 28% vs 52% with placebo.',
+      detail:'784 selected elective cardiac-surgery patients; dapagliflozin started the day before surgery and continued through postoperative day 2. The study tested initiation, not routine continuation of chronic treatment; higher ketoacidosis-risk patients were excluded. Do not extrapolate to universal continuation or initiate perioperatively outside an approved plan.',
+      cite:'Oosterom-Eijmael et al., JAMA 2026, doi:10.1001/jama.2026.9268; NCT05590143.'});
+    rec({tone:'info', label:'Supporting evidence · other study designs',
+      main:'Cardiorenal benefit is real; effect of a 3–4 day hold remains uncertain.',
+      detail:'EMPEROR blinded withdrawal (2023): HF benefits waned during ~30 days off therapy, not a perioperative short-hold trial. A 2025 VA surgical cohort associated chronic use with lower AKI and mortality and more laboratory-defined euglycemic ketoacidosis. Actual hold timing was unknown, and ketones were not required by the study outcome definition. DISCO (NCT07766109) is registered to compare continuation and withholding in cardiac-surgery HF patients; no results verified.',
+      cite:'PMID 37621153; JAMA Surg 2025 doi:10.1001/jamasurg.2025.0940 (https://jamanetwork.com/journals/jamasurgery/fullarticle/2833369); NCT07766109.'});
   }
 
   function renderSGLT2Ketones() {
@@ -3070,27 +3082,28 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderSGLT2NotHeld() {
     title('SGLT2 — if not held');
     rec({tone:'warn', label:'Elective versus urgent',
-      main:'If the recommended hold was missed, defer elective surgery by default; urgent cases require individualized assessment.',
-      detail:'Confirm agent and last dose; assess fasting, symptoms, volume status and insulin coverage. Check glucose, beta-hydroxybutyrate and acid-base status. Suspected ketoacidosis requires prompt acute management, not routine elective anesthesia. If surgery cannot wait, coordinate with surgery and medical/critical care teams and monitor perioperative glucose, ketones and acid-base status with a documented treatment plan. Normal initial tests are not automatic clearance. Hold further SGLT2 doses until recovery.',
-      cite:'ADA Standards 2027 §16 (doi:10.2337/dc27-S016); FDA product labels.'});
+      main:'Assess indication, metabolic risk, surgical stress, fasting and urgency; neither automatic cancellation nor automatic clearance.',
+      detail:'Confirm agent and last dose; assess diet, symptoms, volume status, insulin deficiency and monitoring capacity. Check glucose, blood beta-hydroxybutyrate and acid-base status if indicated. Suspected ketoacidosis: defer elective surgery and treat promptly. For missed standard hold, postponement is prudent when risk is elevated or cannot be assessed. Selected lower-risk cases may proceed only after individualized team decision and a monitoring/resumption plan; SPAQI describes risk-based alternatives, not an approved local exception. For urgent surgery, monitor and coordinate metabolic management. Initial normal tests do not guarantee later safety.',
+      cite:'ADA 2027 §16; SPAQI 2026 doi:10.1016/j.bja.2026.02.031; FDA labels.'});
   }
 
   function renderSGLT2Restart() {
     title('SGLT2 — restart timing');
     rec({tone:'info', label:'Resume when patient is eating normally and recovering',
-      main:'Typically 24-48 h post-op, after they\'re back to normal PO intake and stable',
-      detail:'No specific timing rule. The risk of restarting too early is DKA in a still-stressed/NPO patient. Wait until they\'re tolerating regular diet, hemodynamically stable, no AKI.'});
+      main:'Resume promptly once regular diet, hemodynamics and metabolic status are stable.',
+      detail:'No fixed clock; resolve ketoacidosis risk factors, volume depletion and acute illness/AKI as applicable. Avoid indefinite interruption, particularly in HF/CKD. Document who will reassess and restart, and counsel on nausea, vomiting, abdominal pain or dyspnea requiring urgent evaluation.',
+      cite:'FDA product labels; SPAQI 2026 recommendation 10; EMPEROR withdrawal PMID 37621153.'});
   }
 
   function renderSGLT2Evidence() {
     title('SGLT2 — evidence summary');
-    rec({tone:'info', label:'The basics',
+    rec({tone:'info', label:'Established guidance · FDA / ADA',
       main:'SGLT2 inhibitors are associated with perioperative ketoacidosis, sometimes with near-normal glucose.',
       detail:'FDA labels and ADA Standards retain an elective hold of at least 3 days for empagliflozin, dapagliflozin and canagliflozin, and 4 days for ertugliflozin. Monitor for ketoacidosis after nonelective surgery.',
       cite:'ADA Standards 2027 §16; FDA labels.'});
-    rec({tone:'info', label:'Cardio/renal benefits — don\'t over-hold',
+    rec({tone:'info', label:'Evidence · cardiorenal benefits',
       main:'SGLT2 has powerful HFrEF and CKD benefits; minimize unnecessary interruption',
-      detail:'For patients on SGLT2 for cardiac or renal indications (not just glycemic control), prolonged perioperative hold could lose benefit. Aim to restart as soon as safely feasible.'});
+      detail:'Avoid prolonged interruption; emerging SPAQI 2026 recommendations distinguish indication, fasting and surgical stress. See detailed evidence and alternative approach.', related:[{label:'Emerging guidance and evidence',render:renderSGLT2SSTOP}]});
   }
 
   function renderInsulin() {
@@ -3140,8 +3153,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Oral diabetes agents');
     rec({tone:'info', label:'Metformin',
       main:'Hold on day of surgery — general US ADA guidance.',
-      detail:'Usually continue until the day before if otherwise appropriate. Resume after adequate intake, stable renal function and hemodynamics; if iodinated contrast is planned or AKI/hypoxia is present, follow product label and institutional protocol. Some ambulatory protocols allow continuation in selected patients; do not apply that as a universal default.',
-      cite:'ADA Standards of Care 2026 §16 (doi:10.2337/dc26-S016).'});
+      detail:'Usually continue until the day before if otherwise appropriate. Resume after adequate intake, stable renal function and hemodynamics; if iodinated contrast is planned or AKI/hypoxia is present, follow product label and institutional protocol. ACC/AHA 2024 considers perioperative continuation reasonable in selected patients; this is an alternative, not the ADA default. Individualize to procedure, renal function, fasting and local guidance.',
+      cite:'Established guidance differs: ADA 2026 §16; ACC/AHA 2024 §7.8 (doi:10.1016/j.jacc.2024.06.013).'});
     rec({tone:'info', label:'Sulfonylureas (glipizide, glyburide, glimepiride)',
       main:'Hold morning of surgery',
       detail:'Risk of hypoglycemia during NPO. Resume with first meal.'});
@@ -3266,9 +3279,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Acarbose, miglitol — HOLD if fasting',
       detail:'Only act on ingested carbs; no purpose while NPO.'});
     rec({tone:'warn', label:'Metformin',
-      main:'HOLD day of surgery — general US ADA guidance.',
-      detail:'Resume after adequate intake and stable renal function/hemodynamics; follow label and local protocol for iodinated contrast and AKI.',
-      cite:'ADA Standards 2026 §16 (doi:10.2337/dc26-S016).', related:[{label:'Oral agent guidance',render:renderOralAgents}]});
+      main:'ADA default: HOLD on day of surgery.',
+      detail:'Resume after adequate intake and stable renal function/hemodynamics; follow label and local protocol for iodinated contrast and AKI. ACC/AHA 2024 considers continuation reasonable in selected patients; see oral-agent guidance.',
+      cite:'ADA 2026 §16 (doi:10.2337/dc26-S016); ACC/AHA 2024 (doi:10.1016/j.jacc.2024.06.013).', related:[{label:'Oral agent guidance',render:renderOralAgents}]});
     divider('TAKE day-of surgery');
     rec({tone:'success', label:'DPP-4 inhibitors',
       main:'Sitagliptin, linagliptin, saxagliptin, alogliptin — TAKE',
@@ -4608,7 +4621,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderSteroids() {
     title('Stress-dose steroids — adult perioperative guidance');
-    rec({tone:'info', label:'2024 ESE / Endocrine Society: identify risk',
+    rec({tone:'info', label:'Established guidance · ESE/Endocrine Society 2024: identify risk',
       main:'Risk of glucocorticoid-induced adrenal insufficiency generally requires both ≥3–4 weeks of exposure and above-physiologic dose (prednisone equivalent ~4–6 mg/day).',
       detail:'A single short course under 3–4 weeks usually has low concern; account for recent or repeated exposure, long-acting agents, multiple formulations, high-dose inhaled/topical steroids, recent joint injections, interacting CYP3A4 inhibitors, and Cushingoid features. Confirm known adrenal insufficiency, current dosing and evidence of recovery; do not assume a patient is safe just because dose has been tapered. Morning cortisol is the preferred initial recovery test when appropriate.',
       cite:'2024 ESE/Endocrine Society guideline, doi:10.1210/clinem/dgae250 (R2.1–2.11).'});
@@ -4616,7 +4629,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Continue maintenance coverage; provide stress coverage if current/recent at-risk use and recovery has not been established.',
       detail:'For minor stress with reliable oral absorption, use oral coverage; for general or regional anesthesia, moderate/major stress, prolonged NPO, vomiting or instability, use parenteral coverage. Account for baseline steroid dose and avoid double-counting; patients already receiving adequate stress-equivalent doses may not need additional drug. Individualize for procedure and patient.',
       cite:'ESE/Endocrine Society 2024 R3.1, Table 8.'});
-    rec({tone:'info', label:'Suggested adult regimens — guideline Table 8',
+    rec({tone:'info', label:'Guideline consensus · suggested adult regimens (Table 8)',
       main:'Minor local-anesthesia procedures: oral hydrocortisone 40 mg total in divided doses if coverage needed; GA/regional procedures: parenteral plan.',
       detail:'For at-risk adults undergoing GA/regional anesthesia the guideline suggests hydrocortisone 100 mg IV at induction followed by 200 mg over 24 h, or 50 mg IV every 6 h if infusion unavailable. Continue parenteral coverage while NPO; once eating and uncomplicated, increased oral coverage for 48 h then resume baseline. The guideline acknowledges lower-dose regimens are used and comparative evidence is limited; tailor to surgical stress and local/endocrine plan. Higher baseline doses may already cover stress. Not a universal order for all steroid users.',
       cite:'ESE/Endocrine Society 2024 Table 8, doi:10.1210/clinem/dgae250.'});
