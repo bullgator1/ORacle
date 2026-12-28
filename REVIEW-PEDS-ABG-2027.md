@@ -32,12 +32,16 @@ Owner reported no errors or overflow at phone width, all Peds pages exercised ac
 
 **ABG — reviewed as new text, not a verbatim restoration.** Verified adult alpha-stat recommendation in 2024 EACTS/EACTAIC/EBCP CPB guidance (IIa/B for high-moderate hypothermia) and infant pH-stat evidence in the randomized deep-hypothermic CPB trial already cited. Measurement/derived values, including analyzer-dependent saturation and co-oximetry, cross-checked against laboratory recommendations https://pmc.ncbi.nlm.nih.gov/articles/PMC5082214/ ; handling and temperature reporting https://pmc.ncbi.nlm.nih.gov/articles/PMC3900096/ . The card intentionally does not prescribe a rigid universal syringe or transport rule. Owner/clinical reviewer sign-off remains required; no image restored.
 
-No release gates closed, no merge or deployment. Clinical sign-off including pediatric medication and blood product guidance remains pending.
+No release gates closed, no merge or deployment. At that stage clinical sign-off including pediatric medication and blood product guidance remained pending; see owner sign-off update below.
 
 ## Latest owner review and explicit sign-off checklist
 Owner reports the ETT fallback fix worked on both ETT and Room Setup, without errors, and accepts the reference-only AABB cryoprecipitate approach and the shorter ABG rewrite. Clarified both fallback labels to point to the note, which now specifies that the full age/gestational-age airway chart is an external reference. No numerical estimate, clinical regimen or local detail changed. Retest the wording at phone width.
 
-- [ ] **Confirm cryoprecipitate product and pediatric dose with blood bank**, including pediatric MTP, single-donor/pool composition and volume, fibrinogen content and clinical/laboratory reassessment. Keep automated pool/volume disabled pending confirmation.
+- [ ] **Deferred to later revision by owner: confirm cryoprecipitate product and pediatric dose with blood bank**, including pediatric MTP, single-donor/pool composition and volume, fibrinogen content and clinical/laboratory reassessment. Keep automated pool/volume disabled pending confirmation.
 - [ ] Clinician/pharmacist review and independent validation of pediatric medication doses, neonatal/preintubation atropine, concentrations, age restrictions, caps and displayed volumes; verify trauma/MTP TXA protocol and local formulations.
-- [ ] Record clinician acceptance of the ABG card and all changed clinical references; owner has accepted the shorter wording for handheld use, not independently signed off the dosing engine.
-- [ ] Retest final branch UI and cross-module links; review any remaining broader 2027 gates in REVIEW-2027.md before clinical release. Leave main and the test-build warning unchanged until explicit authorization to merge.
+- [x] Owner clinician acceptance of the focused branch's changed clinical references and ABG card (December 28, 2026). This is not independent pharmacy or whole-app calculator validation.
+- [x] Owner-reported final ETT wording retest at 390 px in ETT and Room Setup: correct wrapping, no errors or overflow. Prior branch browser regression pass reported unchanged.
+- [ ] Review remaining broader 2027 items and independently validate calculations/links as specified in REVIEW-2027.md before clinical release. Leave main and the test-build warning unchanged pending the owner's deployment condition.
+
+### Owner sign-off — December 28, 2026
+The owner explicitly signed off on the focused pediatric/ABG clinical changes and deferred blood-bank confirmation to a later revision; cryoprecipitate remains reference-only without calculated volume/pool output. This does not attest to pharmacy review, local protocol confirmation, independent calculator validation or comprehensive review of the other modules. The owner's request to merge was conditional on a thorough pass across all modules. REVIEW-2027.md still lists open clinical findings and release gates; no claim of full review or clinical release is made. Branch remains unmerged pending resolution or explicit authorization of a limited test-build deployment.
