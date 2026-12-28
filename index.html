@@ -38,15 +38,18 @@
   .seg button[data-app="preop"] .dot{background:var(--teal)}
   .seg button[data-app="proc"] .dot{background:var(--oxblood)}
   .seg button[data-app="peds"] .dot{background:var(--gold)}
+  .seg button[data-app="ob"] .dot{background:#b65c82}
   .seg button.active{background:var(--paper);color:var(--ink);box-shadow:inset 0 -2px 0 currentColor}
   .seg button.active .dot{opacity:1}
   .seg button[data-app="preop"].active{color:var(--teal)}
   .seg button[data-app="proc"].active{color:var(--oxblood)}
   .seg button[data-app="peds"].active{color:var(--gold)}
+  .seg button[data-app="ob"].active{color:#b65c82}
   #back{margin-left:auto;display:none;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);
     cursor:pointer;border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--ink)}
   #back:hover{border-color:var(--oxblood);color:var(--oxblood)}
   .hint{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+  .test-build{flex:0 0 auto;background:#fff3cc;color:#533b00;font-size:11px;text-align:center;padding:4px 8px;line-height:1.3;border-bottom:1px solid #e4c56a} 
   .wrap{flex:1 1 auto;position:relative;min-height:0}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
   iframe.hidden{display:none}
@@ -76,6 +79,7 @@
     #back{padding:8px 11px;font-size:13px;min-height:40px}
     #back .bk-tx{display:none}
   }
+  @media (max-width:520px){header.shell{flex-wrap:wrap}.seg{order:3;flex:1 0 100%}.seg button{flex:1;justify-content:center;min-height:36px} #apptools{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -96,18 +100,21 @@
       <button data-app="preop"><span class="dot"></span><span class="lf">Pre-op</span><span class="ls">Pre-op</span></button>
       <button data-app="proc" class="active"><span class="dot"></span><span class="lf">Procedures</span><span class="ls">Procs</span></button>
       <button data-app="peds"><span class="dot"></span><span class="lf">Peds dosing</span><span class="ls">Peds</span></button>
+      <button data-app="ob"><span class="dot"></span><span class="lf">OB anesthesia</span><span class="ls">OB</span></button>
     </div>
     <div class="apptools" id="apptools"></div>
     <button id="back" title="Return to where you jumped from"><span class="bk-ar">←</span><span class="bk-tx"> Back</span></button>
-    <span class="hint" id="hint">one bench · three references</span>
+    <span class="hint" id="hint">one bench · four references</span>
   </header>
+  <div class="test-build" role="status">2027 test build · For interface testing only — clinical validation pending.</div>
   <div class="wrap">
     <iframe id="if-preop" class="hidden" src="preop/index.html"></iframe>
     <iframe id="if-proc"  src="procedures/index.html"></iframe>
     <iframe id="if-peds"  class="hidden" src="peds/index.html"></iframe>
+    <iframe id="if-ob" class="hidden" src="ob/index.html" title="OB anesthesia"></iframe>
   </div>
 <script>
-  const APPS={preop:"if-preop",proc:"if-proc",peds:"if-peds"};
+  const APPS={preop:"if-preop",proc:"if-proc",peds:"if-peds",ob:"if-ob"};
   // ===== theme: auto by default each session; ORacle icon toggles light/dark; resets to auto on reload =====
   let themeMode='auto';                 // 'auto' | 'light' | 'dark' — intentionally NOT persisted
   const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
@@ -175,7 +182,7 @@
     show,
     jumpStack:[],
     // navigate to {app, hash}; remember origin for Back.
-    // All three iframes are preloaded and kept warm, so we navigate the target IN PLACE
+    // All four iframes are preloaded and kept warm, so we navigate the target IN PLACE
     // (no reload → no flicker, and the app keeps its state). We only reload as a fallback
     // if the frame somehow isn't ready yet.
     jump(target, originLabel){
@@ -208,7 +215,7 @@
     if(!window.ORACLE.jumpStack.length){ back.style.display='none'; hint.style.display=''; shell.classList.remove('has-back'); }
     else bkTx.textContent=' Back to '+window.ORACLE.jumpStack[window.ORACLE.jumpStack.length-1].label;
   };
-  // Offline support: register the root service worker (scope covers all three app iframes).
+  // Offline support: register the root service worker (scope covers all four app iframes).
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }

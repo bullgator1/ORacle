@@ -585,7 +585,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
     All recommendations require verification against current guidelines and patient-specific factors. Sources cited inline.<br>
-    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 4th Consensus PONV (Gan 2020), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
+    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 5th Consensus PONV (Gan 2026), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
   </div>
 </div>
 
@@ -1920,14 +1920,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderDoSMetab() {
     title('Metabolic — day-of changes');
-    rec({tone:'warn', label:'Hyperglycemia on arrival',
-      main:'Intraop target ≤300 mg/dL (liberalized). BG &lt; 300 with no override flag → proceed; defer correction to PACU/floor. BG &gt; 300 → treat. DKA features → postpone.',
-      detail:'<strong>BG &lt; 180:</strong> proceed, no treatment.<br><br><strong>BG 180–300, any setting:</strong> proceed intraop; <strong>defer correction to PACU/floor</strong> (awake patient, controlled monitoring, lower error risk). Document the deferral.<br><br><strong>BG 180–300, surgeon-flagged high-stakes case (instrumented spine, vascular graft, cardiac) or long case &gt;4 hr:</strong> treat with small SQ rapid-acting correction.<br><br><strong>BG &gt; 300:</strong> treat (SQ rapid-acting via the 1800 rule, or IV bolus regular if short case + fast onset needed). Check β-OHB if SGLT2 or T1DM.<br><br><strong>Glucose &gt; 400 OR DKA / HHNS features (Kussmaul, AMS, ketones):</strong> POSTPONE, transfer to ED — not for the ASC.<br><br><strong>Euglycemic DKA on SGLT2i:</strong> glucose can be deceptively normal. Always check β-OHB in SGLT2i patients on day of surgery.',
-      cite:'SAMBA 2024 (Rajan).',
-      related:[
-        {label:'SGLT2 ketone monitoring detail', render:renderSGLT2Ketones},
-        {label:'Full hyperglycemia management', render:renderHyperG}
-      ]});
+    rec({tone:"warn", label:"Hyperglycemia on arrival", main:"Assess the patient and procedure rather than treating an isolated number.", detail:"General perioperative target 100–180 mg/dL; for selected adult ambulatory patients SAMBA permits 180–250 mg/dL. A higher value requires individualized assessment, monitoring and a plan, not a universal 300 mg/dL target. Assess for DKA/HHS when indicated, preserve basal coverage and use the hospital insulin order set if correction is needed.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Full hyperglycemia management",render:renderHyperG},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
     rec({tone:'danger', label:'Severe hypoglycemia (&lt; 70 mg/dL)',
       main:'Treat immediately. Identify cause. Delay induction until stable AND cause known.',
       detail:'Most common cause: insulin given the night before or morning despite being NPO. Less common but dangerous: insulinoma, adrenal insufficiency, sepsis, liver failure. Give 1 amp D50 IV (or D10 infusion if mild), recheck q15 min until stable. Once stable and you know why → proceed if cause identified and resolved.'});
@@ -1956,7 +1949,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Volume / GI — day-of changes');
     rec({tone:'warn', label:'NPO violation',
       main:'How recent, how much, what is it — and is the case urgent?',
-      detail:'<strong>Clear liquids &lt; 2 hours ago (small amount)</strong>: typically proceed without modification per 2023 Joshi update. Most healthy adults tolerate without aspiration. Some institutions still default to RSI — defensible.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Full meal &lt; 6 hours OR gastroparesis/diabetic with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
+      detail:'<strong>Clear liquids &lt; 2 hours ago</strong>: standard ASA elective guidance for healthy adults requires at least 2 h after clear liquids. Delay elective until appropriate fasting interval; urgent cases require individualized aspiration-risk assessment and mitigation.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Full meal &lt; 6 hours OR gastroparesis/diabetic with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
       cite:'2023 ASA Joshi modular update; 2017 ASA fasting guidelines.'});
     rec({tone:'warn', label:'New vomiting today',
       main:'Why? Bowel obstruction, GI bleed, raised ICP, gastroparesis, infection',
@@ -2177,23 +2170,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1Aspiration() {
-    title('GLP-1 + aspiration — nuanced approach');
-    rec({tone:'info', label:'The core problem',
-      main:'GLP-1 agonists slow gastric emptying — residual gastric contents possible despite NPO',
-      detail:'Case reports of full stomachs at standard NPO times in GLP-1 users (especially weight-loss doses, dose-escalation phase). Aspiration events have been reported. But the absolute risk is low and the literature is heterogeneous.',
-      related:[
-        {label:'GLP-1 dosing/hold guidance (Diabetes section)', render:renderGLP1}
-      ]});
-    rec({tone:'success', label:'2024 multi-society guidance (Kindel) + ASA Nov 2024 update',
-      main:'Most patients can continue GLP-1 perioperatively; risk-stratify rather than uniform 7-day hold',
-      detail:'<ul><li><strong>Symptom assessment is the primary approach</strong> — ask about nausea, vomiting, abdominal distension, fullness</li><li>Asymptomatic patient at routine NPO: <strong>proceed with usual precautions, do NOT routinely hold</strong></li><li><strong>Higher-risk patients</strong> (dose-escalation phase, weight-loss dosing, GI symptoms, gastroparesis, GERD): <strong>24-hour clear-liquid diet before surgery</strong> rather than holding the drug</li><li>Consider gastric ultrasound if available and uncertainty</li><li>If gastric contents suspected → treat as full stomach (RSI or delay)</li><li>Old "hold 7 days" rule is no longer the default recommendation — replaced with risk-based shared decision-making</li><li>Continue the drug for diabetes indication unless GI symptoms; weight-loss indication may merit more caution given dose-escalation and higher GI side-effect rates</li></ul>',
-      cite:'Kindel et al. Surg Obes Relat Dis 2024 (multi-society: ASA + ASMBS + AGA + ISPCOP + SAGES); ASA consensus-based guidance updated Nov 1, 2024.'});
-    rec({tone:'warn', label:'Higher-risk subgroups',
-      main:'Recent dose escalation · weight-loss dosing · concurrent symptoms · gastroparesis comorbidity',
-      detail:'These patients warrant more conservative approach: gastric ultrasound, consider holding 1-2 weekly doses for elective surgery, RSI if any doubt.'});
-    rec({tone:'info', label:'Practical workflow',
-      main:'Ask about symptoms → consider US → individualize',
-      detail:'<ol><li>Confirm last dose and indication</li><li>Ask about GI symptoms (nausea, fullness, vomiting in past 24h)</li><li>If symptomatic: gastric US or treat as full stomach</li><li>If asymptomatic + routine NPO: proceed with usual precautions</li><li>Document the assessment and decision</li></ol>'});
+    title("GLP-1 and aspiration","Risk-based assessment, not an automatic hold.");
+    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"info","label":"Medication pathway","main":"Review timing and current guidance.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 medication guidance",render:renderGLP1}]});
   }
 
   function renderGERDAchalasia() {
@@ -2470,11 +2451,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Redosing during a case', sub:'Block at start, surgeon wants local at end — does the clock reset?', onClick:()=>go('Redosing', 'la-redose', renderLARedose)},
       {title:'Tumescent / liposuction', sub:'Why the limit is ~10× higher — dilute lidocaine only', urgent:true, onClick:()=>go('Tumescent', 'la-tumescent', renderLATumescent)}
     ]));
-    note('Maxima below are systemic-toxicity ceilings, not efficacy targets. Use the lowest effective dose. Site vascularity, hepatic/cardiac/renal impairment, extremes of age, and pregnancy all lower the real safe dose. Clinical judgment supersedes any calculator.');
+    note('These are conservative single-dose planning recommendations for infiltration and peripheral blocks, not toxic plasma thresholds, IV safety limits or whole-case allowances. Do not use this calculator to set a continuous epidural or catheter infusion limit. Use the lowest effective dose; account for block site, patient factors, prior exposure and formulation.');
   }
 
   function renderLACalc() {
-    title('LA max-dose calculator', 'Single agent, infiltration / PNB.');
+    title('LA single-dose planning calculator', 'Single agent, infiltration / PNB only — not epidural infusions.');
+    note('Conservative single-dose guide only. Not a guaranteed safe dose and not a toxicity threshold. Do not enter cumulative labor epidural volume here; use technique-specific labeling, pump limits and clinical reassessment.');
     if (_indexingMode) {
       // Searchable surrogate content for the index build (no live DOM during indexing).
       rec({tone:'info', label:'Weight-based maximum',
@@ -2509,7 +2491,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         </label>
       </div>
       <div class="la-field">
-        <label for="la-given">Already given this case (mg, optional)</label>
+        <label for="la-given">Already given in this dosing episode (mg, optional)</label>
         <input class="la-input" id="la-given" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
       </div>
       <div class="la-result" id="la-result">
@@ -2552,7 +2534,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       const maxMl = maxMg / mgPerMl;
 
       headEl.innerHTML = `${maxMl.toFixed(1)} <span class="la-unit">mL of ${laConcLabel(conc)} ${a.name.toLowerCase()}${epi ? ' + epi' : ''}</span>`;
-      let sub = `Max dose <strong>${maxMg.toFixed(0)} mg</strong> (${perKg} mg/kg × ${wt} kg = ${rawMg.toFixed(0)} mg`;
+      let sub = `Planning limit <strong>${maxMg.toFixed(0)} mg</strong> (${perKg} mg/kg × ${wt} kg = ${rawMg.toFixed(0)} mg`;
       sub += capped ? `, capped at ${cap} mg absolute max).` : `).`;
       sub += `<br>${mgPerMl} mg/mL → ${maxMl.toFixed(1)} mL.`;
       if (a.name === 'Prilocaine') sub += `<br><strong>metHb ceiling 600 mg</strong> — applies regardless of weight.`;
@@ -2572,7 +2554,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
           <div class="la-budget-bar"><div class="${barClass}" style="width:${pct}%"></div></div>
           ${remainMg > 0
             ? `<strong>${remainMg.toFixed(0)} mg</strong> (${remainMl.toFixed(1)} mL) remaining.`
-            : `<strong style="color:var(--danger-fg)">Maximum reached/exceeded.</strong> Do not give more.`}
+            : `<strong style="color:var(--danger-fg)">Single-dose planning limit reached/exceeded.</strong> Reassess; do not automatically redose.`}
         `;
         // Remove any prior budget block, then append
         const old = resultEl.querySelector('.la-budget');
@@ -2613,18 +2595,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'info', label:'Mixing for "fast onset + long duration" is weakly supported',
       main:'Lidocaine + bupivacaine doesn\'t reliably deliver both',
       detail:'Onset is not dependably faster and peak block can be blunted. The toxicity-budget question (above) is separate from — and more important than — the efficacy rationale for mixing.'});
-    note('No high-quality RCT defines a combined ceiling. The ≤1 summed-fraction rule is the conservative, mechanistically sound default — not a precise threshold. The standard calculator lets you log mg already given so the remaining budget is explicit.');
+    note('No high-quality RCT defines a combined ceiling. The ≤1 summed-fraction rule is a conservative convention for contemporaneous single injections, not a precise threshold or validated formula for prolonged epidural infusions. Track recent doses and avoid additive toxicity.');
   }
 
   function renderLARedose() {
-    title('Redosing during a case', 'Block at start, local at the end.');
-    rec({tone:'warn', label:'A few hours in is NOT a clean reset — stay additive',
-      main:'Track cumulative dose against the single max for the whole case',
-      detail:'There is no validated "reset interval." Plasma levels accumulate with repeat dosing (package inserts explicitly warn of stepwise increases). Within roughly one to two elimination half-lives, treat the dose as still largely on the books — you do not get the full fresh maximum back.<br><br>Approx elimination half-lives: lidocaine / mepivacaine ~1.5–2 h; bupivacaine / ropivacaine ~2.5–3.5 h (longer in hepatic, cardiac, renal impairment, and neonates). A long-acting bupivacaine block at the start leaves more on the books at end-of-case than a lidocaine block would.'});
-    rec({tone:'info', label:'The only hard regulatory guardrail: 24-hour totals',
-      main:'Bupivacaine 400 mg/24h · mepivacaine 1000 mg/24h · prilocaine 600 mg/2h',
-      detail:'Beyond the single-dose max, package inserts cap cumulative daily dose. These are the defensible numbers to hold the line on across a long case. No source provides a validated formula for partial "budget recovery" over time, so this guide does not estimate one — when in doubt, treat the case total as additive.'});
-    note('For the surgeon\'s end-of-case local: subtract what you already gave from the single-dose max and give the remainder, rather than starting a fresh maximum. The standard calculator\'s "already given" field does exactly this.');
+    title('Redosing during a case', 'Single injections versus continuous techniques.');
+    rec({tone:'warn', label:'One-time dose guidance is not a whole-case limit',
+      main:'Consider dose, site, absorption, elapsed time, clearance and patient factors',
+      detail:'A maximum recommended single dose is not a toxic plasma threshold. Inadvertent IV injection can cause LAST below a recommended maximum; delayed absorption or repeated administration can also cause LAST. Before additional infiltration or a peripheral block, consider recent doses from all teams and cumulative exposure. No validated universal reset or remaining-dose formula exists.',
+      cite:'Rosenberg et al., Reg Anesth Pain Med 2004; ASRA LAST advisory 2017.'});
+    rec({tone:'info', label:'Continuous epidural and repeated bolus regimens are different',
+      main:'Use route-specific prescribing information, not the single-dose calculator',
+      detail:'Ropivacaine 0.2% labeling describes labor infusion rates of 6–14 mL/h; adult postoperative studies tolerated up to 770 mg in 24 h (not a labor target or universal safe ceiling). Plain lidocaine labeling generally limits individual doses to 4.5 mg/kg or 300 mg; for continuous epidural anesthesia, maximum doses should not be repeated at intervals shorter than 90 minutes. This is not permission to repeat a full dose automatically.',
+      cite:'DailyMed ropivacaine and lidocaine prescribing information.'});
+    note('For additional surgical infiltration, communicate recent LA doses and timing with the surgeon. Use conservative agent-specific limits, account for additive exposure, and choose an alternative when uncertainty or toxicity risk is substantial. For labor and cesarean epidural dosing, follow the OB anesthesia reference and verified pump/order set.');
   }
 
   function renderLATumescent() {
@@ -2697,8 +2681,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderLAToxicity() {
       title('LAST — Local Anesthetic Systemic Toxicity', 'Stop injection. Call for help. Get the lipid kit.');
           rec({tone:'danger', label:'Intralipid 20% — bolus',
-                  main:'1.5 mL/kg IV over 1 min (lean body weight, cap 100 mL)',
-                          detail:'Follow with 0.25 mL/kg/min infusion. Double rate if refractory. Lipid cap ~12 mL/kg.',
+                  main:'20% lipid: ASRA checklist weight-specific bolus over 2–3 min',
+                          detail:'Over 70 kg: about 100 mL bolus then about 250 mL over 15–20 min. Under 70 kg: 1.5 mL/kg bolus then 0.25 mL/kg/min. Repeat bolus and double infusion if unstable; maximum 12 mL/kg. See ASRA checklist.',
                                   cite:'ASRA 2020 LAST checklist.'});
                                       rec({tone:'warn', label:'Airway + seizures',
                                               main:'100% O₂ · ventilate to normocapnia · benzodiazepines for seizures',
@@ -2866,7 +2850,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderWarfarin() {
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
-      main:'Recheck INR day of surgery; goal &lt;1.5 (or &lt;1.4 for neuraxial)',
+      main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
       detail:'Most patients\' INR will fall below 1.5 by 5 days. Confirm with INR check the day before or day of surgery. If still elevated: vitamin K 1-2.5 mg PO is gentle and effective.',
       cite:'ACCP 2022.',
       related:[
@@ -2881,7 +2865,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Bridging = LMWH (enoxaparin 1 mg/kg BID) starting when INR &lt;2, stopping 24 h before surgery (last dose 24 h prior, dose reduced if needed). Restart LMWH 24 h post-op for low-bleed cases, 48-72 h for high-bleed. Restart warfarin POD 1.'});
     rec({tone:'info', label:'Mechanical valves — recent guidance is more permissive',
       main:'Modern bileaflet aortic valves often don\'t need bridging if no other risk factors',
-      detail:'ACCP 2022 distinguishes: most modern bileaflet aortic mechanical valves in patients without AF/prior thromboembolism = no bridging. Mitral mechanical valves, older valves (Starr-Edwards), or any with AF/prior CVA = bridging.',
+      detail:'CHEST 2022 suggests against routine bridging for mechanical valves but supports selected high-risk exceptions; 2024 AHA/ACC also supports individualized bridging for high thrombotic risk (e.g., mechanical mitral valve, recent stroke, recent LV thrombus). Discuss with prescribing team; not an automatic bridge for all mechanical valves or AF.',
       cite:'ACCP 2022.'});
   }
 
@@ -2929,58 +2913,31 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderACCath() {
-    title('Neuraxial / regional — ASRA 2025', 'Pick the drug.');
-    stage.appendChild(optGrid([
-      {title:'Aspirin (any dose)', onClick:()=>showCath('asa')},
-      {title:'NSAID', onClick:()=>showCath('nsaid')},
-      {title:'Clopidogrel', onClick:()=>showCath('clopi')},
-      {title:'Ticagrelor', onClick:()=>showCath('tica')},
-      {title:'Prasugrel', onClick:()=>showCath('pras')},
-      {title:'Warfarin', onClick:()=>showCath('warf')},
-      {title:'Apixaban / rivaroxaban / edoxaban', onClick:()=>showCath('xa')},
-      {title:'Dabigatran', onClick:()=>showCath('dab')},
-      {title:'LMWH (prophylactic)', onClick:()=>showCath('lmwh-p')},
-      {title:'LMWH (therapeutic)', onClick:()=>showCath('lmwh-t')},
-      {title:'Heparin (SC ≤5000 U BID/TID)', onClick:()=>showCath('hep-l')},
-      {title:'Heparin (SC higher dose)', onClick:()=>showCath('hep-h')},
-      {title:'Fondaparinux (prophylactic)', onClick:()=>showCath('fonda')}
-    ]));
-    rec({tone:'info', label:'ASRA 2025 reference',
-      main:'Single-shot vs catheter; placement vs removal; restart timing',
-      detail:'ASRA 2025 (Kopp et al.) provides timing for placement, catheter maintenance, removal, and restart. The table below summarizes "stop time before neuraxial placement / removal." Restart usually mirrors placement timing.',
-      cite:'ASRA 2025 (Kopp Reg Anesth Pain Med 2025).'});
+    title("Neuraxial / deep plexus — ASRA fifth edition (2025)","Select the drug; these are NOT general surgical hold intervals.");
+    rec({"tone":"warn","label":"Placement, removal and restart are separate decisions","main":"Confirm actual agent, prescribed dose/indication, last administration, renal function, other antithrombotics and bleeding/thrombotic risks.","detail":"ASRA uses low vs high dose categories (see its Table 1, including patient factors); do not assume a reduced pill strength is necessarily low dose. Coordinate with the prescribing team. Superficial compressible blocks differ. If already dosed with an indwelling catheter, obtain expert guidance before removal.","cite":"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
+    stage.appendChild(optGrid([{title:"Aspirin / NSAIDs alone",onClick:()=>showCath("asa")},
+      {title:"Clopidogrel",onClick:()=>showCath("clopi")},
+      {title:"Ticagrelor",onClick:()=>showCath("tica")},
+      {title:"Prasugrel",onClick:()=>showCath("pras")},
+      {title:"Warfarin",onClick:()=>showCath("warf")},
+      {title:"Apixaban",onClick:()=>showCath("apix")},
+      {title:"Rivaroxaban",onClick:()=>showCath("riva")},
+      {title:"Edoxaban",onClick:()=>showCath("edox")},
+      {title:"Dabigatran",onClick:()=>showCath("dab")},
+      {title:"LMWH — low dose",onClick:()=>showCath("lmwh-p")},
+      {title:"LMWH — high dose",onClick:()=>showCath("lmwh-t")},
+      {title:"UFH — IV infusion",onClick:()=>showCath("hep-iv")},
+      {title:"UFH — SC low dose",onClick:()=>showCath("hep-l")},
+      {title:"UFH — SC higher dose",onClick:()=>showCath("hep-h")},
+      {title:"Fondaparinux",onClick:()=>showCath("fonda")}]));
   }
 
   function showCath(drug) {
-    title('Neuraxial timing — ASRA 2025');
-    const recs = {
-      asa: {main:'No restriction', detail:'Aspirin (any dose) does not require a hold for neuraxial procedures per ASRA 2025.', tone:'success'},
-      nsaid: {main:'No restriction', detail:'NSAIDs (non-aspirin) do not require a hold for neuraxial. Consider individual NSAID half-life if concerned.', tone:'success'},
-      clopi: {main:'Hold 5-7 days', detail:'Clopidogrel 7 days standard; 5 days acceptable if low-risk procedure with documented platelet function recovery.', tone:'warn'},
-      tica: {main:'Hold 5 days', detail:'Ticagrelor 5 days. Reversal of antiplatelet effect is incomplete; bleeding risk persists modestly even after 5 days.', tone:'warn'},
-      pras: {main:'Hold 7-10 days', detail:'Prasugrel is the most potent thienopyridine; irreversible platelet inhibition. 7-10 days for full platelet recovery.', tone:'warn'},
-      warf: {main:'Hold to INR ≤1.4', detail:'Confirm INR ≤1.4 before neuraxial. Vitamin K 1-2.5 mg PO can be used to accelerate if INR mildly elevated day-of.', tone:'warn'},
-      xa: {main:'Hold 72 h (apixaban/rivaroxaban/edoxaban)', detail:'ASRA 2025 standard for elective neuraxial: 72 h hold for oral Xa inhibitors. Some practices use 48 h with anti-Xa level confirmation.', tone:'warn'},
-      dab: {main:'Hold 4-5 half-lives (renal-dependent)', detail:'Normal renal function: 72 h. Renal impairment: extend per CrCl (CrCl 50-79: 96 h; CrCl 30-49: 120 h; CrCl 15-29: 144 h).', tone:'warn'},
-      'lmwh-p': {main:'Hold 12 h (last prophylactic dose)', detail:'LMWH prophylactic dose (40 mg enoxaparin daily, 30 mg BID): 12 h hold before neuraxial placement/removal.', tone:'warn'},
-      'lmwh-t': {main:'Hold 24 h (last therapeutic dose)', detail:'LMWH therapeutic dose (1 mg/kg BID, 1.5 mg/kg daily): 24 h hold before neuraxial placement/removal.', tone:'warn'},
-      'hep-l': {main:'No mandatory hold, ≥4 h preferred', detail:'SC UFH ≤5000 U BID/TID: ASRA 2025 allows neuraxial without hold but ≥4 h preferred. Some practices still hold 4-6 h.', tone:'success'},
-      'hep-h': {main:'Hold 12 h, check PTT', detail:'SC UFH higher dose (7500-10,000 U BID/TID): 12 h hold AND normalized PTT required.', tone:'warn'},
-      fonda: {main:'Hold 36-42 h (prophylactic)', detail:'Fondaparinux prophylactic dosing: 36-42 h hold. Therapeutic dosing: avoid neuraxial entirely or extended hold + anti-Xa monitoring.', tone:'warn'}
-    };
-    const r = recs[drug];
-    rec({tone: r.tone, label:'Neuraxial timing', main: r.main, detail: r.detail, cite:'ASRA 2025.'});
-    rec({tone:'info', label:'Catheter management',
-      main:'Once placed, catheter removal also requires anticoagulation to be held appropriately',
-      detail:'For continuous catheters: each subsequent dose of AC must respect the same window before removal. Document carefully; communicate with the team.'});
-    if (drug === 'warf' || drug === 'xa' || drug === 'dab' || drug === 'lmwh-t') {
-      rec({tone:'info', label:'Why these hold times for neuraxial',
-        main:'Spinal/epidural hematoma is rare but catastrophic',
-        detail:'Spinal hematoma incidence ~1:200,000 for spinal, ~1:150,000 for epidural in unanticoagulated patients. AC dramatically increases risk. Hold timing balances thrombosis risk against rare-but-devastating hematoma.',
-        related:[
-          {label:'Why cirrhosis INR rules are different (full liver section)', render:renderLiverCoag}
-        ]});
-    }
+    title("Neuraxial timing — ASRA fifth edition");
+    const recs={"asa":["No mandatory hold for aspirin/NSAIDs alone","No specific neuraxial placement, removal or restart interval for aspirin/NSAIDs alone. Consider combined anticoagulant therapy and surgical bleeding separately."],"clopi":["Hold 5–7 days before placement","Longer interval if higher bleeding risk. Catheter may be maintained for 1–2 days without a loading dose. Restart maintenance dose after placement/removal; if loading, wait 6 h after removal, and meet surgical requirements."],"tica":["Hold 5 days before placement","Do not maintain a neuraxial catheter during ticagrelor. Maintenance may restart after placement/removal if otherwise safe; if loading, wait 6 h after removal."],"pras":["Hold 7–10 days before placement","Do not maintain catheter during prasugrel. Maintenance may restart after placement/removal if otherwise safe; loading dose at least 6 h after removal."],"warf":["Hold 5 days; confirm INR in local lab normal range before placement","Remove catheter when INR below 1.5; if higher, consult ASRA and coordinate plan. Daily INR while on low-dose warfarin with catheter; neurologic assessment for at least 48 h after removal."],"apix":["High dose: ≥72 h; low dose: ≥36 h before placement","First dose after placement/removal: high ≥24 h, low ≥6 h. If unexpectedly administered with catheter in situ: wait corresponding pre-block interval or verify apixaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"riva":["High dose: ≥72 h; low dose: ≥24 h (30 h if CrCl below 30)","First dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dose with catheter: wait corresponding pre-block interval or verify drug level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"edox":["High dose: ≥72 h before placement","First postoperative dose ≥24 h after placement/removal. Unexpected dose with catheter: wait ≥72 h or verify edoxaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal. No FDA-approved low-dose indication per ASRA."],"dab":["High dose: ≥72 h if CrCl ≥50; ≥120 h if CrCl 30–49. Low dose: ≥48 h.","CrCl below 30: avoid neuraxial unless dabigatran level below 30 ng/mL. First postoperative dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dosing with catheter: follow full ASRA drug-specific removal guidance, considering renal function and dabigatran level below 30 ng/mL."],"lmwh-p":["Wait ≥12 h before placement","Once-daily low dose: first postop ≥12 h after placement, second ≥24 h after first; remove catheter ≥12 h after last dose, next dose ≥4 h after removal. Twice-daily low dose: first dose following day and ≥12 h after placement; remove catheter before starting, wait ≥4 h after removal. Avoid additional hemostasis-altering meds with catheter."],"lmwh-t":["Wait ≥24 h before placement","Resume high dose ≥24 h after non-high-bleeding-risk surgery or 48–72 h after high-risk surgery; catheter out ≥4 h before first dose, which must also be ≥24 h after placement. If unexpected dosing with catheter consult ASRA. Renal impairment/elderly may require longer hold or calibrated assay."],"hep-iv":["Stop IV UFH for 4–6 h; verify normal coagulation","Delay IV heparin ≥1 h after placement; remove catheter 4–6 h after stopping and assess coagulation; restart ≥1 h after removal."],"hep-l":["SC 5,000 units BID/TID: wait 4–6 h or confirm normal coagulation","May maintain catheter with low-dose SC UFH; remove 4–6 h after dose; subsequent SC UFH may be given immediately after removal if surgical hemostasis permits."],"hep-h":["7,500–10,000 units BID (or total ≤20,000/day): ≥12 h + normal coagulation","Above 10,000 units per dose or above 20,000/day: ≥24 h + normal coagulation. Safety of postoperative high-dose UFH with catheter is uncertain; individualize with close neurologic monitoring."],"fonda":["Low dose: normal kidney function 36 h young / 42 h elderly; CrCl 30–50 ≥58 h","Avoid neuraxial if CrCl below 30. High dose with normal renal function: ≥70 h young / ≥105 h elderly; consult full ASRA recommendations and calibrated testing for other scenarios and catheter/restart timing."],"xa":["Select specific agent and dose","Apixaban, rivaroxaban and edoxaban differ; do not use a single oral-Xa interval."]};
+    const r=recs[drug]; if(!r){renderACCath();return;}
+    rec({tone:drug==="asa"?"success":"warn",label:"Drug-specific timing",main:r[0],detail:r[1],cite:"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
+    rec({"tone":"danger","label":"Restart only when BOTH criteria met","main":"Use the longer of neuraxial interval and procedure hemostasis requirement.","detail":"Do not administer a DOAC into a patient with a neuraxial catheter in place. If inadvertently administered, stop and consult before pulling. Traumatic puncture may require longer delay (apixaban 48 h; rivaroxaban 24 h per labels). Verify appropriate drug-specific assay, not routine PT/aPTT, where indicated. Check platelets after >4 days UFH/LMWH before placement or removal. New weakness/back pain or bladder/bowel dysfunction: emergency assessment, imaging and spine/neurosurgical consultation.","cite":"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
   }
 
   function renderACResume() {
@@ -3036,43 +2993,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1() {
-    title('GLP-1 — 2024 multi-society guidance');
-    stage.appendChild(optGrid([
-      {title:'Daily dosing (liraglutide, exenatide, lixisenatide)', onClick:()=>showGLP1('daily')},
-      {title:'Weekly dosing (semaglutide, dulaglutide, tirzepatide)', onClick:()=>showGLP1('weekly')}
-    ]));
-    rec({tone:'info', label:'Big picture',
-      main:'Most patients can continue GLP-1 perioperatively; symptom-based assessment > universal hold',
-      detail:'The Kindel 2024 multi-society paper (ASA + ASMBS + AGA + ISPCOP + SAGES) and the ASA Nov 2024 consensus update shifted away from the prior "hold all GLP-1 for 7 days" guidance. Current approach: risk-stratify based on symptoms, dose, and indication.',
-      cite:'Kindel Surg Obes Relat Dis 2024; ASA consensus updated Nov 2024.',
-      related:[
-        {label:'GLP-1 aspiration nuance (Airway section)', render:renderGLP1Aspiration}
-      ]});
-    rec({tone:'warn', label:'⚠ Check your institutional policy',
-      main:'Some institutions still use the simpler 2023 ASA uniform-hold rule — and that is endorsed by the 2024 guidance as the appropriate fallback when patient-level risk triage isn\'t feasible',
-      detail:'The 2024 Kindel multi-society guidance is explicit that the older ASA approach (hold day-of for daily formulations, hold one weekly dose before surgery for weekly formulations) remains appropriate in settings that lack a dedicated pre-op assessment clinic capable of collecting dose, formulation, escalation status, GI symptoms, and indication for every booking. <br><br>If your institution\'s policy is the uniform hold rule, follow that policy on the patient-facing side — the day-of symptom check and gastric-ultrasound-when-in-doubt approach below still applies regardless of which hold rule was used pre-op.',
-      cite:'Kindel Surg Obes Relat Dis 2024 (fallback endorsement).'});
+    title("GLP-1 medications — risk based","Daily and weekly formulations.");
+    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"info","label":"Airway pathway","main":"Review aspiration risk and mitigation.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 aspiration risk",render:renderGLP1Aspiration}]});
   }
 
-  function showGLP1(freq) {
-    title('GLP-1 — ' + (freq === 'daily' ? 'daily' : 'weekly') + ' dosing');
-    if (freq === 'daily') {
-      rec({tone:'success', label:'Asymptomatic, routine NPO',
-        main:'Hold morning dose; otherwise continue',
-        detail:'Hold the morning-of-surgery dose. No need for extended hold (daily formulations have short half-life).'});
-    } else {
-      rec({tone:'success', label:'Asymptomatic, routine NPO, NOT in dose-escalation phase',
-        main:'Continue weekly dosing; proceed with usual NPO',
-        detail:'Most patients on stable weekly dosing can continue. The old "hold for 1 week" is no longer the default.'});
-      rec({tone:'warn', label:'Recent dose escalation OR weight-loss indication OR GI symptoms',
-        main:'24-hour clear-liquid diet pre-op (rather than holding the drug)',
-        detail:'For higher-risk situations: instead of holding (which doesn\'t reliably empty the stomach), use a 24-hour clear-liquid diet to ensure gastric emptying. Combine with symptom check and consider gastric ultrasound.',
-        cite:'Kindel 2024; ASA Nov 2024.'});
-    }
-    rec({tone:'warn', label:'If any GI symptoms (nausea, vomiting, fullness, distension)',
-      main:'Treat as elevated aspiration risk',
-      detail:'Symptoms suggest current gastric retention. Gastric ultrasound, full-stomach precautions, RSI. Discuss delay for elective.'});
-  }
+  function showGLP1(freq) { renderGLP1(); }
 
   function renderSGLT2() {
     title('SGLT2 inhibitors', 'Pick a topic.');
@@ -3210,200 +3138,79 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderHyperG() {
-    title('Day-of hyperglycemia — practical bedside management', 'Liberalized intraop targets · defer correction to PACU/floor where possible. SAMBA 2024 · ADA 2023 · Endocrine Society 2022.');
-    rec({tone:'danger', label:'Core principle: intraop is the worst place to give insulin',
-      main:'Liberalize intraop targets (≤300 mg/dL). Defer correction to PACU / floor where awake patients and dedicated monitoring exist. Do NOT extrapolate ICU glycemic targets to the OR.',
-      detail:'<strong>Five reasons the OR is different from the ICU/floor:</strong><ol><li><strong>Cognitive load.</strong> Drawing up, calculating, and administering insulin competes with airway, hemodynamics, depth, fluids, positioning, and procedural events. Distraction is the most common root cause of OR medication errors.</li><li><strong>The unconscious patient.</strong> Adrenergic warning signs of hypoglycemia (sweating, tachycardia, tremor) are blunted, masked, or misattributed under GA. Hypoglycemic brain injury can persist undetected.</li><li><strong>U-100 dosing errors are a documented event class.</strong> ISMP lists insulin as high-alert for this reason. 10× and 100× errors are well described. The difference between 4 and 40 units is 0.36 mL — easily mistaken under time pressure.</li><li><strong>A better setting exists downstream.</strong> PACU/floor has q4–6h checks, dedicated nursing, awake patients, and standardized SSI / basal-bolus protocols. A BG 220 intraop → 230 PACU → 200 floor on SSI is <em>controlled</em> management.</li><li><strong>The evidence base is weaker than it looks.</strong> Intraop BG → SSI signals come from retrospective studies confounded by A1c, steroids, acuity. NICE-SUGAR showed tight ICU control increased mortality. For most cases, SSI is driven by pre-op A1c and post-op control over days — not your 90 OR minutes.</li></ol>',
-      cite:'Rajan N et al. SAMBA Updated Consensus, Anesth Analg 2024 · ElSayed NA et al. ADA Standards of Care 2023 · Korytkowski MT et al. Endocrine Society 2022.'});
-    rec({tone:'warn', label:'When to override the liberal approach',
-      main:'Treat per matrix when one of these is present:',
-      detail:'<ul><li>Surgeon explicitly flags the case as high-stakes for glycemic control (spine instrumentation, vascular graft, complex cardiac, transplant)</li><li>Cardiac surgery — different evidence base, tighter targets have stronger support</li><li>Long cases (&gt;4 hours) — BG will drift further if untreated, and rechecking is feasible</li><li>T1DM with concerning trend or ketone signal — DKA risk doesn\'t wait for PACU</li><li>Patient arrives on an existing IV insulin infusion (don\'t disrupt the regimen)</li><li>Patient with functioning CGM + pump — monitoring infrastructure is already in place</li><li>Same-day dexamethasone administration — anticipate the BG climb</li><li><strong>BG &gt;300 — risk-benefit shifts; intraop deferral is no longer reasonable</strong></li></ul>'});
-    rec({tone:'info', label:'Scope & exclusions',
-      main:'This guidance is for adult elective day-of-surgery hyperglycemia. Not for:',
-      detail:'<ul><li>Active DKA or HHNS — transfer to ED</li><li>Pediatric patients (different dosing physiology, ISF defaults)</li><li>Pregnancy, especially 3rd trimester (insulin resistance changes meaningfully)</li><li>Critically ill / ICU patients (tighter targets, dedicated IV insulin protocols)</li></ul><strong>Emergent / urgent surgery</strong> — you don\'t get to optimize. Rule out DKA before induction in anyone with BG &gt;250 (anion gap, ketones, osmolarity, pH); positive pressure ventilation and induction agents can mask compensatory mechanisms. IV insulin infusion is preferred for any unstable patient or BG &gt;300. Fluid resuscitation matters more than insulin in DKA — fluid alone drops BG ~50–75 mg/dL/hr before any insulin. Replace K before insulin if K &lt;3.3. Bicarbonate rarely indicated (ADA: pH &lt;6.9).'});
-    stage.appendChild(optGrid([
-      {title:'🔲 Care matrix — setting × DM type', sub:'The 4-cell framework: T1DM/T2DM × ambulatory/inpatient', onClick:()=>go('Care matrix','M',renderHyperGMatrix)},
-      {title:'1. Triage by arrival BG — proceed / treat / postpone', sub:'The threshold question: do I treat at all?', onClick:()=>go('Triage','t',renderHyperGTriage)},
-      {title:'2. What to give and how — drug, route, mixing', sub:'SQ rapid · IV bolus · IV infusion prep', onClick:()=>go('Drug & route','d',renderHyperGDrug)},
-      {title:'3. Dose calculation — the 1800 rule', sub:'ISF (T1DM 60 / T2DM 40), worked examples, safe ceiling', onClick:()=>go('Dose','x',renderHyperGDose)},
-      {title:'4. The recheck protocol', sub:'When to recheck, by route', onClick:()=>go('Recheck','r',renderHyperGRecheck)},
-      {title:'5. What to do with the recheck result', sub:'Stacking, redose, escalation', onClick:()=>go('Follow-up','f',renderHyperGFollowup)},
-      {title:'6. Hypoglycemia rescue (&lt; 70)', sub:'D50, D10, oral; the asleep patient; K+', onClick:()=>go('Hypoglycemia','y',renderHyperGHypo)},
-      {title:'7. The pump (CSII) patient', sub:'Brief — basal rate, electrocautery, suspend rules', onClick:()=>go('Pump','p',renderHyperGPump)},
-      {title:'8. Dexamethasone — the 4 mg vs 8 mg caveat', sub:'PONV prophylaxis in diabetics', onClick:()=>go('Dex','e',renderHyperGDex)},
-      {title:'9. Day-of medication management', sub:'Hold / take / hold-days-prior — full list', onClick:()=>go('Meds','m',renderHyperGMeds)},
-      {title:'📝 Documenting the deferral defensibly', sub:'Suggested chart language', onClick:()=>go('Documentation','D',renderHyperGDocumentation)},
-      {title:'🤝 SDA / inpatient handoff checklist', sub:'What to communicate to the floor team', onClick:()=>go('Handoff','H',renderHyperGHandoff)},
-      {title:'📋 Bedside cheat card', sub:'One-screen quick reference', onClick:()=>go('Cheat card','c',renderHyperGCheat)}
-    ]));
-    rec({tone:'info', label:'A1c is NOT a day-of cancellation trigger',
-      main:'SAMBA 2024 explicitly does NOT recommend postponing based on A1c alone',
-      detail:'ESC 2022 suggests an &gt;8.5% threshold for major elective surgery as one input among many. A1c &gt; 9% is a flag to notify the surgeon (especially for joints, vascular, instrumented spine) — not an automatic cancellation in any cell of the matrix. <br><br>See the HbA1c page for the full threshold discussion.',
-      related:[
-        {label:'HbA1c thresholds — full discussion', render:renderHbA1c}
-      ]});
+    title("Day-of hyperglycemia — practical bedside management","Adult guidance · individualized targets · medication safety · reviewed Dec 2026");
+    rec({tone:"info", label:"Choose the target for the setting", main:"General periop: 100–180 mg/dL (ADA). Selected adult ambulatory cases: 180–250 mg/dL (SAMBA).", detail:"These ranges reflect different populations. A treatment threshold is not an automatic dose order; avoid intensive normalization or extrapolating ambulatory targets to major surgery.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Short, uncomplicated adult ambulatory surgery", main:"A liberal target may avoid unnecessary insulin; do not chase isolated modest elevations.", detail:"For stable patients with BG 180–250 mg/dL, observation with planned reassessment may be appropriate. Above 250, assess trajectory, usual control, recent insulin, procedure, fasting, and risk of hypoglycemia; use a patient-specific correction plan if indicated. Above 300 merits active evaluation and a management plan, not automatic deferral. The 250–300 range is a discretionary review zone, not a SAMBA target or approved Metropolitan threshold.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Major / long surgery or higher-risk patient", main:"Use general perioperative targets and an individualized treatment plan.", detail:"Persistent hyperglycemia, major fluid shifts, cardiac surgery, critical illness, or prolonged fasting favor more active management. For most admitted non-ICU adults, goal 100–180 mg/dL; ICU goal usually 140–180 mg/dL. ADA recommends initiation or intensification for persistent inpatient BG ≥180 mg/dL; do not use ambulatory thresholds as an inpatient default.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Do not defer clinically important hyperglycemia", main:"Preserve basal coverage in insulin-deficient patients; assess for DKA/HHS when indicated.", detail:"Rising glucose, unexplained acidosis, ketones, dehydration, altered mentation, missed basal insulin, pump failure, or recent SGLT2 inhibitor exposure require prompt assessment. DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute medical management. Urgent surgery requires coordinated metabolic management.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"DKA workup",render:renderDKA},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
+    rec({tone:"warn", label:"Metropolitan practice — bedside IV insulin preparation", main:"IV insulin is drawn up and diluted from U-100 regular insulin stock; no pharmacy-prepared IV insulin syringes or bags reported.", detail:"<strong>Local inventory, not an approved mixing protocol.</strong> Insulin is high-alert. Use the hospital order set and pharmacy-verified concentration; measure with an appropriate insulin-specific syringe, independently verify patient, product, concentration, amount in syringe, dilution, final concentration, dose in units, route and (for infusion) pump rate. Label immediately. Use a second clinician for independent verification before administration. Prefer pharmacy-prepared solutions if they become available. Never draw insulin from a pen with a syringe.", cite:"ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022) · ISMP IV insulin safety (2018)."});
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    stage.appendChild(optGrid([{title:"Care matrix",sub:"",onClick:()=>go("Care matrix","M",renderHyperGMatrix)},
+      {title:"Triage",sub:"",onClick:()=>go("Triage","t",renderHyperGTriage)},
+      {title:"Drug & route",sub:"",onClick:()=>go("Drug & route","d",renderHyperGDrug)},
+      {title:"1800 rule & dose verification",sub:"",onClick:()=>go("Dose verification","x",renderHyperGDose)},
+      {title:"Recheck",sub:"",onClick:()=>go("Recheck","r",renderHyperGRecheck)},
+      {title:"Follow-up",sub:"",onClick:()=>go("Follow-up","f",renderHyperGFollowup)},
+      {title:"Hypoglycemia",sub:"",onClick:()=>go("Hypoglycemia","y",renderHyperGHypo)},
+      {title:"Pump",sub:"",onClick:()=>go("Pump","p",renderHyperGPump)},
+      {title:"Dexamethasone",sub:"",onClick:()=>go("Dexamethasone","e",renderHyperGDex)},
+      {title:"Medication holds",sub:"",onClick:()=>go("Medication holds","m",renderHyperGMeds)},
+      {title:"Documentation",sub:"",onClick:()=>go("Documentation","D",renderHyperGDocumentation)},
+      {title:"Handoff",sub:"",onClick:()=>go("Handoff","H",renderHyperGHandoff)},
+      {title:"Bedside cheat card",sub:"",onClick:()=>go("Bedside cheat card","c",renderHyperGCheat)}]));
   }
 
   function renderHyperGTriage() {
-    title('1. Triage by arrival BG', 'The threshold question: do I treat at all? · Intraop target ≤300 across all matrix cells.');
-    rec({tone:'success', label:'Intraop target across all cells: BG ≤ 300 mg/dL',
-      main:'Correction of values between 180 and 300 is generally deferred to the awake-patient setting (PACU for ambulatory, floor for SDA/inpatient).',
-      detail:'The 140–180 target widely cited in perioperative diabetes literature is extrapolated from ICU and inpatient floor data — settings with awake patients, q4–6h checks, and pharmacy-verified doses. The OR has none of those safeguards. <br><br><strong>Post-op target on floor: 140–180 mg/dL via SSI / basal-bolus.</strong>'});
-    rec({tone:'success', label:'BG &lt; 180 mg/dL',
-      main:'PROCEED — no treatment needed',
-      detail:'Within ideal range. Document and move on.'});
-    rec({tone:'info', label:'BG 180–300, any DM type, any setting',
-      main:'PROCEED intraop. DEFER correction to PACU / floor.',
-      detail:'<ul><li>Awake patient · controlled monitoring · two-person verification · lower error risk</li><li>Document the deferral as a deliberate clinical decision</li><li>Communicate handoff: last BG, time, recommendation for SSI or basal-bolus per floor protocol</li></ul><strong>This is the change from prior practice.</strong> The old 250–300 "treat if acute / long case" band has shifted upward to reflect the safety case for delaying correction to a safer setting.',
-      related:[
-        {label:'Documenting the deferral', render:renderHyperGDocumentation},
-        {label:'Handoff checklist', render:renderHyperGHandoff}
-      ]});
-    rec({tone:'warn', label:'BG 180–300, surgeon-flagged high-stakes case OR long case &gt;4 hr',
-      main:'TREAT — small SQ rapid correction. Prefer dosing while patient is awake (pre-op or PACU) when possible.',
-      detail:'<ul><li>Instrumented spine, vascular graft, complex cardiac, transplant</li><li>Long cases (&gt;4 hr) where BG will drift further if untreated and rechecking is feasible</li><li>Existing IV insulin infusion (don\'t disrupt established regimen)</li><li>Same-day dexamethasone given — anticipate BG climb</li></ul>See the dose page for the calculation.',
-      related:[{label:'Dose calculation', render:renderHyperGDose}]});
-    rec({tone:'warn', label:'BG &gt; 300 mg/dL',
-      main:'TREAT. Risk-benefit shifts at this threshold — SSI risk rises, DKA risk rises, and floor SSI alone may not catch up fast enough.',
-      detail:'<ul><li>Check ketones / anion gap regardless of DM type</li><li>Consider postponing minor electives</li><li>For BG &gt;300 in a short case, IV bolus regular insulin may be appropriate (SQ onset too slow)</li><li>For unstable patients or persistent BG &gt;300, IV infusion is preferred — titratable</li><li>Always rule out DKA first if any features (Kussmaul, AMS, ketones, dehydration)</li></ul>',
-      related:[
-        {label:'DKA workup', render:renderDKA},
-        {label:'SGLT2 ketone check', render:renderSGLT2Ketones}
-      ]});
-    rec({tone:'danger', label:'Any BG + DKA or HHNS features',
-      main:'POSTPONE — transfer to ED. Not for the ASC.',
-      detail:'Kussmaul respirations, altered mentation, ketones, severe dehydration, or anion-gap acidosis. These patients need inpatient management. Even euglycemic DKA (BG 100–300 with ketoacidosis) belongs in this category — see SGLT2 ketone monitoring.',
-      related:[
-        {label:'DKA / euglycemic DKA', render:renderDKA},
-        {label:'SGLT2 ketone monitoring', render:renderSGLT2Ketones}
-      ]});
-    rec({tone:'warn', label:'SGLT-2 caveat — applies at ANY BG',
-      main:'If you cannot confirm the 3–4 day pre-op hold, check ketones and anion gap regardless of BG',
-      detail:'Euglycemic DKA presents with reassuring BG. The reassuring number does not exclude the diagnosis. Check anion gap, β-hydroxybutyrate, and venous gas.',
-      related:[{label:'SGLT2 full guidance', render:renderSGLT2}]});
-    rec({tone:'info', label:'On A1c specifically',
-      main:'SAMBA 2024 does NOT recommend postponing based on A1c alone',
-      detail:'ESC 2022 suggests an &gt;8.5% threshold for major elective surgery as one input among many. A1c &gt; 9% is a flag to notify the surgeon for joints / vascular / instrumented spine — not an automatic cancellation in any cell of the matrix.',
-      cite:'SAMBA 2024.'});
+    title("1. Triage by arrival glucose","Confirm point-of-care result, context and trend before deciding.");
+    rec({tone:"info", label:"Choose the target for the setting", main:"General periop: 100–180 mg/dL (ADA). Selected adult ambulatory cases: 180–250 mg/dL (SAMBA).", detail:"These ranges reflect different populations. A treatment threshold is not an automatic dose order; avoid intensive normalization or extrapolating ambulatory targets to major surgery.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"success", label:"BG 100–180 mg/dL", main:"Usually no correction when stable; maintain basal insulin as indicated.", detail:"Check for falling glucose, prior insulin and fasting risk. BG below 70 requires immediate treatment.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Hypoglycemia",render:renderHyperGHypo}]});
+    rec({tone:"warn", label:"Short, uncomplicated adult ambulatory surgery", main:"A liberal target may avoid unnecessary insulin; do not chase isolated modest elevations.", detail:"For stable patients with BG 180–250 mg/dL, observation with planned reassessment may be appropriate. Above 250, assess trajectory, usual control, recent insulin, procedure, fasting, and risk of hypoglycemia; use a patient-specific correction plan if indicated. Above 300 merits active evaluation and a management plan, not automatic deferral. The 250–300 range is a discretionary review zone, not a SAMBA target or approved Metropolitan threshold.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Major / long surgery or higher-risk patient", main:"Use general perioperative targets and an individualized treatment plan.", detail:"Persistent hyperglycemia, major fluid shifts, cardiac surgery, critical illness, or prolonged fasting favor more active management. For most admitted non-ICU adults, goal 100–180 mg/dL; ICU goal usually 140–180 mg/dL. ADA recommends initiation or intensification for persistent inpatient BG ≥180 mg/dL; do not use ambulatory thresholds as an inpatient default.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Do not defer clinically important hyperglycemia", main:"Preserve basal coverage in insulin-deficient patients; assess for DKA/HHS when indicated.", detail:"Rising glucose, unexplained acidosis, ketones, dehydration, altered mentation, missed basal insulin, pump failure, or recent SGLT2 inhibitor exposure require prompt assessment. DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute medical management. Urgent surgery requires coordinated metabolic management.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"DKA workup",render:renderDKA},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGDrug() {
-    title('2. What to give and how', 'Drug, route, mixing.');
-    rec({tone:'success', label:'SQ rapid-acting analog — the workhorse',
-      main:'Lispro (Humalog), aspart (Novolog), or glulisine (Apidra) — whichever your facility stocks. All U-100.',
-      detail:'<ul><li>Onset 10–15 min, peak 30–60 min</li><li>Use in: ambulatory cases, inpatient SQ basal-bolus, transitioning off insulin infusions</li><li>No dilution required — draw straight from vial or pen using a U-100 insulin syringe (1 unit = 0.01 mL)</li><li><strong>Avoid SQ regular in ambulatory</strong> — peak 2–4 hr outlasts the case</li></ul><strong>Why SQ over IV for non-emergent correction:</strong><ul><li>Comparable efficacy without the need for repeat dosing</li><li>IV bolus is short-acting → requires tight monitoring</li><li>IV reserved for BG &gt; 300 in a short procedure where SQ onset is too slow, or as a bridge to drip</li></ul>'});
-    rec({tone:'warn', label:'IV bolus regular insulin — specific indications only',
-      main:'Use when BG &gt;300 in a short case where SQ onset is too slow, or as bridge to drip.',
-      detail:'<ul><li><strong>Bedside mix:</strong> 10 units regular insulin in 10 mL NS → 1 unit/mL</li><li>Use regular insulin only — rapid-acting analogs are not FDA-approved for IV use (though pharmacologically active)</li><li>Onset ~5 min, duration ~30–60 min</li><li>Plan a follow-up dose or transition to SQ — do not rely on IV bolus alone for sustained control</li><li>Albumin pre-coating of tubing is for <em>infusions</em>, not boluses — skip for IV push</li></ul>',
-      related:[{label:'Dose calculation', render:renderHyperGDose}]});
-    rec({tone:'warn', label:'IV insulin infusion — inpatient / unstable / cardiac',
-      main:'Standard mix: 100 units regular insulin in 100 mL NS = 1 U/mL. Dedicated pump.',
-      detail:'<ul><li>Do not piggyback other drugs</li><li>Typical start: 0.05–0.1 U/kg/hr (or per institutional DKA protocol if applicable)</li><li><strong>q1h BG checks mandatory</strong></li><li><strong>Prime tubing with insulin solution (or albumin if your protocol uses it)</strong> to saturate adsorption sites</li><li>Usually means the patient belongs in an ICU or step-down — if you\'re reaching for a drip in the ASC, also reach for the transfer phone</li></ul>'});
-    rec({tone:'danger', label:'Transitioning off an IV insulin infusion',
-      main:'T1DM: give SQ basal insulin AT LEAST 2 HOURS before stopping the drip — DKA can develop rapidly otherwise',
-      detail:'<ul><li><strong>T1DM:</strong> rebound DKA risk is real and fast. Give the SQ long-acting (glargine/detemir/degludec) ≥2 hr before drip-off. Verify the patient has the dose on board before turning off the pump.</li><li><strong>T2DM:</strong> transition can be more abrupt, but a basal-bolus regimen should be initiated (don\'t just stop and walk away).</li><li>Communicate the basal-status in handoff explicitly.</li></ul>'});
+    title("2. Drug, route & preparation","Use a patient-specific hospital insulin order set, not an improvised recipe.");
+    rec({tone:"info", label:"Subcutaneous correction", main:"Prefer SQ insulin in suitable stable ambulatory patients when correction is indicated.", detail:"Verify actual product and concentration; account for recent insulin, renal function, fasting, perfusion and discharge timing. Avoid stacking.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Metropolitan practice — bedside IV insulin preparation", main:"IV insulin is drawn up and diluted from U-100 regular insulin stock; no pharmacy-prepared IV insulin syringes or bags reported.", detail:"<strong>Local inventory, not an approved mixing protocol.</strong> Insulin is high-alert. Use the hospital order set and pharmacy-verified concentration; measure with an appropriate insulin-specific syringe, independently verify patient, product, concentration, amount in syringe, dilution, final concentration, dose in units, route and (for infusion) pump rate. Label immediately. Use a second clinician for independent verification before administration. Prefer pharmacy-prepared solutions if they become available. Never draw insulin from a pen with a syringe.", cite:"ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022) · ISMP IV insulin safety (2018)."});
+    rec({tone:"warn", label:"IV insulin infusion", main:"For critical illness, significant metabolic derangement or selected long / unstable cases.", detail:"Use a validated institutional infusion protocol, standardized concentration, a dedicated pump and frequent point-of-care glucose monitoring. Follow protocol for fluids, dextrose and electrolytes. SAMBA allows selected IV bolus use for severe hyperglycemia above 300 in short procedures without DKA/HHS; use a hospital-approved order and independent verification rather than improvising. SQ is preferred for routine ambulatory correction.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Transition off IV insulin", main:"Give prescribed subcutaneous basal insulin at least 2 hours before stopping the infusion.", detail:"Confirm coverage and hand off the regimen; especially important in T1DM. Follow the institutional transition protocol.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGDose() {
-    title('3. Dose calculation — the 1800 rule', 'ISF, examples, sensitivity modifiers, safe ceiling.');
-    rec({tone:'success', label:'Insulin Sensitivity Factor (ISF) = 1800 ÷ TDD',
-      main:'ISF = expected mg/dL drop per 1 unit of rapid-acting insulin',
-      detail:'TDD = patient\'s total daily insulin dose (basal + prandial + correction). Get it from the history or pump display. When the patient\'s TDD is known, the formula self-corrects for insulin sensitivity: a T1DM on TDD 30 gets ISF=60; a T2DM on TDD 150 gets ISF=12. Both correct.'});
-    rec({tone:'success', label:'Correction dose = (Current BG − Target BG) ÷ ISF',
-      main:'Target BG = 150 mg/dL is a reasonable midpoint',
-      detail:'Pick one and stay consistent across your practice. 150 puts you safely inside the post-op 140–180 range with room for further drop if needed.'});
-    rec({tone:'warn', label:'TDD unknown — use DM-type defaults (this matters)',
-      main:'T1DM default: ISF = 60 · T2DM default: ISF = 40',
-      detail:'<strong>The single-default era is over.</strong> Population data shows meaningfully different sensitivity by DM type:<ul><li>T1DM ISF typically 50–100 mg/dL per unit (often higher in lean adults and women)</li><li>T2DM on insulin: ISF typically 20–50</li><li>Insulin-naïve T2DM: ISF typically 40–80 depending on adiposity</li></ul><strong>Why these defaults err on the safer side:</strong> applying ISF=40 to a lean, insulin-sensitive T1DM patient whose true ISF is 70+ produces a meaningful overdose. Slight undertreatment with a higher ISF is the safer error in the OR.<br><br>Use <strong>ISF = 70</strong> if T1DM with lean BMI &lt;22.'});
-    rec({tone:'warn', label:'Sensitivity modifiers — higher ISF (smaller dose) when:',
-      main:'Lean / elderly / renal / hepatic / adrenal / post-hypo / post-bariatric',
-      detail:'<ul><li>Lean BMI &lt;22</li><li>Elderly (&gt;70)</li><li>Renal insufficiency (eGFR &lt;45) — reduced insulin clearance</li><li>Hepatic dysfunction</li><li>Adrenal insufficiency</li><li>Recent severe hypoglycemia</li><li>Post-bariatric surgery</li></ul>'});
-    rec({tone:'warn', label:'Sensitivity modifiers — lower ISF (larger dose) when:',
-      main:'Obese / steroids / sepsis / 3rd trimester',
-      detail:'<ul><li>Obese BMI &gt;35</li><li>On chronic steroids or just received intraop dexamethasone</li><li>Sepsis / acute inflammation</li><li>Pregnancy (3rd trimester)</li></ul>For T2DM with BMI &gt;35 or on steroids, drop ISF default to <strong>20–30</strong>.'});
-    rec({tone:'info', label:'Worked examples — intraop dosing (BG &gt; 300 or surgeon-flagged)',
-      main:'Per the liberalized framework, you should mostly be dosing intraop only when BG &gt; 300 or in a high-stakes case',
-      detail:'<table style="width:100%; border-collapse:collapse; font-size:0.92em"><thead><tr style="border-bottom:1px solid currentColor"><th style="text-align:left; padding:6px 4px">Scenario</th><th style="text-align:left; padding:6px 4px">Calc</th><th style="text-align:left; padding:6px 4px">Dose</th></tr></thead><tbody><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">T1DM, TDD 50 known, BG 320, target 150</td><td style="padding:6px 4px">ISF 36; (320−150)/36 = 4.7</td><td style="padding:6px 4px"><strong>4–5 U SQ lispro</strong></td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">T1DM, lean, TDD unknown, BG 340, target 150</td><td style="padding:6px 4px">ISF 60; (340−150)/60 = 3.2</td><td style="padding:6px 4px"><strong>3 U SQ lispro</strong></td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">T2DM, TDD 100 known, BG 350, target 150</td><td style="padding:6px 4px">ISF 18; (350−150)/18 = 11.1 → cap</td><td style="padding:6px 4px"><strong>10 U SQ lispro</strong></td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">T2DM insulin-naïve, BG 320, target 150</td><td style="padding:6px 4px">ISF 40; (320−150)/40 = 4.25</td><td style="padding:6px 4px"><strong>4 U SQ lispro</strong></td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">T2DM, BMI 40, on steroids, BG 350, target 150</td><td style="padding:6px 4px">ISF 25; (350−150)/25 = 8</td><td style="padding:6px 4px"><strong>8 U SQ lispro</strong></td></tr><tr><td style="padding:6px 4px">T1DM, instrumented spine, TDD 40, BG 240 (flagged)</td><td style="padding:6px 4px">ISF 45; (240−150)/45 = 2</td><td style="padding:6px 4px"><strong>2 U SQ lispro</strong></td></tr></tbody></table>'});
-    rec({tone:'danger', label:'Safe ceiling: cap single-bolus correction at ~10 U SQ',
-      main:'Regardless of what the formula says, do not stack beyond 10 U SQ without re-evaluation',
-      detail:'Recheck and re-dose rather than push more in. The risk of late hypoglycemia from a 15+ unit single bolus is unacceptable, particularly in an ambulatory patient who will be discharged.'});
+    title("3. Insulin correction — 1800 rule","An estimate, not a universal correction scale.");
+    rec({tone:"warn",label:"1800 rule — back-of-envelope estimate",main:"Use verified home correction factor or hospital protocol first.",detail:"Estimated ISF (mg/dL drop per unit of SQ rapid-acting insulin) = 1800 ÷ usual total daily insulin dose (basal + meal + correction). Estimated correction (units) = (current POC BG − individualized target BG) ÷ ISF. Use the verified home correction factor preferentially. The 1500 rule is the historical estimate for SQ regular insulin; neither formula is an IV dosing algorithm.<br><br>Choose a target for the clinical setting; do not automatically aim for 100 mg/dL during anesthesia. Verify the result independently, round conservatively rather than up, check recent insulin and the ability to monitor. If uncertain or lacking a safe monitoring pathway, use the hospital protocol and escalate. No universal safe bolus ceiling or automatic repeat dose.",cite:"SAMBA 2024, pp. 469–470 (doi:10.1213/ANE.0000000000006791) · UCSF Diabetes Teaching Center, Calculating Insulin Dose."});
+    rec({tone:"warn",label:"When TDD is unknown",main:"SAMBA discusses an ISF of 40 as a fallback estimate in adults.",detail:"SAMBA 2024 discusses ISF 40 mg/dL per unit as a fallback if TDD is unknown or the adult uses oral medication only. This is an estimate, not a guarantee of safety. Consider a more conservative correction or the hospital low-dose scale when fasting, insulin-naïve, elderly, lean, renal/hepatic impaired, recently hypoglycemic or with active insulin on board. Do not use a lower ISF merely for obesity or steroids; verify clinical response. Do not apply these adult estimates to children, pregnancy or metabolic emergencies.",cite:"SAMBA 2024, pp. 469–470 (doi:10.1213/ANE.0000000000006791) · UCSF Diabetes Teaching Center, Calculating Insulin Dose."});
+    rec({tone:"warn", label:"Metropolitan practice — bedside IV insulin preparation", main:"IV insulin is drawn up and diluted from U-100 regular insulin stock; no pharmacy-prepared IV insulin syringes or bags reported.", detail:"<strong>Local inventory, not an approved mixing protocol.</strong> Insulin is high-alert. Use the hospital order set and pharmacy-verified concentration; measure with an appropriate insulin-specific syringe, independently verify patient, product, concentration, amount in syringe, dilution, final concentration, dose in units, route and (for infusion) pump rate. Label immediately. Use a second clinician for independent verification before administration. Prefer pharmacy-prepared solutions if they become available. Never draw insulin from a pen with a syringe.", cite:"ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022) · ISMP IV insulin safety (2018)."});
+    rec({tone:"info", label:"Prevent stacking", main:"Check insulin already on board before another dose.", detail:"A recheck is not a redose order. Consider duration of action, trend, meal timing and post-procedure supervision.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGRecheck() {
-    title('4. Recheck protocol', 'Match the recheck to the kinetics of what you gave.');
-    rec({tone:'info', label:'Timing by route',
-      main:'The peak of what you gave is when to look',
-      detail:'<table style="width:100%; border-collapse:collapse; font-size:0.92em"><thead><tr style="border-bottom:1px solid currentColor"><th style="text-align:left; padding:6px 4px">Route given</th><th style="text-align:left; padding:6px 4px">First recheck</th><th style="text-align:left; padding:6px 4px">Why</th></tr></thead><tbody><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">SQ rapid-acting</td><td style="padding:6px 4px"><strong>90–120 min</strong></td><td style="padding:6px 4px">Matches peak effect</td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">SQ regular</td><td style="padding:6px 4px"><strong>2–4 hours</strong></td><td style="padding:6px 4px">Matches peak (often outlasts case)</td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">IV bolus regular</td><td style="padding:6px 4px"><strong>30 min</strong></td><td style="padding:6px 4px">Short duration; redose decisions</td></tr><tr><td style="padding:6px 4px">IV infusion</td><td style="padding:6px 4px"><strong>q1h</strong></td><td style="padding:6px 4px">Standard for any insulin drip</td></tr></tbody></table>'});
-    rec({tone:'warn', label:'Pre-discharge hypoglycemia watch',
-      main:'If any insulin given, confirm BG is safe (&gt; 100, trending stable or up) before discharge',
-      detail:'<ul><li>Observe <strong>≥ 1.5 hr</strong> after SQ rapid-acting</li><li>Observe <strong>3–4 hr</strong> after SQ regular</li><li>Sleeping/sedated patients won\'t express hypo symptoms — scheduled rechecks are essential</li></ul>'});
+    title("4. Recheck protocol","Schedule the next check before administering or deferring insulin.");
+    rec({tone:"info", label:"POC monitoring", main:"Use facility protocol and route-specific monitoring; confirm CGM with point-of-care BG.", detail:"ADA: while NPO, generally every 2–4 hours; IV insulin requires closer monitoring (typically every 30 minutes to 2 hours depending on protocol and stability). Check earlier for changing glucose, symptoms or treatment changes. SAMBA: after SQ rapid-acting correction, check within 90–120 minutes; recheck earlier if clinically indicated. Check before discharge and ensure the risk of delayed hypoglycemia is addressed.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGFollowup() {
-    title('5. What to do with the recheck', 'Reading the result and choosing the next move.');
-    rec({tone:'success', label:'In target, trending stable',
-      main:'Continue with the case / proceed to discharge planning. Document.',
-      detail:'No further action on glucose unless trajectory changes. For ambulatory: confirm BG &gt; 100 and stable before discharge. For inpatient: handoff with last BG, basal status, planned SSI / basal-bolus regimen.'});
-    rec({tone:'info', label:'BG still elevated, dropping but slowly',
-      main:'Context-dependent — proceed if near discharge and trending down; redose at HALF the original dose if far from target and far from discharge',
-      detail:'<ul><li>Approaching discharge and trending down → often acceptable to discharge with stable trend documented</li><li>Far from target and far from discharge → redose with <strong>half</strong> the original correction to avoid stacking</li><li>Recheck again at 90–120 min after the half-dose</li></ul>The "half-dose" rule exists because the first dose is still active. Giving a full second dose risks delayed hypoglycemia.'});
-    rec({tone:'warn', label:'BG essentially unchanged after the recheck interval',
-      main:'Something is wrong — troubleshoot before redosing at full strength',
-      detail:'<ul><li>Did the insulin get into SQ tissue? Cold injection site, lipohypertrophy, recent ice/cold pack to site?</li><li>Pump malfunction (occlusion, empty reservoir, disconnected site)?</li><li>Reconsider <strong>DKA</strong> — check ketones if available, especially in T1DM. A non-responsive glucose is classic for evolving DKA.</li><li>If pump-mediated dosing failed, switch to SQ from a vial/pen</li><li>Reasonable to give a second, <strong>full-dose</strong> correction with closer monitoring if SQ was given and a mechanical/absorption issue is suspected</li><li>If still no response after 2 doses → escalate to IV insulin or transfer</li></ul>',
-      related:[
-        {label:'DKA workup', render:renderDKA},
-        {label:'SGLT2 ketone check', render:renderSGLT2Ketones}
-      ]});
-    rec({tone:'danger', label:'BG dropped too far (&lt; 100 or frankly hypoglycemic)',
-      main:'See the hypoglycemia rescue page',
-      detail:'',
-      related:[{label:'Hypoglycemia rescue (&lt; 70)', render:renderHyperGHypo}]});
+    title("5. Reassessment","Interpret glucose trajectory and insulin on board.");
+    rec({tone:"info", label:"Stable or falling glucose", main:"Do not reflexively redose.", detail:"Continue planned monitoring. Confirm previous insulin, timing, and ability to observe through its effect. Use the approved protocol for redosing, not an automatic full-dose or half-dose repeat.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Do not defer clinically important hyperglycemia", main:"Preserve basal coverage in insulin-deficient patients; assess for DKA/HHS when indicated.", detail:"Rising glucose, unexplained acidosis, ketones, dehydration, altered mentation, missed basal insulin, pump failure, or recent SGLT2 inhibitor exposure require prompt assessment. DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute medical management. Urgent surgery requires coordinated metabolic management.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"DKA workup",render:renderDKA},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
+    rec({tone:"danger", label:"Hypoglycemia", main:"Treat promptly and reassess.", detail:"", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Hypoglycemia rescue",render:renderHyperGHypo}]});
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGHypo() {
-    title('6. Hypoglycemia rescue (BG &lt; 70 mg/dL)');
-    rec({tone:'danger', label:'Symptomatic and NPO — IV access available',
-      main:'D50 25 mL IV push (12.5 g dextrose), OR D10 250 mL IV',
-      detail:'<ul><li>D50: one full amp (25 g/50 mL) is the classic dose, but only push 25 mL (12.5 g) initially in an adult and recheck — avoids overshoot</li><li>D10 250 mL is a gentler alternative if BG is 50–70 and patient is sedated but not crashing</li><li>If no IV: 1 mg glucagon IM/SQ as a bridge while access is established</li></ul>'});
-    rec({tone:'warn', label:'Awake and able to swallow safely',
-      main:'15–20 g oral glucose (juice, gel, tablets)',
-      detail:'<ul><li>4 oz juice, 4 glucose tabs (4 g each), or one tube of glucose gel</li><li>Avoid chocolate / fat-containing foods — slower absorption</li><li>If the patient is pre-procedure and you give PO glucose, the NPO clock restarts. Discuss with surgeon about case status.</li></ul>'});
-    rec({tone:'info', label:'Recheck cadence',
-      main:'Every 15–30 min until &gt; 100 and stable',
-      detail:'The "rule of 15" — 15 g, recheck in 15 min, repeat if still &lt; 70. <strong>Hold any further scheduled insulin.</strong> If on a pump, <strong>suspend the pump</strong>; if on an infusion, <strong>stop it</strong>.'});
-    rec({tone:'warn', label:'Restarting an IV insulin infusion after hypoglycemia',
-      main:'Restart at 50% of prior rate once BG &gt; 150 and trending up',
-      detail:'Do not resume at the prior rate. The drip caused the event; an unchanged rate will re-cause it. For T1DM, ensure SQ basal coverage is in place if there will be any gap.'});
-    rec({tone:'warn', label:'Potassium falls with insulin — check K+ q4h on infusion',
-      main:'Hypokalemia is the most common iatrogenic complication of insulin treatment',
-      detail:'<ul><li>On any insulin infusion, check K+ q4h</li><li>Replete if K &lt;4 (and certainly before initiating insulin if K &lt;3.3 — most relevant in DKA management)</li><li>Insulin drives K+ intracellularly; the more aggressive the insulin, the more aggressive the K+ shift</li></ul>'});
-    rec({tone:'warn', label:'The asleep / sedated patient',
-      main:'Increased vigilance and scheduled rechecks are essential',
-      detail:'Anesthetized patients won\'t manifest or express symptoms. Catecholamine response (tachycardia, hypertension, sweating) may be the only sign — and it\'s easily attributed to surgical stimulus. If any insulin was given pre-induction, schedule a BG check at the expected peak regardless of clinical picture.'});
-    rec({tone:'info', label:'Documentation & QI',
-      main:'Document every hypoglycemic event in the chart and track for QI',
-      detail:'Periop hypoglycemia is a tracked safety event at most institutions. Note: the trigger (insulin dose, NPO duration), the response (treatment given), and the resolution (BG trend, time to recovery).'});
+    title("6. Hypoglycemia rescue","Adult BG below 70 mg/dL — treat immediately.");
+    rec({tone:"danger", label:"NPO or unable to swallow", main:"Give IV dextrose per hospital hypoglycemia protocol. Adult D50 label: 10–25 g (20–50 mL), slowly via a patent central or large peripheral vein; consider a lower-concentration product per protocol. If no IV, give glucagon per protocol while obtaining access.", detail:"Do not give oral treatment to an anesthetized or aspiration-risk patient. Recheck every 15 minutes and repeat treatment until BG is above 70 and stable. Assess for recurrence, cause and ongoing dextrose needs. D50 dosing: FDA label (DailyMed, revised 2026).", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Awake and able to safely take oral glucose", main:"Give 15 g fast-acting carbohydrate; recheck in 15 minutes.", detail:"Repeat if still low. Reassess fasting and aspiration risk before elective surgery.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Insulin infusion or pump", main:"Temporarily adjust/suspend insulin per hypoglycemia protocol; reassess urgently.", detail:"Ensure an appropriate plan for ongoing basal insulin in T1DM and avoid prolonged interruption. Do not restart an infusion at a guessed rate. Monitor electrolytes as indicated.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGPump() {
-    title('7. The pump (CSII) patient — brief', 'For full pump regimen guidance see the insulin pump page.');
-    rec({tone:'success', label:'Case &lt; 2 hours, pump outside the surgical field',
-      main:'Continue basal rate (or reduce 20% if home target is tight, e.g., &lt; 110)',
-      detail:'Most ambulatory cases this length are safely run on the patient\'s home basal. Don\'t disable correction boluses if the patient is awake and can manage the pump themselves; for sedated patients, place the pump in "do not bolus" mode.'});
-    rec({tone:'warn', label:'BG arrives &lt; 100',
-      main:'Suspend pump, recheck q30 min until &gt; 100',
-      detail:'Resume basal once BG is climbing or stable above 100. Do not give correction during the suspended period.'});
-    rec({tone:'info', label:'Hyperglycemia correction through the pump',
-      main:'Patient-administered if awake; otherwise SQ via facility insulin',
-      detail:'Patient bolusing through their own pump uses their personal ISF, which is usually correct. For sedated/anesthetized correction, calculate via the 1800 rule and give SQ from facility stock.',
-      related:[{label:'Dose calculation', render:renderHyperGDose}]});
-    rec({tone:'warn', label:'Protect from electrocautery / ionizing radiation',
-      main:'Remove pump if unavoidable; replace and verify functional before discharge',
-      detail:'EMI from monopolar cautery near the pump site, MRI, or CT can damage the device or alter its programming. Document the model and serial number; have the patient bring the manufacturer\'s emergency contact info for re-pairing if needed.'});
-    rec({tone:'info', label:'For deeper pump management',
-      main:'See the dedicated pump regimen page',
-      detail:'',
-      related:[{label:'Insulin pump (CSII) management', render:()=>showInsulin('pump')}]});
+    title("7. The insulin pump patient","Individualize device plan and follow hospital policy.");
+    rec({tone:"info", label:"Brief stable ambulatory case", main:"Continuation may be appropriate if the device is accessible, outside the field, compatible with equipment and staff can monitor it.", detail:"Confirm device settings, basal coverage, point-of-care glucose, last bolus and backup plan. If removing or stopping the pump, plan alternative insulin delivery before interruption, especially T1DM. Follow manufacturer guidance and institutional pump policy.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Correction and device concerns", main:"Use the patient-specific plan; no guessed corrections.", detail:"Investigate hyperglycemia or unexpected trends for pump or infusion-site failure. Confirm POC BG. For sedated patients, the clinical team is responsible for monitoring and treatment.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Dedicated pump guidance",render:()=>showInsulin('pump')},{label:"Dose verification",render:renderHyperGDose}]});
   }
 
   function renderHyperGDex() {
@@ -3438,7 +3245,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Slows gastric emptying; hypoglycemia risk fasting.'});
     rec({tone:'warn', label:'SQ regular and rapid insulin in T2DM',
       main:'HOLD while NPO',
-      detail:'Hypoglycemia risk. Resume with first meal post-op. Correctional rapid-acting can be given for hyperglycemia per the 1800 rule.'});
+      detail:'Hypoglycemia risk. Resume with first meal post-op. Correctional rapid-acting insulin may be given per a patient-specific hospital order set.'});
     rec({tone:'warn', label:'Alpha-glucosidase inhibitors',
       main:'Acarbose, miglitol — HOLD if fasting',
       detail:'Only act on ingested carbs; no purpose while NPO.'});
@@ -3474,95 +3281,36 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderHyperGCheat() {
-    title('📋 Bedside cheat card', 'One-screen quick reference for day-of hyperglycemia (liberalized framework).');
-    rec({tone:'danger', label:'CORE PRINCIPLE',
-      main:'Intraop = worst place to give insulin. Liberalize · defer to PACU/floor. Do NOT extrapolate ICU targets to OR.',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">Cognitive load high · pt unconscious (no hypo signs)\nU-100 dosing errors are a documented event class\nPACU/floor: awake pt + q4-6h checks + 2-person verify\nSSI signal driven by post-op control, not 90 OR min</pre>'});
-    rec({tone:'success', label:'TARGETS',
-      main:'Intraop ≤300 (all cells) · Post-op 140–180 (floor)',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">Intraop target (all cells) ..... &lt;= 300 mg/dL\nPost-op target (on floor) ...... 140-180 mg/dL</pre>'});
-    rec({tone:'info', label:'TRIAGE',
-      main:'BG-based action at a glance',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">BG &lt; 180 ..................... proceed, no treatment\nBG 180-300, any setting ...... PROCEED intraop;\n                              defer Rx to PACU/floor\nBG 180-300, surgeon-flagged .. treat (small SQ)\n  (spine, vascular, cardiac, &gt;4 hr case)\nBG &gt; 300 ..................... TREAT; check ketones\nDKA / HHNS signs ............. POSTPONE, transfer</pre>'});
-    rec({tone:'info', label:'ROUTE (when treating)',
-      main:'SQ rapid-acting is the default; IV regular only for fast-onset need',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">SQ rapid: lispro/aspart/glulisine, U-100, no dilution\nIV bolus: 10 U regular in 10 mL NS = 1 U/mL\nIV drip: 100 U regular in 100 mL NS = 1 U/mL\n         start 0.05-0.1 U/kg/hr · q1h BG</pre>'});
-    rec({tone:'info', label:'DOSE',
-      main:'Correction = (BG − 150) ÷ ISF · ISF = 1800 ÷ TDD',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">ISF = 1800 / TDD     (preferred — TDD known)\n\nTDD UNKNOWN defaults:\n  T1DM ........ ISF = 60   (use 70 if lean BMI&lt;22)\n  T2DM ........ ISF = 40   (use 20-30 if BMI&gt;35 or steroids)\n\nCAP = ~10 U SQ single bolus; recheck before stacking</pre>'});
-    rec({tone:'info', label:'RECHECK',
-      main:'Time the recheck to the kinetics of what you gave',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">SQ rapid-acting ........ 90-120 min\nSQ regular ............. 2-4 hr\nIV bolus regular ....... 30 min\nIV infusion ............ q1h</pre>'});
-    rec({tone:'info', label:'BASAL INSULIN',
-      main:'T1DM: NEVER hold · T2DM: 75–80% night before',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">T1DM ........ NEVER hold (DKA in hours)\nT2DM ........ 75-80% night before\nWhen transitioning OFF drip in T1DM:\n  give SQ basal &gt;=2 hr BEFORE stopping the drip</pre>'});
-    rec({tone:'danger', label:'HYPOGLYCEMIA (&lt; 70)',
-      main:'D50 25 mL push, or D10 250 mL; PO 15–20 g if awake; recheck q15–30 min',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">IV: D50 25 mL push, OR D10 250 mL\nPO: 15-20 g glucose (juice/gel/tabs)\nRECHECK q15-30 min; hold insulin; suspend pump\nIf restarting drip: 50% of prior rate once BG&gt;150\nK+ falls with insulin -- check q4h on infusion</pre>'});
-    rec({tone:'info', label:'DEX FOR PONV in DM',
-      main:'4 mg (not 8) — same antiemetic effect, less hyperglycemia. Individualize for T1DM or A1c &gt; 9%.'});
-    rec({tone:'warn', label:'SGLT-2 CAVEAT',
-      main:'If not held 3–4 days, check ketones regardless of BG (euglycemic DKA risk)'});
-    rec({tone:'info', label:'DEFERRAL DOCUMENTATION (template)',
-      main:'Suggested chart language',
-      detail:'<pre style="white-space:pre-wrap; font-family:ui-monospace,Menlo,monospace; font-size:0.88em; margin:0">"Intraop BG XXX mg/dL. Declining intraop insulin\ncorrection in favor of more controlled PACU/floor-\nbased management to reduce risk of dosing error and\nunrecognized intraoperative hypoglycemia. Handoff\ncommunicated with last BG, time, and recommendation\nfor sliding-scale or basal-bolus dosing per floor\nprotocol."</pre>',
-      related:[{label:'Full deferral documentation guidance', render:renderHyperGDocumentation}]});
-    rec({tone:'info', label:'Sources',
-      main:'SAMBA 2024 · ADA Standards of Care 2023 · Endocrine Society 2022 · AACE/ACE',
-      cite:'Rajan N et al. SAMBA Updated Consensus, Anesth Analg 2024. · ElSayed NA et al. ADA Standards of Care 2023, Diabetes Care 2023. · Korytkowski MT et al. Management of Hyperglycemia in Hospitalized Adults in Non-Critical Care Settings, JCEM 2022. · AACE/ACE Insulin Pump Task Force, Endocr Pract 2014. · ASA Consensus on GLP-1 Agonists 2023.'});
+    title("Bedside glucose reference","Adult perioperative care · not a standalone insulin order set.");
+    rec({tone:"info", label:"Choose the target for the setting", main:"General periop: 100–180 mg/dL (ADA). Selected adult ambulatory cases: 180–250 mg/dL (SAMBA).", detail:"These ranges reflect different populations. A treatment threshold is not an automatic dose order; avoid intensive normalization or extrapolating ambulatory targets to major surgery.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Short, uncomplicated adult ambulatory surgery", main:"A liberal target may avoid unnecessary insulin; do not chase isolated modest elevations.", detail:"For stable patients with BG 180–250 mg/dL, observation with planned reassessment may be appropriate. Above 250, assess trajectory, usual control, recent insulin, procedure, fasting, and risk of hypoglycemia; use a patient-specific correction plan if indicated. Above 300 merits active evaluation and a management plan, not automatic deferral. The 250–300 range is a discretionary review zone, not a SAMBA target or approved Metropolitan threshold.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Major / long surgery or higher-risk patient", main:"Use general perioperative targets and an individualized treatment plan.", detail:"Persistent hyperglycemia, major fluid shifts, cardiac surgery, critical illness, or prolonged fasting favor more active management. For most admitted non-ICU adults, goal 100–180 mg/dL; ICU goal usually 140–180 mg/dL. ADA recommends initiation or intensification for persistent inpatient BG ≥180 mg/dL; do not use ambulatory thresholds as an inpatient default.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Do not defer clinically important hyperglycemia", main:"Preserve basal coverage in insulin-deficient patients; assess for DKA/HHS when indicated.", detail:"Rising glucose, unexplained acidosis, ketones, dehydration, altered mentation, missed basal insulin, pump failure, or recent SGLT2 inhibitor exposure require prompt assessment. DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute medical management. Urgent surgery requires coordinated metabolic management.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"DKA workup",render:renderDKA},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
+    rec({tone:"warn", label:"Metropolitan practice — bedside IV insulin preparation", main:"IV insulin is drawn up and diluted from U-100 regular insulin stock; no pharmacy-prepared IV insulin syringes or bags reported.", detail:"<strong>Local inventory, not an approved mixing protocol.</strong> Insulin is high-alert. Use the hospital order set and pharmacy-verified concentration; measure with an appropriate insulin-specific syringe, independently verify patient, product, concentration, amount in syringe, dilution, final concentration, dose in units, route and (for infusion) pump rate. Label immediately. Use a second clinician for independent verification before administration. Prefer pharmacy-prepared solutions if they become available. Never draw insulin from a pen with a syringe.", cite:"ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022) · ISMP IV insulin safety (2018)."});
+    rec({tone:"info", label:"Monitor and hand off", main:"Recheck per protocol; never stack insulin or interrupt necessary basal coverage.", detail:"Give SQ basal at least 2 hours before stopping an IV infusion. Hypoglycemia below 70 requires treatment and 15-minute checks until corrected.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperGMatrix() {
-    title('🔲 Care matrix — setting × DM type', 'The 4-cell framework. Targets, route preference, ISF, and basal handling all vary by cell.');
-    rec({tone:'info', label:'What varies between the four cells',
-      main:'Five axes — keep them separate in your head',
-      detail:'<ul><li><strong>Target BG</strong> — driven by surgical stress and time horizon (setting axis)</li><li><strong>Route preference</strong> — SQ for short cases, IV infusion for long/unstable (setting axis)</li><li><strong>ISF default</strong> — T1DM patients are more insulin-sensitive than T2DM (DM-type axis)</li><li><strong>Basal handling</strong> — T1DM must NEVER lose basal coverage; T2DM tolerates gaps (DM-type axis)</li><li><strong>DKA vigilance</strong> — always higher in T1DM, but emerges quickly with any SGLT-2 use in either type</li></ul>'});
-    rec({tone:'info', label:'The matrix',
-      main:'Setting × DM type · intraop target ≤300 across all cells',
-      detail:'<div style="overflow-x:auto"><table style="width:100%; border-collapse:collapse; font-size:0.88em"><thead><tr style="border-bottom:2px solid currentColor"><th style="text-align:left; padding:8px 6px; vertical-align:top; width:18%"></th><th style="text-align:left; padding:8px 6px; vertical-align:top">AMBULATORY<br><span style="font-weight:normal; font-size:0.9em">short minor case · rapid PO resumption</span></th><th style="text-align:left; padding:8px 6px; vertical-align:top">SDA / INPATIENT<br><span style="font-weight:normal; font-size:0.9em">major case · prolonged NPO · catabolic stress</span></th></tr></thead><tbody><tr style="border-bottom:1px solid currentColor"><td style="padding:8px 6px; vertical-align:top"><strong>T1DM</strong><br><span style="font-size:0.9em">insulin-deficient</span></td><td style="padding:8px 6px; vertical-align:top"><strong>Target:</strong> ≤300 mg/dL <em>(liberalize from 180–250)</em><br><strong>Route:</strong> SQ rapid in pre-op or PACU<br><strong>ISF default:</strong> <strong>60</strong> (use 70 if lean BMI&lt;22)<br><strong>Basal:</strong> <strong>never hold</strong> — full glargine/detemir night before (80% if AM hypo history). DKA risk doesn\'t sleep.<br><strong>Pump:</strong> continue at basal or 80%<br><strong>Intraop dose only if:</strong> BG &gt;300, OR concerning upward trend, OR surgeon-flagged<br><strong>Watch:</strong> ketones if BG unexpectedly high</td><td style="padding:8px 6px; vertical-align:top"><strong>Intraop target:</strong> ≤300 mg/dL <em>(do NOT extrapolate 140–180 to OR)</em><br><strong>Post-op target:</strong> 140–180 via SSI / basal-bolus<br><strong>Route:</strong> defer correction to PACU / floor<br><strong>ISF default:</strong> <strong>60</strong><br><strong>Basal:</strong> continue glargine/detemir; <strong>never zero out</strong> (SQ basal ≥2 hr before stopping any drip — rebound DKA risk)<br><strong>Intraop dose only if:</strong> BG &gt;300, case &gt;4 hr, cardiac, sepsis, pre-existing infusion<br><strong>Handoff:</strong> last BG, basal status, planned regimen</td></tr><tr><td style="padding:8px 6px; vertical-align:top"><strong>T2DM</strong><br><span style="font-size:0.9em">insulin-resistant</span></td><td style="padding:8px 6px; vertical-align:top"><strong>Target:</strong> ≤300 mg/dL<br><strong>Route:</strong> SQ rapid in pre-op or PACU; defer intraop dosing when possible<br><strong>ISF default:</strong> <strong>40</strong><br><strong>Basal:</strong> 75–80% of usual evening dose night before<br><strong>Tolerates brief insulin gap</strong> — no DKA risk in hours<br><strong>Intraop dose only if:</strong> BG &gt;300, OR surgeon-flagged<br><strong>Don\'t aggressively treat chronic hyperglycemia</strong> (BG 250–300 with ↑A1c → no Rx)</td><td style="padding:8px 6px; vertical-align:top"><strong>Intraop target:</strong> ≤300 mg/dL <em>(do NOT extrapolate 140–180 to OR)</em><br><strong>Post-op target:</strong> 140–180 via SSI / basal-bolus<br><strong>Route:</strong> defer correction to floor — SSI in PACU/floor catches BG 180–300 in a controlled setting<br><strong>ISF default:</strong> <strong>40</strong> (lower to 20–30 if BMI&gt;35 or steroids)<br><strong>Basal:</strong> continue 75–100% — surgical stress raises requirement<br><strong>Intraop dose only if:</strong> BG &gt;300, case &gt;4 hr, cardiac, sepsis<br><strong>Hold:</strong> orals, GLP-1, SGLT-2 (3–4 days prior)</td></tr></tbody></table></div>'});
-    rec({tone:'warn', label:'A1c &gt; 9% across all cells',
-      main:'Flag the surgeon for high-risk cases (joints, vascular, instrumented spine) — but NOT an automatic cancellation in any cell',
-      detail:'SAMBA 2024 explicitly does not recommend A1c-based postponement. ESC 2022 suggests an &gt;8.5% threshold for major elective surgery as one input among many.',
-      related:[{label:'HbA1c thresholds — full discussion', render:renderHbA1c}]});
-    rec({tone:'info', label:'Why the DM-type ISF split matters',
-      main:'T1DM ISF=60 default avoids overdosing the lean, insulin-sensitive patient. T2DM ISF=40 default accommodates greater insulin resistance.',
-      detail:'Applying a single ISF=40 default to a lean T1DM whose true ISF is 70+ produces a meaningful overdose. The split defaults err on the side of safety (slight undertreatment) while still being responsive to BG &gt;300.'});
+    title("Care matrix — setting × diabetes type","Distinguish procedure setting from insulin deficiency.");
+    rec({tone:"info", label:"Choose the target for the setting", main:"General periop: 100–180 mg/dL (ADA). Selected adult ambulatory cases: 180–250 mg/dL (SAMBA).", detail:"These ranges reflect different populations. A treatment threshold is not an automatic dose order; avoid intensive normalization or extrapolating ambulatory targets to major surgery.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Short, uncomplicated adult ambulatory surgery", main:"A liberal target may avoid unnecessary insulin; do not chase isolated modest elevations.", detail:"For stable patients with BG 180–250 mg/dL, observation with planned reassessment may be appropriate. Above 250, assess trajectory, usual control, recent insulin, procedure, fasting, and risk of hypoglycemia; use a patient-specific correction plan if indicated. Above 300 merits active evaluation and a management plan, not automatic deferral. The 250–300 range is a discretionary review zone, not a SAMBA target or approved Metropolitan threshold.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"warn", label:"Major / long surgery or higher-risk patient", main:"Use general perioperative targets and an individualized treatment plan.", detail:"Persistent hyperglycemia, major fluid shifts, cardiac surgery, critical illness, or prolonged fasting favor more active management. For most admitted non-ICU adults, goal 100–180 mg/dL; ICU goal usually 140–180 mg/dL. ADA recommends initiation or intensification for persistent inpatient BG ≥180 mg/dL; do not use ambulatory thresholds as an inpatient default.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"T1DM / insulin-deficient diabetes", main:"Maintain basal insulin throughout fasting; use a patient-specific plan.", detail:"Do not leave a patient without basal insulin after pump removal or IV infusion discontinuation. Review glucose, ketones when indicated, last dose and device status.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"info", label:"T2DM", main:"Avoid unnecessary correction, but treat clinically significant or persistent hyperglycemia.", detail:"Insulin requirements are variable; some T2DM patients are insulin-deficient. No universal insulin sensitivity factor.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Do not defer clinically important hyperglycemia", main:"Preserve basal coverage in insulin-deficient patients; assess for DKA/HHS when indicated.", detail:"Rising glucose, unexplained acidosis, ketones, dehydration, altered mentation, missed basal insulin, pump failure, or recent SGLT2 inhibitor exposure require prompt assessment. DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute medical management. Urgent surgery requires coordinated metabolic management.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"DKA workup",render:renderDKA},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
   }
 
   function renderHyperGDocumentation() {
-    title('📝 Documenting the deferral defensibly', 'When you choose to defer intraop correction, the chart should reflect a deliberate, reasoned decision — not absence of attention.');
-    rec({tone:'success', label:'Three elements make the decision defensible',
-      main:'Deliberate clinical judgment · safety rationale · appropriate handoff',
-      detail:'<ol><li><strong>Deliberate clinical judgment.</strong> The chart shows you noted the BG, considered intervention, and chose a specific path.</li><li><strong>Articulated safety rationale.</strong> The reasoning (dosing error risk, unrecognized hypo, better setting downstream) is stated, not implied.</li><li><strong>Confirmed handoff.</strong> The receiving team knows the BG, time, and recommended regimen.</li></ol>'});
-    rec({tone:'info', label:'Suggested chart language — copy/paste/adapt',
-      main:'A reasonable template covering all three elements',
-      detail:'<div style="background:rgba(127,127,127,0.08); padding:12px; border-left:3px solid currentColor; font-style:italic">"Intraop BG XXX mg/dL. Declining intraop insulin correction in favor of more controlled PACU/floor-based management to reduce risk of dosing error and unrecognized intraoperative hypoglycemia. Handoff communicated with last BG, time, and recommendation for sliding-scale or basal-bolus dosing per floor protocol."</div>'});
-    rec({tone:'warn', label:'What NOT to document',
-      main:'Avoid language suggesting inattention or a missed step',
-      detail:'<ul><li>"BG 220 — no action" (sounds like oversight)</li><li>"BG was high but I was busy" (states the wrong rationale)</li><li>Silence on a checked BG that was elevated (looks like missing data)</li></ul>The point is that a deferral is an active choice with a safety case behind it — make that visible in writing.'});
-    rec({tone:'info', label:'When you DID treat — also document the reasoning',
-      main:'Note which override condition applied',
-      detail:'E.g.: "BG 260 with instrumented spine procedure flagged by surgeon for tight glycemic control. 3 U SQ lispro given pre-induction. Recheck at 120 min." This documents that the decision to treat was guided by the override conditions, not generalized.',
-      related:[{label:'Override conditions', render:renderHyperG}]});
+    title("Documenting the decision","Record what actually occurred; avoid automatic template assertions.");
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"info", label:"Chart elements", main:"BG [value/time], repeat/trend [ ], clinical assessment [ ], plan [ ].", detail:"If correction is deferred: record patient/procedural rationale, reassessment timing and receiving clinician only once confirmed. If treated, record exact product, units, route, time and follow-up. Do not use a generic rationale instead of an assessment."});
   }
 
   function renderHyperGHandoff() {
-    title('🤝 SDA / inpatient handoff checklist', 'When transferring a diabetic patient from OR or PACU to the floor team.');
-    rec({tone:'success', label:'Eight elements to communicate',
-      main:'Standard handoff content for any DM patient going to the floor',
-      detail:'<ol><li><strong>Type and duration of DM</strong> (T1DM 20-yr · T2DM 8-yr)</li><li><strong>Last BG value and time</strong></li><li><strong>All intraop insulin given:</strong> type, dose, route, time</li><li><strong>Whether the patient is currently on an infusion,</strong> and the current rate</li><li><strong>Last home dose of long-acting basal:</strong> type, dose, time</li><li><strong>Planned target shift to 140–180 mg/dL</strong> for the inpatient stay</li><li><strong>Planned regimen</strong> (basal-bolus orders) and any holds</li><li><strong>Expected timing of PO resumption and home regimen restart</strong></li></ol>'});
-    rec({tone:'danger', label:'For T1DM specifically — say it out loud',
-      main:'Explicit note that basal insulin MUST continue even while NPO to prevent DKA',
-      detail:'This is the single most common cause of avoidable in-hospital DKA in the surgical population: someone (anesthesia, surgery, nursing) assumes "NPO = hold all insulin." It does not. The floor team needs to hear, in words: <em>"This patient is T1DM. Basal insulin continues regardless of NPO status. If the home dose was held, restart per the orders below."</em>'});
-    rec({tone:'warn', label:'For patients arriving off a drip — explicit overlap',
-      main:'Confirm SQ basal was given ≥2 hr before the drip was stopped',
-      detail:'If basal was not given pre-stop, communicate that explicitly so the floor team can dose immediately on arrival. Failure here is a recipe for rebound DKA over the next 4–6 hours.'});
-    rec({tone:'info', label:'For patients with CGM / pump',
-      main:'Communicate whether the device is active, suspended, or removed; provide model and the patient\'s pump emergency contact if device was removed',
-      detail:'<ul><li>If active during the case: confirm site integrity, current basal rate, last bolus time</li><li>If suspended: note the time and reason</li><li>If removed (e.g., for MRI / cautery proximity): document model, serial, and last programmed settings. Have the patient or caregiver bring the manufacturer\'s emergency contact info for re-pairing.</li></ul>'});
-    rec({tone:'info', label:'Sample handoff text',
-      main:'A complete, defensible handoff in 3 sentences',
-      detail:'<div style="background:rgba(127,127,127,0.08); padding:12px; border-left:3px solid currentColor; font-style:italic">"57yo T2DM on metformin + glargine 24u qHS, A1c 7.4. Intraop BG 245 at incision, no insulin given (BG &lt;300, no flags). Last BG 230 at 14:20; last basal dose glargine 24u previous evening 21:00. Plan: SSI per floor protocol, target 140–180, resume metformin with first meal, glargine 24u qHS tonight."</div>'});
+    title("SDA / inpatient handoff","Transfer responsibility explicitly.");
+    rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
+    rec({tone:"danger", label:"Insulin infusion transition", main:"Confirm basal insulin given at least 2 hours before stopping the IV insulin infusion.", detail:"If transition is incomplete or basal coverage is uncertain, resolve with the receiving clinician before transfer; especially in T1DM.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
   }
 
   function renderHyperK() {
@@ -3638,6 +3386,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderHyperKShift() {
     title('3. Shift — move K+ into cells', 'Insulin/dextrose, albuterol, ± bicarbonate. Temporary effect (2–6 hr). Plan removal in parallel.');
+    rec({tone:'warn', label:'IV insulin — high-alert medication', main:'Metropolitan: IV insulin is prepared at bedside from U-100 regular stock. Independently verify the dose and preparation before administration.', detail:'Use the hospital-approved hyperkalemia order set, an appropriate insulin-specific syringe, explicit units, labeled preparation, and independent check of product, concentration, amount, route and final dilution. Arrange prolonged glucose monitoring per protocol. Do not delay emergency stabilization while organizing verification.', cite:'ISMP IV insulin safety (2018).', related:[{label:'Insulin preparation safety',render:renderHyperGDrug}]});
     rec({tone:'success', label:'Insulin + dextrose — the workhorse, but engage the refinements',
       main:'Regular insulin 5 U or 10 U IV BOLUS + dextrose (D50 bolus OR D10 infusion). NOT a combined drip.',
       detail:'<strong>To answer the natural question directly:</strong> standard practice is <strong>bolus + bolus</strong>. The insulin is a single IV push, paired with a dextrose IV push (D50) given immediately before or with it. The D10 infusion alternative replaces only the dextrose component, not the insulin.<br><br><strong>How to choose 5 U vs 10 U:</strong><table style="width:100%; border-collapse:collapse; font-size:0.92em; margin-top:8px"><thead><tr style="border-bottom:1px solid currentColor"><th style="text-align:left; padding:6px 4px">Factor</th><th style="text-align:left; padding:6px 4px">5 U</th><th style="text-align:left; padding:6px 4px">10 U</th></tr></thead><tbody><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">Pretreatment BG</td><td style="padding:6px 4px">&lt; 150</td><td style="padding:6px 4px">≥ 150</td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">Renal function</td><td style="padding:6px 4px">eGFR &lt; 45 / ESRD</td><td style="padding:6px 4px">eGFR ≥ 45</td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">Insulin status</td><td style="padding:6px 4px">Naïve or low TDD</td><td style="padding:6px 4px">Established on insulin</td></tr><tr style="border-bottom:1px solid currentColor"><td style="padding:6px 4px">Weight</td><td style="padding:6px 4px">&lt; 60 kg, female</td><td style="padding:6px 4px">≥ 60 kg</td></tr><tr><td style="padding:6px 4px">K+ severity</td><td style="padding:6px 4px">5.5–6.4</td><td style="padding:6px 4px">≥ 6.5 (K+ drop ~1.08 vs 0.83 mEq/L)</td></tr></tbody></table><strong>Alternative weight-based:</strong> 0.1 U/kg (max 10 U) — useful in obesity.<br><br><strong>Practical note:</strong> 5 U and 10 U produce nearly identical K+ drops in most patients; the 10 U advantage only shows up when K+ &gt;6. So in the patient with K+ 5.8 and BG 110, 5 U is the safer choice.',
@@ -4640,15 +4389,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderAbxPCN() {
-    title('Penicillin allergy');
-    rec({tone:'success', label:'Most "PCN allergies" can safely receive cefazolin',
-      main:'Cross-reactivity is much lower than historically taught',
-      detail:'<ul><li>True IgE-mediated penicillin allergy: cross-reactivity with cefazolin ~1% (older data overestimated)</li><li>Side-chain similarity matters more than beta-lactam ring</li><li>Cefazolin has a unique side chain — minimal cross-reactivity</li><li><strong>Routinely give cefazolin</strong> unless: anaphylaxis, SJS/TEN, DRESS, hemolytic anemia, interstitial nephritis from a beta-lactam</li></ul>',
-      cite:'IDSA + AAAAI 2019; Joint guidelines on PCN allergy delabeling.'});
-    rec({tone:'warn', label:'Severe allergy history',
-      main:'Anaphylaxis / SJS/TEN / DRESS → use clindamycin or vancomycin',
-      detail:'<ul><li>Clindamycin 900 mg IV (15 mg/kg, max 900 mg) — adequate for most clean procedures</li><li>Vancomycin 15-20 mg/kg IV (over 60-90 min to avoid red man) — preferred if MRSA coverage also needed</li><li>For GI procedures: clindamycin + gentamicin or vancomycin + metronidazole</li></ul>'});
-          note('<strong>&#9873; Clindamycin resistance note:</strong> MD Anderson 2025 peds algorithm removed clindamycin as the beta-lactam-allergy alternative due to rising <em>Staph</em> resistance — they use vancomycin (± cipro or metro). Adult institutional practice varies; ASHP/IDSA/SIS 2013 still includes clindamycin as an option.');
+    title("Penicillin allergy and prophylaxis","Clarify the actual culprit and reaction.");
+    rec({"tone":"success","label":"Penicillin allergy, including prior penicillin anaphylaxis","main":"Cefazolin can generally be used when otherwise indicated.","detail":"Cefazolin has a distinct R1 side chain. The 2022 drug-allergy practice parameter supports use in most penicillin-allergic patients, including prior penicillin anaphylaxis, without prior testing. This does not extend automatically to a cefazolin allergy or severe delayed beta-lactam reaction. Verify local prophylaxis policy.","cite":"AAAAI/ACAAI Drug Allergy Practice Parameter 2022, doi:10.1016/j.jaci.2022.08.028."});
+    rec({"tone":"warn","label":"Prior cefazolin reaction or severe delayed reaction","main":"Avoid the implicated agent; use procedure-specific alternatives with pharmacy/allergy input.","detail":"SJS/TEN, DRESS, organ injury or other serious delayed reaction to beta-lactams requires specialist risk assessment. A history of anaphylaxis to a cephalosporin requires separate evaluation. Clindamycin or vancomycin may be options but are not interchangeable; consider MRSA, gram-negative and anaerobic coverage, local susceptibility and institutional policy.","cite":"AAAAI/ACAAI 2022."});
   }
 
   function renderAbxMRSA() {
@@ -4956,24 +4699,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('PONV risk & prophylaxis');
     rec({tone:'info', label:'Apfel simplified risk score',
       main:'1 point each: female sex · nonsmoker · history of PONV / motion sickness · expected postop opioids',
-      detail:'Predicted PONV incidence by number of factors present:<ul><li>0 factors ≈ 10%</li><li>1 ≈ 20%</li><li>2 ≈ 40%</li><li>3 ≈ 60%</li><li>4 ≈ 80%</li></ul>0–1 = low · 2 = medium · ≥3 = high. (Koivuranta adds surgery &gt;60 min as a 5th factor.)',
-      cite:'Apfel; 4th Consensus (Gan 2020).'});
+      detail:'Predicted PONV incidence by number of factors present:<ul><li>0 factors ≈ 10%</li><li>1 ≈ 20%</li><li>2 ≈ 40%</li><li>3 ≈ 60%</li><li>4 ≈ 80%</li></ul>0 = low · 1–2 = medium · ≥3 = high. (Koivuranta adds surgery &gt;60 min as a 5th factor.)',
+      cite:'Apfel; 5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'success', label:'Reduce baseline risk first',
       main:'Anesthetic technique changes lower PONV before any drug is given',
-      detail:'<ul><li>Propofol TIVA; avoid volatiles and N₂O where practical</li><li>Minimize peri-op opioids — multimodal/regional analgesia, IV acetaminophen, NSAIDs, blocks</li><li>Adequate hydration (liberal fluids)</li><li>Avoid high-dose neostigmine</li></ul>',
-      cite:'4th Consensus (Gan 2020).'});
+      detail:'<ul><li>Propofol TIVA; avoid volatiles and N₂O where practical</li><li>Minimize peri-op opioids — multimodal/regional analgesia, IV acetaminophen, NSAIDs, blocks</li><li>Adequate hydration, individualized to comorbidity and procedure</li><li>Avoid high-dose neostigmine</li></ul>',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'info', label:'Prophylaxis — give ≥2 agents from different classes',
       main:'Current guidance favors liberal multimodal prophylaxis rather than strict risk-count gating',
-      detail:'Combine agents acting on <strong>different receptors</strong> (e.g. 5-HT₃ antagonist + dexamethasone ± a dopamine antagonist). Higher-risk patients warrant 3–4 interventions including agents effective after PACU discharge.<br><br><strong>Antiemetic doses & timing (adults):</strong><ul><li>Ondansetron 4 mg IV (8 mg PO/ODT) — end of surgery</li><li>Dexamethasone 4–8 mg IV — at induction</li><li>Aprepitant 40 mg PO — at induction (long-acting, 48–72 h)</li><li>Amisulpride 5 mg IV — at induction</li><li>Haloperidol 0.5 to &lt;2 mg IM/IV</li><li>Droperidol 0.625 mg IV — end of surgery (QT/black-box)</li><li>Palonosetron 0.075 mg IV; granisetron 0.35–3 mg IV</li><li>Scopolamine transdermal — prior evening or 2 h pre-op</li><li>Metoclopramide 10 mg; promethazine 6.25 mg</li></ul>',
-      cite:'4th Consensus (Gan 2020), Table 4.'});
+      detail:'Combine agents acting on <strong>different receptors</strong> (e.g. 5-HT₃ antagonist + dexamethasone ± a dopamine antagonist). Patients with ≥3 risk factors warrant intensified prophylaxis (3–4 interventions), including long-acting agents if post-discharge risk is high.<br><br><strong>Antiemetic doses & timing (adults):</strong><ul><li>Ondansetron 4 mg IV — end of surgery</li><li>Dexamethasone 4–8 mg IV — at induction</li><li>Aprepitant 40 mg PO — at induction (long-acting, 48–72 h)</li><li>Amisulpride 5 mg IV — at induction</li><li>Haloperidol 0.5 to &lt;2 mg IM/IV</li><li>Droperidol 0.625 mg IV — end of surgery (QT/black-box)</li><li>Palonosetron 0.075 mg IV; granisetron 0.35–3 mg IV</li><li>Scopolamine transdermal — prior evening or 2 h pre-op</li><li>Metoclopramide 10 mg; promethazine 6.25 mg</li></ul>',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816; verify product-specific dosing.'});
     rec({tone:'warn', label:'Rescue treatment',
       main:'If PONV occurs, treat with an agent from a DIFFERENT class than what was given for prophylaxis',
-      detail:'Repeating the <strong>same class</strong> within 6 h confers no additional benefit. If a 5-HT₃ antagonist was used for prophylaxis, rescue with dexamethasone, a dopamine antagonist, or an NK-1 antagonist instead.',
-      cite:'4th Consensus (Gan 2020).'});
+      detail:'Use another class after failed prophylaxis; consider prior dosing, time, contraindications and long-acting agents. If a 5-HT₃ antagonist was used for prophylaxis, rescue with dexamethasone, a dopamine antagonist, or an NK-1 antagonist instead.',
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
     rec({tone:'info', label:'Non-pharmacologic',
       main:'P6 (Neiguan) acupoint stimulation reduces PONV with efficacy similar to a single antiemetic',
       detail:'Can be combined with drug prophylaxis. Reasonable adjunct in patients where minimizing antiemetic side effects matters.',
-      cite:'4th Consensus (Gan 2020).'});
+      cite:'5th Consensus Guidelines (Gan 2026), doi:10.1213/ANE.0000000000007816.'});
   }
 
   // ============ HERBALS / SUPPLEMENTS ============
@@ -5119,7 +4862,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('dm-hyperG-matrix', 'Hyperglycemia — care matrix (setting × DM type)', renderHyperGMatrix, ['Diabetes & GLP-1', 'Hyperglycemia']);
   registerStep('dm-hyperG-triage', 'Hyperglycemia — triage by BG', renderHyperGTriage, ['Diabetes & GLP-1', 'Hyperglycemia']);
   registerStep('dm-hyperG-drug', 'Hyperglycemia — drug & route', renderHyperGDrug, ['Diabetes & GLP-1', 'Hyperglycemia']);
-  registerStep('dm-hyperG-dose', 'Hyperglycemia — 1800 rule / dose calc', renderHyperGDose, ['Diabetes & GLP-1', 'Hyperglycemia']);
+  registerStep('dm-hyperG-dose', 'Hyperglycemia — 1800 rule & dose verification', renderHyperGDose, ['Diabetes & GLP-1', 'Hyperglycemia']);
   registerStep('dm-hyperG-recheck', 'Hyperglycemia — recheck protocol', renderHyperGRecheck, ['Diabetes & GLP-1', 'Hyperglycemia']);
   registerStep('dm-hyperG-followup', 'Hyperglycemia — follow-up actions', renderHyperGFollowup, ['Diabetes & GLP-1', 'Hyperglycemia']);
   registerStep('dm-hyperG-hypo', 'Hypoglycemia rescue', renderHyperGHypo, ['Diabetes & GLP-1', 'Hyperglycemia']);
