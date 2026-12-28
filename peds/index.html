@@ -1685,11 +1685,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'AHA/AAP PALS 2025: when indicated for emergency intubation, no minimum dose. The 0.1 mg minimum is for bradycardia treatment, not this indication. Verify local upper dose and vial.' });
 
     sectionHead('Pre-op analgesia');
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg PO/IV q6h', sub: 'Loading dose', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
-      src: 'Adult max single 1000 mg. Same dose PO or IV.' });
-    drug({ name: 'Acetaminophen', dose: '40 mg/kg PR', sub: 'Single PR loading dose', perKg: 40, cap: 1000,
-      src: 'Higher PR dose for variable absorption. Per-dose cap 1000 mg; mind the 75 mg/kg or 4 g/24h total.' });
-    note('<strong>Acetaminophen 24-h max:</strong> the lesser of 75 mg/kg or 4 g — all routes (PO/IV/PR) combined.', 'warn');
+    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
+      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
+    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
+      src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', perKg: 10, cap: 400,
       src: 'q6h. Avoid in renal/bleeding concerns.' });
   }
@@ -1806,12 +1806,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAnalgesics() {
     titleWithFav('Non-opioid analgesics', 'Multimodal pain control.', 'cat-analgesics');
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg IV/PO q6h', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
-      src: 'Adult max single 1000 mg. Daily max 75 mg/kg or 4 g.' });
-    drug({ name: 'Acetaminophen', dose: '12.5 mg/kg IV q4h', sub: 'Scheduled q4h', perKg: 12.5, cap: 1000, conc: 'acetaminophen_iv' });
-    drug({ name: 'Acetaminophen', dose: '40 mg/kg PR', sub: 'Single loading dose', perKg: 40, cap: 1000,
-      src: 'Higher PR dose for variable absorption. Per-dose cap 1000 mg; single dose only — don\'t repeat.' });
-    note('<strong>Acetaminophen 24-h max:</strong> the lesser of 75 mg/kg or 4 g — all routes (PO/IV/PR) combined.', 'warn');
+    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
+      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
+    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
+      src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
       src: 'Off-label pediatric use: verify age-specific institutional protocol and assess renal function, volume status, surgical hemostasis and concurrent NSAIDs. Adult ED/spine studies (PMID 27993418, 28802594) do not validate a pediatric cap or establish less bleeding; the spine trial failed its prespecified noninferiority criterion. US injection label does not indicate pediatric use. Local pediatric dosing/cap review pending.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', sub: 'q6h', perKg: 10, cap: 400 });
@@ -1828,8 +1827,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Cap 4 mg. QT prolongation — caution with other QT-prolonging agents.' });
     drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, after induction', perKg: 0.15, cap: 4, conc: 'dexamethasone',
       src: 'PONV: 0.15 mg/kg, cap 4 mg (2020 Fourth Consensus PONV guidelines). Onset slow — give early.' });
-    drug({ name: 'Droperidol', dose: '0.03 mg/kg IV', sub: 'Rescue / refractory PONV', perKg: 0.03, cap: 1.25, conc: 'droperidol',
-      src: 'FDA black box for QT. Use with monitoring. Effective rescue.' });
+    drug({ name: 'Droperidol', dose: 'Prophylaxis reference: 10–15 mcg/kg IV (max 1.25 mg)', sub: 'Not a default rescue dose; specialist protocol', custom: 'Verify',
+      src: 'Fifth Consensus PONV Guidelines, supplement 3, table 3 (pediatric prophylaxis), not a rescue regimen. US boxed warning requires pretreatment ECG; avoid prolonged QT and review electrolyte/QT-drug risks; ECG monitoring for 2–3 h after administration. Reserve for patients in whom alternatives are ineffective or inappropriate. Pediatric rescue dose and age eligibility require local protocol.' });
     note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Vestibular component', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
@@ -1920,8 +1919,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Metropolitan AND MD Anderson 2025 both state re-dosing is not routinely required (long half-life); some older peds tables re-dose q6h on long cases. Re-dose any agent after ~30 mL/kg blood loss. Slow infusion over 60 min (avoid red-man); start 60–120 min before incision. Met caps prophylaxis at 1.5 g; MD Anderson max 2 g/dose. 10–20 mg/kg range.' });
     drug({ name: 'Clindamycin (Cleocin)', dose: '10 mg/kg IV', sub: 'Anaerobic / PCN allergy (see note ⚑) · re-dose q6h', perKg: 10, cap: 900,
       src: '⚑ MD Anderson 2025 no longer recommends clindamycin as the beta-lactam-allergy alternative due to rising Staphylococcus resistance — they use vancomycin (± ciprofloxacin or metronidazole) instead. Still widely used for anaerobic coverage. Re-dose q6h. 6.25–10 mg/kg range. Max 4.8 g/d. C. diff risk.' });
-    drug({ name: 'Gentamicin', dose: '5 mg/kg IV', sub: 'Gram-negative · single dose, no re-dose · 2 mg/kg urology', perKg: 5, cap: 500,
-      src: 'Prophylaxis 5 mg/kg (2 mg/kg urology) per Metropolitan & Coté — single dose 60–120 min before incision, not re-dosed intraop. ⚑ MD Anderson 2025 uses 2.5 mg/kg (max 80 mg), but only as a low-dose adjunct to cefazolin for implanted orthopedic prosthesis — not as primary GNR coverage. Weight basis: Met adjusts for obesity (ABW = IBW + 0.4 × (actual − IBW) if >20% over IBW); MD Anderson doses a single prophylaxis dose on ACTUAL body weight. No fixed peds prophylaxis cap (~5 mg/kg; adult single dose generally ≤500 mg). Treatment: 2–2.5 mg/kg q8h conventional, or 5–7 mg/kg q24h extended-interval. Nephro/ototoxic; tobramycin/acyclovir use ABW too.' });
+    drug({ name: 'Gentamicin', dose: 'Verify pediatric surgical prophylaxis protocol', sub: 'Gram-negative coverage · no routine automatic dose', custom: 'Verify',
+      src: 'ASHP/IDSA/SIS/SHEA 2013 Table 2 lists a pediatric single prophylaxis dose of 2.5 mg/kg dosing weight versus adult 5 mg/kg. Reported local adult/procedure-specific regimens are not confirmation of a pediatric protocol. Verify renal function, dosing weight, indication and pharmacy-approved pediatric regimen; treatment dosing is separate.' });
     drug({ name: 'Ampicillin', dose: '50 mg/kg IV', sub: 'Listeria, enterococcus, GBS · re-dose q2h', perKg: 50, cap: 3000,
       src: 'Prophylaxis intraop re-dose q2h. Treatment q4–6h. 25–50 mg/kg range. Max 2–3 g/d.' });
     drug({ name: 'Ampicillin/sulbactam (Unasyn)', dose: '50 mg/kg IV', sub: 'ENT/oral clean-contaminated, some ortho · re-dose q2h', perKg: 50, cap: 2000,
@@ -1939,7 +1938,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAbxBySurgery() {
     titleWithFav('Prophylaxis by surgery type', 'Site → first-line + PCN-allergy alternative. Tap a drug on the ' + pl('cat-abx', 'Antibiotics page') + ' for mL.', 'b-abx-surgery');
     note('Base list follows <strong>Metropolitan</strong> (your hospital); sites Met doesn\'t cover are added from the <strong>MD Anderson 2025</strong> peds algorithm. <strong>⚑</strong> = sources differ — both shown. Antibiotics within 60 min of incision; <strong>vancomycin, ciprofloxacin, gentamicin</strong> 60–120 min before.', 'info');
-    note('Standard peds single pre-op doses: cefazolin 25–30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin is the one that varies by procedure: 5 mg/kg (2 urology; 2.5 ortho-prosthesis adjunct).</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
+    note('Standard peds single pre-op doses: cefazolin 25–30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin: confirm pediatric prophylaxis protocol; adult/procedure-specific defaults are not pediatric orders.</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
     note('<strong>⚑ PCN-allergy choice differs by source.</strong> Metropolitan uses <strong>clindamycin</strong>-based alternatives (± gentamicin). MD Anderson 2025 <strong>dropped clindamycin</strong> (rising Staph resistance) and uses <strong>vancomycin</strong> (± ciprofloxacin or metronidazole). Met-sourced rows show clindamycin with ⚑; MD Anderson rows show vancomycin.', 'warn');
 
     const tbl = el('table', 'ref');
@@ -1949,12 +1948,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const tbody = el('tbody');
     [
       ['Gastroduodenal / biliary / hernia (Met)', 'Cefazolin', 'Clindamycin ⚑ or ciprofloxacin'],
-      ['Appendectomy / small bowel / colorectal — lower GI (Met + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin <strong>5 mg/kg</strong> ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
-      ['OB / GYN — C-section, hysterectomy (Met)', 'Cefazolin', 'Clindamycin + gentamicin <strong>5 mg/kg</strong> ⚑'],
-      ['Urologic — lower-tract instrumentation (Met)', 'Ciprofloxacin, or cefazolin', 'Gentamicin <strong>2 mg/kg</strong> ± clindamycin ⚑'],
-      ['Urologic — implanted prosthesis / clean-contaminated (Met)', 'Cefazolin ± gentamicin <strong>2 mg/kg</strong> (± metronidazole)', 'Gentamicin <strong>2 mg/kg</strong> ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
+      ['Appendectomy / small bowel / colorectal — lower GI (Met + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin (verify pediatric dose) ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
+      ['OB / GYN — C-section, hysterectomy (Met)', 'Cefazolin', 'Clindamycin + gentamicin (verify pediatric dose) ⚑'],
+      ['Urologic — lower-tract instrumentation (Met)', 'Ciprofloxacin, or cefazolin', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑'],
+      ['Urologic — implanted prosthesis / clean-contaminated (Met)', 'Cefazolin ± gentamicin (verify pediatric dose) (± metronidazole)', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
       ['Orthopedic — clean, spinal, hip fracture, total joint (Met + MDA)', 'Cefazolin (± ampicillin-sulbactam, Met)', 'Clindamycin ⚑ (MDA: vancomycin)'],
-      ['Orthopedic — implanted prosthesis (MDA)', 'Cefazolin + gentamicin <strong>2.5 mg/kg</strong> (max 80)', 'Vancomycin'],
+      ['Orthopedic — implanted prosthesis (MDA)', 'Cefazolin + gentamicin (verify pediatric dose)', 'Vancomycin'],
       ['Orthopedic — pelvic (MDA)', 'Ceftriaxone, then cefazolin q4h if significant blood loss', 'Vancomycin + ciprofloxacin'],
       ['Cardiac / vascular thoracic (MDA)', 'Cefazolin (cardiac re-dose q2h)', 'Vancomycin'],
       ['Head &amp; neck (ENT, clean) (MDA)', 'Cefazolin', 'Vancomycin'],
@@ -2470,7 +2469,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('1 — Premedication (if needed)');
     drug({ name: 'Midazolam', dose: '0.5 mg/kg PO', sub: 'Anxious child, separation difficulty', perKg: 0.5, cap: 15, conc: 'midazolam_po_syrup' });
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg PO', sub: 'Multimodal start', perKg: 15, cap: 1000 });
+    drug({ name: 'Acetaminophen PO', dose: 'Verify age-specific oral dose', sub: 'See pre-op analgesia; count prior doses', custom: 'Verify' });
 
     sectionHead('2 — Induction');
     drug({ name: 'Propofol', dose: '2–3.5 mg/kg IV', perKgLow: 2, perKgHigh: 3.5, cap: 200, conc: 'propofol' });
@@ -3059,7 +3058,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['Sugammadex 2 mg/kg', 'Uncapped per kg', 'But typical adult max 200 mg per FDA'],
       ['Sugammadex 16 mg/kg', 'Adult indication only', 'Immediate reversal not studied in pediatric patients'],
       ['Succinylcholine IV', '150 mg single', 'FDA labeling; same as adult'],
-      ['Acetaminophen IV/PO', '1000 mg single', 'Daily max 4 g or 75 mg/kg/day, whichever is less'],
+      ['Acetaminophen', 'Age / route specific', 'See pre-op or non-opioid analgesics; all routes count toward age-specific daily limit'],
       ['Diphenhydramine', '50 mg', 'Adult typical max'],
       ['Hydroxyzine', '50 mg', 'Adult typical max'],
       ['Naloxone (reversal)', '0.4 mg titrated', 'Goal RR, not full reversal'],

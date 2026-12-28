@@ -101,3 +101,6 @@ Static JavaScript parse and unchanged registration identifiers checked. No brows
 
 ## Evidence provenance audit — first verification batch
 See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for the source inventory and individually verified findings, including corrections to MANAGE, IRIS, Andexxa, LMWH, CIED, Stop-or-Not, GAS, ULTRA, ranitidine, pediatric evidence provenance and canonical OB references. All four modules were inventoried; the full source-to-claim and uncited-claim review is not complete. No new institutional facts or dose calculators; no clinical acceptance or deployment. Browser regression and clinical review pending.
+
+## Evidence provenance audit — second verification batch
+Reviewed PAUSE, BRIDGE, RE-VERSE AD, POISE-3 and selected pediatric medication sources. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for source verification and scope. Corrected elective DOAC and dabigatran guidance, and removed unverified automatic acetaminophen, gentamicin and droperidol dosing pending clinical/pharmacy sign-off. Static JS syntax passed; browser and full cross-module clinical regression pending. No new local details, no merge/deployment, no changes to the test-build warning. Broader evidence review and local confirmation remain open.

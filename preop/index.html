@@ -2779,8 +2779,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else if (drug === 'dabigatran') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'Idarucizumab (Praxbind) 5 g IV (two 2.5 g vials, sequential)',
-        detail:'Specific reversal agent for dabigatran. Onset within minutes. Approved for major bleeding or emergent surgery. Restart dabigatran cautiously after bleeding controlled (no time-based restriction in label).<br><br>If idarucizumab unavailable: hemodialysis (dabigatran is dialyzable, ~60% removed in 4 h). 4F-PCC less effective for dabigatran than for Xa inhibitors.',
-        cite:'REVERSE-AD trial; ACCP 2022.'});
+        detail:'Specific reversal agent for dabigatran. Onset within minutes. Approved for major bleeding or emergent surgery. The US label permits dabigatran restart 24 h after idarucizumab, when medically appropriate; bleeding control and procedural safety determine actual timing.<br><br>If unavailable, urgently consult hematology/pharmacy for alternatives; dialysis may remove dabigatran.',
+        cite:'RE-VERSE AD (single-arm cohort); US Praxbind prescribing information.'});
     } else if (drug === 'heparin') {
       rec({tone:'danger', label:'Reversal',
         main:'Protamine 1 mg per 100 units heparin given in past 2-3 h',
@@ -2820,29 +2820,30 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderDOAC() {
-    title('DOAC pre-op hold', 'Bleeding risk of procedure?');
+    title('Factor Xa inhibitor pre-op hold', 'Elective procedures; assess procedure and patient bleeding risk.');
     stage.appendChild(optGrid([
-      {title:'Low bleeding risk', sub:'Cataract, minor dermatologic, dental, joint injection', onClick:()=>showDOACRec('low')},
-      {title:'Standard/high bleeding risk', sub:'Most surgery', onClick:()=>showDOACRec('high')}
+      {title:'Minimal bleeding risk', sub:'Selected minor dental, skin or ophthalmic procedures', onClick:()=>showDOACRec('minimal')},
+      {title:'Low/moderate bleeding risk', sub:'Confirm actual procedure risk', onClick:()=>showDOACRec('low')},
+      {title:'High bleeding risk', sub:'Major surgery', onClick:()=>showDOACRec('high')}
     ]));
   }
 
   function showDOACRec(risk) {
-    title('DOAC hold — ' + (risk === 'low' ? 'low' : 'standard/high') + ' bleed risk');
-    if (risk === 'low') {
-      rec({tone:'success', label:'PAUSE 1 day · skip 1 dose',
-        main:'Hold apixaban/rivaroxaban/edoxaban 24 h before procedure',
-        detail:'ACCP 2022 (Douketis): for low-bleed-risk procedures, hold DOAC for 1 day (skip the day-prior dose and the morning dose). Resume 24 h post-procedure if no bleeding concern.<br><br>Renal function: this guidance applies to CrCl ≥30. For CrCl 15-30, extend hold by 1 day.',
-        cite:'ACCP 2022 (Douketis Chest 2022; PAUSE trial).'});
+    title('Factor Xa inhibitor interruption');
+    if (risk === 'minimal') {
+      rec({tone:'info', label:'Minimal bleeding risk', main:'Continuation or omission of a single dose may be appropriate',
+        detail:'Procedure-specific guidance and the operator determine whether interruption is necessary. Some cardiac procedures favor uninterrupted anticoagulation. Do not apply this to neuraxial or deep blocks.',
+        cite:'Douketis & Spyropoulos, JAMA 2024 (review).'});
     } else {
-      rec({tone:'warn', label:'PAUSE 2 days · skip 2 doses (CrCl ≥30)',
-        main:'Hold apixaban/rivaroxaban/edoxaban 48 h before procedure for standard/high-bleed surgery',
-        detail:'For CrCl ≥30. For CrCl 15-30: extend to 72 h hold. Resume 48-72 h post-procedure depending on bleeding risk.<br><br>The 2022 ACCP guidance based on the PAUSE study supports a simple timed-hold approach without routine pre-op DOAC level testing or bridging.',
-        cite:'ACCP 2022 (Douketis Chest 2022; PAUSE trial).'});
+      rec({tone:risk === 'low' ? 'success' : 'warn', label:risk === 'low' ? 'Omit the entire preceding calendar day' : 'Omit both preceding calendar days',
+        main:risk === 'low' ? 'No doses the day before or on procedure day before surgery' : 'No doses for two days before surgery or on procedure day before surgery',
+        detail:(risk === 'low' ? 'Resume approximately 24 h afterward' : 'Resume 48–72 h afterward') + ' if hemostasis permits. This is a calendar-day schedule, not a fixed number of skipped doses or exactly 24/48 clock hours. Applies to typical elective apixaban/rivaroxaban patients with CrCl ≥30; edoxaban is a guideline extrapolation, not a PAUSE cohort. For advanced renal dysfunction, unusual thrombotic risk, urgent surgery or interacting drugs, individualize with the anticoagulation team.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022; JAMA 2024 review.'});
     }
-    rec({tone:'info', label:'No routine bridging',
-      main:'Bridging is NOT recommended for DOAC patients',
-      detail:'DOACs have rapid onset/offset that makes bridging unnecessary and harmful (BRIDGE trial logic applied to DOACs). Exception: very high thrombotic risk with prolonged interruption + procedure delays — rare scenario, discuss with hematology.'});
+    rec({tone:'warn', label:'Neuraxial / deep plexus blocks', main:'Separate ASRA 5th edition timing applies; do not use the surgical hold schedule',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    rec({tone:'info', label:'No routine bridging', main:'Heparin bridging is not routine for DOAC interruption',
+      detail:'PAUSE studied an interruption protocol without bridging in AF patients on apixaban, dabigatran or rivaroxaban. It excluded CrCl below 25 for apixaban and below 30 for dabigatran/rivaroxaban. BRIDGE studied warfarin, not DOACs. Discuss exceptional thrombotic risk or prolonged interruption with the anticoagulation team.'});
   }
 
   function renderDabigatran() {
@@ -2856,18 +2857,17 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function showDabRec(renal) {
-    title('Dabigatran hold');
-    const map = {
-      normal: {low: '24 h', high: '48 h'},
-      mild: {low: '36 h', high: '72 h'},
-      moderate: {low: '48 h', high: '96 h'},
-      severe: {low: '72 h', high: '120 h'}
-    };
-    const m = map[renal];
-    rec({tone:'warn', label:'Hold times',
-      main:'Low bleed risk: ' + m.low + ' · High bleed risk: ' + m.high,
-      detail:'Dabigatran is more renally cleared than other DOACs (~80% renal). Hold times scale with renal function.',
-      cite:'ACCP 2022.'});
+    title('Dabigatran hold — elective surgery');
+    if (renal === 'severe') {
+      rec({tone:'warn', label:'Advanced renal impairment', main:'No automatic PAUSE schedule',
+        detail:'PAUSE excluded dabigatran patients with CrCl below 30. Review indication, renal function, timing and bleeding risk with anticoagulation team; apply separate neuraxial restrictions.'});
+    } else {
+      rec({tone:'warn', label:'PAUSE calendar-day schedule',
+        main:renal === 'moderate' ? 'Low/moderate: omit 2 preceding days · High: omit 4 preceding days' : 'Low/moderate: omit 1 preceding day · High: omit 2 preceding days',
+        detail:'Also omit doses on procedure day before surgery. Resume about 24 h after low/moderate or 48–72 h after high bleeding risk surgery once hemostasis permits. Minimal-risk procedures may only need omission of one dose or continuation under procedure-specific guidance. Neuraxial/deep blocks require separate ASRA timing.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022.',
+        related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    }
   }
 
   function renderWarfarin() {
@@ -2880,8 +2880,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}
       ]});
     rec({tone:'success', label:'Most patients do NOT need bridging',
-      main:'BRIDGE trial: heparin bridging causes more bleeding without preventing more clots in most patients',
-      detail:'Default is NO bridging for: AF without recent stroke, VTE more than 3 months out, mechanical valves except certain high-risk types. Bridging adds bleeding risk without thrombotic benefit in most.',
+      main:'BRIDGE: no routine heparin bridging during warfarin interruption for most AF patients',
+      detail:'BRIDGE was a randomized trial in warfarin-treated AF: no bridging was noninferior for arterial thromboembolism and reduced major bleeding. Mechanical valves were excluded; recent stroke and very high-risk groups were excluded or underrepresented. Other indications require separate guideline-based thrombotic-risk assessment.',
       cite:'BRIDGE trial NEJM 2015.'});
     rec({tone:'warn', label:'Consider bridging only for very high thrombotic risk',
       main:'Recent VTE &lt;3 months · mechanical mitral valve · older mechanical aortic valve · recent stroke',
@@ -3724,8 +3724,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       title('Time-sensitive surgery on DAPT');
       rec({tone:'warn', label:'Multidisciplinary discussion required',
         main:'Cardiology + surgery + anesthesia + patient',
-        detail:'<ul><li>Continue aspirin always</li><li>Minimize P2Y12 hold (shortest possible)</li><li>Consider cangrelor bridge for very recent PCI</li><li>Surgical team prepared for higher bleeding</li><li>Postop: resume P2Y12 with loading dose as soon as bleeding risk acceptable</li></ul>',
-        cite:'POISE-3; 2024 AHA/ACC.'});
+        detail:'<ul><li>Continue aspirin if feasible after weighing surgical bleeding risk.</li><li>Protect DAPT when indicated; defer elective surgery when appropriate.</li><li>Cardiology, surgery and anesthesia jointly determine any interruption, selected bridging and postoperative restart/loading strategy.</li><li>Intravenous antiplatelet bridging is not routine; consider only selected high-thrombotic-risk patients with specialist input.</li></ul>',
+        cite:'2024 AHA/ACC multisociety perioperative cardiovascular guideline, section 7.5.'});
     }
   }
 
