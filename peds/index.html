@@ -2153,9 +2153,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     return {oral:Math.round((12 + m/24)*10)/10, nasal:Math.round((15 + m/24)*10)/10};
   }
   function ettDepthFallback(m) {
-    return m == null ? 'Enter age' : m < 1 ? 'Use neonatal chart' : 'Use age chart';
+    return m == null ? 'Enter age' : m < 1 ? 'Neonatal chart — see note' : 'Use age chart — see note';
   }
-  const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, use age-appropriate airway chart; neonates require gestational-age/weight-based neonatal guidance. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
+  const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, consult an external age-appropriate pediatric airway chart; neonates require your neonatal gestational-age/weight-based airway reference. A full chart is not included here. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
   function renderETT() {
     titleWithFav('Endotracheal tube', 'Sizes from Cole/Motoyama. Depths are starting estimates — confirm with breath sounds, capnography, CXR.', 'eq-ett');
     const m = ageMonths();
