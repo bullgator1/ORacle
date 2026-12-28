@@ -9346,17 +9346,17 @@ const PROCEDURES = [
   },
 {
     id: "anesthesia-essentials-ponv",
-    figs: [{src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-ponv-oa1.webp", cap: "Simplified Apfel score to predict an adult patient’s risk for PONV (OA Fig 2)", tag: "OpenAnesthesia"}, {src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-ponv-oa2.webp", cap: "Prevention and management of PONV in adults (OA Fig 3)", tag: "OpenAnesthesia"}, {src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-ponv-oa3.webp", cap: "Algorithm for the management of PONV in children (OA Fig 1)", tag: "OpenAnesthesia"}],
+
     name: "Postoperative Nausea & Vomiting (Adults & Children)",
     section: "Anesthesia Essentials",
     page: "OA 2023",
     tags: ["PONV","Apfel","Ondansetron","Dexamethasone","TIVA","Peds","Cross-cutting","Reference"],
     snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Reference (prophylaxis & rescue)", mortality: "~1/3 of inhalational GA without prophylaxis; ~2\u00d7 risk in children" },
     flags: [
-      "**Score the risk, then give at least two agents from different classes.** **Apfel (adults): nonsmoker, female, history of PONV/motion sickness, expected postop opioids \u2192 ~10/20/40/60/80%** for 0\u20134 factors. Use **\u22652 antiemetics of different mechanisms** for 1\u20132 risk factors and **3\u20134** if more than two. Rescue must be a **different class** \u2014 repeating the same class within 6 h adds nothing.",
+      "**Score the risk, then give at least two agents from different classes.** **Apfel (adults): nonsmoker, female, history of PONV/motion sickness, expected postop opioids \u2192 ~10/20/40/60/80%** for 0\u20134 factors. Use **\u22652 antiemetics of different mechanisms** for at-risk adults (liberal multimodal prophylaxis) and **3\u20134** if more than two. Rescue must be a **different class** \u2014 select a different class after failed prophylaxis.",
       "**Lower the baseline risk with the anesthetic itself.** Prefer **regional / multimodal opioid-sparing** analgesia; if GA is needed consider **propofol TIVA and avoid volatiles + N\u2082O**; minimize opioids; **sugammadex over neostigmine**; keep patients hydrated (peds liberal IV fluid up to **30 mL/kg** reduces PONV).",
       "**Know the workhorse doses and their traps.** **Ondansetron** (adult 4 mg / **peds 0.1\u20130.15 mg/kg up to 4 mg**) \u2014 QT prolongation, avoid in congenital long-QT. **Dexamethasone** given **at induction** (caution: hyperglycemia in DM). **Droperidol/haloperidol** carry a **QT/torsades black-box**; **aprepitant** (NK1) has a long half-life and best prevents vomiting; **scopolamine** patch in adolescents \u226512 y.",
-      "**Pediatrics differ \u2014 risk is doubled and some drugs are out.** Higher-risk peds surgery: **strabismus, adenotonsillectomy, otoplasty, cases >30 min**, age \u22653 y, postpubertal female, prior/family PONV. **Metoclopramide is discouraged in children (extrapyramidal/dyskinesia risk).** Ondansetron + dexamethasone is the synergistic backbone; isopropyl-alcohol aromatherapy helps as **rescue (not prophylaxis)**."
+      "**Pediatrics differ \u2014 risk is doubled and some drugs are out.** Higher-risk peds surgery: **strabismus, adenotonsillectomy, otoplasty, cases >30 min**, age \u22653 y, postpubertal female, prior/family PONV. **Metoclopramide is discouraged in children (extrapyramidal/dyskinesia risk).** Pediatric guideline: no risk factors, one agent; 1–2, two agents; ≥3, at least two plus baseline mitigation; routine third agent not well supported. Ondansetron + dexamethasone is the common backbone; isopropyl-alcohol aromatherapy helps as **rescue (not prophylaxis)**."
     ],
     technique: {
       summary: "Reference card for preventing and treating PONV across ages. Five receptor systems drive the vomiting reflex (M1, D2, H1, 5-HT3, NK1); combining agents that hit different receptors is more effective than escalating one. Reference content (not a Jaffe procedure).",
@@ -9401,7 +9401,7 @@ const PROCEDURES = [
         "**TIVA + avoid volatiles/N\u2082O + opioid-sparing** is prophylaxis before any drug is drawn up."
       ]
     },
-    source: "OpenAnesthesia: 'Postoperative Nausea and Vomiting in Adults' (Shinabarker & Kittner, 2023-10-05) and 'in Children' (Pham & Ambardekar, 2023-03-08), per the Gan 2020 Fourth Consensus PONV guidelines. Cross-cutting reference (not a Jaffe procedure)."
+    source: "OpenAnesthesia: 'Postoperative Nausea and Vomiting in Adults' (Shinabarker & Kittner, 2023-10-05) and 'in Children' (Pham & Ambardekar, 2023-03-08), updated with Gan 2026 Fifth Consensus PONV Guidelines, doi:10.1213/ANE.0000000000007816. Cross-cutting reference (not a Jaffe procedure)."
   },
   {
     id: "anesthesia-essentials-pulmonary-aspiration",
@@ -9648,13 +9648,13 @@ const PROCEDURES = [
     tags: ["GETA","Difficult airway","CICO","Awake fiberoptic","FONA","Pregnancy airway","Cross-cutting","Reference"],
     snapshot: { position:"—", time:"—", ebl:"—", painScore:"—", anesthesia:"Reference (airway management)", mortality:"CICO implicated in up to ¼ of anesthesia-related deaths" },
     flags: [
-      "**Limit attempts and escalate early — repeated tries at the same technique is what harms.** 2022 ASA: max **3 attempts (+1 by a more experienced provider)** per noninvasive technique before escalating. **CICO** (cannot intubate / cannot oxygenate) is implicated in up to **one-quarter of anesthesia-related deaths**.",
-      "**CICO → front-of-neck access now.** Adults: **scalpel–bougie–tube** (or scalpel–finger–bougie–tube) cricothyrotomy. Children: **needle cricothyrotomy** with transtracheal ventilation. **Reversing rocuronium with sugammadex will NOT rescue a true CICO** in time — go to the neck.",
+      "**Limit attempts and escalate early — repeated tries at the same technique is what harms.** DAS 2025 adult unanticipated difficult airway: maximize first-attempt success, deliver oxygen continuously, confirm ventilation by waveform capnography and progress promptly through Plans A (intubation), B (SGA), C (mask), D (emergency FONA). Limit attempts and escalate earlier if oxygenation is threatened. **CICO** (cannot intubate / cannot oxygenate) is implicated in up to **one-quarter of anesthesia-related deaths**.",
+      "**CICO → front-of-neck access now.** Adults: **scalpel–bougie–tube** (or scalpel–finger–bougie–tube) cricothyrotomy. Children require a distinct age-appropriate emergency airway algorithm and available pediatric expertise. **Reversing rocuronium with sugammadex will NOT rescue a true CICO** in time — go to the neck.",
       "**Known/suspected difficult airway → stay awake.** Awake fiberoptic is the **gold standard** for the anticipated difficult airway and for known/suspected **cervical spine injury** (no neck movement). Keep spontaneous ventilation — **anxiety may be the only thing holding the airway open**, so don't over-sedate.",
       "**Pregnant, pediatric, obese and critically ill patients desaturate fast** (↓FRC, ↑O₂ consumption). In pregnancy the airway also becomes **edematous and friable through labor** (Mallampati climbs a grade in ~⅓, two grades in ~5%) — reassess before every intervention, use a smaller ETT, ramped position, and VL on the first look."
     ],
     technique: {
-      summary: "Reference card for management of the difficult and failed airway in adults, plus the recognized complications of airway management. Anchored to the 2022 ASA Difficult Airway Practice Guidelines. Reference content (not a Jaffe procedure).",
+      summary: "Reference card for management of the difficult and failed airway in adults, plus the recognized complications of airway management. Anchored to ASA 2022 difficult-airway practice guidelines and DAS 2025 adult unanticipated difficult tracheal intubation guideline (PMID 41203471); use separate obstetric and pediatric guidance. Reference content (not a Jaffe procedure).",
       steps: [
         "2022 ASA difficult airway = a trained anesthesiologist has difficulty with facemask, SGA, intubation, or all three. Failed airway = cannot maintain oxygenation despite optimized facemask + SGA + intubation.",
         "Bedside prediction: the strongest single predictor is a documented prior difficult airway (always ask, and re-examine — weight gain, new crowns, neck radiation/trauma/surgery, changed phonation/swallowing can shift it). On exam: Mallampati III–IV, the upper-lip-bite test (class 3 = largest odds ratio), the 3-3-2 rule, thyromental distance <6 cm, sternomental <12 cm, interincisor <3.8 cm, limited neck extension, and a short/thick neck. Document the Cormack-Lehane laryngoscopy grade (2B or worse = difficult). (2026 OA.)",
@@ -9678,7 +9678,7 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Examine the airway and make an explicit plan A/B/C; have a difficult-airway cart and FONA equipment ready and know where it is.",
+        "Examine the airway and make an explicit plan A/B/C/D; have a difficult-airway cart and FONA equipment ready and know where it is.",
         "For the anticipated difficult airway, plan an awake technique; confirm the patient is fasted and cooperative; check for blood/secretions (a bloody airway defeats the fiberscope).",
         "Preoxygenate to the limit; consider HFNO/apneic oxygenation in the fast desaturators."
       ],
@@ -9695,7 +9695,7 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "“Max attempts before you escalate?” → 3 per noninvasive technique, +1 by a more experienced hand, then FONA.",
+        "Escalation is driven by effective oxygenation and failed optimized attempts, not completing an attempt quota; declare CICO and perform emergency FONA when indicated.",
         "“Adult CICO surgical airway?” → scalpel–bougie–tube cricothyrotomy (needle cricothyrotomy in children).",
         "“Why awake for the known difficult airway?” → it preserves spontaneous ventilation and tone; losing the airway under GA is the disaster.",
         "“Single strongest predictor of a difficult airway?” → a documented prior difficult airway (on exam, the upper-lip-bite test has the largest odds ratio)."
