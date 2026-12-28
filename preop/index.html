@@ -2470,11 +2470,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Redosing during a case', sub:'Block at start, surgeon wants local at end — does the clock reset?', onClick:()=>go('Redosing', 'la-redose', renderLARedose)},
       {title:'Tumescent / liposuction', sub:'Why the limit is ~10× higher — dilute lidocaine only', urgent:true, onClick:()=>go('Tumescent', 'la-tumescent', renderLATumescent)}
     ]));
-    note('Maxima below are systemic-toxicity ceilings, not efficacy targets. Use the lowest effective dose. Site vascularity, hepatic/cardiac/renal impairment, extremes of age, and pregnancy all lower the real safe dose. Clinical judgment supersedes any calculator.');
+    note('These are conservative single-dose planning recommendations for infiltration and peripheral blocks, not toxic plasma thresholds, IV safety limits or whole-case allowances. Do not use this calculator to set a continuous epidural or catheter infusion limit. Use the lowest effective dose; account for block site, patient factors, prior exposure and formulation.');
   }
 
   function renderLACalc() {
-    title('LA max-dose calculator', 'Single agent, infiltration / PNB.');
+    title('LA single-dose planning calculator', 'Single agent, infiltration / PNB only — not epidural infusions.');
+    note('Conservative single-dose guide only. Not a guaranteed safe dose and not a toxicity threshold. Do not enter cumulative labor epidural volume here; use technique-specific labeling, pump limits and clinical reassessment.');
     if (_indexingMode) {
       // Searchable surrogate content for the index build (no live DOM during indexing).
       rec({tone:'info', label:'Weight-based maximum',
@@ -2509,7 +2510,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         </label>
       </div>
       <div class="la-field">
-        <label for="la-given">Already given this case (mg, optional)</label>
+        <label for="la-given">Already given in this dosing episode (mg, optional)</label>
         <input class="la-input" id="la-given" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
       </div>
       <div class="la-result" id="la-result">
@@ -2552,7 +2553,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       const maxMl = maxMg / mgPerMl;
 
       headEl.innerHTML = `${maxMl.toFixed(1)} <span class="la-unit">mL of ${laConcLabel(conc)} ${a.name.toLowerCase()}${epi ? ' + epi' : ''}</span>`;
-      let sub = `Max dose <strong>${maxMg.toFixed(0)} mg</strong> (${perKg} mg/kg × ${wt} kg = ${rawMg.toFixed(0)} mg`;
+      let sub = `Planning limit <strong>${maxMg.toFixed(0)} mg</strong> (${perKg} mg/kg × ${wt} kg = ${rawMg.toFixed(0)} mg`;
       sub += capped ? `, capped at ${cap} mg absolute max).` : `).`;
       sub += `<br>${mgPerMl} mg/mL → ${maxMl.toFixed(1)} mL.`;
       if (a.name === 'Prilocaine') sub += `<br><strong>metHb ceiling 600 mg</strong> — applies regardless of weight.`;
@@ -2572,7 +2573,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
           <div class="la-budget-bar"><div class="${barClass}" style="width:${pct}%"></div></div>
           ${remainMg > 0
             ? `<strong>${remainMg.toFixed(0)} mg</strong> (${remainMl.toFixed(1)} mL) remaining.`
-            : `<strong style="color:var(--danger-fg)">Maximum reached/exceeded.</strong> Do not give more.`}
+            : `<strong style="color:var(--danger-fg)">Single-dose planning limit reached/exceeded.</strong> Reassess; do not automatically redose.`}
         `;
         // Remove any prior budget block, then append
         const old = resultEl.querySelector('.la-budget');
@@ -2613,18 +2614,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'info', label:'Mixing for "fast onset + long duration" is weakly supported',
       main:'Lidocaine + bupivacaine doesn\'t reliably deliver both',
       detail:'Onset is not dependably faster and peak block can be blunted. The toxicity-budget question (above) is separate from — and more important than — the efficacy rationale for mixing.'});
-    note('No high-quality RCT defines a combined ceiling. The ≤1 summed-fraction rule is the conservative, mechanistically sound default — not a precise threshold. The standard calculator lets you log mg already given so the remaining budget is explicit.');
+    note('No high-quality RCT defines a combined ceiling. The ≤1 summed-fraction rule is a conservative convention for contemporaneous single injections, not a precise threshold or validated formula for prolonged epidural infusions. Track recent doses and avoid additive toxicity.');
   }
 
   function renderLARedose() {
-    title('Redosing during a case', 'Block at start, local at the end.');
-    rec({tone:'warn', label:'A few hours in is NOT a clean reset — stay additive',
-      main:'Track cumulative dose against the single max for the whole case',
-      detail:'There is no validated "reset interval." Plasma levels accumulate with repeat dosing (package inserts explicitly warn of stepwise increases). Within roughly one to two elimination half-lives, treat the dose as still largely on the books — you do not get the full fresh maximum back.<br><br>Approx elimination half-lives: lidocaine / mepivacaine ~1.5–2 h; bupivacaine / ropivacaine ~2.5–3.5 h (longer in hepatic, cardiac, renal impairment, and neonates). A long-acting bupivacaine block at the start leaves more on the books at end-of-case than a lidocaine block would.'});
-    rec({tone:'info', label:'The only hard regulatory guardrail: 24-hour totals',
-      main:'Bupivacaine 400 mg/24h · mepivacaine 1000 mg/24h · prilocaine 600 mg/2h',
-      detail:'Beyond the single-dose max, package inserts cap cumulative daily dose. These are the defensible numbers to hold the line on across a long case. No source provides a validated formula for partial "budget recovery" over time, so this guide does not estimate one — when in doubt, treat the case total as additive.'});
-    note('For the surgeon\'s end-of-case local: subtract what you already gave from the single-dose max and give the remainder, rather than starting a fresh maximum. The standard calculator\'s "already given" field does exactly this.');
+    title('Redosing during a case', 'Single injections versus continuous techniques.');
+    rec({tone:'warn', label:'One-time dose guidance is not a whole-case limit',
+      main:'Consider dose, site, absorption, elapsed time, clearance and patient factors',
+      detail:'A maximum recommended single dose is not a toxic plasma threshold. Inadvertent IV injection can cause LAST below a recommended maximum; delayed absorption or repeated administration can also cause LAST. Before additional infiltration or a peripheral block, consider recent doses from all teams and cumulative exposure. No validated universal reset or remaining-dose formula exists.',
+      cite:'Rosenberg et al., Reg Anesth Pain Med 2004; ASRA LAST advisory 2017.'});
+    rec({tone:'info', label:'Continuous epidural and repeated bolus regimens are different',
+      main:'Use route-specific prescribing information, not the single-dose calculator',
+      detail:'Ropivacaine 0.2% labeling describes labor infusion rates of 6–14 mL/h; adult postoperative studies tolerated up to 770 mg in 24 h (not a labor target or universal safe ceiling). Plain lidocaine labeling generally limits individual doses to 4.5 mg/kg or 300 mg; for continuous epidural anesthesia, maximum doses should not be repeated at intervals shorter than 90 minutes. This is not permission to repeat a full dose automatically.',
+      cite:'DailyMed ropivacaine and lidocaine prescribing information.'});
+    note('For additional surgical infiltration, communicate recent LA doses and timing with the surgeon. Use conservative agent-specific limits, account for additive exposure, and choose an alternative when uncertainty or toxicity risk is substantial. For labor and cesarean epidural dosing, follow the OB anesthesia reference and verified pump/order set.');
   }
 
   function renderLATumescent() {
