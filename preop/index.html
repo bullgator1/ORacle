@@ -1949,7 +1949,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Volume / GI — day-of changes');
     rec({tone:'warn', label:'NPO violation',
       main:'How recent, how much, what is it — and is the case urgent?',
-      detail:'<strong>Clear liquids &lt; 2 hours ago (small amount)</strong>: typically proceed without modification per 2023 Joshi update. Most healthy adults tolerate without aspiration. Some institutions still default to RSI — defensible.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Full meal &lt; 6 hours OR gastroparesis/diabetic with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
+      detail:'<strong>Clear liquids &lt; 2 hours ago</strong>: standard ASA elective guidance for healthy adults requires at least 2 h after clear liquids. Delay elective until appropriate fasting interval; urgent cases require individualized aspiration-risk assessment and mitigation.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Full meal &lt; 6 hours OR gastroparesis/diabetic with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
       cite:'2023 ASA Joshi modular update; 2017 ASA fasting guidelines.'});
     rec({tone:'warn', label:'New vomiting today',
       main:'Why? Bowel obstruction, GI bleed, raised ICP, gastroparesis, infection',
@@ -2170,23 +2170,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1Aspiration() {
-    title('GLP-1 + aspiration — nuanced approach');
-    rec({tone:'info', label:'The core problem',
-      main:'GLP-1 agonists slow gastric emptying — residual gastric contents possible despite NPO',
-      detail:'Case reports of full stomachs at standard NPO times in GLP-1 users (especially weight-loss doses, dose-escalation phase). Aspiration events have been reported. But the absolute risk is low and the literature is heterogeneous.',
-      related:[
-        {label:'GLP-1 dosing/hold guidance (Diabetes section)', render:renderGLP1}
-      ]});
-    rec({tone:'success', label:'2024 multi-society guidance (Kindel) + ASA Nov 2024 update',
-      main:'Most patients can continue GLP-1 perioperatively; risk-stratify rather than uniform 7-day hold',
-      detail:'<ul><li><strong>Symptom assessment is the primary approach</strong> — ask about nausea, vomiting, abdominal distension, fullness</li><li>Asymptomatic patient at routine NPO: <strong>proceed with usual precautions, do NOT routinely hold</strong></li><li><strong>Higher-risk patients</strong> (dose-escalation phase, weight-loss dosing, GI symptoms, gastroparesis, GERD): <strong>24-hour clear-liquid diet before surgery</strong> rather than holding the drug</li><li>Consider gastric ultrasound if available and uncertainty</li><li>If gastric contents suspected → treat as full stomach (RSI or delay)</li><li>Old "hold 7 days" rule is no longer the default recommendation — replaced with risk-based shared decision-making</li><li>Continue the drug for diabetes indication unless GI symptoms; weight-loss indication may merit more caution given dose-escalation and higher GI side-effect rates</li></ul>',
-      cite:'Kindel et al. Surg Obes Relat Dis 2024 (multi-society: ASA + ASMBS + AGA + ISPCOP + SAGES); ASA consensus-based guidance updated Nov 1, 2024.'});
-    rec({tone:'warn', label:'Higher-risk subgroups',
-      main:'Recent dose escalation · weight-loss dosing · concurrent symptoms · gastroparesis comorbidity',
-      detail:'These patients warrant more conservative approach: gastric ultrasound, consider holding 1-2 weekly doses for elective surgery, RSI if any doubt.'});
-    rec({tone:'info', label:'Practical workflow',
-      main:'Ask about symptoms → consider US → individualize',
-      detail:'<ol><li>Confirm last dose and indication</li><li>Ask about GI symptoms (nausea, fullness, vomiting in past 24h)</li><li>If symptomatic: gastric US or treat as full stomach</li><li>If asymptomatic + routine NPO: proceed with usual precautions</li><li>Document the assessment and decision</li></ol>'});
+    title("GLP-1 and aspiration","Risk-based assessment, not an automatic hold.");
+    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"info","label":"Medication pathway","main":"Review timing and current guidance.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 medication guidance",render:renderGLP1}]});
   }
 
   function renderGERDAchalasia() {
@@ -2862,7 +2850,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderWarfarin() {
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
-      main:'Recheck INR day of surgery; goal &lt;1.5 (or &lt;1.4 for neuraxial)',
+      main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
       detail:'Most patients\' INR will fall below 1.5 by 5 days. Confirm with INR check the day before or day of surgery. If still elevated: vitamin K 1-2.5 mg PO is gentle and effective.',
       cite:'ACCP 2022.',
       related:[
@@ -2877,7 +2865,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Bridging = LMWH (enoxaparin 1 mg/kg BID) starting when INR &lt;2, stopping 24 h before surgery (last dose 24 h prior, dose reduced if needed). Restart LMWH 24 h post-op for low-bleed cases, 48-72 h for high-bleed. Restart warfarin POD 1.'});
     rec({tone:'info', label:'Mechanical valves — recent guidance is more permissive',
       main:'Modern bileaflet aortic valves often don\'t need bridging if no other risk factors',
-      detail:'ACCP 2022 distinguishes: most modern bileaflet aortic mechanical valves in patients without AF/prior thromboembolism = no bridging. Mitral mechanical valves, older valves (Starr-Edwards), or any with AF/prior CVA = bridging.',
+      detail:'CHEST 2022 suggests against routine bridging for mechanical valves but supports selected high-risk exceptions; 2024 AHA/ACC also supports individualized bridging for high thrombotic risk (e.g., mechanical mitral valve, recent stroke, recent LV thrombus). Discuss with prescribing team; not an automatic bridge for all mechanical valves or AF.',
       cite:'ACCP 2022.'});
   }
 
@@ -2925,58 +2913,31 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderACCath() {
-    title('Neuraxial / regional — ASRA 2025', 'Pick the drug.');
-    stage.appendChild(optGrid([
-      {title:'Aspirin (any dose)', onClick:()=>showCath('asa')},
-      {title:'NSAID', onClick:()=>showCath('nsaid')},
-      {title:'Clopidogrel', onClick:()=>showCath('clopi')},
-      {title:'Ticagrelor', onClick:()=>showCath('tica')},
-      {title:'Prasugrel', onClick:()=>showCath('pras')},
-      {title:'Warfarin', onClick:()=>showCath('warf')},
-      {title:'Apixaban / rivaroxaban / edoxaban', onClick:()=>showCath('xa')},
-      {title:'Dabigatran', onClick:()=>showCath('dab')},
-      {title:'LMWH (prophylactic)', onClick:()=>showCath('lmwh-p')},
-      {title:'LMWH (therapeutic)', onClick:()=>showCath('lmwh-t')},
-      {title:'Heparin (SC ≤5000 U BID/TID)', onClick:()=>showCath('hep-l')},
-      {title:'Heparin (SC higher dose)', onClick:()=>showCath('hep-h')},
-      {title:'Fondaparinux (prophylactic)', onClick:()=>showCath('fonda')}
-    ]));
-    rec({tone:'info', label:'ASRA 2025 reference',
-      main:'Single-shot vs catheter; placement vs removal; restart timing',
-      detail:'ASRA 2025 (Kopp et al.) provides timing for placement, catheter maintenance, removal, and restart. The table below summarizes "stop time before neuraxial placement / removal." Restart usually mirrors placement timing.',
-      cite:'ASRA 2025 (Kopp Reg Anesth Pain Med 2025).'});
+    title("Neuraxial / deep plexus — ASRA fifth edition (2025)","Select the drug; these are NOT general surgical hold intervals.");
+    rec({"tone":"warn","label":"Placement, removal and restart are separate decisions","main":"Confirm actual agent, prescribed dose/indication, last administration, renal function, other antithrombotics and bleeding/thrombotic risks.","detail":"ASRA uses low vs high dose categories (see its Table 1, including patient factors); do not assume a reduced pill strength is necessarily low dose. Coordinate with the prescribing team. Superficial compressible blocks differ. If already dosed with an indwelling catheter, obtain expert guidance before removal.","cite":"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
+    stage.appendChild(optGrid([{title:"Aspirin / NSAIDs alone",onClick:()=>showCath("asa")},
+      {title:"Clopidogrel",onClick:()=>showCath("clopi")},
+      {title:"Ticagrelor",onClick:()=>showCath("tica")},
+      {title:"Prasugrel",onClick:()=>showCath("pras")},
+      {title:"Warfarin",onClick:()=>showCath("warf")},
+      {title:"Apixaban",onClick:()=>showCath("apix")},
+      {title:"Rivaroxaban",onClick:()=>showCath("riva")},
+      {title:"Edoxaban",onClick:()=>showCath("edox")},
+      {title:"Dabigatran",onClick:()=>showCath("dab")},
+      {title:"LMWH — low dose",onClick:()=>showCath("lmwh-p")},
+      {title:"LMWH — high dose",onClick:()=>showCath("lmwh-t")},
+      {title:"UFH — IV infusion",onClick:()=>showCath("hep-iv")},
+      {title:"UFH — SC low dose",onClick:()=>showCath("hep-l")},
+      {title:"UFH — SC higher dose",onClick:()=>showCath("hep-h")},
+      {title:"Fondaparinux",onClick:()=>showCath("fonda")}]));
   }
 
   function showCath(drug) {
-    title('Neuraxial timing — ASRA 2025');
-    const recs = {
-      asa: {main:'No restriction', detail:'Aspirin (any dose) does not require a hold for neuraxial procedures per ASRA 2025.', tone:'success'},
-      nsaid: {main:'No restriction', detail:'NSAIDs (non-aspirin) do not require a hold for neuraxial. Consider individual NSAID half-life if concerned.', tone:'success'},
-      clopi: {main:'Hold 5-7 days', detail:'Clopidogrel 7 days standard; 5 days acceptable if low-risk procedure with documented platelet function recovery.', tone:'warn'},
-      tica: {main:'Hold 5 days', detail:'Ticagrelor 5 days. Reversal of antiplatelet effect is incomplete; bleeding risk persists modestly even after 5 days.', tone:'warn'},
-      pras: {main:'Hold 7-10 days', detail:'Prasugrel is the most potent thienopyridine; irreversible platelet inhibition. 7-10 days for full platelet recovery.', tone:'warn'},
-      warf: {main:'Hold to INR ≤1.4', detail:'Confirm INR ≤1.4 before neuraxial. Vitamin K 1-2.5 mg PO can be used to accelerate if INR mildly elevated day-of.', tone:'warn'},
-      xa: {main:'Hold 72 h (apixaban/rivaroxaban/edoxaban)', detail:'ASRA 2025 standard for elective neuraxial: 72 h hold for oral Xa inhibitors. Some practices use 48 h with anti-Xa level confirmation.', tone:'warn'},
-      dab: {main:'Hold 4-5 half-lives (renal-dependent)', detail:'Normal renal function: 72 h. Renal impairment: extend per CrCl (CrCl 50-79: 96 h; CrCl 30-49: 120 h; CrCl 15-29: 144 h).', tone:'warn'},
-      'lmwh-p': {main:'Hold 12 h (last prophylactic dose)', detail:'LMWH prophylactic dose (40 mg enoxaparin daily, 30 mg BID): 12 h hold before neuraxial placement/removal.', tone:'warn'},
-      'lmwh-t': {main:'Hold 24 h (last therapeutic dose)', detail:'LMWH therapeutic dose (1 mg/kg BID, 1.5 mg/kg daily): 24 h hold before neuraxial placement/removal.', tone:'warn'},
-      'hep-l': {main:'Hold 4–6 h or assess coagulation', detail:'SC UFH 5,000 U BID/TID: needle placement 4–6 h after dose or normal coagulation status; catheter removal 4–6 h after dose. Consult ASRA fifth edition for restart and higher doses.', tone:'success'},
-      'hep-h': {main:'Hold 12 h, check PTT', detail:'SC UFH higher dose (7500-10,000 U BID/TID): 12 h hold AND normalized PTT required.', tone:'warn'},
-      fonda: {main:'Hold 36-42 h (prophylactic)', detail:'Fondaparinux prophylactic dosing: 36-42 h hold. Therapeutic dosing: avoid neuraxial entirely or extended hold + anti-Xa monitoring.', tone:'warn'}
-    };
-    const r = recs[drug];
-    rec({tone: r.tone, label:'Neuraxial timing', main: r.main, detail: r.detail, cite:'ASRA 2025.'});
-    rec({tone:'info', label:'Catheter management',
-      main:'Once placed, catheter removal also requires anticoagulation to be held appropriately',
-      detail:'For continuous catheters: each subsequent dose of AC must respect the same window before removal. Document carefully; communicate with the team.'});
-    if (drug === 'warf' || drug === 'xa' || drug === 'dab' || drug === 'lmwh-t') {
-      rec({tone:'info', label:'Why these hold times for neuraxial',
-        main:'Spinal/epidural hematoma is rare but catastrophic',
-        detail:'Spinal hematoma incidence ~1:200,000 for spinal, ~1:150,000 for epidural in unanticoagulated patients. AC dramatically increases risk. Hold timing balances thrombosis risk against rare-but-devastating hematoma.',
-        related:[
-          {label:'Why cirrhosis INR rules are different (full liver section)', render:renderLiverCoag}
-        ]});
-    }
+    title("Neuraxial timing — ASRA fifth edition");
+    const recs={"asa":["No mandatory hold for aspirin/NSAIDs alone","No specific neuraxial placement, removal or restart interval for aspirin/NSAIDs alone. Consider combined anticoagulant therapy and surgical bleeding separately."],"clopi":["Hold 5–7 days before placement","Longer interval if higher bleeding risk. Catheter may be maintained for 1–2 days without a loading dose. Restart maintenance dose after placement/removal; if loading, wait 6 h after removal, and meet surgical requirements."],"tica":["Hold 5 days before placement","Do not maintain a neuraxial catheter during ticagrelor. Maintenance may restart after placement/removal if otherwise safe; if loading, wait 6 h after removal."],"pras":["Hold 7–10 days before placement","Do not maintain catheter during prasugrel. Maintenance may restart after placement/removal if otherwise safe; loading dose at least 6 h after removal."],"warf":["Hold 5 days; confirm INR in local lab normal range before placement","Remove catheter when INR below 1.5; if higher, consult ASRA and coordinate plan. Daily INR while on low-dose warfarin with catheter; neurologic assessment for at least 48 h after removal."],"apix":["High dose: ≥72 h; low dose: ≥36 h before placement","First dose after placement/removal: high ≥24 h, low ≥6 h. If unexpectedly administered with catheter in situ: wait corresponding pre-block interval or verify apixaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"riva":["High dose: ≥72 h; low dose: ≥24 h (30 h if CrCl below 30)","First dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dose with catheter: wait corresponding pre-block interval or verify drug level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"edox":["High dose: ≥72 h before placement","First postoperative dose ≥24 h after placement/removal. Unexpected dose with catheter: wait ≥72 h or verify edoxaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal. No FDA-approved low-dose indication per ASRA."],"dab":["High dose: ≥72 h if CrCl ≥50; ≥120 h if CrCl 30–49. Low dose: ≥48 h.","CrCl below 30: avoid neuraxial unless dabigatran level below 30 ng/mL. First postoperative dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dosing with catheter: follow full ASRA drug-specific removal guidance, considering renal function and dabigatran level below 30 ng/mL."],"lmwh-p":["Wait ≥12 h before placement","Once-daily low dose: first postop ≥12 h after placement, second ≥24 h after first; remove catheter ≥12 h after last dose, next dose ≥4 h after removal. Twice-daily low dose: first dose following day and ≥12 h after placement; remove catheter before starting, wait ≥4 h after removal. Avoid additional hemostasis-altering meds with catheter."],"lmwh-t":["Wait ≥24 h before placement","Resume high dose ≥24 h after non-high-bleeding-risk surgery or 48–72 h after high-risk surgery; catheter out ≥4 h before first dose, which must also be ≥24 h after placement. If unexpected dosing with catheter consult ASRA. Renal impairment/elderly may require longer hold or calibrated assay."],"hep-iv":["Stop IV UFH for 4–6 h; verify normal coagulation","Delay IV heparin ≥1 h after placement; remove catheter 4–6 h after stopping and assess coagulation; restart ≥1 h after removal."],"hep-l":["SC 5,000 units BID/TID: wait 4–6 h or confirm normal coagulation","May maintain catheter with low-dose SC UFH; remove 4–6 h after dose; subsequent SC UFH may be given immediately after removal if surgical hemostasis permits."],"hep-h":["7,500–10,000 units BID (or total ≤20,000/day): ≥12 h + normal coagulation","Above 10,000 units per dose or above 20,000/day: ≥24 h + normal coagulation. Safety of postoperative high-dose UFH with catheter is uncertain; individualize with close neurologic monitoring."],"fonda":["Low dose: normal kidney function 36 h young / 42 h elderly; CrCl 30–50 ≥58 h","Avoid neuraxial if CrCl below 30. High dose with normal renal function: ≥70 h young / ≥105 h elderly; consult full ASRA recommendations and calibrated testing for other scenarios and catheter/restart timing."],"xa":["Select specific agent and dose","Apixaban, rivaroxaban and edoxaban differ; do not use a single oral-Xa interval."]};
+    const r=recs[drug]; if(!r){renderACCath();return;}
+    rec({tone:drug==="asa"?"success":"warn",label:"Drug-specific timing",main:r[0],detail:r[1],cite:"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
+    rec({"tone":"danger","label":"Restart only when BOTH criteria met","main":"Use the longer of neuraxial interval and procedure hemostasis requirement.","detail":"Do not administer a DOAC into a patient with a neuraxial catheter in place. If inadvertently administered, stop and consult before pulling. Traumatic puncture may require longer delay (apixaban 48 h; rivaroxaban 24 h per labels). Verify appropriate drug-specific assay, not routine PT/aPTT, where indicated. Check platelets after >4 days UFH/LMWH before placement or removal. New weakness/back pain or bladder/bowel dysfunction: emergency assessment, imaging and spine/neurosurgical consultation.","cite":"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
   }
 
   function renderACResume() {
@@ -3032,43 +2993,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1() {
-    title('GLP-1 — 2024 multi-society guidance');
-    stage.appendChild(optGrid([
-      {title:'Daily dosing (liraglutide, exenatide, lixisenatide)', onClick:()=>showGLP1('daily')},
-      {title:'Weekly dosing (semaglutide, dulaglutide, tirzepatide)', onClick:()=>showGLP1('weekly')}
-    ]));
-    rec({tone:'info', label:'Big picture',
-      main:'Most patients can continue GLP-1 perioperatively; symptom-based assessment > universal hold',
-      detail:'The Kindel 2024 multi-society paper (ASA + ASMBS + AGA + ISPCOP + SAGES) and the ASA Nov 2024 consensus update shifted away from the prior "hold all GLP-1 for 7 days" guidance. Current approach: risk-stratify based on symptoms, dose, and indication.',
-      cite:'Kindel Surg Obes Relat Dis 2024; ASA consensus updated Nov 2024.',
-      related:[
-        {label:'GLP-1 aspiration nuance (Airway section)', render:renderGLP1Aspiration}
-      ]});
-    rec({tone:'warn', label:'⚠ Check your institutional policy',
-      main:'Some institutions still use the simpler 2023 ASA uniform-hold rule — and that is endorsed by the 2024 guidance as the appropriate fallback when patient-level risk triage isn\'t feasible',
-      detail:'The 2024 Kindel multi-society guidance is explicit that the older ASA approach (hold day-of for daily formulations, hold one weekly dose before surgery for weekly formulations) remains appropriate in settings that lack a dedicated pre-op assessment clinic capable of collecting dose, formulation, escalation status, GI symptoms, and indication for every booking. <br><br>If your institution\'s policy is the uniform hold rule, follow that policy on the patient-facing side — the day-of symptom check and gastric-ultrasound-when-in-doubt approach below still applies regardless of which hold rule was used pre-op.',
-      cite:'Kindel Surg Obes Relat Dis 2024 (fallback endorsement).'});
+    title("GLP-1 medications — risk based","Daily and weekly formulations.");
+    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    rec({"tone":"info","label":"Airway pathway","main":"Review aspiration risk and mitigation.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 aspiration risk",render:renderGLP1Aspiration}]});
   }
 
-  function showGLP1(freq) {
-    title('GLP-1 — ' + (freq === 'daily' ? 'daily' : 'weekly') + ' dosing');
-    if (freq === 'daily') {
-      rec({tone:'success', label:'Asymptomatic, routine NPO',
-        main:'Hold morning dose; otherwise continue',
-        detail:'Hold the morning-of-surgery dose. No need for extended hold (daily formulations have short half-life).'});
-    } else {
-      rec({tone:'success', label:'Asymptomatic, routine NPO, NOT in dose-escalation phase',
-        main:'Continue weekly dosing; proceed with usual NPO',
-        detail:'Most patients on stable weekly dosing can continue. The old "hold for 1 week" is no longer the default.'});
-      rec({tone:'warn', label:'Recent dose escalation OR weight-loss indication OR GI symptoms',
-        main:'24-hour clear-liquid diet pre-op (rather than holding the drug)',
-        detail:'For higher-risk situations: instead of holding (which doesn\'t reliably empty the stomach), use a 24-hour clear-liquid diet to ensure gastric emptying. Combine with symptom check and consider gastric ultrasound.',
-        cite:'Kindel 2024; ASA Nov 2024.'});
-    }
-    rec({tone:'warn', label:'If any GI symptoms (nausea, vomiting, fullness, distension)',
-      main:'Treat as elevated aspiration risk',
-      detail:'Symptoms suggest current gastric retention. Gastric ultrasound, full-stomach precautions, RSI. Discuss delay for elective.'});
-  }
+  function showGLP1(freq) { renderGLP1(); }
 
   function renderSGLT2() {
     title('SGLT2 inhibitors', 'Pick a topic.');
@@ -4457,15 +4389,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderAbxPCN() {
-    title('Penicillin allergy');
-    rec({tone:'success', label:'Most "PCN allergies" can safely receive cefazolin',
-      main:'Cross-reactivity is much lower than historically taught',
-      detail:'<ul><li>True IgE-mediated penicillin allergy: cross-reactivity with cefazolin ~1% (older data overestimated)</li><li>Side-chain similarity matters more than beta-lactam ring</li><li>Cefazolin has a unique side chain — minimal cross-reactivity</li><li><strong>Routinely give cefazolin</strong> unless: anaphylaxis, SJS/TEN, DRESS, hemolytic anemia, interstitial nephritis from a beta-lactam</li></ul>',
-      cite:'IDSA + AAAAI 2019; Joint guidelines on PCN allergy delabeling.'});
-    rec({tone:'warn', label:'Severe allergy history',
-      main:'Anaphylaxis / SJS/TEN / DRESS → use clindamycin or vancomycin',
-      detail:'<ul><li>Clindamycin 900 mg IV (15 mg/kg, max 900 mg) — adequate for most clean procedures</li><li>Vancomycin 15-20 mg/kg IV (over 60-90 min to avoid red man) — preferred if MRSA coverage also needed</li><li>For GI procedures: clindamycin + gentamicin or vancomycin + metronidazole</li></ul>'});
-          note('<strong>&#9873; Clindamycin resistance note:</strong> MD Anderson 2025 peds algorithm removed clindamycin as the beta-lactam-allergy alternative due to rising <em>Staph</em> resistance — they use vancomycin (± cipro or metro). Adult institutional practice varies; ASHP/IDSA/SIS 2013 still includes clindamycin as an option.');
+    title("Penicillin allergy and prophylaxis","Clarify the actual culprit and reaction.");
+    rec({"tone":"success","label":"Penicillin allergy, including prior penicillin anaphylaxis","main":"Cefazolin can generally be used when otherwise indicated.","detail":"Cefazolin has a distinct R1 side chain. The 2022 drug-allergy practice parameter supports use in most penicillin-allergic patients, including prior penicillin anaphylaxis, without prior testing. This does not extend automatically to a cefazolin allergy or severe delayed beta-lactam reaction. Verify local prophylaxis policy.","cite":"AAAAI/ACAAI Drug Allergy Practice Parameter 2022, doi:10.1016/j.jaci.2022.08.028."});
+    rec({"tone":"warn","label":"Prior cefazolin reaction or severe delayed reaction","main":"Avoid the implicated agent; use procedure-specific alternatives with pharmacy/allergy input.","detail":"SJS/TEN, DRESS, organ injury or other serious delayed reaction to beta-lactams requires specialist risk assessment. A history of anaphylaxis to a cephalosporin requires separate evaluation. Clindamycin or vancomycin may be options but are not interchangeable; consider MRSA, gram-negative and anaerobic coverage, local susceptibility and institutional policy.","cite":"AAAAI/ACAAI 2022."});
   }
 
   function renderAbxMRSA() {
