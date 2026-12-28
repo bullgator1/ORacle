@@ -1958,8 +1958,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         {label:'Full ESRD K+ management with caveats', render:renderESRDLabs},
         {label:'BMP K+ thresholds (general)', render:renderTestBMP}
       ]});
+    rec({tone:'warn', label:'Metropolitan local practice — non-dialysis patients',
+      main:'K+ &gt;5.0 mEq/L warrants particular attention before elective surgery.',
+      detail:'Owner-reported clinical practice, not a supplied formal cancellation rule. Assess baseline, trend, cause, renal function, ECG when indicated and procedure urgency; unresolved clinically significant abnormalities may require deferral. Stable maintenance-HD patients may receive more leeway under the separate Metropolitan elective HD memo. Do not extrapolate its bands to non-HD patients.',
+      cite:'Metropolitan anesthesia practice, clinician-reported; formal non-HD policy not supplied.',
+      related:[{label:'Metropolitan elective HD memo',render:renderESRDLabs} ]});
     rec({tone:'warn', label:'Day-of hyperkalemia — assess cause and urgency',
-      main:'K+ ≥ 5.5 in a patient without ESRD = work up the cause, do not just treat the number',
+      main:'Investigate elevated potassium and its trajectory; do not just treat the number',
       detail:'Consider hemolysis, AKI, medications, tissue injury, acidosis and baseline potassium. Chronic dialysis status may inform interpretation but does not establish a safe cutoff. Obtain ECG and treat significant hyperkalemia per emergency protocol; defer elective surgery until clinically significant unresolved abnormalities are addressed. Avoid succinylcholine when hyperkalemia or exaggerated potassium release is a concern.',
       related:[
         {label:'⚡ Full hyperkalemia management — doses, routes, timing', render:renderHyperK},
@@ -2376,6 +2381,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'warn', label:'Not routinely needed',
       main:'Young healthy patient on no relevant medications undergoing minor surgery',
       detail:'Yield is very low (&lt;1% clinically meaningful findings) in healthy asymptomatic patients.'});
+    rec({tone:'info',label:'Metropolitan local practice — non-HD',
+      main:'Potassium above 5.0 mEq/L prompts review, not automatic cancellation.',
+      detail:'Reported practice; the elective HD-specific memo is separate. No formal non-HD cutoff supplied.',
+      related:[{label:'Day-of metabolic assessment',render:renderDoSMetab},{label:'Metropolitan HD memo',render:renderESRDLabs}]});
     rec({tone:'info', label:'Potassium — general clinical guidance',
       main:'Baseline, trajectory, ECG, renal function and operative urgency matter; no universal ESRD clearance threshold.',
       detail:'Investigate elevated potassium and address clinically significant abnormalities before elective surgery. Review medication and sampling factors, renal function and acid-base status. Urgent surgery requires an individualized monitored plan and appropriate nephrology support. See acute hyperkalemia guidance.',
