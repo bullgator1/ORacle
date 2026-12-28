@@ -6,7 +6,7 @@
 - Pre-op / Procedures: harmonized adult perioperative glucose discussion (including conservative ISF estimates, no blind IV substitution), ASRA fifth-edition neuraxial and deep plexus timing, 2024 risk-based GLP-1 guidance, penicillin allergy and cefazolin distinction, fasting risk, reversal monitoring, Fifth Consensus PONV guidance, maternal resuscitative delivery, AFE clinical diagnosis and MH cooling.
 - Peds: corrected PALS bradycardia atropine distinction from preintubation use; patient details no longer persist across reload; explicit opt-in for age-estimated weight; invalid weight does not generate a dose; clear/new-patient control; no default hematocrit in MABL; revised LAST and reversal references; removed patient-specific Rule of Six infusion mixing and universal pediatric LA/caudal calculator pending review. These are intentionally unavailable rather than unvalidated competing recipes.
 - Service worker: required core assets cached together; optional asset failure does not hide failed required install; offline navigation does not silently fall back to a different clinical module. Cache version bumped.
-- Crosslinks: static registry check found all 64 topic entries' target IDs in their named modules. JavaScript syntax parsed successfully for edited scripts; original 185 Pre-op and 42 Peds registration entries preserved. These tests do NOT validate rendering, calculations, all links on all devices, or clinical decisions.
+- Crosslinks: static registry check found all 64 topic entries' target IDs in their named modules. JavaScript syntax parsed successfully for edited scripts; 185 Pre-op and 42 Peds registration entries remained present; that count alone did not establish that their pages rendered. A later browser audit identified 12 Pre-op rendering failures. These tests do NOT validate rendering, calculations, all links on all devices, or clinical decisions.
 
 ## Primary guidance for changes
 - ASRA fifth edition (2025): https://doi.org/10.1136/rapm-2024-105766
@@ -27,3 +27,30 @@
 - Continue detailed individual procedure-card review; targeted risk-based check was performed, not exhaustive clinical validation of all content. Review legacy diagrams and incidental statements for discrepancies.
 - Test actual desktop/mobile browser navigation, cross-links (standalone and embedded), search, patient reset, all emergency pages, service worker and offline updates. Chromium launcher exists locally but its actual binary is missing; Playwright browser executable is also absent. Static checks only in this run.
 - Clinician and local pharmacy sign-off before clinical release; document review date and owner. Remove the test-build notice only after release acceptance; roll back to the preserved pre-2027 source if problems arise.
+
+
+## Follow-up audit — December 28, 2026
+The owner supplied a browser audit of the current release, including the unresolved October audit findings. This is not a clinical sign-off. The public test site remains a test build; the warning is not an access control. All five release gates above remain open.
+
+### Follow-up engineering changes
+- Restored the persistent test-build notice in the app shell (commit 8e330a3). The separate OB disclaimer remains at the bottom of that module.
+- Fixed 13 obsolete `navPath` calls affecting 12 Pre-op renderers (commit a7b70c2); the related-link renderer already ignores the removed field. All 185 registrations remain. JavaScript parse and isolated execution of the 12 affected render functions passed; a real-browser regression test is still required.
+- Fixed `tools/check-xref.js` (commit 3f18d2d) to check OB and both quoted/unquoted registry forms against actual registered IDs. 162 anchor occurrences across 70 topic rows passed; an injected nonexistent OB target correctly failed. This is not an embedded click-through test.
+- Shared adult local anesthetic redosing/catheter reference (commit 85fd325) is now accessible across modules; not a new approved order set.
+
+### Outstanding findings reported by the browser audit (pending independent verification unless noted)
+| Area | Item | Status |
+| --- | --- | --- |
+| Procedures | Missing ABG / alpha-stat / pH-stat card identified on backup branch | Confirmed absent from main; restore and review before release |
+| Peds | Premedication atropine now carries PALS bradycardia label/minimum | Open — separate indications |
+| Peds | ETT depth for infants/toddlers, cryoprecipitate guidance, dexmedetomidine measurable volumes, IM ketamine concentration, mobile input overflow | Open — priority review |
+| Procedures | Neonatal atropine, trauma TXA regimen | Open — verify indication and age-specific guidance |
+| Peds | Droperidol, gentamicin, inconsistent calcium ranges/dose caps, ventilation tidal volume | Open — clinical verification and consistency |
+| Pre-op | Steroid stress dosing, COVID timing, ertugliflozin, metformin, enoxaparin restart, ICD interrogation, andexanet withdrawal rationale | Open — clinical verification and consistency |
+| Procedures | Coagulopathy reversal and previous ranitidine references | Open — clinical verification |
+| OB | ASA staging URLs | Open — replace with verified official canonical references |
+| Code | Procedures standalone service-worker path | Confirmed relative path points to missing file; fix and test root scope |
+| Content | Repetitive glucose cards / bedside insulin warning | Open — consolidate without losing safety guidance |
+| Governance | Publicly accessible local practice and resource details | Owner/institution decision required; banner alone does not restrict access |
+
+Reported resolved October items: Rule of Six, A-OK, glucose target. Other harmonizations reported: ASRA fifth edition, GLP-1, and SGLT2 in Procedures. Treat reported fixes as candidates for regression validation, not release acceptance. Do not remove the test-build notice until the five gates are closed and the owner accepts release.
