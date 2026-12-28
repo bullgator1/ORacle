@@ -1674,7 +1674,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Midazolam', dose: '0.2 mg/kg intranasal', sub: 'No IV, 3–5 min onset', perKg: 0.2, cap: 5, conc: 'midazolam_iv',
       src: 'Bitter, stings. Use IV-form 5 mg/mL. Cap ~5 mg/nostril. Coté.' });
     drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
-      src: 'RCT PMID 22950484; monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
+      src: 'Randomized premedication comparison, ages 1–8, PMID 22950484; does not establish a universal pediatric dose. Monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
     drug({ name: 'Ketamine', dose: '3–6 mg/kg PO', sub: 'Premed, mix in juice', perKgLow: 3, perKgHigh: 6, cap: 150,
       src: 'Use 100 mg/mL IM conc orally mixed with sweet juice. Onset 20–30 min. Coté.' });
 
@@ -1813,10 +1813,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Higher PR dose for variable absorption. Per-dose cap 1000 mg; single dose only — don\'t repeat.' });
     note('<strong>Acetaminophen 24-h max:</strong> the lesser of 75 mg/kg or 4 g — all routes (PO/IV/PR) combined.', 'warn');
     drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
-      src: 'Evidence (Motov 2017, Duttchen 2017, Drwiega 2023): 15 mg IV equianalgesic to 30 mg with theoretically lower bleeding risk. FDA labels 30 mg for adults <65 / ≥50 kg; 15 mg is clinician choice supported by evidence.' });
+      src: 'Off-label pediatric use: verify age-specific institutional protocol and assess renal function, volume status, surgical hemostasis and concurrent NSAIDs. Adult ED/spine studies (PMID 27993418, 28802594) do not validate a pediatric cap or establish less bleeding; the spine trial failed its prespecified noninferiority criterion. US injection label does not indicate pediatric use. Local pediatric dosing/cap review pending.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', sub: 'q6h', perKg: 10, cap: 400 });
     drug({ name: 'Dexmedetomidine', dose: '0.5–1 mcg/kg IV bolus', sub: 'Adjunct analgesia + sedation', perKgLow: 0.5, perKgHigh: 1, unit: 'mcg', conc: 'dexmedetomidine_iv',
-      src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Perioperative trials: PMID 29752853, 34918443.' });
+      src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Randomized evidence: PMID 29752853 (prevention of emergence delirium in propofol tonsillectomy) and 34918443 (treatment of established emergence delirium); results are context-specific, not validation of every analgesic use.' });
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Antiemetic / antihistamine', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
   registerStep('cat-analgesics', 'Non-opioid analgesics', renderAnalgesics, ['Home']);
@@ -2495,7 +2495,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('7 — Postop analgesia');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', sub: 'PRN — peri-emergence', perKgLow: 1, perKgHigh: 2, unit: 'mcg', conc: 'fentanyl' });
-    drug({ name: 'Toradol', dose: '0.5 mg/kg IV', sub: 'If no surgical bleeding concern', perKg: 0.5, cap: 15, conc: 'toradol' });
+    drug({ name: 'Toradol', dose: '0.5 mg/kg IV', sub: 'Off-label; verify age-specific protocol, renal function and bleeding risk', perKg: 0.5, cap: 15, conc: 'toradol' });
   }
   registerStep('b-routineGA', 'Routine GA setup', renderBundleRoutineGA, ['Home', 'Bundles']);
 
@@ -3052,7 +3052,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['Atropine (PALS bradycardia)', '0.5 mg single', 'PALS treatment cap; minimum does not apply to selective preintubation use'],
       ['Glycopyrrolate', '0.2 mg', 'Adult typical max'],
       ['Cefazolin', '2 g', '3 g if ≥120 kg per SCIP'],
-      ['Toradol', '15 mg IV', 'Evidence-based — equianalgesic to 30 mg'],
+      ['Toradol', '15 mg IV', 'Existing cap; pediatric protocol verification pending; adult studies are indirect'],
       ['Ondansetron', '4 mg single', 'QT prolongation at higher doses; FDA letter 2012'],
       ['Dexamethasone (PONV)', '8 mg', 'Higher doses no added benefit'],
       ['Vancomycin (prophylaxis)', '1.5 g (some 1 g)', 'Renal/oto; slower infusion'],

@@ -98,3 +98,6 @@ SGLT2 and metformin follow-up: retain FDA/ACC-AHA/ADA elective hold defaults whi
 - Adult hyperglycemic crises consensus: https://doi.org/10.2337/dci24-0032
 
 Static JavaScript parse and unchanged registration identifiers checked. No browser retest or additional clinical sign-off performed. All prior release gates and the test-build warning remain. Review branch only; no deployment.
+
+## Evidence provenance audit — first verification batch
+See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for the source inventory and individually verified findings, including corrections to MANAGE, IRIS, Andexxa, LMWH, CIED, Stop-or-Not, GAS, ULTRA, ranitidine, pediatric evidence provenance and canonical OB references. All four modules were inventoried; the full source-to-claim and uncited-claim review is not complete. No new institutional facts or dose calculators; no clinical acceptance or deployment. Browser regression and clinical review pending.

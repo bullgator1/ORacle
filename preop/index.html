@@ -609,7 +609,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
     All recommendations require verification against current guidelines and patient-specific factors. Sources cited inline.<br>
-    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 5th Consensus PONV (Gan 2026), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
+    Built from: ASRA 2025 (Kopp), ACCP 2022 (Douketis), 2024 AHA/ACC NCS Guideline (Thompson; reaffirmed without recommendation changes in 2026, doi:10.1016/j.jacc.2026.06.017), ESC 2022 NCS Guideline, ASA fasting 2023 (Joshi), 2024 multi-society GLP-1 guidance (Kindel) + ASA Nov 2024, ACR/AAHKS 2022, FDA andexanet withdrawal (Dec 2025), SAMBA 2024 (Rajan, glycemic), SAMBA 2021 (breast surgery position), 5th Consensus PONV (Gan 2026), SPAQI supplements (2021), Caprini RAM, CPOC 2023, ACG 2025 (cirrhosis, Mahmud), EASL 2025 (cirrhosis abdominal surgery), DAS 2025 (Ahmad, difficult airway), ESE/Endocrine Society 2024 (Beuschlein, GC-induced AI), AABB 2023 transfusion, UpToDate, and other source documents.
   </div>
 </div>
 
@@ -2259,8 +2259,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Goal: minimize time between loss of airway reflexes and securing the airway. Pre-oxygenation to ETO2 &gt;90% (3-5 min of tidal volume breathing or 8 vital capacity breaths). Roc 1.2 mg/kg gives intubating conditions at ~60 sec.'});
     rec({tone:'warn', label:'Cricoid pressure (Sellick)',
       main:'Controversial — declining use but still standard in many centers',
-      detail:'Original 1961 Sellick paper extrapolated from cadaver data. Recent evidence (Birenbaum JAMA Surg 2019, IRIS trial) shows it doesn\'t reduce aspiration and may worsen laryngoscopic view. Many centers have abandoned routine use. If used: 10 N awake, 30 N once unconscious. Release if it worsens the view.',
-      cite:'Birenbaum JAMA Surg 2019; IRIS trial.'});
+      detail:'Original 1961 Sellick paper extrapolated from cadaver data. Randomized evidence (IRIS, 2019): aspiration was rare; the trial failed to show that sham pressure was noninferior. It did show poorer laryngoscopic views and longer intubation with cricoid pressure. It does not establish that cricoid is ineffective. If used: 10 N awake, 30 N once unconscious. Release if it worsens the view.',
+      cite:'IRIS randomized noninferiority trial, PMID 30347104.'});
     rec({tone:'info', label:'Modified RSI',
       main:'Gentle mask ventilation (peak &lt;20 cmH2O) while waiting for paralysis',
       detail:'Increasingly used for patients who can\'t tolerate apnea (obese, high O2 consumption, kids) but still need RSI. Low-pressure ventilation minimizes gastric insufflation while preserving oxygenation. Common in pediatric anesthesia and obese populations.'});
@@ -2770,9 +2770,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         detail:'For non-bleeding patients needing urgent surgery, vitamin K alone may suffice if 12+ hours available. PCC adds rapid correction at cost of thromboembolic risk.'});
     } else if (drug === 'oral-Xa') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
-        main:'4-factor PCC 50 U/kg IV (off-label but standard of care)',
-        detail:'<strong>Andexanet alfa (Andexxa) — note FDA withdrawal Dec 2025:</strong> Andexanet was withdrawn from US market in December 2025 due to manufacturing/cost issues and lack of clear mortality benefit over PCC in head-to-head trials. <strong>PCC is now the standard reversal agent for apixaban/rivaroxaban bleeding in the US.</strong> Other countries may still have andexanet available.<br><br>4F-PCC 50 U/kg IV. Some protocols use weight-based fixed dose (2000 U for &lt;100 kg, 2500 U for &gt;100 kg).',
-        cite:'ACCP 2022; FDA andexanet withdrawal notice Dec 2025.'});
+        main:'Life-threatening bleeding with recent factor Xa inhibitor: consider 4-factor PCC per institutional reversal pathway (off-label).',
+        detail:'<strong>Regulatory update:</strong> FDA determined that andexanet risks outweighed benefits, citing increased thrombosis including fatal events. US sales ended December 22, 2025; license revocation effective December 23, 2025 (Federal Register notice December 2026). PCC is a non-specific hemostatic option when andexanet is unavailable. Consider bleeding severity, drug/timing, renal function and available anti-Xa testing; coordinate hematology/pharmacy, source control and thrombotic risk. Urgent surgery without active bleeding requires individualized assessment; do not automatically reverse every patient.',
+        cite:'FDA safety communication Dec 18, 2025; Federal Register 2026-24603; ACC 2020 bleeding pathway.'});
       rec({tone:'info', label:'If last dose &gt;24-48 h ago + normal renal function',
         main:'Drug levels often subclinical; may not need reversal',
         detail:'Apixaban half-life 8-12 h, rivaroxaban 5-13 h. Last dose 48+ h ago + normal renal function = likely sub-therapeutic. Specific anti-Xa assay (if available) can confirm.'});
@@ -3652,10 +3652,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'BNP &gt;92 pg/mL · NT-proBNP &gt;300 pg/mL · hs-cTn elevated above ULN',
       detail:'<ul><li>Elevated values associated with 2-4× higher MACE/MINS</li><li>Should trigger optimization, monitoring, and possibly cardiology consult</li><li>Doesn\'t automatically cancel surgery, but informs decision-making</li></ul>',
       cite:'2024 AHA/ACC NCS.'});
-    rec({tone:'info', label:'Postop troponin surveillance',
-      main:'Consider serial hs-troponin days 0-3 in high-risk patients',
-      detail:'2024 AHA/ACC Class 2b. Detects MINS (myocardial injury after noncardiac surgery), which has prognostic implications even without symptoms. MANAGE trial: aspirin + statin reduces 30-day MACE in MINS.',
-      cite:'MANAGE trial; 2024 AHA/ACC.'});
+    rec({tone:'info', label:'Established guidance · postoperative troponin surveillance',
+      main:'Consider troponin at 24 and 48 h after elevated-risk surgery in selected patients.',
+      detail:'ACC/AHA 2024 (reaffirmed 2026), Class 2b: known CVD, CVD symptoms, or age ≥65 with cardiovascular risk factors. If elevated, evaluate ischemic vs nonischemic causes and arrange appropriate follow-up. Antithrombotic therapy may be considered after MINS in selected patients (Class 2b); weigh bleeding and surgical timing.',
+      cite:'ACC/AHA 2026 (2024 recommendations reaffirmed), doi:10.1016/j.jacc.2026.06.017.'});
+    rec({tone:'info', label:'Research evidence · MANAGE randomized trial',
+      main:'Dabigatran vs placebo after MINS, not aspirin + statin.',
+      detail:'MANAGE found fewer major vascular complications with dabigatran in selected patients with MINS. It did not randomize aspirin or statin therapy and does not establish automatic postoperative anticoagulation. Individualize with the treating team and coordinate bleeding risk, renal function and neuraxial timing.',
+      cite:'MANAGE, Lancet 2018, PMID 29900874.'});
   }
 
   function renderCardTesting() {
@@ -3789,7 +3793,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       title('Pacemaker-dependent + high EMI');
       rec({tone:'danger', label:'Plan: program to asynchronous mode',
         main:'Reprogram to DOO/VOO pre-op; OR use magnet (most devices go async)',
-        detail:'<ul><li>Pre-op: reprogram to asynchronous (DOO/VOO) just before surgery</li><li>Alternatively: magnet over device intraop (verify magnet behavior in advance — varies by manufacturer)</li><li>External pacer pads on patient</li><li>Reprogram back postop</li><li>Confirm interrogation is current (within 6 months for pacer, 3 months for ICD)</li></ul>'});
+        detail:'<ul><li>Pre-op: reprogram to asynchronous (DOO/VOO) just before surgery</li><li>Alternatively: magnet over device intraop (verify magnet behavior in advance — varies by manufacturer)</li><li>External pacer pads on patient</li><li>Reprogram back postop</li><li>Confirm interrogation is current (routine battery interrogation within 12 months for pacer, 6 months for ICD; earlier if clinically indicated)</li></ul>'});
     }
     if (scenario === 'pacer_dep_low') {
       title('Pacemaker-dependent + low EMI');
@@ -3883,7 +3887,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Pre-op CIED info to gather');
     rec({tone:'info', label:'Required for plan',
       main:'Device type, manufacturer, model, indication, dependence, last interrogation',
-      detail:'<ul><li>Patient-held device card (Medtronic, Boston Sci, etc.)</li><li>Device interrogation within 6 months (12 months for some pacemakers; 3 months for ICDs)</li><li>Pacemaker-dependence assessment</li><li>Magnet behavior of the specific device</li></ul>'});
+      detail:'<ul><li>Patient-held device card (Medtronic, Boston Sci, etc.)</li><li>Routine battery interrogation within 12 months for pacemakers, 6 months for ICDs (earlier if symptoms, battery/device concerns or EP recommends)</li><li>Pacemaker-dependence assessment</li><li>Magnet behavior of the specific device</li></ul>'});
     rec({tone:'warn', label:'If info unavailable',
       main:'Contact EP / device clinic; CXR can show device shape if generator unclear',
       detail:'CXR may show device shape (ICD has thicker shocking coil). Manufacturer hotlines available 24/7. Some institutions can identify on chest x-ray by silhouette.'});
@@ -4556,8 +4560,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('ACEi / ARB — perioperative');
     rec({tone:'info', label:'Stop-or-Not trial (2024 JAMA)',
       main:'Stopping vs continuing ACEi/ARB pre-op: similar outcomes — both strategies defensible',
-      detail:'Multicenter RCT showed no difference in 28-day MACE or AKI between strategies. The decision can be individualized.',
-      cite:'Stop-or-Not Trial JAMA 2024.'});
+      detail:'RCT in 2,222 adults on chronic renin-angiotensin system inhibitors undergoing major noncardiac surgery: the 28-day composite of death or major complications was 22% in each group; intraoperative hypotension was more frequent with continuation. Individualize, especially by indication (hypertension vs HFrEF) and procedure.',
+      cite:'Stop-or-Not randomized trial, JAMA 2024, PMID 39212270.'});
     stage.appendChild(optGrid([
       {title:'I plan to HOLD ACEi/ARB pre-op', onClick:()=>renderACEiHold()},
       {title:'I plan to CONTINUE ACEi/ARB pre-op', onClick:()=>renderACEiContinue()},
@@ -4721,8 +4725,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'Caprini RAM dosing guide.'});
     rec({tone:'warn', label:'Neuraxial / epidural timing',
       main:'Coordinate prophylaxis with block placement and catheter removal',
-      detail:'<ul><li>Prophylactic enoxaparin (40 mg qd): <strong>hold 12 h</strong> before neuraxial placement or catheter removal; restart <strong>≥4 h</strong> after catheter removal</li><li>D/C enoxaparin <strong>10–12 h</strong> before removing an epidural catheter; restart <strong>24 h</strong> after removal</li></ul>These are <strong>prophylactic-dose</strong> intervals. Therapeutic-dose LMWH and DOACs have longer holds — see the Anticoagulation / regional section for the full table.',
-      cite:'ASRA 6th ed. (2024).',
+      detail:'<ul><li>Single daily low-dose LMWH: ≥12 h after last dose before placement or catheter removal; first postoperative dose ≥12 h after placement; subsequent dose ≥4 h after catheter removal and ≥24 h after first postoperative dose.</li><li>Twice-daily low-dose LMWH: remove catheter before starting postoperative LMWH; first dose the following day and ≥12 h after placement, and ≥4 h after removal.</li></ul>These are neuraxial minimum intervals, not a guarantee of surgical hemostasis. Renal dysfunction, traumatic placement, concomitant hemostasis-altering drugs and therapeutic dosing require additional review. See the full anticoagulation table.',
+      cite:'ASRA fifth edition (2025), doi:10.1136/rapm-2024-105766.',
       related:[
         {label:'AC pre-op holding (full timing table)', render:renderACPre},
         {label:'LMWH pre-op', render:renderLMWHPre}
