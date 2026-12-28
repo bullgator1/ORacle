@@ -31,7 +31,7 @@
     {t:'GLP-1 & aspiration', preop:'aw-glp1', proc:'anesthesia-essentials-glp1-aspiration'},
     {t:'Adult perioperative glucose & insulin', preop:'dm-hyperG', proc:'anesthesia-essentials-glucose-insulin'},
     {t:'SGLT2 inhibitors', preop:'dm-sglt2', proc:'anesthesia-essentials-sglt2'},
-    {t:'PONV', preop:'risk-ponv', proc:'anesthesia-essentials-ponv'},
+    {t:'PONV', preop:'risk-ponv', proc:'anesthesia-essentials-ponv', peds:'cat-antiemetics'},
     {t:'Frailty / geriatric', preop:'risk-cfs', proc:'anesthesia-essentials-geriatric'},
     {t:'OSA / STOP-Bang', preop:'risk-stopbang', proc:'anesthesia-essentials-osa'},
     {t:'Stress-dose steroids', preop:'oth-steroids', proc:'anesthesia-essentials-adrenal-steroids'},
@@ -39,6 +39,7 @@
     {t:'Buprenorphine / chronic opioid', preop:'sub-bupe', proc:'anesthesia-essentials-buprenorphine-methadone'},
     {t:'Alcohol / substance use', preop:'sub-alcohol', proc:'anesthesia-essentials-substance-use'},
     {t:'Pseudocholinesterase deficiency', preop:'rf-pche', proc:'anesthesia-essentials-neuromuscular-blockade'},
+    {t:'Neuromuscular block & reversal', proc:'anesthesia-essentials-neuromuscular-blockade',peds:'cat-reversal'},
     {t:'Liver disease', preop:'liv-risk', proc:'anesthesia-essentials-liver-disease'},
     // C. peds
     {t:'Local anesthetic max dose', preop:'la-calc', proc:'anesthesia-essentials-local-anesthetic-pharmacology', peds:'cat-la'},
@@ -72,7 +73,7 @@
     {"t":"High spinal","ob":"high-spinal","proc":"anesthesia-essentials-spinal-anesthesia"},
     {"t":"Maternal LAST","ob":"last","preop":"la-toxicity","proc":"anesthesia-essentials-last"},
     {"t":"Maternal cardiac arrest","ob":"maternal-arrest","proc":"anesthesia-essentials-maternal-arrest"},
-    {"t":"Amniotic fluid embolism","ob":"afe","proc":"cesarean-obstetric"},
+    {"t":"Amniotic fluid embolism","ob":"afe","proc":"anesthesia-essentials-amniotic-fluid-embolism"},
     {"t":"Obstetric failed airway","ob":"failed-airway","preop":"rf-difficultAirway","proc":"anesthesia-essentials-adult-difficult-airway"},
     {"t":"Supraglottic airway","ob":"failed-airway","proc":"anesthesia-essentials-supraglottic-airways"}
   ];
