@@ -9,7 +9,7 @@
  *
  * Only bump CACHE below if you change THIS file's logic or the precache list.
  */
-const CACHE = 'oracle-v3';
+const CACHE = 'oracle-v4';
 
 // Precached on install so the apps work offline even before each one is opened.
 const CORE = [
@@ -21,7 +21,7 @@ const OPTIONAL=['./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fa
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE).then(async (c) => { await c.addAll(CORE); await Promise.all(OPTIONAL.map(p=>c.add(p).catch(()=>{}))); })
+    caches.open(CACHE).then(async (c) => { await c.addAll(CORE.map(url => new Request(url, {cache:'reload'}))); await Promise.all(OPTIONAL.map(p=>c.add(p).catch(()=>{}))); })
   );
 });
 
@@ -39,7 +39,7 @@ function putInCache(req, res) {
 }
 
 function networkFirst(req) {
-  return fetch(req)
+  return fetch(req, {cache:'no-cache'})
     .then((res) => (res && res.status === 200) ? putInCache(req, res) : res)
     .catch(() => caches.open(CACHE).then(async c => { const exact=await c.match(req); if(exact)return exact; if(req.mode!=='navigate')return Response.error(); const u=new URL(req.url); if(u.pathname.endsWith('/')) {u.pathname+='index.html'; u.search=''; u.hash=''; const page=await c.match(u.href); if(page)return page;} return new Response('ORacle: this page is not cached. Reconnect to load the requested clinical reference.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}}); }));
 }
