@@ -1854,10 +1854,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Epinephrine');
     drug({ name: 'Epi — arrest (IV/IO)', dose: '0.01 mg/kg of 1:10,000', sub: '10 mcg/kg, q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k',
       src: 'PALS dose. 1:10,000 = 0.1 mg/mL.' });
-    drug({ name: 'Epi — ETT', dose: '0.1 mg/kg of 1:1000', sub: 'No IV/IO access', perKg: 0.1, cap: 2.5, conc: 'epi_1_1k',
-      src: 'Bridge until IV/IO obtained. 1:1000 = 1 mg/mL.' });
-    drug({ name: 'Epi — anaphylaxis IM', dose: '0.01 mg/kg of 1:1000', sub: 'Anterolateral thigh', perKg: 0.01, cap: 0.5, conc: 'epi_1_1k',
-      src: 'Repeat q5–15 min PRN. Max 0.5 mg single (adult max).' });
+    note('Established guidance — AHA/AAP PALS 2025: obtain IV or IO access rapidly; vascular administration is preferred over ETT administration because absorption during CPR is unreliable. No automatic ETT dose.','warn');
+    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    note('See '+pl('em-anaphylaxis','Anaphylaxis')+' for monitored OR IV management and autoinjector labeling.','info');
 
     sectionHead('Calcium — indication first');
     note('Calcium is not routine during arrest (AHA/AAP PALS 2025). Hyperkalemia with ECG changes: see '+pl('em-hyperk','hyperkalemia')+'. Citrate-related hypocalcemia: see '+pl('em-hemorrhage','hemorrhage / MTP')+'. Symptomatic hypocalcemia and calcium-channel blocker poisoning require their own protocols. Calcium chloride and gluconate are not interchangeable by volume. Monitor ECG, ionized calcium and IV site; do not co-infuse with bicarbonate.','warn');
@@ -1865,16 +1864,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Other');
     drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis, hyperK, TCA OD', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq',
       src: '8.4% = 1 mEq/mL. Slow push. NOT routine in arrest per PALS.' });
-    drug({ name: 'Dextrose', dose: '0.5 g/kg IV', sub: 'Hypoglycemia', perKg: 0.5, cap: 25, unit: 'g',
-      src: 'D10 5 mL/kg or D25 2 mL/kg (1 mL/kg if neonate of D10).' });
-    drug({ name: 'Hydrocortisone', dose: '2 mg/kg IV', sub: 'Anaphylaxis adjunct, stress dose', perKg: 2, cap: 100, conc: 'hydrocortisone' });
+    drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
+    note('Hydrocortisone: separate indications (adrenal stress coverage or selected adjunct after stabilization). Not established as prevention of biphasic anaphylaxis; see '+pl('em-anaphylaxis','Anaphylaxis')+'.','info');
     drug({ name: 'Magnesium sulfate', dose: '25–50 mg/kg IV', sub: 'Torsades, hypoMg, bronchospasm', perKgLow: 25, perKgHigh: 50, cap: 2000, conc: 'magnesium_sulfate',
       src: 'Over 10–20 min (faster if torsades). 10% solution = 100 mg/mL.' });
     drug({ name: 'Fluid bolus', dose: '10 mL/kg', sub: 'Shock — repeat as needed', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 10), 1000) + ' mL' + capTag(Math.round(w * 10), 1000); }() });
     drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Standard resuscitation', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
 
     sectionHead('MH (' + pl('em-mh', 'see scenario page') + ')');
-    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat q5min, max 10 mg/kg', perKg: 2.5,
+    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat to response; >10 mg/kg may be needed; reconsider diagnosis if no response (MHAUS)', perKg: 2.5,
       src: 'Reconstitute 20 mg vial with 60 mL sterile water (preservative-free). For a 30 kg child = 75 mg = 3.75 vials. Ryanodex 250 mg/vial reconstitutes faster.' });
     drug({ name: 'Ryanodex', dose: '2.5 mg/kg IV', sub: 'Same dose, faster prep', perKg: 2.5,
       src: '250 mg/vial. Reconstitute with 5 mL sterile water. MUCH faster than classic dantrolene.' });
@@ -1987,7 +1986,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Vasopressors / inotropes');
     drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg (1:10,000)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
-    drug({ name: 'Epi — ETT', dose: '0.1 mg/kg (1:1000)', sub: 'No IV/IO access', perKg: 0.1, cap: 2.5, conc: 'epi_1_1k' });
+    note('Established guidance — AHA/AAP PALS 2025: rapidly obtain IV or IO access; preferred over endotracheal administration. Neonatal resuscitation has a separate algorithm.','warn');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Antiarrhythmics');
@@ -2002,8 +2001,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Volume / metabolic');
     note('Calcium is NOT routine in arrest. Consider only for specific causes (hyperkalemia, hypocalcemia, calcium-channel blocker poisoning). Use cause-specific protocol; see '+pl('em-hyperk','hyperkalemia')+'. AHA/AAP PALS 2025.','warn');
     drug({ name: 'Sodium bicarbonate', dose: '1 mEq/kg IV', sub: 'Severe acidosis, hyperK, TCA OD — NOT routine in arrest', perKg: 1, cap: 50, unit: 'mEq' });
-    drug({ name: 'D10W', dose: '5 mL/kg', sub: 'Hypoglycemia (glucose <60)', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 5), 250) + ' mL' + capTag(Math.round(w * 5), 250); }(),
-      src: 'Or D25 2 mL/kg = 0.5 g/kg. Neonates use D10 only.' });
+    drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
     drug({ name: 'Naloxone', dose: '0.1 mg/kg IV', sub: 'Opioid OD with arrest', perKg: 0.1, cap: 2, conc: 'naloxone' });
     drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Shock — repeat; 10 mL/kg if cardiogenic/septic concern', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
 
@@ -2016,26 +2015,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('em-pals', 'Code blue / PALS', renderPALS, ['Home', 'Scenarios']);
 
   function renderAnaphylaxis() {
-    titleWithFav('Anaphylaxis', 'Recognize, give epi, fluid, adjuncts. Most common intraop triggers: NMBs, latex, antibiotics, chlorhexidine.', 'em-anaphylaxis');
-    note('<strong>Recognize early:</strong> sudden hypotension, ↑PAP, ↓EtCO2, bronchospasm, rash. <strong>Give epi early — it\'s the only thing that fixes anaphylaxis.</strong>', 'danger');
-
-    sectionHead('First-line');
-    drug({ name: 'Epi — IM 1:1000', dose: '0.01 mg/kg IM', sub: 'Anterolateral thigh, repeat q5–15 min', perKg: 0.01, cap: 0.5, conc: 'epi_1_1k',
-      src: 'Use if no IV. Auto-injector approximation: <15 kg use 0.15 mg (peds), ≥15 kg can use 0.3 mg (adult).' });
-    drug({ name: 'Epi — IV 1:10,000', dose: '1–10 mcg/kg IV bolus', sub: 'Titrate to BP', perKgLow: 1, perKgHigh: 10, unit: 'mcg', conc: 'epi_1_10k',
-      src: 'Start with 1 mcg/kg if mild. Escalate quickly to 10 mcg/kg if hypotensive/arrest. Have an epi infusion ready (0.05–1 mcg/kg/min).' });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'May need 60+ mL/kg total', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }(),
-      src: 'Massive plasma extravasation — large volume needed.' });
-
-    sectionHead('Adjuncts (do not delay epi for these)');
-    drug({ name: 'Hydrocortisone', dose: '2 mg/kg IV', sub: 'Slow onset — for biphasic prevention', perKg: 2, cap: 100, conc: 'hydrocortisone' });
-    drug({ name: 'Diphenhydramine', dose: '1 mg/kg IV', sub: 'H1 — for urticaria', perKg: 1, cap: 50, conc: 'diphenhydramine' });
-    drug({ name: 'Famotidine', dose: '0.25 mg/kg IV', sub: 'H2 blocker', perKg: 0.25, cap: 20 });
-    drug({ name: 'Albuterol', dose: '4–8 puffs via spacer/ETT', sub: 'Bronchospasm', custom: '4–8 puffs' });
-    drug({ name: 'Methylene blue', dose: '1–2 mg/kg IV', sub: 'Refractory vasoplegia', perKgLow: 1, perKgHigh: 2, cap: 100,
-      src: 'Reserve for cases unresponsive to epi + fluid. Causes blue urine, transient SpO2 drop.' });
-
-    note('Send tryptase at 1 hr (and ideally 4–6 hr) post-event. Refer for allergy testing 4–6 weeks later. Document trigger if known.', 'info');
+    titleWithFav('Anaphylaxis','Early epinephrine, remove trigger, airway/oxygen and volume; distinguish perfusing rhythm from arrest.','em-anaphylaxis');
+    note('<strong>Recognize:</strong> unexplained hypotension, bronchospasm, falling EtCO2 or collapse; rash may be absent. Stop suspected trigger, call for help/crisis cart, provide 100% oxygen and support airway/ventilation. Do not await tryptase.','danger');
+    sectionHead('First-line — epinephrine');
+    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    note('Established guidance — US AUVI-Q label: 7.5 to &lt;15 kg: 0.1 mg; 15 to &lt;30 kg: 0.15 mg; ≥30 kg: 0.3 mg. Other devices have their own labeled weight bands. Autoinjectors are not IV preparations.','info');
+    drug({name:'Epinephrine — titrated IV (perfusing rhythm)',dose:'Use monitored perioperative crisis protocol',sub:'Experienced anesthesia clinician; continuous ECG and BP; verify dilute concentration',custom:'Verify protocol',src:'Expert consensus — ANZAAG/ANZCA 2022 pediatric card (0–12 yr) bases IV bolus on severity (moderate 2 mcg/kg, life-threatening 4–10 mcg/kg) with early infusion. Different dilution from arrest; not a Metropolitan-approved order. No automated IV dose or infusion.'});
+    note('If pulseless, start CPR and use '+pl('em-pals','PALS cardiac arrest')+'; do not confuse arrest dosing/concentration with titrated IV dosing in a perfusing patient.','danger');
+    drug({name:'Isotonic crystalloid',dose:'20 mL/kg initial bolus in hypotension (ANZAAG/ANZCA pediatric card)',sub:'Reassess perfusion, BP and response; repeat as needed',custom:'Verify',src:'Expert consensus — titrate volume to response and comorbidities; prepare for refractory shock and early epinephrine infusion under crisis protocol.'});
+    sectionHead('Refractory / after stabilization');
+    note('Escalate to refractory anaphylaxis protocol and critical care. Inhaled beta-agonist may supplement epinephrine for bronchospasm. Antihistamines can address cutaneous symptoms after stabilization; steroids are not reliable prevention of biphasic reactions. Neither should delay epinephrine or fluids. No automatic adjunct/rescue dosing pending review.','warn');
+    note('Acute tryptase as early as practical (ideally within 2 h of onset), plus later baseline. Normal tryptase does not exclude anaphylaxis. Document suspected agents and timing, observe until resolution with extended/ICU monitoring for severe or refractory reactions, and refer to allergy.','info');
+    note('Sources: <a href="https://www.anzca.edu.au/resources/professional-documents/endorsed-guidelines/anaphylaxis-guideline-2022.pdf" target="_blank" rel="noopener">ANZAAG/ANZCA 2022 guideline</a> (external expert consensus); <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b" target="_blank" rel="noopener">US injection label</a>; <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6180fb40-7fca-4602-b3da-ce62b8cd2470" target="_blank" rel="noopener">AUVI-Q label</a>; AAAAI/ACAAI <a href="https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Anaphylaxis-2020-grade-document.pdf" target="_blank" rel="noopener">2020</a> and <a href="https://www.aaaai.org/Aaaai/media/Media-Library-PDFs/Allergist%20Resources/Statements%20and%20Practice%20Parameters/Anaphylaxis-Practice-Paramaters-2023.pdf" target="_blank" rel="noopener">2023 practice parameters</a>.','info');
   }
   registerStep('em-anaphylaxis', 'Anaphylaxis', renderAnaphylaxis, ['Home', 'Scenarios']);
 
@@ -2072,9 +2063,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Hyperkalemia (treat aggressively)');
     note('For hyperkalemia with ECG changes see '+pl('em-hyperk','Hyperkalemia')+' for calcium guidance; do not delay MH crisis care or dantrolene.','warn');
-    drug({ name: 'Insulin + glucose', dose: '0.1 U/kg insulin + 0.5 g/kg dextrose', sub: 'Shift K+ into cells', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(roundMg(w * 0.1), 10) + ' U + ' + capN(roundMg(w * 0.5), 25) + ' g' + (roundMg(w * 0.1) > 10 || roundMg(w * 0.5) > 25 ? ' (adult max)' : ''); }() });
+    note('Established guidance — MHAUS crisis protocol includes IV regular insulin with dextrose for pediatric MH hyperkalemia and hourly glucose checks. Follow MH cart protocol and '+pl('em-hyperk','hyperkalemia')+' safety checks; no automatic insulin/dextrose calculation.','warn');
     drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis + K+ shift', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq' });
-    drug({ name: 'Albuterol', dose: '4–8 puffs', sub: 'β2 K+ shift', custom: '4–8 puffs' });
+    note('For refractory hyperkalemia consider inhaled beta-agonist and emergency dialysis/ECMO as appropriate; see <a href="https://www.mhaus.org/healthcare-professionals/managing-a-crisis/" target="_blank" rel="noopener">MHAUS crisis guidance</a>.','info');
 
     sectionHead('Other');
     drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Promote myoglobin clearance', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
@@ -2098,7 +2089,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderHyperK() {
     titleWithFav('Hyperkalemia', 'Membrane stabilization → K+ shift → K+ removal. Common intraop causes: succ in denervated muscle, massive transfusion, crush, tumor lysis.', 'em-hyperk');
-    note('<strong>Sequence:</strong> Stabilize membrane (Ca) → shift K+ (insulin/D, β2, bicarb) → remove K+ (lasix, kayex, dialysis).', 'warn');
+    note('<strong>Sequence:</strong> stop potassium sources; ECG and IV access; confirm a second sample but do not delay treatment of likely critical hyperkalemia. Stabilize membrane when indicated, shift potassium and arrange removal. Serial potassium and glucose; monitor rebound.','warn');
 
     sectionHead('Membrane stabilization');
     note('Continuous ECG; treat life-threatening hyperkalemia with ECG changes promptly. Calcium stabilizes myocardium but does not lower potassium. A normal ECG does not exclude risk. Reference doses from Royal Children’s Hospital Melbourne (not a verified Metropolitan protocol).','warn');
@@ -2107,33 +2098,26 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Source: <a href="https://www.rch.org.au/clinicalguide/guideline_index/hyperkalaemia/" target="_blank" rel="noopener">RCH pediatric hyperkalemia guideline</a>. Verify US formulation and local emergency protocol. No automated calcium dose pending local review.','info');
 
     sectionHead('Shift K+ into cells');
-    drug({ name: 'Insulin + dextrose', dose: '0.1 U/kg insulin + 0.5 g/kg dextrose', sub: 'Over 30 min — monitor late hypoglycemia', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(roundMg(w * 0.1), 10) + ' U + ' + capN(roundMg(w * 0.5), 25) + ' g' + (roundMg(w * 0.1) > 10 || roundMg(w * 0.5) > 25 ? ' (adult max)' : ''); }() });
-    drug({ name: 'Albuterol', dose: '4–8 puffs (or 2.5–5 mg neb)', sub: 'β2 shift — onset 30 min', custom: '4–8 puffs' });
-    drug({ name: 'Sodium bicarbonate', dose: '1 mEq/kg IV', sub: 'Only if acidosis present', perKg: 1, cap: 50, unit: 'mEq' });
-
+    drug({name:'IV insulin + glucose',dose:'Use pediatric hyperkalemia protocol',sub:'Check current glucose, electrolytes and renal function; IV regular insulin with glucose per severity/protocol',custom:'Verify order',src:'External protocol — RCH distinguishes severe bolus and moderate infusion pathways. Standardized preparation and independent dose/concentration check; check glucose before and every 30–60 min per RCH, continue monitoring for delayed hypoglycemia; repeat potassium. No automated dose or infusion.'});
+    drug({name:'Albuterol (salbutamol)',dose:'RCH nebulized: ≤25 kg 2.5 mg; >25 kg 5 mg',sub:'Adjunct, not sole treatment when life-threatening; monitor HR',custom:'Verify',src:'External protocol — RCH pediatric hyperkalemia; nebulized preparation, not interchangeable inhaler puff count.'});
+    note('Bicarbonate only when metabolic acidosis supports use (RCH); not simultaneously with calcium. Verify concentration and indication-specific regimen.','warn');
     sectionHead('Remove K+');
-    drug({ name: 'Furosemide', dose: '1 mg/kg IV', sub: 'If renal function intact', perKg: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Kayexalate (SPS)', dose: '1 g/kg q4h PO/PR', sub: 'Slow onset — not for crisis', perKg: 1, cap: 40, unit: 'g' });
-    note('Dialysis for refractory or severe hyperK in renal failure. Continuous monitoring + frequent labs.', 'info');
+    note('Consult pediatric renal/ICU early for moderate or severe hyperkalemia; arrange urgent dialysis for severe/refractory cases as appropriate. Potassium-binding resins have delayed onset and are not emergency rescue; avoid in ileus or recent abdominal surgery. No automatic resin or diuretic order; select removal strategy based on renal function, volume and bowel status.','info');
   }
   registerStep('em-hyperk', 'Hyperkalemia', renderHyperK, ['Home', 'Scenarios']);
 
   function renderStatus() {
-    titleWithFav('Status epilepticus', 'Generalized seizure >5 min or recurrent without recovery. Check glucose, Na+, reversible causes.', 'em-status');
-    note('<strong>Tiered approach:</strong> 1st line benzos (5–20 min) → 2nd line loading (20–40 min) → 3rd line anesthetic + neuro consult (>40 min).', 'warn');
-
-    sectionHead('First-line — benzodiazepines');
-    drug({ name: 'Midazolam IV', dose: '0.1–0.2 mg/kg', sub: 'May repeat ×1, max 10 mg/dose', perKgLow: 0.1, perKgHigh: 0.2, cap: 10, conc: 'midazolam_iv' });
-    drug({ name: 'Midazolam IM/IN', dose: '0.2 mg/kg', sub: 'When no IV — IM thigh or IN', perKg: 0.2, cap: 10, conc: 'midazolam_iv' });
-    drug({ name: 'Lorazepam', dose: '0.1 mg/kg IV slow', sub: 'Longer duration than midaz', perKg: 0.1, cap: 4 });
-    drug({ name: 'Diazepam IV', dose: '0.1–0.3 mg/kg IV slow', sub: 'Or PR (Diastat) 0.5 mg/kg if no IV', perKgLow: 0.1, perKgHigh: 0.3, cap: 10 });
-
-    sectionHead('Second-line — anticonvulsant loading');
-    drug({ name: 'Levetiracetam', dose: '60 mg/kg IV', sub: 'Increasingly 1st choice 2nd-line', perKg: 60, cap: 4500,
-      src: 'Over 5–15 min. Few side effects.' });
-    drug({ name: 'Fosphenytoin', dose: '15–20 mg/kg IV (PE)', sub: 'Over 20–30 min — watch BP, arrhythmia', perKgLow: 15, perKgHigh: 20, cap: 1500, unit: 'mg PE' });
-    drug({ name: 'Phenobarbital', dose: '10–20 mg/kg IV load', sub: 'Apnea risk — goes deep', perKgLow: 10, perKgHigh: 20, cap: 1000 });
-    drug({ name: 'Valproic acid', dose: '20–40 mg/kg IV', sub: 'Avoid in suspected mitochondrial disease', perKgLow: 20, perKgHigh: 40, cap: 3000 });
+    titleWithFav('Status epilepticus','Convulsive seizure ≥5 min or recurrent without recovery: urgent treatment; check glucose and reversible causes.','em-status');
+    note('Call for help; protect airway, oxygenate/ventilate, monitor ECG/BP/SpO2 and obtain IV/IO access. Check POC glucose promptly and treat hypoglycemia; evaluate electrolytes and cause. Use age-specific seizure pathway; neonates need a separate neonatal protocol.','danger');
+    sectionHead('First-line — benzodiazepine');
+    note('Prompt benzodiazepine using the institutional route-specific dosing protocol. Account for any prehospital or prior doses and prepare airway support. Do not give multiple excess doses while delaying second-line therapy; escalate promptly if adequate first-line therapy fails. No automated benzodiazepine dose/volume while the route, product and pediatric pathway are under review.','warn');
+    sectionHead('Second-line — established convulsive status');
+    note('Research evidence — ESETT randomized patients aged ≥2 yr with benzodiazepine-refractory convulsive status to IV levetiracetam, fosphenytoin or valproate. No statistically demonstrated efficacy superiority among the three; roughly half attained seizure cessation and improved consciousness by 60 min. Selection depends on age, contraindications and prior therapy, not an automatic drug ranking.','info');
+    drug({name:'ESETT levetiracetam (study regimen)',dose:'60 mg/kg IV (max 4500 mg)',sub:'Research protocol; 10-min infusion',custom:'Verify order'});
+    drug({name:'ESETT fosphenytoin (study regimen)',dose:'20 mg PE/kg IV (max 1500 mg PE)',sub:'Research protocol; 10-min infusion, verify product rate limits',custom:'Verify order'});
+    drug({name:'ESETT valproate (study regimen)',dose:'40 mg/kg IV (max 3000 mg)',sub:'Research protocol; 10-min infusion, verify product rate limits',custom:'Verify order'});
+    note('Use the pediatric seizure order set for loading, dose cap and infusion rate. Fosphenytoin is prescribed in phenytoin equivalents with ECG/BP monitoring; valproate is contraindicated in hepatic disease/significant dysfunction, known POLG-related disease, suspected POLG-related disease in children under 2, and urea-cycle disorders; avoid in suspected mitochondrial disease in older children unless specialist-directed after alternatives fail. Review prior medication and age-specific restrictions. Persistent seizures require urgent neurology/PICU, airway support and EEG-directed escalation; no automated loading dose pending local verification.','warn');
+    note('Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/" target="_blank" rel="noopener">AES guideline</a>; <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad" target="_blank" rel="noopener">US valproate label</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/32203691/" target="_blank" rel="noopener">ESETT age-group randomized trial (2020)</a>; <a href="https://www.nejm.org/doi/10.1056/NEJMoa1905795" target="_blank" rel="noopener">ESETT primary trial (2019)</a>.','info');
   }
   registerStep('em-status', 'Status epilepticus', renderStatus, ['Home', 'Scenarios']);
 

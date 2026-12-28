@@ -107,3 +107,6 @@ Reviewed PAUSE, BRIDGE, RE-VERSE AD, POISE-3 and selected pediatric medication s
 
 ## Evidence provenance audit — third verification batch
 Updated pediatric calcium references, ventilation, PONV and selected caps; clarified Procedures awareness, INVICTUS/CAST and TXA study interpretation. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static script syntax passed. Device, pediatric MTP and pharmacy protocols not confirmed; browser and clinician review still required. No deployment.
+
+## Evidence provenance audit — fourth verification batch
+See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md) for individual source-to-claim checks and a consolidated release-blocker queue. Updated adult DKA, hyperkalemia, HbA1c, pediatric arrest/anaphylaxis/hypoglycemia/hyperkalemia/MH/status epilepticus, and selected Procedures SCD, hip fracture, MH/anaphylaxis and TXA references. Some unverified automatic dosing pathways are intentionally withheld pending validated local protocols. All inline scripts parse; 162 cross-link anchors across 70 topic rows pass static checks. No browser or clinical calculator validation, local protocol confirmation, clinical sign-off, merge, or deployment. Full source-to-claim audit remains open; test-build warning unchanged.
