@@ -2152,6 +2152,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (m === 12) return {oral:12, nasal:14};
     return {oral:Math.round((12 + m/24)*10)/10, nasal:Math.round((15 + m/24)*10)/10};
   }
+  function ettDepthFallback(m) {
+    return m == null ? 'Enter age' : m < 1 ? 'Use neonatal chart' : 'Use age chart';
+  }
   const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, use age-appropriate airway chart; neonates require gestational-age/weight-based neonatal guidance. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
   function renderETT() {
     titleWithFav('Endotracheal tube', 'Sizes from Cole/Motoyama. Depths are starting estimates — confirm with breath sounds, capnography, CXR.', 'eq-ett');
@@ -2177,7 +2180,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       left.appendChild(el('div', 'd-name', label));
       if (sub) left.appendChild(el('div', 'd-sub', sub));
       const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (val == null ? '—' : val) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
+      if (val == null) {
+        right.appendChild(el('div', 'd-sub', ettDepthFallback(m)));
+      } else {
+        right.innerHTML = '<div class="d-mg">' + val + '<span class="d-mg-unit"> ' + unit + '</span></div>';
+      }
       row.appendChild(left); row.appendChild(right);
       stage.appendChild(row);
     }
@@ -2703,8 +2710,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     row('Nasal ETT', nCuf == null ? null : nCuf + ' cuf / ' + nUn + ' uncuf (mm)', m == null ? 'Need age' : null);
 
     const depth = ettDepthEstimate(m);
-    row('ET depth at gums / teeth', depth.oral == null ? null : depth.oral + ' cm');
-    row('ET depth at nose', depth.nasal == null ? null : depth.nasal + ' cm');
+    row('ET depth at gums / teeth', depth.oral == null ? ettDepthFallback(m) : depth.oral + ' cm');
+    row('ET depth at nose', depth.nasal == null ? ettDepthFallback(m) : depth.nasal + ' cm');
     note(ETT_DEPTH_NOTE, 'info');
 
     let blade = null;
