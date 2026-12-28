@@ -29,6 +29,7 @@
     {t:'Anticoagulation & neuraxial', preop:'ac-root', proc:'anesthesia-essentials-neuraxial-anticoagulation'},
     {t:'Aspiration / RSI', preop:'aw-aspirationRisk', proc:'anesthesia-essentials-pulmonary-aspiration', peds:'b-rsi'},
     {t:'GLP-1 & aspiration', preop:'aw-glp1', proc:'anesthesia-essentials-glp1-aspiration'},
+    {t:'Adult perioperative glucose & insulin', preop:'dm-hyperG', proc:'anesthesia-essentials-glucose-insulin'},
     {t:'SGLT2 inhibitors', preop:'dm-sglt2', proc:'anesthesia-essentials-sglt2'},
     {t:'PONV', preop:'risk-ponv', proc:'anesthesia-essentials-ponv'},
     {t:'Frailty / geriatric', preop:'risk-cfs', proc:'anesthesia-essentials-geriatric'},
