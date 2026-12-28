@@ -120,3 +120,7 @@ Owner supplied the text of “Clinical Guidelines for ESRD Patients Undergoing S
 
 ## Evidence provenance audit — sixth verification batch
 Harmonized Pre-op CBC and Procedures patient blood management/major hemorrhage cards: AABB stable versus acute MI thresholds; PROPPR scope and early MTP activation; 2026 whole-blood RCTs; FIBRES and CRYOSTAT-2; WHO PPH timing and component targets; trauma-specific perfusion and coagulation goals; suspected transfusion reaction actions. Metropolitan workflow retained, not inferred from general evidence. Source-by-source details are in [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static JS and cross-link checks passed; browser testing, clinical validation and local inventory verification remain pending. Review branch only, no merge or deployment.
+
+
+## Evidence provenance audit — seventh verification batch
+Updated adult preoperative anemia workup and iron/ESA indication, ICCAMS vs disease-specific Hb criteria, PREVENTT interpretation, FDA 2026 ferric carboxymaltose boxed warning, POISE-3 TXA safety interpretation and selected cell salvage/conservation claims, including malignancy and obstetrics. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static JS and cross-link checks passed. No new inventory claims, dosing automation, browser validation, clinical sign-off or deployment.
