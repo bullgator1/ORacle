@@ -9,12 +9,12 @@
  *
  * Only bump CACHE below if you change THIS file's logic or the precache list.
  */
-const CACHE = 'oracle-v1';
+const CACHE = 'oracle-v2';
 
 // Precached on install so the apps work offline even before each one is opened.
 const CORE = [
   './', './index.html', './xref.js', './manifest.webmanifest',
-  './procedures/index.html', './preop/index.html', './peds/index.html',
+  './procedures/index.html', './preop/index.html', './peds/index.html', './ob/index.html',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'
 ];
 
