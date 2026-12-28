@@ -584,7 +584,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
     Always verify doses against the actual vial concentration and current institutional protocols. Dose caps reflect typical adult maxima; individualize for the patient.<br>
-    Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2020 · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
+    Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
 </div>
@@ -637,15 +637,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function loadPatient() {
     try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) patient = Object.assign({ageMonths:null,ageYears:null,weightKg:null,weightLb:null,savedAt:null}, JSON.parse(raw));
+      localStorage.removeItem(LS_KEY); // Never restore a prior patient's age or weight.
       const fraw = localStorage.getItem(FAV_KEY);
       if (fraw) favorites = JSON.parse(fraw);
     } catch(e) {}
   }
   function savePatient() {
     patient.savedAt = Date.now();
-    try { localStorage.setItem(LS_KEY, JSON.stringify(patient)); } catch(e) {}
+    // Patient data stays in memory, not local storage.
   }
   function clearPatient() {
     patient = { ageMonths: null, ageYears: null, weightKg: null, weightLb: null, savedAt: null };
@@ -657,14 +656,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // Age in years (float) — months take precedence if entered
   function ageYears() {
-    if (patient.ageMonths != null && patient.ageMonths !== '') return Number(patient.ageMonths) / 12;
-    if (patient.ageYears != null && patient.ageYears !== '') return Number(patient.ageYears);
+    if (patient.ageMonths != null && patient.ageMonths !== '') return Number.isFinite(Number(patient.ageMonths)) && Number(patient.ageMonths)>=0 ? Number(patient.ageMonths)/12 : null;
+    if (patient.ageYears != null && patient.ageYears !== '') return Number.isFinite(Number(patient.ageYears)) && Number(patient.ageYears)>=0 ? Number(patient.ageYears) : null;
     return null;
   }
   // Age in months (float)
   function ageMonths() {
-    if (patient.ageMonths != null && patient.ageMonths !== '') return Number(patient.ageMonths);
-    if (patient.ageYears != null && patient.ageYears !== '') return Number(patient.ageYears) * 12;
+    if (patient.ageMonths != null && patient.ageMonths !== '') return Number.isFinite(Number(patient.ageMonths)) && Number(patient.ageMonths)>=0 ? Number(patient.ageMonths) : null;
+    if (patient.ageYears != null && patient.ageYears !== '') return Number.isFinite(Number(patient.ageYears)) && Number(patient.ageYears)>=0 ? Number(patient.ageYears)*12 : null;
     return null;
   }
 
@@ -672,7 +671,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // <12mo: 0.5*months + 4 | 12-24mo: 2*(months/12) + 8 | 1-5yr: 2*yr + 8 | >5yr: 3*yr + 7
   function estimatedWeight() {
     const m = ageMonths();
-    if (m == null) return null;
+    if (m == null || !Number.isFinite(m) || m<0 || m>144) return null;
     if (m < 12) return 0.5 * m + 4;
     if (m < 24) return 2 * (m / 12) + 8;
     const y = m / 12;
@@ -682,14 +681,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // Final calc weight: typed kg > typed lb (÷2.2) > age estimate
   function calcWeight() {
-    if (patient.weightKg != null && patient.weightKg !== '') return Number(patient.weightKg);
-    if (patient.weightLb != null && patient.weightLb !== '') return Number(patient.weightLb) / 2.2;
-    return estimatedWeight();
+    if (patient.weightKg != null && patient.weightKg !== '') { const n=Number(patient.weightKg); return Number.isFinite(n) && n>0 ? n : null; }
+    if (patient.weightLb != null && patient.weightLb !== '') { const n=Number(patient.weightLb); return Number.isFinite(n) && n>0 ? n/2.2 : null; }
+    return patient.estimatedOK ? estimatedWeight() : null;
   }
   function isWeightEstimated() {
     return (patient.weightKg == null || patient.weightKg === '') &&
            (patient.weightLb == null || patient.weightLb === '') &&
-           estimatedWeight() != null;
+           patient.estimatedOK && estimatedWeight() != null;
   }
   function hasAnyPatient() {
     return calcWeight() != null;
@@ -698,10 +697,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ DOSE CALCULATION HELPERS ============
   // calc(perKg, capMg) → { mg, capped, calcMg }
   // perKg can be a number (mg/kg) or null
-  function calc(perKg, capMg) {
+  function calc(perKg, capMg, minMg) {
     const w = calcWeight();
     if (w == null || perKg == null) return { mg: null, capped: false, calcMg: null };
     const raw = w * perKg;
+    if (minMg != null && raw < minMg) return {mg:minMg,capped:false,calcMg:raw,minimum:true};
     if (capMg != null && raw > capMg) return { mg: capMg, capped: true, calcMg: raw };
     return { mg: raw, capped: false, calcMg: raw };
   }
@@ -911,6 +911,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     btn.textContent = 'Change';
     btn.onclick = function(e) { e.stopPropagation(); openPatientInput(); };
     div.appendChild(btn);
+    const clear=document.createElement('button'); clear.className='pt-edit'; clear.textContent='New patient'; clear.onclick=(e)=>{e.stopPropagation();clearPatient(); for(const k of Object.keys(ctx)) delete ctx[k];renderPatientBanner();openPatientInput();}; div.appendChild(clear);
     ptBannerHost.appendChild(div);
   }
 
@@ -1002,12 +1003,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const right = el('div', 'd-right');
     // Compute display: either single value or range
     if (d.perKg != null) {
-      const r = calc(d.perKg, d.cap);
+      const r = calc(d.perKg, d.cap, d.min);
       const unit = d.unit || 'mg';
       if (r.mg == null) {
         right.innerHTML = '<div class="d-mg">—</div>';
       } else {
         let mgHtml = '<div class="d-mg">' + roundMg(r.mg) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
+        if (r.minimum) mgHtml += '<div class="d-cap">minimum dose</div>';
         if (r.capped) {
           row.classList.add('cap-hit');
           mgHtml += '<div class="d-cap">capped</div>';
@@ -1424,13 +1426,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const form = el('div');
     const inputs = {};   // key -> input element, so we can clear the paired field's visible value
     const est = el('div'); est.id = '__est_disp';
+    const estCheck = document.createElement('input'); estCheck.type='checkbox'; estCheck.checked=!!patient.estimatedOK;
+    estCheck.onchange=()=>{patient.estimatedOK=estCheck.checked; renderPatientBanner(); renderEst();};
     function renderEst() {
       const w = calcWeight();
       const ew = estimatedWeight();
       const wTyped = (patient.weightKg != null && patient.weightKg !== '') || (patient.weightLb != null && patient.weightLb !== '');
       let html = '';
       if (ew != null) {
-        html += '<div class="note info"><strong>Age-based estimate:</strong> ' + roundMg(ew) + ' kg<br><span style="font-size:11px;opacity:0.8">APLS/Luscombe formula. Used only if no weight is entered.</span></div>';
+        html += '<div class="note info"><strong>Age-based estimate:</strong> ' + roundMg(ew) + ' kg<br><span style="font-size:11px;opacity:0.8">Age estimate can be inaccurate. Prefer measured weight or resuscitation length-based method. Only use the estimate in emergencies after explicit confirmation.</span></div>';
       }
       if (w != null) {
         const lb = w * 2.2;
@@ -1451,6 +1455,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       inp.addEventListener('input', function() {
         const v = inp.value.trim();
         patient[key] = (v === '' ? null : Number(v));
+        patient.estimatedOK=false; estCheck.checked=false;
         // Clear the paired field in BOTH state and the visible box, so the screen can never show
         // e.g. "Years: 5" while the app is silently using "Months: 18".
         function clearPair(otherKey) { patient[otherKey] = null; if (inputs[otherKey]) inputs[otherKey].value = ''; }
@@ -1473,6 +1478,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     input('Weight — kg', 'weightKg', 'kg (preferred)');
     input('Weight — lb', 'weightLb', 'lb');
     container.appendChild(form);
+    const estLabel=el('label', 'note warn'); estLabel.appendChild(estCheck); estLabel.appendChild(document.createTextNode(' Emergency only: use age estimate if measured weight unavailable')); container.appendChild(estLabel);
     container.appendChild(est);
     renderEst();
   }
@@ -1550,7 +1556,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       { title: 'Analgesics — non-opioid', sub: 'Tylenol, toradol, ibuprofen, dexmed', onClick: () => go('Non-opioid analgesics', 'cat-analgesics', renderAnalgesics) },
       { title: 'Antiemetics', sub: 'Zofran, dex, droperidol, reglan', onClick: () => go('Antiemetics', 'cat-antiemetics', renderAntiemetics) },
       { title: 'Hemodynamic meds', sub: 'Ephedrine, phenyl, labetalol, esmolol, lasix', onClick: () => go('Hemodynamic meds', 'cat-hemodynamic', renderHemodynamic) },
-      { title: 'Vasoactive infusions', sub: 'Epi, norepi, dopamine, milrinone (rule of 6s)', onClick: () => go('Vasoactive infusions', 'cat-vasoactive', renderVasoactive) },
+      { title: 'Vasoactive infusions', sub: 'Standard concentration and pump safety', onClick: () => go('Vasoactive infusions', 'cat-vasoactive', renderVasoactive) },
       { title: 'Antibiotics', sub: 'Cefazolin, vanco, clinda, gent, ceftriaxone', onClick: () => go('Antibiotics', 'cat-abx', renderAbx) },
       { title: 'Local anesthetics', sub: 'Max doses, caudal volumes (Armitage)', onClick: () => go('Local anesthetics', 'cat-la', renderLA) },
       { title: 'Emergency drugs (drawer)', sub: 'All-in-one: atropine, epi, Ca, bicarb, dextrose, dantrolene', urgent: true, onClick: () => go('Emergency drugs', 'cat-emergency', renderEmergency) },
@@ -1646,8 +1652,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Antisialagogue / vagolysis');
     drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IM', sub: 'Pre-induction, dries secretions', perKg: 0.004, conc: 'glycopyrrolate',
       src: 'Doesn\'t cross BBB. 4 mcg/kg.' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'No min (PALS 2020), max 0.5 mg', perKg: 0.02, cap: 0.5, conc: 'atropine',
-      src: 'PALS 2020: removed minimum 0.1 mg. May repeat once. Max 0.5 mg single.' });
+    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
+      src: 'AHA PALS 2025 bradycardia: min 0.1 mg, max 0.5 mg; may repeat once. CPR if HR <60/min with cardiopulmonary compromise despite effective oxygenation and ventilation.' });
 
     sectionHead('Pre-op analgesia');
     drug({ name: 'Acetaminophen', dose: '15 mg/kg PO/IV q6h', sub: 'Loading dose', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
@@ -1723,13 +1729,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Reversal', 'Paralytic, opioid, benzo, anticholinergic reversal.', 'cat-reversal');
 
     sectionHead('Neuromuscular blockade (non-depolarizers)');
-    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Routine reversal (TOF ≥2)', perKg: 2, conc: 'sugammadex',
+    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex',
       src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
-    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'Deep block (PTC 1–2)', perKg: 4, conc: 'sugammadex' });
-    drug({ name: 'Sugammadex', dose: '16 mg/kg IV', sub: 'Emergent — immediate reversal', perKg: 16, conc: 'sugammadex',
-      src: 'Can\'t intubate / can\'t ventilate after roc RSI. Uncapped. Verify vial stock — at 16 mg/kg an adolescent can need 4+ vials.' });
-    drug({ name: 'Neostigmine', dose: '0.06 mg/kg IV', sub: 'With glyco — for non-roc/vec or sugammadex unavailable', perKg: 0.06, cap: 5, conc: 'neostigmine',
-      src: 'Give with glyco 0.01 mg/kg (or atropine 0.02 mg/kg) to block muscarinic effects. Need TOF ≥2 twitches.' });
+    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
+    note('Immediate reversal with 16 mg/kg after high-dose rocuronium is an adult indication; not studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. Verify product age indication and renal function.', 'warn');
+    drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
     drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine', perKg: 0.01, conc: 'glycopyrrolate' });
 
     sectionHead('Opioid');
@@ -1796,7 +1800,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'PONV: 0.15 mg/kg, cap 4 mg (2020 Fourth Consensus PONV guidelines). Onset slow — give early.' });
     drug({ name: 'Droperidol', dose: '0.03 mg/kg IV', sub: 'Rescue / refractory PONV', perKg: 0.03, cap: 1.25, conc: 'droperidol',
       src: 'FDA black box for QT. Use with monitoring. Effective rescue.' });
-    drug({ name: 'Metoclopramide', dose: '0.1 mg/kg IV', sub: 'Less effective than 5-HT3 antagonists', perKg: 0.1, cap: 10, conc: 'metoclopramide' });
+    note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Vestibular component', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
   registerStep('cat-antiemetics', 'Antiemetics', renderAntiemetics, ['Home']);
@@ -1805,8 +1809,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Emergency drugs', 'Code, anaphylaxis, MH, refractory hypoTN. See scenario pages for treatment algorithms.', 'cat-emergency');
 
     sectionHead('Anticholinergic / vagolytic');
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'No min (PALS 2020), max 0.5 mg single', perKg: 0.02, cap: 0.5, conc: 'atropine',
-      src: 'PALS 2020 removed 0.1 mg minimum. May repeat once.' });
+    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
+      src: 'AHA PALS 2025 bradycardia: min 0.1 mg, max 0.5 mg; may repeat once.' });
     drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'Doesn\'t cross BBB', perKg: 0.01, conc: 'glycopyrrolate' });
 
     sectionHead('Vasopressors');
@@ -1850,9 +1854,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: '250 mg/vial. Reconstitute with 5 mL sterile water. MUCH faster than classic dantrolene.' });
 
     sectionHead('LAST');
-    drug({ name: 'Intralipid 20% — bolus', dose: '1.5 mL/kg', sub: 'Over 1 min, lean body weight', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(roundMl(w * 1.5), 100) + ' mL' + capTag(roundMl(w * 1.5), 100); }(),
-      src: 'ASRA 2020. Can repeat q5min × 2.' });
-    drug({ name: 'Intralipid 20% — infusion', dose: '0.25 mL/kg/min', sub: 'Continuous; double if refractory', custom: function() { const w = calcWeight(); return w == null ? '—' : roundMl(w * 0.25) + ' mL/min (' + roundMl(w * 0.25 * 60) + ' mL/hr on pump)'; }() });
+    note('For lipid rescue, use the dedicated '+pl('em-last','LAST checklist')+' (ASRA 2020); avoid competing dose recipes.','warn');
   }
   registerStep('cat-emergency', 'Emergency drugs', renderEmergency, ['Home']);
 
@@ -1863,51 +1865,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Labetalol', dose: '0.1–0.4 mg/kg IV', sub: 'Mixed α/β — for HTN', perKgLow: 0.1, perKgHigh: 0.4, cap: 20, conc: 'labetalol' });
     drug({ name: 'Esmolol', dose: '0.1–0.5 mg/kg IV', sub: 'Ultra-short β — for HR/BP', perKgLow: 0.1, perKgHigh: 0.5, cap: 100, conc: 'esmolol' });
     drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Diuretic', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Bradycardia, max 0.5 mg', perKg: 0.02, cap: 0.5, conc: 'atropine' });
+    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
   }
   registerStep('cat-hemodynamic', 'Hemodynamic meds', renderHemodynamic, ['Home']);
 
 
   function renderVasoactive() {
-    titleWithFav('Vasoactive infusions', 'Rule of 6s and standard rates. Titrate to effect.', 'cat-vasoactive');
-    note('<strong>Rule of 6s for bedside infusions:</strong> weight (kg) × 6 = mg drug in 100 mL. Then <strong>mL/hr on the pump = mcg/kg/min</strong>. Adjust the multiplier: ×0.6 for 0.1 mcg/kg/min units, ×60 for 10 mcg/kg/min units.', 'info');
-
-    const w = calcWeight();
-    function rate(rangeText, mgIn100ml) {
-      return rangeText + ' · ' + (w == null ? '— mg in 100 mL' : roundMg(mgIn100ml) + ' mg in 100 mL');
-    }
-
-    sectionHead('Inotropes / vasopressors');
-    drug({ name: 'Epinephrine', dose: '0.05–1 mcg/kg/min', sub: rate('Inotrope + chronotrope + bronchodilator', w * 6),
-      custom: w == null ? '—' : '1 mL/hr = 1 mcg/kg/min',
-      src: 'Use for septic shock with ↓ CO, anaphylaxis, post-arrest. ×6 rule mix.' });
-    drug({ name: 'Norepinephrine', dose: '0.05–1 mcg/kg/min', sub: rate('Pressor of choice for septic shock', w * 6),
-      custom: w == null ? '—' : '1 mL/hr = 1 mcg/kg/min' });
-    drug({ name: 'Phenylephrine', dose: '0.1–1 mcg/kg/min', sub: rate('Pure α — no inotropy', w * 6),
-      custom: w == null ? '—' : '1 mL/hr = 1 mcg/kg/min' });
-    drug({ name: 'Dopamine', dose: '1–20 mcg/kg/min', sub: rate('Dose-dep: renal/inotrope/vasopressor', w * 60),
-      custom: w == null ? '—' : '1 mL/hr = 10 mcg/kg/min' });
-    drug({ name: 'Dobutamine', dose: '1–20 mcg/kg/min', sub: rate('Pure β — inotrope', w * 60),
-      custom: w == null ? '—' : '1 mL/hr = 10 mcg/kg/min' });
-    drug({ name: 'Isoproterenol', dose: '0.1–1 mcg/kg/min', sub: rate('Pure β — for bradycardia / heart block', w * 6),
-      custom: w == null ? '—' : '1 mL/hr = 1 mcg/kg/min' });
-    drug({ name: 'Milrinone', dose: '0.5–1 mcg/kg/min', sub: rate('PDE-III — inodilator', w * 6),
-      custom: w == null ? '—' : '1 mL/hr = 1 mcg/kg/min',
-      src: 'Load 50–100 mcg/kg over 10 min first. Watch for hypotension.' });
-    drug({ name: 'Vasopressin', dose: '0.0001–0.0005 U/kg/min', sub: 'For catecholamine-resistant shock', custom: 'Special mix — units differ' });
-
-    sectionHead('Vasodilators');
-    drug({ name: 'Nitroprusside', dose: '0.5–10 mcg/kg/min', sub: rate('Arteriolar + venous', w * 60),
-      custom: w == null ? '—' : '1 mL/hr = 10 mcg/kg/min',
-      src: 'Watch for cyanide toxicity at >2 mcg/kg/min × 24h or in renal/hepatic failure.' });
-    drug({ name: 'Nitroglycerin', dose: '1–10 mcg/kg/min', sub: rate('Venous > arterial', w * 60),
-      custom: w == null ? '—' : '1 mL/hr = 10 mcg/kg/min' });
-
-    sectionHead('Specialty');
-    drug({ name: 'Prostaglandin E1', dose: '0.05–0.1 mcg/kg/min', sub: 'Maintain PDA — ductal-dependent CHD',
-      custom: 'Apnea risk — have intubation ready' });
-    drug({ name: 'Remifentanil', dose: '0.05–0.5 mcg/kg/min', sub: 'Analgesia infusion',
-      custom: w == null ? '—' : '1 mL/hr = 0.1 mcg/kg/min @ ×0.6 mix' });
+    titleWithFav('Vasoactive infusions','Standardized concentrations and pump safety','cat-vasoactive');
+    note('<strong>Use pharmacy-standard concentration and smart-pump drug library.</strong> The previous patient-specific Rule of Six mixing recipe is withdrawn pending local pharmacy validation. Confirm weight in kg, drug concentration, ordered units, pump units, line and independent double-check. In an emergency use the institutional pediatric emergency reference and bedside verification.','warn');
+    note('Select vasoactive agent and titration by shock phenotype, age and monitoring. Confirm local infusion concentrations and protocols before clinical use.','info');
   }
   registerStep('cat-vasoactive', 'Vasoactive infusions', renderVasoactive, ['Home']);
 
@@ -1979,56 +1945,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('b-abx-surgery', 'Prophylaxis by surgery type', renderAbxBySurgery, ['Home', 'Bundles']);
 
   function renderLA() {
-    titleWithFav('Local anesthetics', 'Max doses + caudal volumes (Armitage).', 'cat-la');
-    sectionHead('Maximum doses (mg/kg)');
-    const w = calcWeight();
-    function laRow(name, plainMax, epiMax, pctText, conc) {
-      const plainTot = w == null ? '—' : roundMg(w * plainMax) + ' mg';
-      const epiTot = w == null ? '—' : roundMg(w * epiMax) + ' mg';
-      const plainVol = w == null ? '—' : roundMl(w * plainMax / conc) + ' mL';
-      const epiVol = w == null ? '—' : roundMl(w * epiMax / conc) + ' mL';
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', name));
-      left.appendChild(el('div', 'd-sub', pctText + ' · plain ' + plainMax + ' mg/kg · w/epi ' + epiMax + ' mg/kg'));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + plainTot + '<span class="d-mg-unit"> plain</span></div>' +
-                        '<div class="d-ml">' + plainVol + ' @ ' + pctText.split('=')[1].trim() + '</div>' +
-                        '<div style="margin-top:6px"><div class="d-mg">' + epiTot + '<span class="d-mg-unit"> w/epi</span></div>' +
-                        '<div class="d-ml">' + epiVol + '</div></div>';
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-    laRow('Lidocaine', 5, 7, '1% = 10 mg/mL', 10);
-    laRow('Bupivacaine', 2.5, 3, '0.25% = 2.5 mg/mL', 2.5);
-    laRow('Ropivacaine', 2.5, 3, '0.2% = 2 mg/mL', 2);
-    laRow('Levobupivacaine', 2.5, 3, '0.5% = 5 mg/mL', 5);
-    note('Always aspirate before injection. Use lowest effective dose. Conversion: <strong>concentration (%) × 10 = mg/mL</strong>. Have Intralipid 20% available for LAST.', 'warn');
-
-    sectionHead('Caudal block — volumes (Armitage)');
-    const headers = ['Block height', 'mL/kg', 'mL for patient', '0.2% ropi mg', '0.25% bupi mg'];
-    const tbl = el('table', 'ref');
-    const thead = el('thead');
-    const hr = el('tr');
-    headers.forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [['Sacral', 0.5, 'Perineal, lower limb'],
-     ['Low thoracic', 1.0, 'Lower abdominal, inguinal hernia'],
-     ['Mid thoracic', 1.25, 'Upper abdominal — verify dose']].forEach(r => {
-      const tr = el('tr');
-      const vol = w == null ? '—' : roundMl(w * r[1]);
-      const ropiMg = w == null ? '—' : roundMg(w * r[1] * 2);
-      const bupiMg = w == null ? '—' : roundMg(w * r[1] * 2.5);
-      [r[0], r[1] + ' mL/kg', vol + ' mL', ropiMg + ' mg', bupiMg + ' mg'].forEach(c => {
-        const td = el('td'); td.textContent = c; tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody);
-    stage.appendChild(tbl);
-    note('<strong>Max single-shot dose ceilings:</strong> ropivacaine 3 mg/kg, bupivacaine 2.5 mg/kg plain. At 1.25 mL/kg with 0.25% bupi the dose is 3.125 mg/kg — exceeds plain max. Use ropi or reduce volume.', 'warn');
-        note('<strong>&#9873; Bupivacaine ceiling note:</strong> Some sources (including this app\'s preop counterpart) cite 2 mg/kg as the conservative ceiling given bupivacaine\'s disproportionate cardiotoxicity. 2.5 mg/kg is widely used; 2 mg/kg is defensible for high-risk patients.');
+    titleWithFav('Local anesthetics','Route-specific dosing and systemic toxicity','cat-la');
+    note('The previous universal maximum-dose and caudal volume calculator is withdrawn pending pediatric regional anesthesia review. Choose the dose by age, agent, block, concentration, volume, injection site, comorbidities and cumulative exposure. A maximum single-injection reference is not an IV toxicity threshold or a limit on an entire continuous epidural course.','warn');
+    note('Use the lowest effective dose, account for all local anesthetics, aspirate and inject incrementally with monitoring and LAST rescue available. For caudal blocks, assess the total mg/kg as well as spread and concentration; infants require particular caution.','info');
+    note('<a href="https://doi.org/10.1097/AAP.0000000000000702" target="_blank" rel="noopener">ASRA/ESRA pediatric regional anesthesia dosing recommendations (2018)</a>','info');
   }
   registerStep('cat-la', 'Local anesthetics', renderLA, ['Home']);
 
@@ -2042,7 +1962,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Vasopressors / inotropes');
     drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg (1:10,000)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
     drug({ name: 'Epi — ETT', dose: '0.1 mg/kg (1:1000)', sub: 'No IV/IO access', perKg: 0.1, cap: 2.5, conc: 'epi_1_1k' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Brady w/ poor perfusion; no min', perKg: 0.02, cap: 0.5, conc: 'atropine' });
+    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Antiarrhythmics');
     drug({ name: 'Amiodarone', dose: '5 mg/kg IV/IO', sub: 'Refractory VF/pVT — may repeat ×2', perKg: 5, cap: 300,
@@ -2123,7 +2043,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Strongly preferred if available — orders of magnitude faster reconstitution.' });
 
     sectionHead('Cooling');
-    note('Cold IV fluids (4°C NS); ice packs to axillae/groin/neck; cold gastric/bladder lavage; remove drapes. Stop cooling at 38°C to avoid overshoot.', 'info');
+    note('Actively cool if core temperature >39°C or rapidly rising; stop at <38°C. Prioritize dantrolene, hyperventilation and metabolic management (MHAUS).', 'info');
 
     sectionHead('Hyperkalemia (treat aggressively)');
     drug({ name: 'Calcium chloride', dose: '10–20 mg/kg IV', sub: 'Membrane stabilization', perKgLow: 10, perKgHigh: 20, cap: 1000, conc: 'CaCl' });
@@ -2139,20 +2059,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('em-mh', 'Malignant hyperthermia', renderMH, ['Home', 'Scenarios']);
 
   function renderLAST() {
-    titleWithFav('LAST — lipid rescue', 'Local anesthetic systemic toxicity. Prodrome: peri-oral numbness, tinnitus, metallic taste, agitation → seizures → arrhythmias → arrest.', 'em-last');
-    note('<strong>Stop LA injection immediately.</strong> Call for help. 100% O2, ventilate. Standard PALS for arrest BUT: use small epi doses (≤1 mcg/kg), AVOID vasopressin/Ca/β-blockers/other LAs. Give Intralipid.', 'danger');
-
-    sectionHead('Intralipid 20% protocol (ASRA 2020)');
-    const w = calcWeight();
-    drug({ name: 'Initial bolus', dose: '1.5 mL/kg over 1 min', sub: 'IV, lean body weight', custom: w == null ? '—' : capN(roundMl(w * 1.5), 100) + ' mL' + capTag(roundMl(w * 1.5), 100) });
-    drug({ name: 'Infusion', dose: '0.25 mL/kg/min', sub: 'Continuous — continue 10 min after stability', custom: w == null ? '—' : roundMl(w * 0.25) + ' mL/min' });
-    drug({ name: 'Repeat bolus', dose: '1.5 mL/kg q5min × 2 max', sub: 'If persistent CV collapse', custom: w == null ? '—' : capN(roundMl(w * 1.5), 100) + ' mL' + capTag(roundMl(w * 1.5), 100) });
-    drug({ name: 'Double infusion', dose: '0.5 mL/kg/min', sub: 'If refractory hypotension', custom: w == null ? '—' : roundMl(w * 0.5) + ' mL/min' });
-    drug({ name: 'Maximum dose', dose: '10–12 mL/kg first 30 min', sub: 'Upper safety ceiling', custom: w == null ? '—' : roundMl(w * 10) + '–' + roundMl(w * 12) + ' mL' });
-
-    sectionHead('Seizure control (often resolves with Intralipid)');
-    drug({ name: 'Midazolam', dose: '0.1 mg/kg IV', sub: 'First-line', perKg: 0.1, cap: 10, conc: 'midazolam_iv' });
-    note('ASRA Checklist: <a href="https://asra.com" target="_blank">asra.com</a>. Source: Neal et al. Reg Anesth Pain Med 2020.', 'info');
+    titleWithFav('LAST — lipid rescue','ASRA 2020 checklist: local anesthetic systemic toxicity','em-last');
+    note('<strong>Stop local anesthetic. Call for help; oxygenate and ventilate. Treat seizures with benzodiazepines. Give 20% lipid emulsion early. Modified resuscitation: smaller epinephrine doses (start ≤1 mcg/kg); avoid vasopressin, calcium channel blockers, beta blockers and further local anesthetics.</strong>','danger');
+    sectionHead('20% lipid emulsion — ASRA checklist');
+    drug({name:'Under 70 kg — bolus',dose:'1.5 mL/kg IV over 2–3 min'});
+    drug({name:'Under 70 kg — infusion',dose:'0.25 mL/kg/min'});
+    drug({name:'Over 70 kg — bolus',dose:'Approximately 100 mL over 2–3 min'});
+    drug({name:'Over 70 kg — infusion',dose:'Approximately 250 mL over 15–20 min'});
+    note('If still unstable, repeat bolus and double infusion. Continue lipid at least 15 min after stability. Maximum total 12 mL/kg. Observe at least 2 h after seizure, 4–6 h after cardiovascular instability; individualized after arrest. Refer to checklist at the bedside.','warn');
+    note('<a href="https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf" target="_blank" rel="noopener">ASRA LAST checklist (2020)</a>','info');
   }
   registerStep('em-last', 'LAST', renderLAST, ['Home', 'Scenarios']);
 
@@ -2452,11 +2367,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       else if (m < 72) ebvPerKg = 70;
       else ebvPerKg = 65;
     }
-    const ebv = (w == null) ? null : w * ebvPerKg;
+    const ebv = (w == null || m == null) ? null : w * ebvPerKg;
 
     // Editable Hcts via ctx
-    if (ctx.mablStart == null) ctx.mablStart = 42;
-    if (ctx.mablMin == null) ctx.mablMin = 25;
+    // Require actual starting Hct and clinician-selected minimum; no default transfusion threshold.
 
     function input(label, key, unit) {
       const r = el('div', 'input-row');
@@ -2480,19 +2394,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     ebvRow.innerHTML = '<strong>EBV:</strong> ' + (ebv == null ? '—' : Math.round(ebv) + ' mL') + ' (' + ebvPerKg + ' mL/kg' + (w != null ? ' × ' + roundMg(w) + ' kg' : '') + ')';
     stage.appendChild(ebvRow);
     input('Starting Hct', 'mablStart', '% (enter patient pre-op Hct)');
-    input('Minimum accepted Hct', 'mablMin', '% (typical 25–30; lower if healthy)');
+    input('Minimum accepted Hct', 'mablMin', '% (individualized by clinician)');
 
     sectionHead('Result');
     const resultDiv = el('div');
     resultDiv.id = '__mabl_result';
     stage.appendChild(resultDiv);
     function recompute() {
-      if (ebv == null || ctx.mablStart == null || ctx.mablMin == null || ctx.mablStart === 0) {
-        resultDiv.innerHTML = '<div class="note">Enter values to compute.</div>';
+      if (ebv == null || ctx.mablStart == null || ctx.mablMin == null || !Number.isFinite(ctx.mablStart) || !Number.isFinite(ctx.mablMin) || ctx.mablStart <= 0 || ctx.mablStart > 100 || ctx.mablMin <= 0 || ctx.mablMin > ctx.mablStart) {
+        resultDiv.innerHTML = '<div class="note">Enter age, weight, measured starting Hct and a valid clinician-selected minimum Hct.</div>';
         return;
       }
       const mabl = ebv * (ctx.mablStart - ctx.mablMin) / ctx.mablStart;
-      resultDiv.innerHTML = '<div class="note success"><strong>MABL: ' + Math.round(mabl) + ' mL</strong><br><span style="font-size:12px;opacity:0.8">Above this estimated loss, plan for PRBC transfusion. Recalculate intraop with measured Hct.</span></div>';
+      resultDiv.innerHTML = '<div class="note success"><strong>MABL: ' + Math.round(mabl) + ' mL</strong><br><span style="font-size:12px;opacity:0.8">Planning estimate only; not a transfusion trigger. Reassess measured Hct, bleeding, physiology and clinical context.</span></div>';
     }
     recompute();
   }
@@ -2549,9 +2463,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'After induction', perKg: 0.15, cap: 4, conc: 'dexamethasone' });
 
     sectionHead('6 — Reversal (end of case)');
-    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Routine reversal (TOF ≥2)', perKg: 2, conc: 'sugammadex' });
-    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'Deep block (PTC 1–2)', perKg: 4, conc: 'sugammadex' });
-    drug({ name: 'Neostigmine', dose: '0.06 mg/kg IV', sub: 'Alternative — needs TOF ≥2 twitches', perKg: 0.06, cap: 5, conc: 'neostigmine' });
+    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex' });
+    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
+    drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
     drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine — blocks muscarinic', perKg: 0.01, conc: 'glycopyrrolate' });
 
     sectionHead('7 — Postop analgesia');
@@ -3128,7 +3042,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['Dexamethasone (PONV)', '8 mg', 'Higher doses no added benefit'],
       ['Vancomycin (prophylaxis)', '1.5 g (some 1 g)', 'Renal/oto; slower infusion'],
       ['Sugammadex 2 mg/kg', 'Uncapped per kg', 'But typical adult max 200 mg per FDA'],
-      ['Sugammadex 16 mg/kg', 'Uncapped', 'For emergent reversal'],
+      ['Sugammadex 16 mg/kg', 'Adult indication only', 'Immediate reversal not studied in pediatric patients'],
       ['Succinylcholine IV', '150 mg single', 'FDA labeling; same as adult'],
       ['Acetaminophen IV/PO', '1000 mg single', 'Daily max 4 g or 75 mg/kg/day, whichever is less'],
       ['Diphenhydramine', '50 mg', 'Adult typical max'],
