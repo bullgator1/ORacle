@@ -829,9 +829,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     'NaHCO3': 84,                     // 8.4% = 1 mEq/mL — but using mg/mL here is awkward; we'll use mEq separately
     'magnesium_sulfate': 100,         // 10% = 100 mg/mL (also 500 mg/mL avail)
   };
-  // mL from mg using concentration key
+  // Local pediatric emergency concentrations are not standardized/verified.
+  // Withhold drug-volume results based on a presumed stock concentration pending pharmacy validation.
   function mlOf(mg, concKey) {
-    return mgToMl(mg, CONC[concKey]);
+    return null;
   }
   // Display string like "0.7 mL of 5 mg/mL"
   function mlDisp(mg, concKey, unit) {
@@ -1053,6 +1054,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
             mgHtml += '<div class="d-ml">' + roundMl(ml) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
           }
         }
+        if (d.conc) mgHtml += '<div class="d-ml">Verify actual concentration; volume not calculated</div>';
         right.innerHTML = mgHtml;
       }
     } else if (d.perKgLow != null && d.perKgHigh != null) {
@@ -1077,6 +1079,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
             mgHtml += '<div class="d-ml">' + roundMl(mlLow) + '–' + roundMl(mlHigh) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
           }
         }
+        if (d.conc) mgHtml += '<div class="d-ml">Verify actual concentration; volume not calculated</div>';
         right.innerHTML = mgHtml;
       }
     } else if (d.custom) {
@@ -1836,6 +1839,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderEmergency() {
     titleWithFav('Emergency drugs', 'Code, anaphylaxis, MH, refractory hypoTN. See scenario pages for treatment algorithms.', 'cat-emergency');
+    note('Metropolitan local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check the dose and intended volume. Automatic drug-volume results based on assumed concentrations are withheld pending local validation.','warn');
 
     sectionHead('Anticholinergic / vagolytic');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
@@ -2997,7 +3001,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('ref-ketamine-routes', 'Ketamine routes', renderKetamineRoutes, ['Home', 'Reference']);
 
   function renderConcentrations() {
-    titleWithFav('Drug concentrations', 'The lookup table that drives all mL calculations. Edit in code (CONC object) if your pharmacy stocks different concentrations.', 'ref-conc');
+    titleWithFav('Drug concentrations', 'Unverified example concentrations — not a Metropolitan stock or dilution list.', 'ref-conc');
+    note('No standardized pediatric emergency concentrations reported at Metropolitan. The reference entries are not a confirmed formulary. Automatic medication volumes from this table are disabled pending pharmacy review of actual formulations and preparation.','warn');
     const tbl = el('table', 'ref');
     const thead = el('thead'); const hr = el('tr');
     ['Drug', 'Concentration', 'Display'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
@@ -3012,7 +3017,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       tbody.appendChild(tr);
     });
     tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('To change a concentration permanently, edit the <code>CONC</code> object near the top of the JavaScript. All downstream mL calculations follow. IM ketamine: verify 50 vs 100 mg/mL vial; intranasal dexmedetomidine: verify preparation and atomizer. Neither has an automated volume pending local review.', 'info');
+    note('Confirm the actual product and route-specific concentration on the label; use a validated preparation pathway and independently verify intended dose and volume. No automatic medication-volume result from this table is currently available. Previously displayed doses also require independent local verification.', 'info');
   }
   registerStep('ref-conc', 'Drug concentrations', renderConcentrations, ['Home', 'Reference']);
 
