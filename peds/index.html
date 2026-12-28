@@ -813,7 +813,6 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     'midazolam_po_syrup': 2,
     'propofol': 10,
     'ketamine_iv': 10,                // 10 mg/mL IV form
-    'ketamine_im': 50,                // 50 mg/mL or 100 mg/mL — using 50 for safety
     'fentanyl': 0.05,                 // 50 mcg/mL → 0.05 mg/mL
     'morphine': 1,
     'hydromorphone': 0.5,
@@ -826,7 +825,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     'droperidol': 2.5,
     'diphenhydramine': 50,
     'acetaminophen_iv': 10,
-    'dexmedetomidine': 4,             // typically diluted to 4 mcg/mL — input is mcg/mL though
+    'dexmedetomidine_iv': 0.004,      // mg/mL = 4 mcg/mL; verify diluted IV solution
     'NaHCO3': 84,                     // 8.4% = 1 mEq/mL — but using mg/mL here is awkward; we'll use mEq separately
     'magnesium_sulfate': 100,         // 10% = 100 mg/mL (also 500 mg/mL avail)
   };
@@ -914,7 +913,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const div = document.createElement('div');
     if (w == null) {
       div.className = 'pt-banner empty';
-      div.innerHTML = '<div class="pt-info"><div class="pt-main">Tap to enter age and weight →</div><div class="pt-sub">No patient set</div></div><button class="pt-edit">Set</button>';
+      const age = ageMonths();
+      const ageLabel = age == null ? '' : age < 24 ? Math.round(age * 10) / 10 + ' mo' : Math.round(age / 12 * 10) / 10 + ' y';
+      div.innerHTML = '<div class="pt-info"><div class="pt-main">' + (ageLabel ? 'Age ' + ageLabel + ' · no dosing weight' : 'Tap to enter age and weight →') + '</div><div class="pt-sub">' + (ageLabel ? 'Enter a valid weight or confirm emergency estimate' : 'No patient set') + '</div></div><button class="pt-edit">Set</button>';
       div.onclick = openPatientInput;
       ptBannerHost.appendChild(div);
       return;
@@ -1672,16 +1673,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Cap 15 mg (some institutions 20). Onset 15–30 min, peak 30 min. Coté.' });
     drug({ name: 'Midazolam', dose: '0.2 mg/kg intranasal', sub: 'No IV, 3–5 min onset', perKg: 0.2, cap: 5, conc: 'midazolam_iv',
       src: 'Bitter, stings. Use IV-form 5 mg/mL. Cap ~5 mg/nostril. Coté.' });
-    drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Anxiolysis, non-respiratory depressant', perKg: 2, unit: 'mcg', cap: 100, conc: 'dexmedetomidine',
-      src: 'Onset 25–45 min. Causes mild bradycardia/hypotension. Use the 100 mcg/mL vial.' });
+    drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
+      src: 'RCT PMID 22950484; monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
     drug({ name: 'Ketamine', dose: '3–6 mg/kg PO', sub: 'Premed, mix in juice', perKgLow: 3, perKgHigh: 6, cap: 150,
       src: 'Use 100 mg/mL IM conc orally mixed with sweet juice. Onset 20–30 min. Coté.' });
 
     sectionHead('Antisialagogue / vagolysis');
     drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IM', sub: 'Pre-induction, dries secretions', perKg: 0.004, conc: 'glycopyrrolate',
       src: 'Doesn\'t cross BBB. 4 mcg/kg.' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
-      src: 'AHA PALS 2025 bradycardia: min 0.1 mg, max 0.5 mg; may repeat once. CPR if HR <60/min with cardiopulmonary compromise despite effective oxygenation and ventilation.' });
+    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Selective preintubation vagolysis; not routine bradycardia treatment', perKg: 0.02, cap: 0.5, conc: 'atropine',
+      src: 'AHA/AAP PALS 2025: when indicated for emergency intubation, no minimum dose. The 0.1 mg minimum is for bradycardia treatment, not this indication. Verify local upper dose and vial.' });
 
     sectionHead('Pre-op analgesia');
     drug({ name: 'Acetaminophen', dose: '15 mg/kg PO/IV q6h', sub: 'Loading dose', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
@@ -1700,8 +1701,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Cap 200 mg single bolus (adult equivalent). Higher end for healthy young patients, lower end if hemodynamic concerns.' });
     drug({ name: 'Ketamine', dose: '1–3 mg/kg IV', sub: 'Hemodynamically stable induction', perKgLow: 1, perKgHigh: 3, cap: 200, conc: 'ketamine_iv',
       src: 'Sympathomimetic — useful in shock. Co-administer glyco/atropine for secretions.' });
-    drug({ name: 'Ketamine', dose: '5 mg/kg IM', sub: 'No-IV induction', perKg: 5, conc: 'ketamine_im',
-      src: 'Onset 3–5 min. 50 mg/mL conc (or 100 for high doses). Uncapped — titrate.' });
+    drug({ name: 'Ketamine', dose: 'IM: verify indication-specific protocol', sub: 'No IV access; dissociative sedation is not equivalent to surgical anesthesia', custom: 'Verify vial',
+      src: 'FDA ketamine label: 50 and 100 mg/mL formulations exist; do not assume concentration. RCH pediatric procedural sedation guideline uses 4 mg/kg IM initially; not a surgical induction regimen. No automated dose or volume until local protocol verified; full monitoring and airway rescue required.' });
     drug({ name: 'Etomidate', dose: '0.2–0.3 mg/kg IV', sub: 'Cardiac-stable induction', perKgLow: 0.2, perKgHigh: 0.3, cap: 40,
       src: 'Adrenal suppression even with single dose — debated significance. Useful in unstable cardiac patients.' });
     drug({ name: 'Lidocaine', dose: '1–1.5 mg/kg IV', sub: 'Pre-induction, blunt response', perKgLow: 1, perKgHigh: 1.5, cap: 100, conc: 'lidocaine_iv',
@@ -1814,8 +1815,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
       src: 'Evidence (Motov 2017, Duttchen 2017, Drwiega 2023): 15 mg IV equianalgesic to 30 mg with theoretically lower bleeding risk. FDA labels 30 mg for adults <65 / ≥50 kg; 15 mg is clinician choice supported by evidence.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', sub: 'q6h', perKg: 10, cap: 400 });
-    drug({ name: 'Dexmedetomidine', dose: '0.5–1 mcg/kg IV bolus', sub: 'Adjunct analgesia + sedation', perKgLow: 0.5, perKgHigh: 1, unit: 'mcg', conc: 'dexmedetomidine',
-      src: 'Over 10 min to avoid hypotension. Useful for emergence delirium prevention.' });
+    drug({ name: 'Dexmedetomidine', dose: '0.5–1 mcg/kg IV bolus', sub: 'Adjunct analgesia + sedation', perKgLow: 0.5, perKgHigh: 1, unit: 'mcg', conc: 'dexmedetomidine_iv',
+      src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Perioperative trials: PMID 29752853, 34918443.' });
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Antiemetic / antihistamine', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
   registerStep('cat-analgesics', 'Non-opioid analgesics', renderAnalgesics, ['Home']);
@@ -2144,6 +2145,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ EQUIPMENT PAGES ============
 
   // ETT: Cole (uncuffed) and Motoyama (cuffed). Need age.
+  // ANZCOR PALS 12.2 age landmarks; do not extrapolate the neonatal weight formula.
+  function ettDepthEstimate(m) {
+    if (m == null || m < 12 && m !== 6) return {oral:null, nasal:null};
+    if (m === 6) return {oral:11.5, nasal:13};
+    if (m === 12) return {oral:12, nasal:14};
+    return {oral:Math.round((12 + m/24)*10)/10, nasal:Math.round((15 + m/24)*10)/10};
+  }
+  const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, use age-appropriate airway chart; neonates require gestational-age/weight-based neonatal guidance. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
   function renderETT() {
     titleWithFav('Endotracheal tube', 'Sizes from Cole/Motoyama. Depths are starting estimates — confirm with breath sounds, capnography, CXR.', 'eq-ett');
     const m = ageMonths();
@@ -2190,30 +2199,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sizeRow('Nasal ETT', nCuf, nUn, m == null ? 'Need age' : (m < 24 ? 'Infant standard sizes' : 'Motoyama / Khine'));
 
     sectionHead('Depth');
-    let depthOralMin=null, depthOralMax=null, depthNose=null, lipsInfant=6;
-    if (m != null && w != null) {
-      if (m < 12) {
-        depthOralMin = w + 6;
-        depthOralMax = w + 7;
-        depthNose = w + 8;
-      } else if (m < 24) {
-        depthOralMin = w + 7;
-        depthOralMax = w + 8;
-        depthNose = w + 9;
-      } else {
-        const y = m / 12;
-        depthOralMin = 10 + y/2;
-        depthOralMax = 12 + y/2;
-        depthNose = 15 + y/2;
-      }
-    }
-    depthRow('ET depth at teeth — min', depthOralMin && Math.round(depthOralMin*10)/10, 'cm', 'Oral intubation');
-    depthRow('ET depth at teeth — max', depthOralMax && Math.round(depthOralMax*10)/10, 'cm', 'Oral intubation');
-    depthRow('ET depth at nose', depthNose && Math.round(depthNose*10)/10, 'cm', 'Nasal intubation');
-    if (m != null && m < 1) {
-      depthRow('Newborn ETT length at lips', 6, 'cm', '~6 cm typical for neonate');
-    }
-    note('Always confirm with breath sounds, capnography, then CXR. The formulas miss in ~10% — bigger/smaller airways than predicted by age.', 'info');
+    const depth = ettDepthEstimate(m);
+    depthRow('ET depth at gums / teeth', depth.oral, 'cm', 'Oral starting estimate');
+    depthRow('ET depth at nose', depth.nasal, 'cm', 'Nasal starting estimate');
+    note(ETT_DEPTH_NOTE, 'info');
   }
   registerStep('eq-ett', 'Endotracheal tube', renderETT, ['Home', 'Equipment']);
 
@@ -2378,7 +2367,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Packed RBCs', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 700, 350, 'u') });
     drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k', custom: w == null ? '—' : capRangeU(Math.round(w * 5), Math.round(w * 10), 300, 300, 'u') });
     drug({ name: 'Fresh frozen plasma', dose: '10–15 mL/kg', sub: 'Factor levels ↑ 15–20%', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 500, 250, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: '5–10 mL/kg', sub: 'Fibrinogen ↑ 60–100 mg/dL', custom: w == null ? '—' : capRangeU(Math.round(w * 5), Math.round(w * 10), 200, 100, 'pools') });
+    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
   }
   registerStep('eq-fluids', 'Fluids & blood', renderFluids, ['Home', 'Equipment']);
 
@@ -2713,18 +2702,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     row('Oral ETT', oCuf == null ? null : oCuf + ' cuf / ' + oUn + ' uncuf (mm)', m == null ? 'Need age' : null);
     row('Nasal ETT', nCuf == null ? null : nCuf + ' cuf / ' + nUn + ' uncuf (mm)', m == null ? 'Need age' : null);
 
-    let depthOral = null, depthNose = null;
-    if (m != null && w != null) {
-      if (m < 12) { depthOral = (w+6) + '–' + (w+7); depthNose = w+8; }
-      else if (m < 24) { depthOral = (w+7) + '–' + (w+8); depthNose = w+9; }
-      else {
-        const y = m/12;
-        depthOral = (10+y/2) + '–' + (12+y/2);
-        depthNose = 15 + y/2;
-      }
-    }
-    row('ET depth at teeth', depthOral == null ? null : depthOral + ' cm');
-    row('ET depth at nose', depthNose == null ? null : (Math.round(depthNose*10)/10) + ' cm');
+    const depth = ettDepthEstimate(m);
+    row('ET depth at gums / teeth', depth.oral == null ? null : depth.oral + ' cm');
+    row('ET depth at nose', depth.nasal == null ? null : depth.nasal + ' cm');
+    note(ETT_DEPTH_NOTE, 'info');
 
     let blade = null;
     if (m != null && w != null) {
@@ -2806,15 +2787,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Packed RBC', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 700, 350, 'u') });
     drug({ name: 'FFP', dose: '10–15 mL/kg', sub: '↑ factors 15–20%; goal INR <1.5', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 500, 250, 'u') });
     drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k; goal >50k (or >100k if intracranial/spinal)', custom: w == null ? '—' : capRangeU(Math.round(w*5), Math.round(w*10), 300, 300, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: '5–10 mL/kg', sub: '↑ fibrinogen 60–100 mg/dL; goal >150–200', custom: w == null ? '—' : capRangeU(Math.round(w*5), Math.round(w*10), 200, 100, 'pools') });
+    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
 
     sectionHead('Balanced ratio (MTP)');
     note('<strong>1:1:1 PRBC : FFP : plt</strong> in volumes. Practical peds: every 10–15 mL/kg PRBC, give 10–15 mL/kg FFP + 5–10 mL/kg plt. Activate institutional Massive Transfusion Protocol (MTP) early — don\'t wait for it to be definitely needed.', 'info');
 
     sectionHead('Adjuncts');
-    drug({ name: 'TXA — load', dose: '10–15 mg/kg IV', sub: 'Over 10 min; within 3 h of injury (CRASH-2, CRASH-3)', perKgLow: 10, perKgHigh: 15, cap: 1000,
-      src: 'Pediatric trauma data extrapolated from adult CRASH trials. Earlier = better. Continue infusion 2 mg/kg/hr × 8 h if indicated.' });
-    drug({ name: 'TXA — infusion', dose: '2 mg/kg/hr × 8 h', sub: 'After loading dose', custom: w == null ? '—' : (Math.round(w*2*10)/10) + ' mg/hr × 8h' });
+    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under the trauma/MTP protocol; pediatric efficacy evidence remains limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
     drug({ name: 'Calcium chloride', dose: '10–20 mg/kg IV', sub: 'Every 4–5 units PRBC, or per ionized Ca++', perKgLow: 10, perKgHigh: 20, cap: 1000, conc: 'CaCl',
       src: 'Citrate binds Ca++ → ionized hypocalcemia → ↓ contractility, hypoTN, coagulopathy. Check iCa++ q30 min.' });
     drug({ name: 'Calcium gluconate', dose: '30–60 mg/kg IV', sub: 'Peripheral OK', perKgLow: 30, perKgHigh: 60, cap: 3000, conc: 'CaGluc' });
@@ -2830,7 +2809,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['Hgb', '7–8 g/dL minimum', 'PRBC 10–15 mL/kg'],
       ['INR', '<1.5', 'FFP 10–15 mL/kg'],
       ['Platelets', '>50k (>100k if CNS/spine)', 'Plt 5–10 mL/kg'],
-      ['Fibrinogen', '>150–200 mg/dL', 'Cryo 1–2 units/kg'],
+      ['Fibrinogen', '>150–200 mg/dL', 'Cryo per blood bank / MTP; see component guidance above'],
       ['Ionized Ca++', '>1.1 mmol/L', 'CaCl 10–20 mg/kg (central) or CaGluc 30–60 mg/kg'],
       ['K+', '<5.5 mEq/L', 'Treat hyperK (Ca, insulin/D, albuterol)'],
       ['pH', '>7.2', 'Improve ventilation + perfusion; bicarb if severe'],
@@ -3019,8 +2998,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     [
       ['IV (induction)', '1–2', '30–60 sec', 'Hemodynamically stable'],
       ['IV (sedation)', '0.25–0.5', '30–60 sec', 'Procedural sedation'],
-      ['IM', '4–5', '3–5 min', 'No-IV induction'],
-      ['IM (sedation)', '2–3', '3–5 min', 'Procedural sedation'],
+      ['IM (procedural sedation)', '4 initial', '3–5 min', 'RCH guideline; verify local protocol and actual vial concentration; not surgical induction'],
+      ['IM (surgical induction)', 'Per anesthesia plan', 'Variable', 'Different indication; FDA label and local protocol'],
       ['PO', '5–6', '20–30 min', 'Mix in juice; uses IV vial orally'],
       ['Intranasal', '3–6', '5–15 min', 'Use 50 or 100 mg/mL'],
       ['PR', '5–10', '15–30 min', 'Variable; less common'],
@@ -3049,7 +3028,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       tbody.appendChild(tr);
     });
     tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('To change a concentration permanently, edit the <code>CONC</code> object near the top of the JavaScript. All downstream mL calculations follow.', 'info');
+    note('To change a concentration permanently, edit the <code>CONC</code> object near the top of the JavaScript. All downstream mL calculations follow. IM ketamine: verify 50 vs 100 mg/mL vial; intranasal dexmedetomidine: verify preparation and atomizer. Neither has an automated volume pending local review.', 'info');
   }
   registerStep('ref-conc', 'Drug concentrations', renderConcentrations, ['Home', 'Reference']);
 
@@ -3063,7 +3042,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     [
       ['Midazolam IV', '2 mg single', 'Titration cap; adult bolus typical'],
       ['Midazolam PO syrup', '15 mg', 'Institutional convention (some 20)'],
-      ['Atropine', '0.5 mg single', 'Adult max single dose'],
+      ['Atropine (PALS bradycardia)', '0.5 mg single', 'PALS treatment cap; minimum does not apply to selective preintubation use'],
       ['Glycopyrrolate', '0.2 mg', 'Adult typical max'],
       ['Cefazolin', '2 g', '3 g if ≥120 kg per SCIP'],
       ['Toradol', '15 mg IV', 'Evidence-based — equianalgesic to 30 mg'],
