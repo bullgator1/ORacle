@@ -50,6 +50,7 @@
   #back:hover{border-color:var(--oxblood);color:var(--oxblood)}
   .hint{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
 
+  .test-build-notice{flex:0 0 auto;padding:5px 12px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:600 12px/1.35 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
   .wrap{flex:1 1 auto;position:relative;min-height:0}
   iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
   iframe.hidden{display:none}
@@ -106,6 +107,7 @@
     <button id="back" title="Return to where you jumped from"><span class="bk-ar">←</span><span class="bk-tx"> Back</span></button>
     <span class="hint" id="hint">one bench · four references</span>
   </header>
+  <div class="test-build-notice" role="note">2027 test build · Interface testing only — not approved for clinical decision-making.</div>
 
   <div class="wrap">
     <iframe id="if-preop" class="hidden" src="preop/index.html"></iframe>
