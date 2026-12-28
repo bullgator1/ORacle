@@ -7447,7 +7447,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Myelomeningocele repair is a neonatal prone case with an exposed neural placode — induce/intubate with the defect protected (lateral or supported supine on a doughnut), then turn prone.** These children are at high risk of latex allergy (repeated exposures) — run a latex-free environment from the start. Screen for associated anomalies (Arnold-Chiari → may need VP shunt, neurogenic bladder, VSD/ASD).",
-      "**Neonatal physiology dominates: aggressive temperature management (warmer, warm fluids, warm room — large exposed surface), glucose monitoring, and weight-based everything.** Atropine 0.05–0.1 mg/kg blunts reflex bradycardia and secretions; secure the small (often uncuffed) ETT meticulously — a neonatal airway has little margin.",
+      "**Neonatal physiology dominates: aggressive temperature management (warmer, warm fluids, warm room — large exposed surface), glucose monitoring, and weight-based everything.** For nonemergent neonatal intubation, selective atropine 0.02 mg/kg IV per NICU protocol may prevent reflex bradycardia (AAP 2010); not the PALS bradycardia regimen or delivery-room resuscitation; secure the small (often uncuffed) ETT meticulously — a neonatal airway has little margin.",
       "**Vein of Galen malformation is a high-flow intracranial shunt → high-output CHF in the neonate; the sicker the heart failure, the higher the mortality.** These are now mostly treated by interventional radiology; if presenting, anticipate cardiac compromise and large contrast/embolization swings.",
       "**Raised ICP / hydrocephalus and shunt malfunction:** avoid further ICP rise (smooth induction, normocapnia/mild hypocapnia, avoid hypoventilation); a malfunctioning VP shunt can present with a full stomach and emergent rising ICP."
     ],
@@ -8856,6 +8856,71 @@ const PROCEDURES = [
       ]
     },
     source: "Multi-society clinical practice guidance for safe use of GLP-1 receptor agonists in the perioperative period (2024), https://doi.org/10.1007/s00464-024-11263-2."
+  },
+  {
+    "id": "anesthesia-essentials-abg-temperature",
+    "name": "Arterial Blood Gas: Measurement, Temperature Correction & Alpha-stat vs pH-stat",
+    "section": "Anesthesia Essentials",
+    "page": "ABG · CPB 2024",
+    "tags": [
+      "ABG",
+      "Measured vs calculated",
+      "Temperature correction",
+      "Alpha-stat",
+      "pH-stat",
+      "CPB/hypothermia",
+      "Reference"
+    ],
+    "snapshot": {
+      "position": "—",
+      "time": "—",
+      "ebl": "—",
+      "painScore": "—",
+      "anesthesia": "Reference (ABG interpretation, CPB, hypothermia)",
+      "mortality": "—"
+    },
+    "flags": [
+      "**Measured vs calculated:** standard blood gas electrodes measure pH, PaCO2 and PaO2 at 37°C. Bicarbonate and base excess are calculated; oxygen saturation may be calculated or directly measured by co-oximetry, depending on the analyzer. Use co-oximetry when dyshemoglobinemia is suspected.",
+      "**Temperature correction:** at hypothermic patient temperature, corrected pH is higher and partial pressures are lower than the corresponding 37°C report. Specify which set of values guides therapy.",
+      "**Alpha-stat:** use uncorrected 37°C values; generally favored in adult CPB at moderate/high hypothermia. **pH-stat:** use temperature-corrected values; CO2 is added during cooling to maintain target pH/PaCO2 at actual temperature. In infants during deep hypothermic CPB, pH-stat may support more uniform cooling; follow the cardiac anesthesia/perfusion protocol."
+    ],
+    "technique": {
+      "summary": "Interpret measured and derived blood gas values and distinguish the two temperature-management strategies.",
+      "steps": [
+        "Confirm arterial source, sample integrity and analyzer reporting method; promptly analyze according to local lab instructions.",
+        "Review pH, PaCO2, PaO2, bicarbonate and base excess in clinical context; use co-oximetry if indicated.",
+        "During bypass, confirm the strategy and temperature with perfusion before changing gas sweep or CO2."
+      ]
+    },
+    "physiology": [
+      "Cooling increases gas solubility, so temperature-corrected gas partial pressures fall and pH rises relative to the 37°C values.",
+      "Alpha-stat generally preserves cerebral autoregulation; pH-stat increases cerebral blood flow during cooling."
+    ],
+    "comorbid": [
+      "Hypothermia, cardiopulmonary bypass, neonatal cardiac surgery and suspected dyshemoglobinemia require explicit interpretation of measurement method."
+    ],
+    "phases": {
+      "pre": [
+        "Confirm analyzer reporting and cardiac/perfusion protocol."
+      ],
+      "intra": [
+        "Interpret values using the agreed strategy; do not reflexively normalize corrected and uncorrected values simultaneously."
+      ],
+      "post": [
+        "Reassess as temperature changes; investigate discordant oxygen saturation when indicated."
+      ]
+    },
+    "recall": {
+      "pimps": [
+        "Which values are measured? pH, PaCO2, PaO2; bicarbonate and base excess are derived, saturation depends on analyzer.",
+        "Alpha-stat uses 37°C values; pH-stat uses temperature-corrected values."
+      ],
+      "pearls": [
+        "Check whether saturation is measured or calculated.",
+        "Follow lab collection and transport protocol rather than a universal syringe or timing rule."
+      ]
+    },
+    "source": "2024 EACTS/EACTAIC/EBCP CPB guidelines https://pmc.ncbi.nlm.nih.gov/articles/PMC11947607/; infant deep hypothermic CPB randomized trial https://pubmed.ncbi.nlm.nih.gov/9434694/."
   },
   {
     "id": "anesthesia-essentials-glucose-insulin",
@@ -11704,7 +11769,7 @@ const PROCEDURES = [
       "**Give TXA early or not at all — the window is 3 hours from injury (ideally <1 h).** Adult trauma dose: **1 g IV bolus over 10 min (in 100 mL saline), then 1 g infusion over 8 h** (CRASH-2). **TXA given after 3 hours may increase mortality.** Don't wait for viscoelastic testing to confirm hyperfibrinolysis — the early benefit is lost in the delay; multiple agencies advocate empiric early administration.",
       "**Mechanism: a lysine analog that blocks plasminogen.** TXA reversibly/competitively binds the lysine site on plasminogen, preventing its conversion to plasmin and its binding to fibrin — so it **stabilizes existing clot and curbs hyperfibrinolysis** (a key driver of trauma-induced coagulopathy). A plasma level of ~10–15 mg/L inhibits fibrinolysis within 10 min.",
       "**TBI: a survival benefit only in mild-to-moderate injury (CRASH-3) — not isolated severe TBI.** Give 1 g over 10 min within 3 h + 1 g over 8 h; **for significant TBI/altered mental status, a 2 g IV/IO slow push** is an option (but the 2 g bolus carried ~5% seizure risk in ROC-TXA vs ~2% for the 1 g + infusion regimen). ICH: early TXA reduces hematoma expansion (TICH-2) without changing 90-day function. **SAH: weigh less re-bleeding against more delayed cerebral ischemia (ULTRA) — not a routine give.**",
-      "**Routes are flexible and TXA is safe across ages.** IM (0.5 g ×2, max 2 g) or IM/IO push when there's no IV access (military: 2 g IV/IO load as close to injury as possible); **topical** for epistaxis (pledget soaked in 5–10 mL of 100 mg/mL) and spine/orthopedic wounds (1–3 g in 20–100 mL irrigation). Pediatric: **<66 kg → 10–30 mg/kg IV load over 10 min (max 2 g) then 5–10 mg/kg/h ×8 h; ≥66 kg → adult dosing.** Safe in geriatric trauma, especially on anticoagulants. **VTE risk is not increased** in trauma trials; seizures appear mainly at very high doses (≥100 mg/kg on CPB or the 2 g bolus) — use extra care in renal impairment, and avoid a rapid bolus (hypotension)."
+      "**Routes and indications differ; pediatric trauma efficacy data remain limited.** IM (0.5 g ×2, max 2 g) or IM/IO push when there's no IV access (military: 2 g IV/IO load as close to injury as possible); **topical** for epistaxis (pledget soaked in 5–10 mL of 100 mg/mL) and spine/orthopedic wounds (1–3 g in 20–100 mL irrigation). Pediatric hemorrhagic trauma: consider early TXA within 3 h under local trauma/MTP guidance. Australian NBA example for children <12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) up to 8 h or until bleeding controlled; adolescents per local protocol. Do not substitute surgical TXA doses. TIC-TOC pilot (https://pmc.ncbi.nlm.nih.gov/articles/PMC9463410/; limited efficacy evidence). Safe in geriatric trauma, especially on anticoagulants. **Adult trauma trials did not show an increased VTE risk**; seizures appear mainly at very high doses (≥100 mg/kg on CPB or the 2 g bolus) — use extra care in renal impairment, and avoid a rapid bolus (hypotension)."
     ],
     technique: {
       summary: "Reference card for tranexamic acid in trauma and major hemorrhage — mechanism, the trial evidence across general trauma/TBI/ICH/SAH, dosing by route and population, topical uses, and adverse effects. Reference content (not a Jaffe procedure). The Coagulopathy card carries the bedside trauma/PPH dose and the LY30/ML hyperfibrinolysis trigger.",
@@ -11713,7 +11778,7 @@ const PROCEDURES = [
         "TBI evidence: **CRASH-3** — no overall head-injury mortality reduction, but lower mortality in mild-to-moderate TBI (give as soon as possible within 3 h); **ROC-TXA** — prehospital TXA did not improve 6-month neurologic outcome in moderate/severe TBI, and the 2 g bolus arm had ~5% seizures.",
         "Hemorrhagic-stroke evidence: **TICH-2 (ICH)** — early TXA (within 8 h) reduced hematoma expansion/early death without improving 90-day function; **ULTRA (SAH)** — TXA reduced re-bleeding but not outcomes and trended toward more delayed cerebral ischemia → balance the two.",
         "Adult dosing: within 3 h of injury — **1 g IV bolus over 10 min then 1 g over 8 h**, or 0.5 g IM ×2 (max 2 g); **2 g IV/IO slow push** for significant TBI/altered mental status; 1 g IM (repeat once) under fire if no other access.",
-        "Special-population/topical dosing: pediatric **<66 kg → 10–30 mg/kg IV over 10 min (max 2 g) then 5–10 mg/kg/h ×8 h** (target 20–70 µg/mL); **≥66 kg → adult dose**; epistaxis **100 mg/mL, 5–10 mL on a pledget**; spine/ortho **1–3 g in 20–100 mL** wound irrigation/soak."
+        "Special-population/topical dosing: pediatric hemorrhagic trauma: follow local trauma/MTP protocol; see pediatric example above (not surgical dosing); epistaxis **100 mg/mL, 5–10 mL on a pledget**; spine/ortho **1–3 g in 20–100 mL** wound irrigation/soak."
       ]
     },
     physiology: [
