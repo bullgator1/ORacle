@@ -8830,142 +8830,82 @@ const PROCEDURES = [
     source: "OpenAnesthesia: 'Glucagon-Like Peptide 1 Receptor Agonists and Aspiration Risk' (Nunez & Leavitt, updated 2023-08-23), based on the June-2023 ASA consensus-based guidance on preoperative management of patients on GLP-1 receptor agonists and the Henshaw et al. algorithm. Cross-cutting reference (not a Jaffe procedure)."
   },
   {
-    id: "anesthesia-essentials-abg-temperature",
-    figs: [{src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-abg-temperature-oa1.webp", cap: "Relationship between cerebral blood flow (red line), PaCO2 (purple line), PaO2 (green line), and (OA Fig 1)", tag: "OpenAnesthesia"}],
-    name: "Arterial Blood Gas: Measurement, Temperature Correction & Alpha-stat vs pH-stat",
-    section: "Anesthesia Essentials",
-    page: "OA 2026",
-    tags: ["ABG","Measured vs calculated","Temperature correction","Alpha-stat","pH-stat","CPB/hypothermia","Cross-cutting","Reference"],
-    snapshot: {
-      position: "—",
-      time: "—",
-      ebl: "—",
-      painScore: "—",
-      anesthesia: "Reference (ABG interpretation, CPB, hypothermia)",
-      mortality: "—"
-    },
-    flags: [
-      "**Only pH, PaCO2, and PaO2 are measured — everything else on the printout is calculated.** Glass electrode (pH), Severinghaus electrode (PaCO2), Clark polarographic electrode (PaO2); **bicarbonate, base excess, and SaO2 are derived** (Henderson-Hasselbalch + a standard dissociation curve assuming normal Hb/temp/pH). Those calculated values become **unreliable in dyshemoglobinemias, hypothermia, severe acid-base derangement, fetal hemoglobin, and abnormal 2,3-DPG** — measure SaO2 by co-oximetry when it matters.",
-      "**The analyzer warms every sample to 37°C regardless of the patient's temperature — so a hypothermic patient's printout misreads the in-vivo picture.** Because gases are more soluble when cold, the patient's true (temperature-corrected) PaCO2 and PaO2 are **lower**, and true pH is **higher** (~**+0.015 pH units per 1°C of cooling**), than the uncorrected 37°C values suggest — i.e., the 37°C report overstates the cold patient's partial pressures and understates the in-vivo alkalosis. Decide deliberately whether to act on corrected or uncorrected values.",
-      "**Alpha-stat vs pH-stat is the CPB/deep-hypothermia management choice.** **Alpha-stat** uses **uncorrected 37°C values** (target pH 7.4 / PaCO2 40 at 37°C) — preserves cerebral autoregulation and enzyme (imidazole/histidine) function; favored in adults and deep hypothermic circulatory arrest. **pH-stat** uses **temperature-corrected values and ADDS CO2** to keep pH ~7.4 / PaCO2 ~40 at the patient's actual temperature — gives more uniform cerebral perfusion and cooling; favored in neonates/cyanotic infants and pediatric circulatory arrest.",
-      "**Send it fast and mind the syringe:** analyze within **15 minutes** (ongoing RBC metabolism shifts gas values; cooling slows glycolysis but lets gas diffuse through plastic), and a **glass syringe is more accurate than plastic for PO2** (similar for pH/PCO2)."
+    "id": "anesthesia-essentials-glucose-insulin",
+    "name": "Perioperative Glucose & Insulin Management",
+    "section": "Anesthesia Essentials",
+    "page": "SAMBA 2024 · ADA 2027 · ISMP",
+    "tags": [
+      "Diabetes",
+      "Insulin safety",
+      "Correction dose",
+      "IV insulin infusion",
+      "Hypoglycemia rescue",
+      "Reference",
+      "Autonomic neuropathy",
+      "Cross-cutting"
     ],
-    technique: {
-      summary: "Reference card for what an arterial blood gas actually measures versus calculates, how temperature distorts the numbers, and the alpha-stat vs pH-stat strategies used during cardiopulmonary bypass and deep hypothermia. Relevant well beyond cardiac surgery — hypothermia, targeted temperature management, neonatal care, and prolonged low-flow states all hinge on the same physics. Reference content (not a Jaffe procedure).",
-      steps: [
-        "Read the three measured values (pH, PaCO2, PaO2) first; treat HCO3/BE/SaO2 as calculated and suspect in dyshemoglobinemia/hypothermia/HbF.",
-        "In hypothermia, decide whether to interpret corrected or uncorrected values; remember pH shifts ~0.015/°C.",
-        "On CPB/DHCA, pick alpha-stat (uncorrected, adults) vs pH-stat (corrected + added CO2, neonates/cyanotic).",
-        "Analyze within 15 min; use a glass syringe when PO2 accuracy is critical."
+    "snapshot": {
+      "position": "—",
+      "time": "—",
+      "ebl": "—",
+      "painScore": "—",
+      "anesthesia": "Adult reference; separate pediatric and OB protocols",
+      "mortality": "—"
+    },
+    "flags": [
+      "**Targets depend on setting.** ADA general adult perioperative target 100–180 mg/dL; SAMBA allows 180–250 mg/dL for selected ambulatory adults with diabetes. Most ICU patients: 140–180. A target is not an automatic bolus trigger. Avoid tight normalization; reassess the trend and patient/procedural risk.",
+      "**Short, uncomplicated adult ambulatory surgery:** observation with planned reassessment may be appropriate for stable glucose 180–250. Above 250, individualize treatment; above 300 requires active evaluation and management planning, not routine deferral. No universal 300 mg/dL target. For major/long surgery and persistent inpatient hyperglycemia, follow the institutional protocol and ADA targets.",
+      "**Metropolitan: IV insulin is prepared at bedside from U-100 regular stock; no pharmacy-prepared IV insulin bags or syringes reported.** High-alert: verify dose in units, use the appropriate insulin-specific syringe to measure, independently check product, concentration, amount, dilution, final concentration, route and pump rate before administration; label immediately. Use the hospital order set and pharmacy-confirmed concentration. Prefer ready-to-administer preparations if available. Do not draw insulin from a pen using a syringe.",
+      "**Insulin-deficient diabetes:** maintain basal coverage. If transitioning off IV insulin, give prescribed SQ basal insulin at least 2 hours before discontinuing infusion. Suspect DKA/HHS with concerning symptoms, rising glucose, acidosis, missed basal, pump failure or recent SGLT2 inhibitor use; DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute management.",
+      "**BG below 70 mg/dL:** treat promptly per hospital hypoglycemia protocol. If awake and safe to swallow, fast-acting oral glucose; if NPO or unable to swallow, IV dextrose (adult D50 label 10–25 g, 20–50 mL, slowly via patent central or large peripheral vein; lower concentration per protocol); glucagon per protocol if no IV access. Recheck every 15 minutes until corrected and stable, assess recurrence risk, and maintain a safe basal insulin plan for T1DM."
+    ],
+    "technique": {
+      "summary": "Adult reference. Use the Pre-op hyperglycemia section for the detailed setting-specific triage, Metropolitan preparation safety and handoff. This is not a standalone insulin order set.",
+      "steps": [
+        "Confirm point-of-care BG, diabetes type, recent insulin, trend, surgical setting, renal function and hypoglycemia risk.",
+        "Choose an individualized target and treatment plan; consider SQ correction for suitable stable ambulatory adults and protocol-based IV infusion for critical illness or selected long/unstable cases.",
+        "Prefer patient-specific prescribed correction factor or institutional order set. Estimated ISF (mg/dL drop per unit of SQ rapid-acting insulin) = 1800 ÷ usual total daily insulin dose (basal + meal + correction). Estimated correction (units) = (current POC BG − individualized target BG) ÷ ISF. Use the verified home correction factor preferentially. The 1500 rule is the historical estimate for SQ regular insulin; neither formula is an IV dosing algorithm. SAMBA 2024 discusses ISF 40 mg/dL per unit as a fallback if TDD is unknown or the adult uses oral medication only. This is an estimate, not a guarantee of safety. Consider a more conservative correction or the hospital low-dose scale when fasting, insulin-naïve, elderly, lean, renal/hepatic impaired, recently hypoglycemic or with active insulin on board. Do not use a lower ISF merely for obesity or steroids; verify clinical response. Do not apply these adult estimates to children, pregnancy or metabolic emergencies. Choose a target for the clinical setting; do not automatically aim for 100 mg/dL during anesthesia. Verify the result independently, round conservatively rather than up, check recent insulin and the ability to monitor. If uncertain or lacking a safe monitoring pathway, use the hospital protocol and escalate. No universal safe bolus ceiling or automatic repeat dose. Independently verify IV insulin and avoid stacking.",
+        "Schedule glucose rechecks and communicate responsibility for subsequent treatment. If transitioning off an IV infusion, confirm basal overlap of at least 2 hours."
       ]
     },
-    physiology: [
-      "Gas solubility rises as temperature falls (Henry's law), so cooling lowers the partial pressure of dissolved O2 and CO2; the analyzer's fixed 37°C measurement therefore diverges from the cold patient's true in-vivo values.",
-      "The neutral pH of water rises as temperature falls, so a cooling patient becomes intrinsically more alkalotic (~+0.015 pH units/°C) — the basis of the alpha-stat (imidazole buffering preserved across temperature) vs pH-stat debate."
+    "physiology": [
+      "Surgical stress increases insulin resistance and glucose production. Significant hyperglycemia can contribute to osmotic diuresis, fluid and electrolyte shifts and infection risk.",
+      "Type 1 diabetes requires ongoing basal insulin even during fasting. Some patients with other diabetes types are also insulin deficient.",
+      "Hypoglycemia can be difficult to recognize under anesthesia; scheduled point-of-care reassessment is essential."
     ],
-    comorbid: [
-      "Highest-stakes settings for temperature correction: cardiopulmonary bypass and deep hypothermic circulatory arrest, therapeutic/targeted temperature management, neonatal and cyanotic-CHD care, and prolonged low-flow states.",
-      "Dyshemoglobinemias (carboxy-/methemoglobin), fetal hemoglobin, and abnormal 2,3-DPG make calculated SaO2 unreliable — co-oximetry is required."
+    "comorbid": [
+      "Diabetic autonomic neuropathy can cause gastroparesis, orthostatic hypotension and hemodynamic lability. Assess aspiration risk individually; document neuropathy before regional anesthesia and positioning.",
+      "Assess recent control, renal function, home medications and device management. Consult the diabetes team for complex care."
     ],
-    phases: {
-      pre: [
-        "Know your institution's temperature-correction practice and which CPB strategy (alpha-stat vs pH-stat) is in use for the case/population.",
-        "For accurate gases, draw cleanly, analyze within 15 min, and use a glass syringe when PO2 precision matters."
+    "phases": {
+      "pre": [
+        "Verify last intake, last basal/bolus insulin, current point-of-care BG and home device settings. Review preoperative medication holds in the dedicated Pre-op section. GLP-1 agents require individualized assessment, not a universal hold. SGLT2 inhibitors generally hold 3–4 days before elective surgery.",
+        "Do not cancel eligible ambulatory cases on A1c or uncomplicated hyperglycemia alone; assess suspected DKA/HHS and other patient-specific risk."
       ],
-      intra: [
-        "On CPB/DHCA, manage to the chosen strategy: alpha-stat (uncorrected 37°C; adults/DHCA) or pH-stat (corrected + added CO2; neonates/cyanotic for uniform cooling/perfusion).",
-        "In any hypothermic patient, interpret PaCO2/PaO2/pH with the temperature offset in mind rather than reflexively normalizing the 37°C numbers."
+      "intra": [
+        "Use POC glucose rather than CGM alone. Follow hospital route-specific monitoring, more frequent with IV insulin or changing glucose. ADA generally recommends BG every 2–4 hours while NPO, and every 30 minutes to 2 hours for IV insulin.",
+        "For IV insulin, use a validated institutional infusion protocol and standardized concentration. Follow the protocol for fluids, dextrose and electrolytes. SAMBA allows selected IV bolus use for severe hyperglycemia above 300 during short procedures without metabolic crisis; use a hospital-approved order and independent verification. SQ is preferred for routine ambulatory correction.",
+        "SAMBA: check BG within 90–120 minutes after SQ rapid-acting correction, sooner if indicated. A recheck is not an automatic redose; account for insulin already on board, duration of action, renal function, perfusion and postoperative supervision."
       ],
-      post: [
-        "During rewarming or targeted temperature management, re-interpret gases as temperature changes; verify SaO2 by co-oximetry if dyshemoglobinemia or HbF is in play."
+      "post": [
+        "Confirm glucose and follow-up plan before discharge. Communicate diabetes type, last glucose/time and trend, insulin given (product, route, units and time), basal/pump status, next check and receiving clinician.",
+        "For admitted patients, use the inpatient target and prescribed basal/correction regimen, with prandial coverage when indicated; coordinate ongoing treatment and medication restart. Persistent derangement or inability to monitor safely requires escalation."
       ]
     },
-    recall: {
-      pimps: [
-        "**\u201cWhich ABG values are measured vs calculated?\u201d** \u2192 measured: pH, PaCO2, PaO2; calculated: HCO3, base excess, SaO2.",
-        "**\u201cAlpha-stat vs pH-stat \u2014 the one-liner?\u201d** \u2192 alpha-stat = uncorrected 37°C values (adults, DHCA, preserves autoregulation/enzymes); pH-stat = temperature-corrected + add CO2 (neonates/cyanotic, better cerebral perfusion).",
-        "**\u201cHow much does pH change with temperature?\u201d** \u2192 about +0.015 units per 1°C of cooling (the patient is more alkalotic than the 37°C printout shows)."
+    "recall": {
+      "pimps": [
+        "**Is the target the same as an automatic treatment threshold?** No; treatment depends on patient, trend and setting.",
+        "**IV insulin safety?** Independently verify actual product, concentration, units, dilution, label, route and pump settings; follow hospital protocol.",
+        "**IV-to-SQ insulin transition?** Prescribed basal insulin at least 2 hours before stopping the infusion.",
+        "**Which patients need continuous basal coverage?** T1DM and other insulin-deficient patients."
       ],
-      pearls: [
-        "**Co-oximetry for true SaO2** \u2014 the calculated saturation is wrong in carboxy-/methemoglobinemia, HbF, and abnormal 2,3-DPG.",
-        "**15-minute rule + glass syringe** for accurate gases (especially PO2).",
-        "**Mnemonic:** pH-stat 'corrects' to the **P**atient's temperature and adds CO2; alpha-stat leaves it at 37°C."
+      "pearls": [
+        "**Do not chase moderate hyperglycemia in a stable short ambulatory case.** Reassess and plan handoff; major surgery and metabolic emergencies differ.",
+        "**1800 rule:** useful estimate when TDD is known; SAMBA discusses ISF 40 as a limited fallback. No automatic repeat dose or universal safe cap.",
+        "**Hypoglycemia under anesthesia may be occult.** Use scheduled POC checks and prompt rescue."
       ]
     },
-    source: "OpenAnesthesia: 'Arterial Blood Gas Analysis' (Obrinsky & Zhang, updated 2026-03-05) and 'pH Stat vs Alpha Stat' (Goldstein & Richter, updated 2026-03-05). Cross-cutting reference (not a Jaffe procedure). NOTE: the ABG summary text states the hypothermia partial-pressure direction as 'reported lower than actual'; the framing here follows standard temperature-correction teaching (37°C measurement overstates the cold patient's partial pressures), which is consistent with the summary's own +0.015 pH/°C rule and the alpha-stat/pH-stat physiology."
-  },
-{
-    id: "anesthesia-essentials-glucose-insulin",
-    figs: [{src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-glucose-insulin-oa1.webp", cap: "Management of hyperglycemia3,5 (OA Fig 3)", tag: "OpenAnesthesia"}, {src: "https://bullgator1.github.io/Surgical-Procedures/figs/anesthesia-essentials-glucose-insulin-oa2.webp", cap: "Management of hypoglycemia2,5 (OA Fig 2)", tag: "OpenAnesthesia"}],
-    name: "Perioperative Glucose & Insulin Management (the discrete algorithm)",
-    section: "Anesthesia Essentials",
-    page: "OA 2023-2025",
-    tags: ["Diabetes","Insulin algorithm","1800 rule","ISF","Correction dose","IV insulin infusion","Hypoglycemia rescue","D50","Preop holds","Autonomic neuropathy","Cross-cutting","Reference"],
-    snapshot: {
-      position: "—",
-      time: "—",
-      ebl: "—",
-      painScore: "—",
-      anesthesia: "Reference (any diabetic / dysglycemic patient)",
-      mortality: "—"
-    },
-    flags: [
-      "**Target BG ~140–180 mg/dL (most surgical and critically-ill adults; 80–180 if very stable, 90–180 in children) — and do NOT chase tight control.** Perioperative hypoglycemia while fasting is the bigger danger, so **give a correction dose only when BG >250 mg/dL** (the SPA/peds rule that prevents fasting hypoglycemia); for adults intraop, start treating sustained BG >180. **Recheck q1–2 h on insulin, q30 min after any insulin/dextrose change, q15 min if hypoglycemic.**",
-      "**Don’t eyeball the correction — compute it with the 1800 rule.** **ISF (mg/dL dropped per 1 unit of rapid-acting insulin) = 1800 ÷ TDD**, and **correction dose = (current BG − target) ÷ ISF** with target **150** (mid-range, leaves room to fall). TDD = total daily insulin (basal + bolus) from the history or pump — knowing it self-corrects for sensitivity (T1DM on TDD 30 → ISF 60; T2DM on TDD 150 → ISF 12, both right). **Use the 1500 rule instead if the insulin is regular, not a rapid analog.** **TDD unknown → default ISF: T1DM 60, T2DM 40** (T1DM 70 if lean, BMI <22) — err toward the higher ISF / smaller dose; slight undertreatment is the safe error while fasting. **Hard ceiling: cap a single SQ bolus at ~10 units, then recheck and re-dose — never stack.**",
-      "**Choose the route by case length and stability, then run it identically every time.** **SQ** correction for short (<4 h), stable, minor cases. **IV infusion** for long cases, large fluid shifts, hemodynamic instability, or critical illness. **IV insulin algorithm:** start at the patient's basal rate (weight-based, units/kg/h) — if unknown, ~0.02–0.05 u/kg/h; **titrate by 0.01–0.03 u/kg/h, give NO boluses, and run dextrose through the SAME line.** Because IV regular insulin's half-life is ~5 min, **give the SQ basal/rapid dose ≥15 min BEFORE stopping the drip** so there is no uncovered gap.",
-      "**Hypoglycemia (BG <70 or symptomatic): give glucose first — don't just hold insulin (stopping basal risks ketosis).** Awake, tolerating PO: **15–20 g oral glucose** (tabs/gel/juice). IV access, NPO: **adult 25 g D50 IV (50 mL = 1 amp); child D10 5 mL/kg or D25 2–4 mL/kg** (avoid D50 in small children). **BG <60, obtunded, or no IV access: glucagon 1 mg IM (0.5 mg if <20–25 kg).** **Recheck q15 min until BG >80**, then run a maintenance dextrose infusion. (Rescue doses are standard practice; thresholds per the OA summaries.)",
-      "**Hold the right drugs — but NEVER stop basal insulin in type 1 diabetes (absolute deficiency → ketosis/DKA within hours).** Day of surgery: stop **oral agents (metformin, sulfonylureas) and non-insulin injectables (GLP-1 RAs)**; **SGLT-2 inhibitors stop 3–4 days before** (euglycemic DKA — see the SGLT-2 card). **Insulin:** long-acting basal ~**80% the morning of** (cut another 20–30% if hypo-prone); **NPH/premixed 50% the morning of**; hold short-acting while NPO. A T1DM patient on a pump must stay on basal or be converted to an IV infusion — never left with no insulin on board."
-    ],
-    technique: {
-      summary: "Reference card for the common pain point of perioperative glucose control — written as a discrete algorithm rather than vague guidance. It fixes the BG targets and the correction threshold, decides SQ vs IV insulin, gives an explicit IV-infusion and hypoglycemia-rescue recipe, and lists the preoperative drug holds. Reference content (not a Jaffe procedure); doses are a study aid, not an order.",
-      steps: [
-        "Set the target (~140–180 adult, 90–180 peds) and the correction threshold (treat BG >250 perioperatively, >180 adult intraop).",
-        "Choose SQ (short/stable/minor) vs IV infusion (long, fluid shifts, unstable, critically ill).",
-        "Run IV insulin: start at basal (units/kg/h; ~0.02–0.05 if unknown), titrate 0.01–0.03 u/kg/h, no boluses, dextrose same line, bridge with SQ ≥15 min before stopping.",
-        "Treat hypoglycemia with discrete glucose (PO 15–20 g / D50 25 g adult / D10 5 mL/kg peds / glucagon if no access) and recheck q15 min."
-      ]
-    },
-    physiology: [
-      "Surgical stress releases cortisol, glucagon, and catecholamines → insulin resistance, gluconeogenesis, and glycogenolysis → stress hyperglycemia even in non-diabetics; insulin secretion and glucose uptake are suppressed.",
-      "Type 1 diabetes is absolute insulin deficiency — basal insulin is required at all times (even fasting) or ketosis/DKA follows; type 2 is insulin resistance plus relative deficiency.",
-      "Hyperglycemia drives osmotic diuresis, electrolyte/fluid shifts, impaired wound healing, infection, and higher mortality; hypoglycemia risks rapid neuroglycopenic injury — the reason for a moderate (not tight) target."
-    ],
-    comorbid: [
-      "Diabetic autonomic neuropathy is the high-yield anesthetic comorbidity: **gastroparesis → full-stomach aspiration risk (consider RSI)**, plus orthostatic hypotension, resting tachycardia, a blunted heart-rate response, and silent myocardial ischemia → hemodynamic lability and cardiac risk. Distal symmetric polyneuropathy → document deficits before regional/positioning.",
-      "Diagnostic criteria (context for severity): FPG ≥126 mg/dL, 2-h OGTT ≥200, random ≥200 with symptoms, or HbA1c ≥6.5%. CKD, CAD/heart failure, and retinopathy track with longer/poorly-controlled disease; review HbA1c and recent control."
-    ],
-    phases: {
-      pre: [
-        "Schedule first/early to minimize fasting; verify last oral intake, home regimen, last basal/bolus, and current BG; apply the drug holds; involve endocrinology for complex disease, pumps, or NPH users.",
-        "Postpone elective surgery for very poor control if a delay would improve it; treat pre-existing hypo/hyperglycemia before induction; consider preop admission for IV dextrose/insulin in brittle or fasting-hypoglycemia patients."
-      ],
-      intra: [
-        "Run the chosen route (SQ short/stable; IV infusion long/unstable) with q1–2 h checks (q30 min after changes); co-administer dextrose with any IV insulin; treat BG >250 (or >180 adult intraop) and hypoglycemia per the discrete steps.",
-        "Anticipate autonomic-neuropathy hemodynamic lability and aspiration risk (gastroparesis); CGM/pump values must be confirmed by point-of-care BG before acting, and closed-loop pumps switched to manual or removed.",
-        "**Dose math (1800 rule):** ISF = 1800 ÷ TDD; dose = (BG − 150) ÷ ISF; cap 10 U SQ. **Lower the ISF (bigger dose) for resistance** — obese BMI >35, chronic steroids or intraop dexamethasone, sepsis, 3rd-trimester (T2DM with BMI >35 or on steroids → ISF 20–30). **Raise the ISF (smaller dose) for sensitivity** — lean BMI <22, elderly >70, renal (eGFR <45, ↓insulin clearance), hepatic or adrenal insufficiency, recent severe hypo, post-bariatric. **Worked (target 150):** T1DM TDD 50, BG 320 → ISF 36, ~5 U; lean T1DM TDD unknown, BG 340 → ISF 60, ~3 U; T2DM TDD 100, BG 350 → ISF 18, 11 → capped 10 U; T2DM BMI 40 on steroids, BG 350 → ISF 25, 8 U.",
-        "**SQ correction is approximate intraop** (unreliable subcutaneous perfusion) — don’t redose SQ more often than **q2–3 h**, and switch to an **IV infusion** for tight control, long or unstable cases, or when serial SQ corrections aren’t holding. The 10-unit ceiling + recheck is what protects against late hypoglycemia, especially in an ambulatory patient headed for discharge."
-      ],
-      post: [
-        "Resume oral intake and the home regimen as soon as tolerated; continue checks for 24–48 h (insulin needs shift with nausea, stress, pain, inactivity).",
-        "Admit for persistent hypo/hyperglycemia, ketosis, or inability to tolerate PO; for inpatients, basal + correctional insulin (add nutritional insulin once eating)."
-      ]
-    },
-    recall: {
-      pimps: [
-        "**\u201cPerioperative BG target?\u201d** \u2192 ~140\u2013180 mg/dL (adult/critically ill), 90\u2013180 in children; correct only BG >250 while fasting to avoid hypoglycemia.",
-        "**\u201cWhen IV insulin vs SQ?\u201d** \u2192 IV infusion for long/unstable/critically-ill or big fluid shifts; SQ for short, stable, minor cases.",
-        "**\u201cAdult hypoglycemia, has an IV \u2014 what do you give?\u201d** \u2192 25 g D50 (one 50 mL amp); glucagon 1 mg IM if no IV access/obtunded; recheck q15 min.",
-        "**“How do you calculate the correction dose?”** → 1800 rule: ISF = 1800 ÷ TDD, dose = (BG − 150) ÷ ISF; if TDD unknown default ISF T1DM 60 / T2DM 40; cap ~10 U SQ and recheck (1500 rule for regular insulin)."
-      ],
-      pearls: [
-        "**Never stop basal insulin in type 1 diabetes** \u2014 give glucose for hypoglycemia rather than withholding basal (ketosis risk).",
-        "**IV insulin half-life ~5 min** \u2014 overlap SQ dosing \u226515 min before stopping the drip; dextrose runs in the same line; titrate 0.01\u20130.03 u/kg/h, no boluses.",
-        "**Autonomic neuropathy = aspiration + hemodynamic lability** \u2014 gastroparesis (consider RSI), orthostatic hypotension, blunted HR response, silent ischemia.",
-        "**1800 rule = ISF for rapid analogs** (1500 for regular): ISF = 1800 ÷ TDD, correction = (BG − target)/ISF, target 150; TDD-unknown defaults T1DM 60 / T2DM 40, 70 if lean.",
-        "**Cap single SQ bolus ~10 U and don’t stack** — SQ q2–3 h max (unreliable perfusion); go IV infusion for tight/long/unstable control. Undertreatment is the safer OR error."
-      ]
-    },
-    source: "OpenAnesthesia: 'Perioperative Management of Patients with Type 1 Diabetes Mellitus' (Duggar & Hoagland, updated 2023-08-15; ISPAD/SPA peds), 'Perioperative Management of Patients with Type 2 Diabetes Mellitus' (Mootz & Tombul, updated 2025-07-18), and 'Diabetes Mellitus: Classification, Pathophysiology, Complications, and Management' (Stanley & Mootz, updated 2025-10-20). Hypoglycemia rescue doses (D50 25 g / D10 / D25 / glucagon) per standard practice; targets, correction thresholds, IV titration, and drug-hold timing per the cited summaries. Dose-calculation layer: the 1800 rule (ISF = 1800 ÷ TDD) and correction formula are standard (UCSF Diabetes Teaching Center; the 1500 rule applies to regular insulin); ISF ~15–100 mg/dL/unit and the insulin-resistance markers (TDD >80 u, BMI >35, prednisone >20 mg) per StatPearls; SQ-vs-IV route, the q2–3 h no-stacking limit, and unreliable intraop SQ perfusion per BJA Education (2024) and StatPearls. The DM-type ISF defaults (T1DM 60 / T2DM 40; 70 if lean), the 150 target, and the ~10-unit single-bolus ceiling are a practical, evidence-informed framework (clinician synthesis, 2026-06-04) — not a single sourced protocol; verify against your institution’s order set. Cross-cutting reference (not a Jaffe procedure)."
+    "source": "ADA 2027 Standards of Care §16, https://doi.org/10.2337/dc27-S016; SAMBA 2024 updated ambulatory consensus, https://doi.org/10.1213/ANE.0000000000006791; ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022), https://www.ismp.org/system/files/resources/2022-08/ISMP198-Periop-Guidelines-FINAL.pdf; ISMP IV insulin safety (2018), https://www.ismp.org/sites/default/files/attachments/2018-03/20180208.pdf. Local inventory as reported by Metropolitan clinician; verify formal workflow with pharmacy. Review December 2026. D50 prescribing information: DailyMed (revised 2026). UCSF Diabetes Teaching Center: Calculating Insulin Dose."
   },
   {
     id: "anesthesia-essentials-sglt2",
