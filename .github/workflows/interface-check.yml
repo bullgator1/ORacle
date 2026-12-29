@@ -23,3 +23,4 @@ jobs:
       - run: node review/peds-round2-engine.test.cjs
       - run: node review/peds-dose-browser.test.cjs
       - run: node review/peds-round2-browser.test.cjs
+      - run: BROWSERS=chromium,webkit node review/peds-volume.test.cjs

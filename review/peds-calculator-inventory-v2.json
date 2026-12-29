@@ -263,7 +263,7 @@
    "item": "Cisatracurium, maintenance",
    "pages": "cat-nmb",
    "state": "held",
-   "dependency": "The card says 0.02 mg/kg. The US label gives a repeat dose (0.03 mg/kg) for adults only. Needs a chosen pediatric dose.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -303,7 +303,7 @@
    "item": "Hydromorphone 10-15 mcg/kg",
    "pages": "cat-opioids",
    "state": "held",
-   "dependency": "No pediatric label dose. Needs a local dose and maximum.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -327,7 +327,7 @@
    "item": "Acetaminophen PO/PR",
    "pages": "cat-preop cat-analgesics b-routineGA",
    "state": "held",
-   "dependency": "Needs a product and a 24-hour total from all routes.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -335,7 +335,7 @@
    "item": "Dexmedetomidine IV 0.5-1 mcg/kg",
    "pages": "cat-analgesics",
    "state": "held",
-   "dependency": "Off label in most ages. Needs a local protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -351,7 +351,7 @@
    "item": "Droperidol 10-15 mcg/kg",
    "pages": "cat-antiemetics",
    "state": "held",
-   "dependency": "Boxed QT warning. Needs a local protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -367,7 +367,7 @@
    "item": "Midazolam PO and intranasal, ketamine PO and IM, dexmedetomidine intranasal",
    "pages": "cat-preop cat-induction ref-midaz-routes ref-ketamine-routes",
    "state": "held",
-   "dependency": "Needs local products and protocols.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -375,7 +375,7 @@
    "item": "Gentamicin, ampicillin, piperacillin-tazobactam",
    "pages": "cat-abx",
    "state": "held",
-   "dependency": "Needs the pharmacy pediatric regimen.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -519,7 +519,7 @@
    "item": "Propofol 0.5-1 mg/kg, laryngospasm",
    "pages": "em-laryngospasm b-mask",
    "state": "held",
-   "dependency": "No published worked dose; needs an agreed range.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -527,7 +527,7 @@
    "item": "Epinephrine IV for anaphylaxis, titrated",
    "pages": "em-anaphylaxis",
    "state": "held",
-   "dependency": "Needs a local dilution and protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -535,7 +535,7 @@
    "item": "Benzodiazepine for seizures",
    "pages": "em-status",
    "state": "held",
-   "dependency": "Needs the local drug, route and seizure order set.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -543,7 +543,7 @@
    "item": "Dextrose for hypoglycemia",
    "pages": "em-pals cat-emergency",
    "state": "held",
-   "dependency": "Sources differ (0.2 or 0.5 g/kg). Needs a local protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -551,7 +551,7 @@
    "item": "Naloxone, full reversal",
    "pages": "cat-reversal",
    "state": "held",
-   "dependency": "Depends on the emergency protocol; no single dose.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -559,7 +559,7 @@
    "item": "Ephedrine, phenylephrine, labetalol, esmolol, furosemide",
    "pages": "cat-hemodynamic",
    "state": "held",
-   "dependency": "No dose on the card now. Needs a local pediatric protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -567,7 +567,7 @@
    "item": "Insulin with glucose, bicarbonate, magnesium",
    "pages": "em-hyperk em-pals em-mh",
    "state": "held",
-   "dependency": "Needs a local order set.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -575,7 +575,7 @@
    "item": "All drug volumes in mL",
    "pages": "all",
    "state": "held",
-   "dependency": "Needs pharmacy to confirm each stocked vial and dilution.",
+   "dependency": "Built and off. Needs Dr. Young to check the Volumes tab, and to confirm the midazolam and atropine strengths. Powder antibiotics stay mg only until a mixed strength is given.",
    "rule": null
   },
   {
@@ -583,7 +583,7 @@
    "item": "Calcium chloride and gluconate",
    "pages": "em-hyperk",
    "state": "held",
-   "dependency": "Sources differ by dose and salt. Needs the stocked product and a chosen protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -591,7 +591,7 @@
    "item": "Lipid infusion for LAST, 0.25 mL/kg/min",
    "pages": "em-last",
    "state": "held",
-   "dependency": "Depends on pump use and the 12 mL/kg total. ASRA update expected in early 2027.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -599,7 +599,7 @@
    "item": "Vasoactive infusions",
    "pages": "cat-vasoactive",
    "state": "held",
-   "dependency": "Needs the smart-pump library.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -607,7 +607,7 @@
    "item": "Remifentanil infusion",
    "pages": "cat-opioids",
    "state": "held",
-   "dependency": "Needs the smart-pump library.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -615,7 +615,7 @@
    "item": "Epinephrine infusion",
    "pages": "em-anaphylaxis",
    "state": "held",
-   "dependency": "Needs the smart-pump library.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -623,7 +623,7 @@
    "item": "Tranexamic acid infusion",
    "pages": "em-hemorrhage",
    "state": "held",
-   "dependency": "Needs the smart-pump library.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -759,7 +759,7 @@
    "item": "Tidal volume",
    "pages": "eq-vent b-room",
    "state": "held",
-   "dependency": "Needs ideal body weight, so a height. No height field yet.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -767,7 +767,7 @@
    "item": "BP cuff size",
    "pages": "eq-bpcuff",
    "state": "held",
-   "dependency": "Needs arm circumference and cuff brand.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -775,7 +775,7 @@
    "item": "Red cells, plasma, platelets, cryo",
    "pages": "eq-fluids em-hemorrhage",
    "state": "held",
-   "dependency": "Needs the blood bank pediatric protocol.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   },
   {
@@ -783,7 +783,7 @@
    "item": "Neonatal fluid and glucose rates",
    "pages": "eq-fluids",
    "state": "held",
-   "dependency": "Needs a neonatal protocol. Under 1 month stays off everywhere.",
+   "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   }
  ]

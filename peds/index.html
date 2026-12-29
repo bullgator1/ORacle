@@ -257,6 +257,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .drug .d-right { text-align: right; flex-shrink: 0; min-width: 80px; max-width: 55%; overflow-wrap: anywhere; }
   .drug .d-mg { font-size: 17px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.01em; }
   .drug .d-mg-unit { font-size: 11px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+  .drug .d-vol { font-size: 14px; font-weight: 600; margin-top: 4px; }
   .drug .d-ml { font-size: 12px; color: var(--text-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
   .drug .d-cap { font-size: 10px; color: var(--warn-fg); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
   .drug .d-range { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; line-height: 1.3; }
@@ -1877,7 +1878,37 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       const ex = answered(i.dexExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
       return dose(i.weightKg * 0.15, 1, 4, '0.15 mg/kg');
     }
-    return Object.freeze({ evaluate, isReleased: id => RELEASED.includes(id), released: RELEASED,
+    // Drug volumes. Strengths come from Dr. Young's vial list (worksheet, 2026-12-29). The clinician must match the
+    // label every time: nothing is preselected, and an unlisted strength gives no mL.
+    const VIAL = {
+      roc: [[10, '10 mg/mL']], sux: [[20, '20 mg/mL']], vec: [[1, '1 mg/mL (10 mg vial mixed with 10 mL)']], cis: [[2, '2 mg/mL']], atr: [[10, '10 mg/mL']],
+      sug: [[100, '100 mg/mL']], neo: [[0.5, '0.5 mg/mL'], [1, '1 mg/mL']], gly: [[0.2, '0.2 mg/mL']], ket: [[10, '10 mg/mL']], eto: [[2, '2 mg/mL']],
+      mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (0.4 mg made up to 10 mL)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
+      tor: [[30, '30 mg/mL']], apap: [[10, '10 mg/mL']], ond: [[2, '2 mg/mL']], dex: [[10, '10 mg/mL']], epi: [[0.1, '0.1 mg/mL (1 mg in 10 mL)']], epiIm: [[1, '1 mg/mL']],
+      amio: [[50, '50 mg/mL']], ade: [[3, '3 mg/mL']], txa: [[100, '100 mg/mL']], dan: [[50, 'Ryanodex 50 mg/mL (250 mg mixed with 5 mL)']], lev: [[100, '100 mg/mL']],
+      fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']]
+    };
+    const VIAL_FOR = {
+      rocuronium_intubation_iv: 'roc', rocuronium_maintenance_iv: 'roc', succinylcholine_emergency_iv: 'sux', succinylcholine_im: 'sux', vecuronium_intubation_iv: 'vec', vecuronium_maintenance_iv: 'vec',
+      cisatracurium_intubation_iv: 'cis', atracurium_intubation_iv: 'atr', atracurium_maintenance_iv: 'atr', sugammadex_t2_iv: 'sug', sugammadex_ptc_iv: 'sug', neostigmine_minimal_block_iv: 'neo', neostigmine_twitch_iv: 'neo',
+      glycopyrrolate_reversal_iv: 'gly', glycopyrrolate_premed_im: 'gly', glycopyrrolate_intraop_iv: 'gly', ketamine_induction_iv: 'ket', etomidate_induction_iv: 'eto', midazolam_premed_iv: 'mid',
+      fentanyl_low_iv: 'fen', fentanyl_induction_iv: 'fen', morphine_iv: 'mor', naloxone_postop_iv: 'nal', lidocaine_intubation_iv: 'lid', lidocaine_arrest_iv: 'lid', ketorolac_iv: 'tor', acetaminophen_q6h_iv: 'apap', acetaminophen_q4h_iv: 'apap',
+      ondansetron_ponv_iv: 'ond', dexamethasone_ponv_iv: 'dex', epinephrine_arrest_iv: 'epi', epinephrine_anaphylaxis_im: 'epiIm', amiodarone_arrest_first_iv: 'amio', amiodarone_arrest_repeat_iv: 'amio', adenosine_first_iv: 'ade', adenosine_second_iv: 'ade',
+      tranexamic_trauma_iv: 'txa', dantrolene_mh_iv: 'dan', levetiracetam_status_iv: 'lev', fosphenytoin_status_iv: 'fos', valproate_status_iv: 'val', cefazolin_prophylaxis_iv: 'cef', clindamycin_prophylaxis_iv: 'cli', metronidazole_prophylaxis_iv: 'met', ciprofloxacin_prophylaxis_iv: 'cip'
+    };
+    // Rollback for volumes: remove a key here and its mL disappears. The dose stays.
+    const VOLUMES_ON = Object.freeze([]);
+    const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
+    function volumeAny(id, amount, strength) {
+      const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
+      if (!v || !num(amount) || amount <= 0) return null;
+      const mL = amount / v[0];
+      if (mL < 0.1 - 1e-9) return Object.freeze({ mL: null, text: 'Under 0.1 mL: too small to measure. Dilute first.', strength: v[1] });
+      const f = mL < 3 ? 100 : 10, shown = Math.round((mL + 1e-9) * f) / f;
+      return Object.freeze({ mL: shown, text: shown + ' mL', strength: v[1] });
+    }
+    const volume = (id, amount, strength) => vials(id).length ? volumeAny(id, amount, strength) : null;
+    return Object.freeze({ vials, volume, volumeAny, volumesOn: VOLUMES_ON, vialFor: VIAL_FOR, vialList: VIAL, evaluate, isReleased: id => RELEASED.includes(id), released: RELEASED,
       depthBand: i => depth(i || {}).band || null, neostigmineLimits: band => NEO[band] || null,
       rule: id => RULES[id] || null, ruleIds: Object.keys(RULES),
       // For tests of rules that are built but not released. The app never calls this.
@@ -2000,11 +2031,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     cardioversion_first: 'Synchronized. ' + DEVICE, cardioversion_second: 'Synchronized. ' + DEVICE,
     dantrolene_mh_iv: 'Repeat to effect. Rethink the diagnosis if there is no response by 10 mg/kg.',
     succinylcholine_emergency_iv: 'Have atropine ready. Arrest soon after: treat for high potassium.',
-    levetiracetam_status_iv: 'One dose.', fosphenytoin_status_iv: 'One dose. Watch ECG and blood pressure; follow the label rate limit.', valproate_status_iv: 'One dose.',
+    levetiracetam_status_iv: 'One dose. Dilute first.', fosphenytoin_status_iv: 'One dose. Dilute first. Watch ECG and blood pressure; follow the label rate limit.', valproate_status_iv: 'One dose. Dilute first.',
     crystalloid_bolus: 'Reassess after each bolus.',
     epinephrine_anaphylaxis_im: 'Outer thigh. Repeat every 5–10 min if needed. From 30 kg, up to 0.5 mg.',
     succinylcholine_im: 'Slower than IV: 2–3 min. Have atropine ready.',
-    tranexamic_trauma_iv: 'Over 10 min.', albuterol_hyperkalemia_neb: 'An add-on. Give calcium first if the ECG has changed.',
+    tranexamic_trauma_iv: 'Dilute, then give over 10 min.', albuterol_hyperkalemia_neb: 'An add-on. Give calcium first if the ECG has changed.',
     lipid_bolus_iv: 'Over 2–3 min, then start the infusion. Total maximum 12 mL/kg.',
     fentanyl_low_iv: 'May repeat. Watch breathing if not ventilated.', morphine_iv: 'Give slowly and titrate.',
     naloxone_postop_iv: 'Repeat every 2–3 min to effect. It can wear off before the opioid does.',
@@ -2015,7 +2046,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     ett_cuffed_mm: 'Have a half size up and down ready.', ett_uncuffed_mm: 'Have a half size up and down ready.', ett_oral_depth_cm: 'Confirm with capnography and both sides of the chest.',
     cefazolin_prophylaxis_iv: 'Within 60 min of incision.', cefoxitin_prophylaxis_iv: 'Within 60 min of incision.',
     ceftriaxone_prophylaxis_iv: 'Never mix with calcium.', vancomycin_prophylaxis_iv: 'Over at least 60 min. Start 60–120 min before incision.',
-    clindamycin_prophylaxis_iv: 'Within 60 min of incision. Infuse slowly.', ampicillin_sulbactam_prophylaxis_iv: 'This is the ampicillin part. Each 1.5 g of the combined drug has 1 g of ampicillin.',
+    clindamycin_prophylaxis_iv: 'Within 60 min of incision. Dilute first and infuse slowly.', ampicillin_sulbactam_prophylaxis_iv: 'This is the ampicillin part. Each 1.5 g of the combined drug has 1 g of ampicillin.',
     metronidazole_prophylaxis_iv: 'Within 60 min of incision.', ciprofloxacin_prophylaxis_iv: 'Over 60 min. Start 60–120 min before incision.',
     ett_nasal_depth_cm: 'Confirm with capnography and both sides of the chest.',
     lma_ambu_size: 'Check the package and the fit.', ebv_ml: 'An estimate for planning.', mabl_ml: 'For planning only. Do not wait for this number if the child is unstable.',
@@ -2092,6 +2123,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const qs = el('div', 'dose-qs');
     askCheck(qs, 'weightRechecked', 'I rechecked this weight and the units', i => i.weightRechecked === true || PEDS_DOSE_ENGINE.evaluate(id, i).code === 'weight_implausible');
     if (CARD_QUESTIONS[id]) CARD_QUESTIONS[id](qs); else tableQuestions(qs, id);
+    const vials = PEDS_DOSE_ENGINE.vials(id);
+    if (vials.length) askSelect(qs, 'vial:' + id, 'To see mL, match your label', vials.map(v => [String(v[0]), v[1]]).concat([['none', 'Mine is different']]), i => PEDS_DOSE_ENGINE.evaluate(id, i).status === 'dose');
     row.appendChild(left); row.appendChild(calc); row.appendChild(qs);
     stage.appendChild(row);
     doseCards.push(i => {
@@ -2100,6 +2133,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       calc.innerHTML = '';
       if (r.status === 'dose') {
         const mg = el('div', 'd-mg'); mg.textContent = (r.text + ' ' + (r.unit == null ? 'mg' : r.unit)).trim(); calc.appendChild(mg);
+        if (vials.length && i['vial:' + id] != null) {
+          const v = PEDS_DOSE_ENGINE.volume(id, r.mg, i['vial:' + id]);
+          const line = el('div', 'd-vol'); line.textContent = v ? (v.mL == null ? v.text : v.text + ' of ' + v.strength) : 'No mL: work it out from your label'; calc.appendChild(line);
+        }
         const seen = /^(sugammadex|neostigmine)/.test(id) ? ', ' + i.blocker + ', ' + (i.tofCount === 0 ? 'PTC ' + i.ptc : i.tofRatio != null ? 'ratio ' + i.tofRatio : i.tofCount + (i.tofCount === 1 ? ' twitch' : ' twitches')) : '';
         const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + ((PEDS_DOSE_ENGINE.rule(id) || {}).ageOnly ? 'age ' + Number(i.ageYears.toFixed(1)) : (i.weightSource === 'estimated' ? 'about ' : '') + fmtKg(i.weightKg) + ' kg' + (i.weightSource === 'estimated' ? ', estimated from age' : '')) + seen; calc.appendChild(echo);
         const say = [];
