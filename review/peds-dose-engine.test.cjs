@@ -11,7 +11,7 @@ const IDS = ['rocuronium_intubation_iv', 'sugammadex_t2_iv', 'sugammadex_ptc_iv'
 const of = drug => IDS.filter(id => id.startsWith(drug));
 let n = 0; const results = [];
 const t = (name, f) => { f(); n++; };
-assert.deepEqual([...E.released].sort(), [...IDS].sort());
+assert(IDS.every(id => E.released.includes(id)), 'first release still on');
 assert.equal(cases.length, 26);
 
 for (const c of cases) t(c.id, () => {

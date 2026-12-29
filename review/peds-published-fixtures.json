@@ -1,0 +1,1810 @@
+{
+ "schemaVersion": 1,
+ "status": "Doses published by other institutions, used as expected answers. NOT part of the clinician-verified worksheet and not verified by Dr. Young.",
+ "howRead": "Read from the source PDFs with a page-reading tool on 2026-12-29. Emergency rows were cross-checked between two sources where both list the weight. Not all pages were viewed as images.",
+ "sources": {
+  "credd": {
+   "title": "Children's Health Queensland, CREDD book, 3rd ed, March 2024",
+   "url": "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0034/296647/childrens-resuscitation-emergency-drug-dosage.pdf"
+  },
+  "oregon": {
+   "title": "Oregon EMS for Children, Broselow Cart Manual, 5/6/22, sheets v.12.22.21",
+   "url": "https://www.oregon.gov/oha/PH/PROVIDERPARTNERRESOURCES/EMS/EMSFORCHILDREN/Documents/Broselow-Cart-Manual.pdf"
+  },
+  "hca": {
+   "title": "HCA Ryanodex mixing table, updated 3/21/2024, MHAUS 2.5 mg/kg",
+   "url": "https://www.cliffsnotes.com/study-notes/28365393"
+  },
+  "mgh": {
+   "title": "Clinical Anesthesia Procedures of the Massachusetts General Hospital, 10th ed: worked 25 kg example",
+   "url": "https://download.skyscape.com/download/ota/lonestar/81EDEF37-2190-4DC9-BED8-38606E4BF0CB/mghanes.ed10/content/HTML/f/tl6.htm"
+  },
+  "label": {
+   "title": "US glycopyrrolate label: 0.2 mg for each 1 mg neostigmine",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05"
+  },
+  "trial": {
+   "title": "PMC7913453: neostigmine 5 mg with glycopyrrolate 1 mg",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7913453/"
+  }
+ },
+ "notUsed": [
+  "CREDD atropine above 25 kg: Australian maximum is 0.6 mg, AHA is 0.5 mg",
+  "CREDD atropine 4 kg for bradycardia: no 0.1 mg minimum there, AHA has one",
+  "CREDD shocks at 60 and 70 kg: fixed adult settings; the app gives no number there"
+ ],
+ "glycopyrrolatePairs": [
+  {
+   "neostigmineMg": 1,
+   "expected": 0.2,
+   "source": "label"
+  },
+  {
+   "neostigmineMg": 5,
+   "expected": 1,
+   "source": "trial"
+  }
+ ],
+ "cases": [
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 4,
+   "expected": 0.04,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 16,
+   "expected": 0.16,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 17,
+   "expected": 0.17,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 18,
+   "expected": 0.18,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 19,
+   "expected": 0.19,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 20,
+   "expected": 0.2,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 22,
+   "expected": 0.22,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 40,
+   "expected": 0.4,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 45,
+   "expected": 0.45,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 50,
+   "expected": 0.5,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 60,
+   "expected": 0.6,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 70,
+   "expected": 0.7,
+   "source": "credd"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 5,
+   "expected": 0.05,
+   "source": "oregon"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 10,
+   "expected": 0.1,
+   "source": "oregon"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 20,
+   "expected": 0.2,
+   "source": "oregon"
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "weightKg": 30,
+   "expected": 0.3,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 4,
+   "expected": 20,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 16,
+   "expected": 80,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 17,
+   "expected": 85,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 18,
+   "expected": 90,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 19,
+   "expected": 95,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 20,
+   "expected": 100,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 22,
+   "expected": 110,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 40,
+   "expected": 200,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 45,
+   "expected": 225,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 50,
+   "expected": 250,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 60,
+   "expected": 300,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 70,
+   "expected": 300,
+   "source": "credd"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 5,
+   "expected": 25,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 10,
+   "expected": 50,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 20,
+   "expected": 100,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "weightKg": 30,
+   "expected": 150,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_repeat_iv",
+   "weightKg": 5,
+   "expected": 25,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_repeat_iv",
+   "weightKg": 10,
+   "expected": 50,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_repeat_iv",
+   "weightKg": 20,
+   "expected": 100,
+   "source": "oregon"
+  },
+  {
+   "rule": "amiodarone_arrest_repeat_iv",
+   "weightKg": 30,
+   "expected": 150,
+   "source": "oregon"
+  },
+  {
+   "rule": "lidocaine_arrest_iv",
+   "weightKg": 5,
+   "expected": 5,
+   "source": "oregon"
+  },
+  {
+   "rule": "lidocaine_arrest_iv",
+   "weightKg": 10,
+   "expected": 10,
+   "source": "oregon"
+  },
+  {
+   "rule": "lidocaine_arrest_iv",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "oregon"
+  },
+  {
+   "rule": "lidocaine_arrest_iv",
+   "weightKg": 30,
+   "expected": 30,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 5,
+   "expected": 0.1,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 10,
+   "expected": 0.2,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 20,
+   "expected": 0.4,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 30,
+   "expected": 0.5,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 16,
+   "expected": 0.32,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 17,
+   "expected": 0.34,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 18,
+   "expected": 0.36,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 19,
+   "expected": 0.38,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 20,
+   "expected": 0.4,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "weightKg": 22,
+   "expected": 0.44,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 4,
+   "expected": 0.08,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 16,
+   "expected": 0.32,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 17,
+   "expected": 0.34,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 18,
+   "expected": 0.36,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 19,
+   "expected": 0.38,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 20,
+   "expected": 0.4,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 22,
+   "expected": 0.44,
+   "source": "credd"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 5,
+   "expected": 0.1,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 10,
+   "expected": 0.2,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 20,
+   "expected": 0.4,
+   "source": "oregon"
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "weightKg": 30,
+   "expected": 0.5,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 4,
+   "expected": 0.4,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 16,
+   "expected": 1.6,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 17,
+   "expected": 1.7,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 18,
+   "expected": 1.8,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 19,
+   "expected": 1.9,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 20,
+   "expected": 2,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 22,
+   "expected": 2.2,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 40,
+   "expected": 4,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 45,
+   "expected": 4.5,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 50,
+   "expected": 5,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 60,
+   "expected": 6,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 70,
+   "expected": 6,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 5,
+   "expected": 0.5,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 10,
+   "expected": 1,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 20,
+   "expected": 2,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "weightKg": 30,
+   "expected": 3,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 4,
+   "expected": 0.8,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 16,
+   "expected": 3.2,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 17,
+   "expected": 3.4,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 18,
+   "expected": 3.6,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 19,
+   "expected": 3.8,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 20,
+   "expected": 4,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 22,
+   "expected": 4.4,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 40,
+   "expected": 8,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 45,
+   "expected": 9,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 50,
+   "expected": 10,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 60,
+   "expected": 12,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 70,
+   "expected": 12,
+   "source": "credd"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 5,
+   "expected": 1,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 10,
+   "expected": 2,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 20,
+   "expected": 4,
+   "source": "oregon"
+  },
+  {
+   "rule": "adenosine_second_iv",
+   "weightKg": 30,
+   "expected": 6,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_first",
+   "weightKg": 5,
+   "expected": 10,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_first",
+   "weightKg": 10,
+   "expected": 20,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_first",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_first",
+   "weightKg": 30,
+   "expected": 60,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 5,
+   "expected": 20,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 10,
+   "expected": 40,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 20,
+   "expected": 80,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 30,
+   "expected": 120,
+   "source": "oregon"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 4,
+   "expected": 16,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 16,
+   "expected": 64,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 17,
+   "expected": 68,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 18,
+   "expected": 72,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 19,
+   "expected": 76,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 20,
+   "expected": 80,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 22,
+   "expected": 88,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 40,
+   "expected": 160,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 45,
+   "expected": 180,
+   "source": "credd"
+  },
+  {
+   "rule": "defibrillation_second",
+   "weightKg": 50,
+   "expected": 200,
+   "source": "credd"
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 5,
+   "expected": 2.5,
+   "source": "oregon",
+   "pick": 0.5
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 10,
+   "expected": 5,
+   "source": "oregon",
+   "pick": 0.5
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 20,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 0.5
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 30,
+   "expected": 15,
+   "source": "oregon",
+   "pick": 0.5
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 5,
+   "expected": 5,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 10,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 30,
+   "expected": 30,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 16,
+   "expected": 16,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 17,
+   "expected": 17,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 18,
+   "expected": 18,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 19,
+   "expected": 19,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 22,
+   "expected": 22,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 40,
+   "expected": 40,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 45,
+   "expected": 45,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_first",
+   "weightKg": 50,
+   "expected": 50,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 5,
+   "expected": 10,
+   "source": "oregon"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 10,
+   "expected": 20,
+   "source": "oregon"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "oregon"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 30,
+   "expected": 60,
+   "source": "oregon"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 4,
+   "expected": 8,
+   "source": "credd"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 40,
+   "expected": 80,
+   "source": "credd"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 45,
+   "expected": 90,
+   "source": "credd"
+  },
+  {
+   "rule": "cardioversion_second",
+   "weightKg": 50,
+   "expected": 100,
+   "source": "credd"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 5,
+   "expected": 12.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 10,
+   "expected": 25,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 15,
+   "expected": 37.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 20,
+   "expected": 50,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 25,
+   "expected": 62.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 30,
+   "expected": 75,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 35,
+   "expected": 87.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 40,
+   "expected": 100,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 45,
+   "expected": 112.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 50,
+   "expected": 125,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 55,
+   "expected": 137.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 60,
+   "expected": 150,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 65,
+   "expected": 162.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 70,
+   "expected": 175,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 75,
+   "expected": 187.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 80,
+   "expected": 200,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 85,
+   "expected": 212.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 90,
+   "expected": 225,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 95,
+   "expected": 237.5,
+   "source": "hca"
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "weightKg": 100,
+   "expected": 250,
+   "source": "hca"
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 5,
+   "expected": 5,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 10,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 30,
+   "expected": 30,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 5,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 10,
+   "expected": 20,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 30,
+   "expected": 60,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 4,
+   "expected": 8,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 16,
+   "expected": 32,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 17,
+   "expected": 34,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 18,
+   "expected": 36,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 19,
+   "expected": 38,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 22,
+   "expected": 44,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 40,
+   "expected": 80,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 45,
+   "expected": 90,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 50,
+   "expected": 100,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 60,
+   "expected": 120,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "weightKg": 70,
+   "expected": 140,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 5,
+   "expected": 5,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 10,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 30,
+   "expected": 30,
+   "source": "oregon",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 5,
+   "expected": 10,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 10,
+   "expected": 20,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 30,
+   "expected": 60,
+   "source": "oregon",
+   "pick": 2
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 16,
+   "expected": 16,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 17,
+   "expected": 17,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 18,
+   "expected": 18,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 19,
+   "expected": 19,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 20,
+   "expected": 20,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 22,
+   "expected": 22,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 40,
+   "expected": 40,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 45,
+   "expected": 45,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 50,
+   "expected": 50,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 60,
+   "expected": 60,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "weightKg": 70,
+   "expected": 70,
+   "source": "credd",
+   "pick": 1
+  },
+  {
+   "rule": "etomidate_induction_iv",
+   "weightKg": 30,
+   "expected": 9,
+   "source": "oregon"
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 16,
+   "expected": 32,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 17,
+   "expected": 34,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 18,
+   "expected": 36,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 19,
+   "expected": 38,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 20,
+   "expected": 40,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 22,
+   "expected": 44,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 40,
+   "expected": 80,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 45,
+   "expected": 90,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 50,
+   "expected": 100,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 60,
+   "expected": 100,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 70,
+   "expected": 100,
+   "source": "credd",
+   "pick": 2
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 10,
+   "expected": 30,
+   "source": "oregon",
+   "pick": 3
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 20,
+   "expected": 60,
+   "source": "oregon",
+   "pick": 3
+  },
+  {
+   "rule": "fentanyl_induction_iv",
+   "weightKg": 30,
+   "expected": 90,
+   "source": "oregon",
+   "pick": 3
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 16,
+   "expected": 1.6,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 17,
+   "expected": 1.7,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 18,
+   "expected": 1.8,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 19,
+   "expected": 1.9,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 20,
+   "expected": 2,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 22,
+   "expected": 2.2,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 40,
+   "expected": 4,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 45,
+   "expected": 4.5,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 50,
+   "expected": 5,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 60,
+   "expected": 6,
+   "source": "credd"
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "weightKg": 70,
+   "expected": 7,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 16,
+   "expected": 960,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 17,
+   "expected": 1020,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 18,
+   "expected": 1080,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 19,
+   "expected": 1140,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 20,
+   "expected": 1200,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 40,
+   "expected": 2400,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 45,
+   "expected": 2700,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 50,
+   "expected": 3000,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 60,
+   "expected": 3600,
+   "source": "credd"
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "weightKg": 70,
+   "expected": 4200,
+   "source": "credd"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 16,
+   "expected": 320,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 17,
+   "expected": 340,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 18,
+   "expected": 360,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 19,
+   "expected": 380,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 20,
+   "expected": 400,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 40,
+   "expected": 800,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 45,
+   "expected": 900,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 50,
+   "expected": 1000,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 60,
+   "expected": 1200,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "weightKg": 70,
+   "expected": 1400,
+   "source": "credd",
+   "note": "Published for phenytoin 20 mg/kg; fosphenytoin is ordered in the same phenytoin-equivalent mg"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 16,
+   "expected": 640,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 17,
+   "expected": 680,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 18,
+   "expected": 720,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 19,
+   "expected": 760,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 20,
+   "expected": 800,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 40,
+   "expected": 1600,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 45,
+   "expected": 1800,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 50,
+   "expected": 2000,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 60,
+   "expected": 2400,
+   "source": "credd"
+  },
+  {
+   "rule": "valproate_status_iv",
+   "weightKg": 70,
+   "expected": 2800,
+   "source": "credd"
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 4,
+   "expected": 40,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 16,
+   "expected": 160,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 17,
+   "expected": 170,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 18,
+   "expected": 180,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 19,
+   "expected": 190,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 20,
+   "expected": 200,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 22,
+   "expected": 220,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 40,
+   "expected": 400,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 45,
+   "expected": 450,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 50,
+   "expected": 500,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 60,
+   "expected": 600,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 70,
+   "expected": 700,
+   "source": "credd",
+   "pick": 10
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 4,
+   "expected": 80,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 16,
+   "expected": 320,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 17,
+   "expected": 340,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 18,
+   "expected": 360,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 19,
+   "expected": 380,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 20,
+   "expected": 400,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 22,
+   "expected": 440,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 40,
+   "expected": 800,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 45,
+   "expected": 900,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 50,
+   "expected": 1000,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 60,
+   "expected": 1200,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "crystalloid_bolus",
+   "weightKg": 70,
+   "expected": 1400,
+   "source": "credd",
+   "pick": 20
+  },
+  {
+   "rule": "maintenance_421",
+   "weightKg": 25,
+   "expected": 65,
+   "source": "mgh"
+  }
+ ]
+}

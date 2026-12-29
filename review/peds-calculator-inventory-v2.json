@@ -1,0 +1,726 @@
+{
+ "version": 2,
+ "date": "2026-12-29",
+ "items": [
+  {
+   "group": "routine",
+   "item": "Rocuronium 0.6 mg/kg, routine intubation",
+   "pages": "cat-nmb b-routineGA b-mask",
+   "state": "released",
+   "dependency": "",
+   "rule": "rocuronium_intubation_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Sugammadex 2 mg/kg",
+   "pages": "cat-reversal b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "sugammadex_t2_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Sugammadex 4 mg/kg",
+   "pages": "cat-reversal b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "sugammadex_ptc_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Neostigmine, minimal block",
+   "pages": "cat-reversal b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "neostigmine_minimal_block_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Neostigmine, 1-4 twitches",
+   "pages": "cat-reversal b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "neostigmine_twitch_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Ondansetron, PONV",
+   "pages": "cat-antiemetics b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "ondansetron_ponv_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Dexamethasone, PONV",
+   "pages": "cat-antiemetics b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "dexamethasone_ponv_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Glycopyrrolate paired to neostigmine",
+   "pages": "cat-reversal b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "glycopyrrolate_reversal_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Vecuronium 0.1 mg/kg, intubation",
+   "pages": "cat-nmb",
+   "state": "released",
+   "dependency": "",
+   "rule": "vecuronium_intubation_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Ketamine 1-2 mg/kg IV, induction",
+   "pages": "cat-induction b-rsi",
+   "state": "released",
+   "dependency": "",
+   "rule": "ketamine_induction_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Etomidate 0.3 mg/kg, over age 10",
+   "pages": "cat-induction",
+   "state": "released",
+   "dependency": "",
+   "rule": "etomidate_induction_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Fentanyl 2-3 mcg/kg, induction",
+   "pages": "cat-opioids b-routineGA",
+   "state": "released",
+   "dependency": "",
+   "rule": "fentanyl_induction_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Atropine 0.02 mg/kg before intubation",
+   "pages": "cat-preop em-laryngospasm b-mask b-rsi",
+   "state": "released",
+   "dependency": "",
+   "rule": "atropine_intubation_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Fentanyl 0.5-2 mcg/kg, after induction or at wake-up",
+   "pages": "b-routineGA b-mask",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "fentanyl_low_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Morphine 0.05-0.1 mg/kg",
+   "pages": "cat-opioids",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found. Also: what maximum? The stored 10 mg has no source.",
+   "rule": "morphine_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Midazolam 0.05 mg/kg IV, max 2 mg",
+   "pages": "cat-preop",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "midazolam_premed_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Glycopyrrolate 0.004 mg/kg IM",
+   "pages": "cat-preop",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "glycopyrrolate_premed_im"
+  },
+  {
+   "group": "routine",
+   "item": "Glycopyrrolate 0.004 mg/kg IV, max 0.1 mg",
+   "pages": "cat-emergency",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "glycopyrrolate_intraop_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Acetaminophen IV, every 6 h",
+   "pages": "cat-preop cat-analgesics",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "acetaminophen_q6h_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Acetaminophen IV, every 4 h",
+   "pages": "cat-preop cat-analgesics",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "acetaminophen_q4h_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Cefazolin prophylaxis",
+   "pages": "cat-abx b-routineGA",
+   "state": "built_awaiting_verification",
+   "dependency": "Decision: 25, 30 or 40 mg/kg? The app cites all three.",
+   "rule": "cefazolin_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "item": "Rocuronium 0.15 mg/kg, maintenance",
+   "pages": "cat-nmb",
+   "state": "held",
+   "dependency": "Repeat dose: needs a twitch-based rule, not weight alone.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Vecuronium 0.025 mg/kg, maintenance",
+   "pages": "cat-nmb",
+   "state": "held",
+   "dependency": "Label says 0.01-0.015 mg/kg. Decision: change the card?",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Cisatracurium 0.1 and 0.02 mg/kg",
+   "pages": "cat-nmb",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Atracurium 0.5 and 0.1 mg/kg",
+   "pages": "cat-nmb",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Lidocaine 1-1.5 mg/kg IV before intubation",
+   "pages": "cat-induction b-routineGA b-rsi",
+   "state": "held",
+   "dependency": "Decision: keep it? It adds to the local anesthetic total, and the benefit is small.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Naloxone 1-5 mcg/kg, postop",
+   "pages": "cat-reversal",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Fentanyl 4-10 mcg/kg",
+   "pages": "cat-opioids",
+   "state": "held",
+   "dependency": "Decision: remove? High-dose and cardiac use only.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Hydromorphone 10-15 mcg/kg",
+   "pages": "cat-opioids",
+   "state": "held",
+   "dependency": "No pediatric label dose. Needs a local dose and maximum.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Ketorolac 0.5 mg/kg",
+   "pages": "cat-analgesics b-routineGA",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers. Maximum 15 or 30 mg.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Ibuprofen 10 mg/kg PO",
+   "pages": "cat-preop cat-analgesics",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Acetaminophen PO/PR",
+   "pages": "cat-preop cat-analgesics b-routineGA",
+   "state": "held",
+   "dependency": "Needs a product and a 24-hour total from all routes.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Dexmedetomidine IV 0.5-1 mcg/kg",
+   "pages": "cat-analgesics",
+   "state": "held",
+   "dependency": "Off label in most ages. Needs a local protocol.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Diphenhydramine 0.25 mg/kg",
+   "pages": "cat-analgesics cat-antiemetics",
+   "state": "held",
+   "dependency": "Current label or guideline not yet checked, and no expected answers.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Droperidol 10-15 mcg/kg",
+   "pages": "cat-antiemetics",
+   "state": "held",
+   "dependency": "Boxed QT warning. Needs a local protocol.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Propofol, induction",
+   "pages": "cat-induction",
+   "state": "held",
+   "dependency": "Dose range by age and technique; no single rule.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Midazolam PO and intranasal, ketamine PO and IM, dexmedetomidine intranasal",
+   "pages": "cat-preop cat-induction ref-midaz-routes ref-ketamine-routes",
+   "state": "held",
+   "dependency": "Needs local products and protocols.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Cefoxitin, ceftriaxone, vancomycin, clindamycin, ampicillin-sulbactam, metronidazole, ciprofloxacin",
+   "pages": "cat-abx",
+   "state": "held",
+   "dependency": "Decision: adopt one pediatric antibiotic table. Sources on the card disagree.",
+   "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Gentamicin, ampicillin, piperacillin-tazobactam",
+   "pages": "cat-abx",
+   "state": "held",
+   "dependency": "Needs the pharmacy pediatric regimen.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Epinephrine, cardiac arrest",
+   "pages": "em-pals cat-emergency",
+   "state": "released",
+   "dependency": "",
+   "rule": "epinephrine_arrest_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Atropine, bradycardia",
+   "pages": "em-pals cat-emergency",
+   "state": "released",
+   "dependency": "",
+   "rule": "atropine_bradycardia_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Amiodarone, first dose",
+   "pages": "em-pals",
+   "state": "released",
+   "dependency": "",
+   "rule": "amiodarone_arrest_first_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Amiodarone, repeat dose",
+   "pages": "em-pals",
+   "state": "released",
+   "dependency": "",
+   "rule": "amiodarone_arrest_repeat_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Lidocaine, cardiac arrest",
+   "pages": "em-pals",
+   "state": "released",
+   "dependency": "",
+   "rule": "lidocaine_arrest_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Adenosine, first dose",
+   "pages": "em-pals",
+   "state": "released",
+   "dependency": "",
+   "rule": "adenosine_first_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Adenosine, second dose",
+   "pages": "em-pals",
+   "state": "released",
+   "dependency": "",
+   "rule": "adenosine_second_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Dantrolene 2.5 mg/kg",
+   "pages": "em-mh",
+   "state": "released",
+   "dependency": "",
+   "rule": "dantrolene_mh_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Succinylcholine 1-2 mg/kg IV, emergency airway",
+   "pages": "cat-nmb em-laryngospasm b-mask",
+   "state": "released",
+   "dependency": "",
+   "rule": "succinylcholine_emergency_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Levetiracetam load",
+   "pages": "em-status",
+   "state": "released",
+   "dependency": "",
+   "rule": "levetiracetam_status_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Fosphenytoin load",
+   "pages": "em-status",
+   "state": "released",
+   "dependency": "",
+   "rule": "fosphenytoin_status_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Valproate load",
+   "pages": "em-status",
+   "state": "released",
+   "dependency": "",
+   "rule": "valproate_status_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Epinephrine IM, anaphylaxis",
+   "pages": "em-anaphylaxis cat-emergency",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found. Published charts use fixed bands instead of the US label rule.",
+   "rule": "epinephrine_anaphylaxis_im"
+  },
+  {
+   "group": "emergency",
+   "item": "Rocuronium 1.2 mg/kg, RSI",
+   "pages": "cat-nmb b-rsi",
+   "state": "built_awaiting_verification",
+   "dependency": "Decision: the US label advises against it for pediatric RSI, but it is common practice. Turn it on? Published expected doses exist.",
+   "rule": "rocuronium_rsi_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Succinylcholine 3-4 mg/kg IM",
+   "pages": "cat-nmb em-laryngospasm b-mask",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "succinylcholine_im"
+  },
+  {
+   "group": "emergency",
+   "item": "Tranexamic acid 15 mg/kg, trauma",
+   "pages": "em-hemorrhage",
+   "state": "built_awaiting_verification",
+   "dependency": "Decision: adopt the Australian dose at Met? Published expected doses exist.",
+   "rule": "tranexamic_trauma_iv"
+  },
+  {
+   "group": "emergency",
+   "item": "Albuterol for hyperkalemia",
+   "pages": "em-hyperk",
+   "state": "built_awaiting_verification",
+   "dependency": "Decision: adopt the Melbourne weight bands?",
+   "rule": "albuterol_hyperkalemia_neb"
+  },
+  {
+   "group": "emergency",
+   "item": "Propofol 0.5-1 mg/kg, laryngospasm",
+   "pages": "em-laryngospasm b-mask",
+   "state": "held",
+   "dependency": "No published worked dose; needs an agreed range.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Epinephrine IV for anaphylaxis, titrated",
+   "pages": "em-anaphylaxis",
+   "state": "held",
+   "dependency": "Needs a local dilution and protocol.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Benzodiazepine for seizures",
+   "pages": "em-status",
+   "state": "held",
+   "dependency": "Needs the local drug, route and seizure order set.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Dextrose for hypoglycemia",
+   "pages": "em-pals cat-emergency",
+   "state": "held",
+   "dependency": "Sources differ (0.2 or 0.5 g/kg). Needs a local protocol.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Naloxone, full reversal",
+   "pages": "cat-reversal",
+   "state": "held",
+   "dependency": "Depends on the emergency protocol; no single dose.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Ephedrine, phenylephrine, labetalol, esmolol, furosemide",
+   "pages": "cat-hemodynamic",
+   "state": "held",
+   "dependency": "No dose on the card now. Needs a local pediatric protocol.",
+   "rule": null
+  },
+  {
+   "group": "emergency",
+   "item": "Insulin with glucose, bicarbonate, magnesium",
+   "pages": "em-hyperk em-pals em-mh",
+   "state": "held",
+   "dependency": "Needs a local order set.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "All drug volumes in mL",
+   "pages": "all",
+   "state": "held",
+   "dependency": "Needs pharmacy to confirm each stocked vial and dilution.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Calcium chloride and gluconate",
+   "pages": "em-hyperk",
+   "state": "held",
+   "dependency": "Sources differ by dose and salt. Needs the stocked product and a chosen protocol.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Lipid infusion for LAST, 0.25 mL/kg/min",
+   "pages": "em-last",
+   "state": "held",
+   "dependency": "Depends on pump use and the 12 mL/kg total. ASRA update expected in early 2027.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Vasoactive infusions",
+   "pages": "cat-vasoactive",
+   "state": "held",
+   "dependency": "Needs the smart-pump library.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Remifentanil infusion",
+   "pages": "cat-opioids",
+   "state": "held",
+   "dependency": "Needs the smart-pump library.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Epinephrine infusion",
+   "pages": "em-anaphylaxis",
+   "state": "held",
+   "dependency": "Needs the smart-pump library.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Tranexamic acid infusion",
+   "pages": "em-hemorrhage",
+   "state": "held",
+   "dependency": "Follows the TXA decision, then the pump library.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Local anesthetic maximum and caudal volume",
+   "pages": "cat-la",
+   "state": "held",
+   "dependency": "Depends on drug, block and technique; no single rule. The adult version in Pre-op is held for the same reason.",
+   "rule": null
+  },
+  {
+   "group": "volume",
+   "item": "Lipid bolus 1.5 mL/kg, under 70 kg",
+   "pages": "em-last",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "lipid_bolus_iv"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Defibrillation, first shock",
+   "pages": "em-pals eq-defib",
+   "state": "released",
+   "dependency": "",
+   "rule": "defibrillation_first"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Defibrillation, second shock",
+   "pages": "em-pals eq-defib",
+   "state": "released",
+   "dependency": "",
+   "rule": "defibrillation_second"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Cardioversion, first shock",
+   "pages": "em-pals eq-defib",
+   "state": "released",
+   "dependency": "",
+   "rule": "cardioversion_first"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Cardioversion, next shock",
+   "pages": "em-pals eq-defib",
+   "state": "released",
+   "dependency": "",
+   "rule": "cardioversion_second"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Crystalloid bolus 10 or 20 mL/kg",
+   "pages": "em-pals em-anaphylaxis eq-fluids",
+   "state": "released",
+   "dependency": "",
+   "rule": "crystalloid_bolus"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Maintenance fluid, 4-2-1",
+   "pages": "eq-fluids",
+   "state": "released",
+   "dependency": "",
+   "rule": "maintenance_421"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Cuffed tube size",
+   "pages": "eq-ett b-room",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "ett_cuffed_mm"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Uncuffed tube size",
+   "pages": "eq-ett b-room",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "ett_uncuffed_mm"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Oral tube depth",
+   "pages": "eq-ett b-room",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "ett_oral_depth_cm"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Estimated blood volume",
+   "pages": "eq-fluids eq-mabl em-hemorrhage",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "ebv_ml"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Allowable blood loss",
+   "pages": "eq-mabl",
+   "state": "built_awaiting_verification",
+   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "rule": "mabl_ml"
+  },
+  {
+   "group": "nonmedication",
+   "item": "Later shocks, 4-10 J/kg",
+   "pages": "em-pals eq-defib",
+   "state": "held",
+   "dependency": "A range, set by the device. Shown as text.",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "Nasal tube depth",
+   "pages": "eq-ett",
+   "state": "held",
+   "dependency": "Same source question as oral depth; follows that answer.",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "LMA size",
+   "pages": "eq-airway",
+   "state": "held",
+   "dependency": "Brand-specific bands that overlap. Which LMA does Met stock?",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "Tidal volume",
+   "pages": "eq-vent b-room",
+   "state": "held",
+   "dependency": "Needs ideal body weight, so a height. No height field yet.",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "BP cuff size",
+   "pages": "eq-bpcuff",
+   "state": "held",
+   "dependency": "Needs arm circumference and cuff brand.",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "Red cells, plasma, platelets, cryo",
+   "pages": "eq-fluids em-hemorrhage",
+   "state": "held",
+   "dependency": "Needs the blood bank pediatric protocol.",
+   "rule": null
+  },
+  {
+   "group": "nonmedication",
+   "item": "Neonatal fluid and glucose rates",
+   "pages": "eq-fluids",
+   "state": "held",
+   "dependency": "Needs a neonatal protocol. Under 1 month stays off everywhere.",
+   "rule": null
+  }
+ ]
+}
