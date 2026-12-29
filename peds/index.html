@@ -2307,19 +2307,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderFluids() {
     titleWithFav('Fluids & blood', 'Maintenance, surgical, EBV, transfusion.', 'eq-fluids');
-    const w = calcWeight();
-    const m = ageMonths();
-
-    sectionHead('Maintenance (Holliday-Segar)');
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    drug({ name: 'Maintenance', dose: '4-2-1 rule', sub: '4 mL/kg/hr first 10 kg, 2 next 10, 1 thereafter', custom: maint == null ? '—' : Math.round(maint) + ' mL/hr' });
-
-    note('The 4-2-1 estimate is a starting reference, not a universal perioperative prescription. Neonates (especially preterm), renal/cardiac disease, glucose requirements and abnormal water balance need individualized fluids. Fixed surgical loss rates and automatically capped resuscitation boluses are not a hemorrhage prescription.', 'warn');
+    sectionHead('Maintenance — reference, not a prescription');
+    note('The traditional 4-2-1 hourly approximation is 4 mL/kg/hr for the first 10 kg, 2 for the next 10 kg and 1 thereafter. Use clinician-verified weight and prescribed rate; the app does not output an individualized maintenance rate in this review version. Neither the formula nor the time fasted alone establishes actual fluid deficit.', 'info');
+    note('AAP 2018: for eligible hospitalized children aged 28 days to 18 years receiving maintenance IV fluids, isotonic fluids with appropriate dextrose and potassium reduce hyponatremia risk. This is not an intraoperative rate or universal potassium order. Assess renal function, serum potassium and urine output before adding potassium. Exclusions include neonates, significant cardiac/renal/hepatic and certain neurologic conditions. Adjust rate for clinical water balance and ongoing losses; avoid treating every patient as having a fixed fasting deficit.', 'info');
+    sectionHead('Intraoperative glucose and neonatal care');
+    note('Check and trend glucose in susceptible patients, including neonates, small infants, prolonged fasting, diabetes, metabolic disorders and interrupted parenteral glucose. Select compatible prescribed fluids and glucose concentration according to age, physiology and labs. An external German perioperative consensus describes balanced isotonic background fluid with 1–2.5% glucose; this is not a universal US or Metropolitan regimen and does not establish local premix availability. Do not improvise admixtures.', 'info');
+    note('Neonates, especially preterm and the first days of life, need a dedicated age/day-of-life and gestation-specific fluid/glucose plan with neonatology where appropriate. Do not apply 4-2-1 or older-child maintenance composition automatically. Monitor glucose, electrolytes, perfusion and fluid balance; prompt treatment of symptomatic hypoglycemia uses an age-specific protocol. No automatic neonatal fluid or glucose infusion rate.', 'warn');
+    note('Sources: AAP 2018 (Pediatrics e20183083); NICE NG29 (UK, 2020 update); German S1 pediatric perioperative fluid consensus (PMID 27747968).', 'info');
 
     sectionHead('Surgical fluids and resuscitation');
     note('Replace measured/estimated losses and reassess perfusion, urine output, glucose, electrolytes and fluid balance; avoid automatic third-space replacement. Septic, cardiogenic and hemorrhagic shock require distinct strategies. AHA/AAP PALS 2025 allows 10 or 20 mL/kg crystalloid aliquots in septic shock with reassessment after each; in cardiogenic shock, seek expert guidance and avoid volume overload. For life-threatening hemorrhage, call for blood early and use blood products rather than repeated crystalloid boluses when available. See ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
@@ -2471,73 +2465,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('b-rsi', 'RSI', renderBundleRSI, ['Home', 'Bundles']);
 
   // ============ IV TUBING / DRIP STRATEGY ============
-  // Combined age + weight + rate heuristic for choosing drip set / burette.
-  // Returns { primary, alt, reason } where primary is the recommended strategy.
-  function ivTubingPlan() {
-    const w = calcWeight();
-    const m = ageMonths();
-    // Compute maintenance rate (4-2-1) — same as Fluids page
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    if (w == null) return { primary: null, alt: null, reason: 'Enter weight to get a recommendation', maint: null };
-    // Burette + microdrip: infants OR <10 kg OR any setting where free-flow is dangerous
-    if ((m != null && m < 12) || w < 10) {
-      return {
-        primary: 'Burette (Buretrol) + microdrip 60 gtt/mL',
-        alt: 'Pump always if available',
-        reason: (m != null && m < 12) ? 'Infant (<12 mo)' : '<10 kg',
-        maint: maint
-      };
-    }
-    // Macrodrip OK at ~10 yr AND ~40 kg (functionally adult sizing).
-    // Note: peds maintenance rate rarely exceeds 100 mL/hr by 4-2-1, but intraop rates
-    // (surgical replacement + maintenance) often do — so use age+weight as the trigger
-    // and let the user choose macrodrip if expected total rate is high.
-    const yr = m == null ? null : m / 12;
-    if ((yr == null || yr >= 10) && w >= 40) {
-      return {
-        primary: 'Macrodrip 10–15 gtt/mL',
-        alt: 'Microdrip OK if rate <100 mL/hr expected',
-        reason: '≥10 yr · ≥40 kg (functionally adult)',
-        maint: maint
-      };
-    }
-    // Default: microdrip alone for everyone else
-    return {
-      primary: 'Microdrip 60 gtt/mL',
-      alt: 'Add burette if free-flow harm concern (eg. cardiac, neuro)',
-      reason: 'Child not yet large/fast enough for macrodrip',
-      maint: maint
-    };
-  }
-
-  // Render the IV tubing recommendation as a drug-row-style block.
-  // Used in both Room Setup and the standalone IV setup page.
-  function renderIVTubingBlock(opts) {
-    opts = opts || {};
-    const plan = ivTubingPlan();
-    if (plan.primary == null) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', 'IV tubing'));
-      left.appendChild(el('div', 'd-sub', plan.reason));
-      r.appendChild(left);
-      stage.appendChild(r);
-      return;
-    }
-    const r = el('div', 'drug');
-    const left = el('div', 'd-left');
-    left.appendChild(el('div', 'd-name', 'IV tubing'));
-    left.appendChild(el('div', 'd-sub', plan.reason + ' · maintenance ' + Math.round(plan.maint) + ' mL/hr'));
-    const right = el('div', 'd-right');
-    right.innerHTML = '<div class="d-mg" style="font-size:14px;line-height:1.3">' + plan.primary + '</div>' +
-                      '<div class="d-ml" style="margin-top:4px">' + plan.alt + '</div>';
-    r.appendChild(left); r.appendChild(right);
-    stage.appendChild(r);
+  function renderIVTubingBlock() {
+    drug({name:'IV delivery setup',dose:'Verify prescribed rate and volume',sub:'Use compatible pump/set and volume-limiting strategy when indicated; inspect and monitor delivery',custom:'Check setup',src:'FDA infusion-pump risk reduction guidance'});
   }
 
   // ============ ROOM SETUP (combined equipment view) ============
@@ -2670,16 +2599,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     row('PEEP', '5 cm H₂O', 'Default; adjust for pathology');
 
     sectionHead('Fluids');
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    row('Maintenance fluid', maint == null ? null : Math.round(maint) + ' mL/hr', '4-2-1 rule');
-    row('20 mL/kg bolus pre-drawn', w == null ? null : capN(Math.round(w*20), 1000) + ' mL' + capTag(Math.round(w*20), 1000));
+    row('Maintenance fluid', 'Verify prescribed rate', 'See Fluids; reference formula is not a universal prescription.');
+    row('Resuscitation readiness', 'Prepare appropriate access and fluids/blood', 'Select volume and strategy for indication with reassessment; no routine pre-drawn calculated bolus.');
     renderIVTubingBlock();
-    note('<strong>Tubing heuristic:</strong> burette + microdrip for infants and anyone where free-flow could harm; microdrip alone when rate <100 mL/hr; macrodrip acceptable once large enough and rate high enough to make drop-counting impractical (~10 yr / ~40 kg / >100 mL/hr). <em>Check your local P&P — published standards are the floor.</em>', 'info');
 
     note('<strong>Tip:</strong> If you only have age, weight is APLS-estimated — equipment sizes are best guesses. Real weight when possible.', 'info');
   }
@@ -2725,34 +2647,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ IV SETUP (standalone equipment page) ============
 
   function renderIVSetup() {
-    titleWithFav('IV setup — tubing & drip strategy', 'Patient-specific tubing recommendation, with the heuristic and caveat underneath.', 'eq-ivsetup');
-
-    sectionHead('Recommended for this patient');
+    titleWithFav('IV setup — tubing & delivery', 'Match delivery equipment to the prescribed fluid plan and patient.', 'eq-ivsetup');
+    sectionHead('Setup');
     renderIVTubingBlock();
-
-    sectionHead('The heuristic');
-    note('<strong>Burette (Buretrol) + microdrip 60 gtt/mL</strong> — infants (<12 mo) and any patient where free-flow could cause harm. Limits the volume that can run in if the pump fails or the line opens up. Default for cardiac, neuro, neonatal, and <10 kg.<br><br><strong>Microdrip 60 gtt/mL alone</strong> — children running maintenance <100 mL/hr. Lets you count drops, hard to over-deliver inadvertently.<br><br><strong>Macrodrip 10–15 gtt/mL</strong> — large enough patient and high enough rate that drop-counting is impractical. Rough proxies: ~10 years or ~40 kg, rates >100 mL/hr. Or anytime you need high-flow access (resuscitation, hemorrhage).', 'info');
-
-    sectionHead('Combined triggers');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Trigger', 'Threshold', 'Choice'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Age', '<12 mo', 'Burette + microdrip'],
-      ['Weight', '<10 kg', 'Burette + microdrip'],
-      ['Free-flow harm risk', 'Cardiac, neuro, neonatal', 'Burette + microdrip'],
-      ['Maintenance rate', '<100 mL/hr', 'Microdrip alone OK'],
-      ['Age + Weight + Rate', '≥10 yr · ≥40 kg · >100 mL/hr', 'Macrodrip acceptable'],
-      ['Need for high-flow', 'Resuscitation, blood loss', 'Macrodrip / large-bore'],
-    ].forEach(r => { const tr = el('tr'); r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-
-    note('<strong>Local policy first.</strong> Your facility\'s pediatric clinical educator, pharmacy, or nursing P&P committee almost certainly has a written local policy — align to that for medico-legal cover. The published standards are the floor, not the ceiling.', 'warn');
-
-    sectionHead('Related');
-    note('See ' + pl('eq-fluids', 'Fluids & blood') + ' for maintenance rates, bolus volumes, and transfusion calculations.', 'info');
+    note('Use the device-specific instructions and local policy to select compatible infusion sets, pump, tubing and any burette. Verify programmed rate, volume to infuse, line tracing, connection and patency; independently check high-risk infusions per policy. Watch for unintended free flow, delivery delay and occlusion. A correctly set burette may limit available fluid volume; it does not guarantee the prescribed rate. Avoid age/weight-only drip-set selection. Manual gravity delivery is subject to local policy and monitoring.', 'warn');
+    note('For hemorrhage/high-flow delivery use an appropriate access and compatible blood administration system; see ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
+    note('See ' + pl('eq-fluids','Fluids & blood') + ' for maintenance references and resuscitation considerations. Source: FDA Infusion Pump Risk Reduction Strategies for Clinicians.', 'info');
   }
   registerStep('eq-ivsetup', 'IV setup', renderIVSetup, ['Home', 'Equipment']);
 
@@ -2818,7 +2718,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['HCO3-', '17–24', '19–24', '20–28', 'mEq/L'],
       ['BUN', '3–25', '5–18', '5–18', 'mg/dL'],
       ['Cr', '0.3–1.0', '0.2–0.4', '0.3–0.7', 'mg/dL'],
-      ['Glucose', '40–100', '60–100', '70–100', 'mg/dL'],
+      ['Glucose', 'Age/time-specific', 'Clinical context', 'Clinical context', 'mg/dL'],
       ['Ca++', '8.5–10.5', '8.5–10.5', '8.5–10.5', 'mg/dL'],
       ['iCa++', '4.4–5.5', '4.4–5.5', '4.4–5.5', 'mg/dL'],
       ['Mg++', '1.5–2.2', '1.5–2.2', '1.5–2.2', 'mg/dL'],
@@ -2835,6 +2735,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       tbody.appendChild(tr);
     });
     tbl.appendChild(tbody); stage.appendChild(tbl);
+    note('Glucose thresholds depend on age, time after birth, symptoms and underlying disorder. A single newborn reference range is not a treatment threshold. Assess low values promptly and use the age-specific pathway; see ' + pl('eq-fluids','Fluids & blood') + '. Source: Pediatric Endocrine Society 2015 (PMID 25957977).', 'warn');
   }
   registerStep('ref-labs', 'Normal labs by age', renderLabs, ['Home', 'Reference']);
 
