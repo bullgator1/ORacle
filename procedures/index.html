@@ -2834,7 +2834,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Myasthenia gravis = profound sensitivity to nondepolarizing relaxants and relative resistance to succinylcholine** — titrate tiny NDMR doses (or avoid them) and monitor closely with a nerve stimulator; many use a relaxant-free or sevoflurane-deepened technique.",
-      "**Assess bulbar and respiratory weakness and predictors of postop ventilation** (disease duration >6 yr, pyridostigmine >750 mg/day, vital capacity <2.9 L, coexisting pulmonary disease); plan for possible postop ventilatory support.",
+      "Assess bulbar and respiratory weakness, baseline reserve and prior crisis; plan possible postoperative ventilatory support. Historical predictors are not a definitive extubation or disposition rule.",
       "Continue/coordinate **anticholinesterase and immunosuppressive therapy**; watch for cholinergic vs myasthenic crisis; an associated **thymoma may be an anterior mediastinal mass** (apply those compression precautions)."
     ],
     technique: {
@@ -2862,7 +2862,7 @@ const PROCEDURES = [
       intra: [
         "Minimize/avoid NDMR; nerve-stimulator monitoring; sevoflurane to facilitate intubation if relaxant-free.",
         "Mediastinal-mass precautions if thymoma compresses; aspiration precautions for bulbar weakness.",
-        "If a relaxant is unavoidable: small incremental rocuronium reversed with **sugammadex** (neostigmine reversal can precipitate a cholinergic crisis); succinylcholine has unreliable effect and risks phase II block. Continue pyridostigmine and the daily steroid (stress-dose if on ≥5 mg prednisone >3 wk); postop, a vital capacity **<8 mL/kg** (or tachypnea/respiratory acidosis) signals reintubation. (2024 OA.)"
+        "If NMBAs are necessary, titrate with quantitative monitoring and consider rocuronium/sugammadex as appropriate. Coordinate MG medication continuation before anesthesia, withholding during and prompt postoperative restart; assess steroid coverage by adrenal risk separately. Evaluate extubation using overall respiratory and bulbar function, quantitative recovery and clinical status; no single vital capacity threshold decides reintubation."
       ],
       post: [
         "Extubate upright/awake with smooth emergence; be ready to reintubate.",
@@ -2876,10 +2876,10 @@ const PROCEDURES = [
     ],
     recall: {
       pimps: [
-        "**Edrophonium (Tensilon) test:** a short-acting anticholinesterase that transiently improves myasthenic weakness — historically used to diagnose MG and to distinguish a **myasthenic crisis** (under-treated → improves with edrophonium) from a **cholinergic crisis** (over-treated → worsens). Largely supplanted by antibody testing, but classic on rounds."
+        "Historical edrophonium testing is not a routine perioperative crisis diagnostic maneuver. For postoperative weakness prioritize ventilation, quantitative block assessment and specialist assessment."
       ]
     },
-    source: "Jaffe 5e (2014), Thoracic Surgery §5.0, p. 329–333. Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Myasthenia-specific relaxant/reversal and postop-ventilation detail per OpenAnesthesia 'Myasthenia Gravis' (2024)."
+    source: "Jaffe 5e (2014), Thoracic Surgery §5.0 p. 329–333 (procedure context); Surgical Recall 8e (2018) case flow. ENMC 2022 consensus https://pubmed.ncbi.nlm.nih.gov/35971866/; ASA 2023 NMB guideline https://doi.org/10.1097/ALN.0000000000004379."
   },
   {
     id: "bullae-lvrs",
@@ -4723,7 +4723,7 @@ const PROCEDURES = [
       "**The acute abdomen is a full stomach — RSI with cricoid pressure**, and **metoclopramide is contraindicated in obstruction/perforation.** Bowel distension splints the diaphragm (↓FRC) → rapid desaturation; preoxygenate well. An NG tube can stay for induction (suction first) or be pulled — it doesn't preclude cricoid.",
       "**Restore volume BEFORE induction:** emergent patients are hypovolemic/septic (third-spacing, vomiting, peritonitis); even elective patients are dry from bowel prep. Anticipate **large fluid shifts (10–15 mL/kg/h)**, warm fluids, and pressors for the relative hypovolemia unmasked by induction agents.",
       "**Avoid N2O** — it diffuses into and distends bowel, worsening exposure and distension.",
-      "**Carcinoid tumors are common in the small bowel and appendix** — a functional or metastatic carcinoid (especially with hepatic mets) releases serotonin/histamine/kinins, and tumor manipulation can trigger a **carcinoid crisis** (bronchospasm, flushing, profound hypotension OR hypertension, arrhythmia). **Octreotide** 25–100 mcg IV bolus is the rescue (relieves symptoms within ~15 s) and is given prophylactically when carcinoid is known; an **octreotide infusion up to 300 mcg/h may be required and is continued up to 48 h postop.** Place an **arterial line before induction** — induction hypotension can itself trigger a crisis — and **propofol blunts the sympathetic response to intubation best** as the induction agent. **Avoid histamine-releasers (morphine, atracurium) and catecholamines/sympathomimetics;** succinylcholine is debated (fasciculation-driven ↑intraabdominal pressure may provoke mediator release). **Continue octreotide perioperatively and monitor glucose** — octreotide antagonizes insulin (watch hyper- and hypoglycemia); these patients can have a prolonged recovery from anesthesia.",
+      "Functional/metastatic NET may cause carcinoid syndrome/crisis during surgery. Discuss disease-directed therapy and monitoring with NET team. Prophylactic octreotide is not reliably protective (2022 meta-analysis). Treat abrupt hemodynamic collapse promptly with physiology-guided vasoactives and evaluate other causes; do not delay rescue for octreotide (2024 comparative observational study). See carcinoid reference card.",
       "**Sepsis/septic shock** may need aggressive hemodynamic support (arterial line ± CVP/TEE in the unstable patient); watch for hemorrhage. Retroperitoneal-tumor resection can involve great vessels → major bleeding."
     ],
     technique: {
@@ -4773,11 +4773,11 @@ const PROCEDURES = [
     pimps: [
       "**Rovsing's sign:** LLQ palpation produces RLQ pain (appendicitis).",
       "**Psoas sign:** pain on hip extension (retrocecal/retroperitoneal appendix). **Obturator sign:** pain on internal rotation of the flexed hip (pelvic appendix).",
-      "**Carcinoid triad** (carcinoid syndrome, usually with hepatic mets) — 'FDR': **Flushing, Diarrhea, and Right-sided heart failure** (tricuspid/pulmonary fibrosis); watch for intraop carcinoid crisis — octreotide is the rescue.",
+      "Carcinoid syndrome may involve flushing, diarrhea and right-sided valvular disease; recognize intraoperative crisis and provide prompt hemodynamic rescue.",
       "**Polyposis syndromes:** **Peutz-Jeghers** = hamartomatous GI polyps + buccal/perioral **pigmentation** ('Peutz = Pigmentation'); **Gardner's** = colonic adenomas (FAP variant) + osteomas, sebaceous cysts, and desmoids ('SOD')."
     ]
   },
-    source: "Jaffe 5e (2014), General Surgery §7.3, p. 521–533, 640–649, and §7.2 ostomy p. 526–528 (appendectomy; Meckel's; small-bowel resection; enterolysis; enteric fistulae; ostomy procedures; exploratory/staging laparotomy; intraabdominal/retroperitoneal tumor; subphrenic abscess; shared intestinal/peritoneal considerations p. 534). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Carcinoid tumors of the small bowel/appendix noted per Jaffe technique; carcinoid-crisis management per OpenAnesthesia 'Carcinoid Syndrome' (Darwish, updated 2023-04-20): octreotide bolus 25–100 mcg / infusion up to 300 mcg/h continued up to 48 h postop, pre-induction arterial line, propofol induction, succinylcholine caution, perioperative glucose monitoring."
+    source: "Jaffe 5e (2014), General Surgery §7.3 p. 521–533, 640–649; §7.2 ostomy p. 526–528 (procedure context); Surgical Recall 8e (2018) case flow. 2022 carcinoid crisis systematic review https://pubmed.ncbi.nlm.nih.gov/35740631/; 2024 first-line strategy cohort https://pubmed.ncbi.nlm.nih.gov/38227166/."
   },
   {
     id: "colorectal-surgery",
@@ -6914,16 +6914,16 @@ const PROCEDURES = [
       mortality: "Low–high (depends on burn size/illness)"
     },
     flags: [
-      "**Avoid succinylcholine in burn patients beyond ~24–48 h post-injury — upregulated extrajunctional ACh receptors cause life-threatening hyperkalemia** (risk persists for months to >1 year after a major burn). Use nondepolarizers (and expect resistance to them).",
+      "Avoid succinylcholine after the acute phase of major burns; extrajunctional receptor upregulation can cause life-threatening hyperkalemia. No guaranteed safe interval or fixed end date. Nondepolarizer response may change; use quantitative monitoring.",
       "**Tangential burn excision can bleed massively and fast** — large-bore access, T&C/blood in the room, tranexamic acid considered, and aggressive warming; whole-body heat loss is severe with open burn wounds and prone/exposed positioning.",
       "**Burn physiology is whole-body:** smoke-inhalation lung injury, possible carbon-monoxide/cyanide exposure, hypermetabolism, fluid shifts, and a frequently difficult airway (facial/airway burns, contractures). Pressure-sore patients are often chronically ill, malnourished, paraplegic (autonomic dysreflexia risk), and possibly septic.",
       "**Position is a hazard itself** — prone/lateral for sacral/ischial sores (airway/access plan, return-to-supine ready); contractures and grafted areas complicate positioning and access.",
-      "**Inhalation-injury airway: intubate early, do not wait.** Warning signs — facial burns, singed nasal hair/soot, stridor, hoarseness, dysphagia; fluid resuscitation worsens laryngeal edema, so use an ETT **0.5–1 mm smaller** and secure it well. **CO** is invisible on pulse oximetry (use co-oximetry) — 100% O2 cuts its half-life from ~4–5 h to ~1 h (HBO if carboxyhemoglobin >20%). **Cyanide:** suspect with an anion-gap acidosis and a high mixed-venous O2 despite adequate delivery → hydroxocobalamin."
+      "Assess inhalation injury and progressive airway edema; consider early airway securing when clinically indicated. Facial burns/singed hairs alone are not an absolute indication. Fit appropriate ETT; co-oximetry and high-concentration oxygen for suspected CO; consult toxicology/burn team for CO/cyanide and potential hyperbaric/antidote decisions."
     ],
     technique: {
       summary: "Coverage of chronic pressure sores (debridement + flap, often in paraplegic/chronically-ill patients) and excision/grafting of burn wounds (tangential excision + split-thickness skin graft). United by blood loss, heat loss, and burn-specific physiology.",
       steps: [
-        "Burns: NONdepolarizer only (no succ post-24–48 h); assess airway/inhalation injury/CO; plan massive transfusion + warming.",
+        "Burns: assess time and severity of burn and avoid succinylcholine when post-acute-phase hyperkalemia risk exists; prepare airway, blood and warming.",
         "Pressure sores: assess chronic illness/nutrition/sepsis; autonomic dysreflexia precautions in spinal-cord injury.",
         "Position safely (prone/lateral; airway/access plan); aggressive warming and large-bore access.",
         "Manage brisk excision blood loss (T&C, TXA); plan ICU for large burns."
@@ -6945,7 +6945,7 @@ const PROCEDURES = [
       intra: [
         "Nondepolarizer (burns); aggressive warming and blood management for brisk excision loss; safe positioning.",
         "Large-bore access; T&C/blood available; TXA consideration.",
-      "Resuscitate by Parkland (4 mL × %TBSA × kg lactated Ringer\u2019s, half over the first 8 h; +30–50% with inhalation injury) titrated to urine output 0.5–1 mL/kg/h; escharotomy if a circumferential chest eschar limits ventilation. Electrical burns → rhabdomyolysis/myoglobinuria (target UO ~2 mL/kg/h, consider bicarbonate/mannitol) with deep injury the skin underestimates."
+      "ABA 2024 guidance for adults with burns ≥20% TBSA: start from 2 mL/kg/%TBSA estimate in acute burn shock and reassess perfusion/urine output. Not a fixed formula for later grafting or pediatric burns. Electrical injury may cause rhabdomyolysis; assess deep injury and electrolytes, use goal-directed fluids, no routine bicarbonate/mannitol for AKI prevention. Urgent surgery review of constrictive eschar."
       ],
       post: [
         "ICU for large burns/major loss; ongoing warming and transfusion; analgesia (high opioid tolerance in chronic burns).",
@@ -6955,10 +6955,10 @@ const PROCEDURES = [
   recall: {
     pimps: [
       "**Curling's ulcer:** a stress gastric/duodenal ulcer after major **burn** injury ('Curling's = curling-iron burn'). (Contrast **Cushing's ulcer:** stress ulcer after CNS injury/raised ICP.)",
-      "**Revised (modified) Baux score** = **age + %TBSA + 17 (if inhalation injury)** — a fast bedside mortality estimate. With modern burn care the LD50 has climbed to a Baux of **~130–140** in good units, so most burns (especially in children) are now considered survivable and actively treated; the original age+%TBSA Baux overpredicts death."
+      "Revised Baux score is a validated population-level prognostic tool; do not use a score or historical LD50 alone to decide individual resuscitation or treatment limits."
     ]
   },
-    source: "Jaffe 5e (2014), Plastic and Reconstructive Surgery §11.0, p. 1162–1174 (pressure sore reconstruction; free skin graft for burn wound with tangential excision). Burn detail (inhalation-injury airway warning signs + smaller ETT, CO/cyanide recognition and treatment, Parkland resuscitation + UO targets, escharotomy, electrical-burn rhabdomyolysis) from OpenAnesthesia: 'Burn Injuries: Initial Evaluation and Management' (Ding & Perlman, updated 2023-01-12). Revised Baux score (age + %TBSA + 17 inhalation; modern LD50 ~130–140) per Osler/contemporary burn-registry validation (2010+)."
+    source: "Jaffe 5e (2014), Plastic/Reconstructive Surgery §11.0, p. 1162–1174 (procedure context); ABA burn shock 2024 https://pubmed.ncbi.nlm.nih.gov/38051821/; AAST rhabdomyolysis consensus https://doi.org/10.1136/tsaco-2021-000836; CDC CO guidance https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html; ANECTINE label."
   },
 {
     id: "hand-wrist-surgery",
@@ -10050,52 +10050,49 @@ const PROCEDURES = [
     tags: ["Adrenal insufficiency","Adrenal crisis","Stress-dose steroids","HPA axis","Etomidate","Cross-cutting","Reference"],
     snapshot: { position:"—", time:"—", ebl:"—", painScore:"—", anesthesia:"Reference (endocrine)", mortality:"Adrenal crisis = treat first, test later" },
     flags: [
-      "**Adrenal crisis = refractory hypotension despite fluids and vasopressors — treat first, test later.** Give **hydrocortisone immediately**; do not wait for cortisol/ACTH results. Consider it in any unexplained perioperative shock, especially with known steroid use, anorexia/vomiting, or abrupt steroid withdrawal.",
-      "**Who needs stress-dose steroids:** **<5 mg/day prednisone (or any dose for <3 weeks) → no stress dose** (treat only if a crisis appears). **≥5–20 mg/day for ≥3 weeks → likely HPA-suppressed → stress-dose by surgical magnitude.** 5–20 mg/day ≥3 weeks of uncertain status → consider HPA testing if time allows.",
-      "**Hydrocortisone is first-line** because it has both glucocorticoid and mineralocorticoid activity; dose it to the surgical stress level.",
-      "**Etomidate transiently inhibits cortisol synthesis** (11β-hydroxylase) — keep this in mind in a patient who may already have a marginal axis."
+      "**Suspected adrenal crisis:** do not wait for laboratory confirmation; give parenteral hydrocortisone and fluid resuscitation while evaluating other shock causes. Adult guideline regimen: 100 mg IV/IM promptly then 200 mg/24 h or 50 mg IV every 6 h if infusion impractical; monitor hemodynamics, glucose and electrolytes.",
+      "**Assess steroid exposure.** 2024 ESE/Endocrine Society: risk from oral exposure generally exceeds both 3–4 weeks and physiologic daily equivalent (about 4–6 mg prednisone). Individual susceptibility and recent taper/withdrawal, nonoral exposures and interactions matter; no rigid dose threshold proves normal or abnormal HPA function.",
+      "**Known or suspected glucocorticoid-induced adrenal insufficiency without documented recovery:** provide stress coverage; oral for minor stress with reliable absorption, parenteral for moderate/major stress, GA/regional anesthesia, inability to take PO or instability per guideline.",
+      "**Do not apply one stress dose to all steroid users.** Distinguish HPA-axis concern, known primary/secondary insufficiency, chronic anti-inflammatory therapy, procedure and baseline dose. Maintain needed usual therapy and coordinate endocrine input."
     ],
     technique: {
-      summary: "Reference card for perioperative adrenal insufficiency, adrenal crisis, and steroid stress-dosing. Reference content (not a Jaffe procedure).",
-      steps: [
-        "Recognize the axis: the HPA stress response is proportional to surgical insult; chronic exogenous steroids cause tertiary AI (the commonest cause) by negative feedback — any route (oral/IV/inhaled/topical) can suppress.",
-        "Stress-dose decision: apply the dose/duration rule above; match hydrocortisone supplementation to the surgical stress level.",
-        "Adrenal crisis: do not delay treatment for tests; obtain baseline cortisol (± ACTH/renin/aldosterone if no prior diagnosis) at the moment of suspicion, then treat with hydrocortisone, fluids, and vasopressors.",
-        "ACTH stimulation testing is done after stabilization, not during the crisis."
+      "summary": "2024 joint endocrine guideline framework, not universal perioperative steroid dosing.",
+      "steps": [
+        "Review current/recent steroid dose, duration, route, last use, indication and proven recovery; assess procedure/stress and oral absorption.",
+        "Do not routinely test while supraphysiologic steroid is still required; for uncertain recovery seek endocrine guidance.",
+        "For at-risk adults receiving GA/regional anesthesia, the 2024 table 8 suggests 100 mg IV hydrocortisone at induction then 200 mg/24 h (or 50 mg IV q6h); individualize with current therapy and procedural circumstances. This is an expert guideline framework, not a blanket order.",
+        "If crisis suspected, treat immediately; manage fluids, glucose/electrolytes and precipitating illness; taper/transition after stability."
       ]
     },
     physiology: [
-      "Glucocorticoids mediate the stress response; deficiency → vasopressor-resistant hypotension, hypoglycemia, hyponatremia, weakness.",
-      "Primary AI (Addison/autoimmune) also loses mineralocorticoid; secondary (pituitary) and tertiary (exogenous steroid) AI typically spare aldosterone."
+      "Exogenous steroids suppress HPA signaling; severity and recovery vary.",
+      "Etomidate transiently inhibits steroid synthesis; consider risks in the context of clinical instability."
     ],
     comorbid: [
-      "Chronic steroid users (asthma/COPD, autoimmune disease, transplant), pituitary disease or prior pituitary surgery/radiation, Addison disease, congenital adrenal hyperplasia.",
-      "Precipitants of crisis: infection/fever, GI illness, abrupt steroid withdrawal, surgical stress with inadequate coverage; consider pituitary apoplexy or adrenal hemorrhage (Waterhouse-Friderichsen) in the previously undiagnosed."
+      "Known adrenal insufficiency and recent steroid withdrawal are different from uncomplicated chronic anti-inflammatory therapy.",
+      "Elective hip/knee arthroplasty RA guidance generally favors continuing daily glucocorticoids rather than routine supraphysiologic doses; adrenal insufficiency is a separate indication."
     ],
     phases: {
-      pre: [
-        "Document steroid dose and duration; apply the stress-dose rule; have hydrocortisone available."
+      "pre": [
+        "Establish written perioperative plan, baseline replacement and stress needs."
       ],
-      intra: [
-        "Treat unexplained refractory hypotension as possible adrenal crisis (hydrocortisone) after excluding the usual suspects; remember etomidate's transient cortisol-synthesis inhibition."
+      "intra": [
+        "Maintain necessary coverage; treat unexplained refractory shock with crisis pathway when suspected."
       ],
-      post: [
-        "Continue or taper supplementation by clinical course; watch for crisis with postoperative infection or stress; mineralocorticoid replacement in primary AI as guided by renin/aldosterone."
+      "post": [
+        "Monitor glycemia, electrolytes, perfusion; resume oral plan when able; individualize taper and follow-up."
       ]
     },
     recall: {
-      pimps: [
-        "“Steroid threshold that needs perioperative stress-dosing?” → roughly ≥5 mg/day prednisone-equivalent for ≥3 weeks (likely suppressed axis).",
-        "“Hallmark of adrenal crisis under anesthesia?” → hypotension refractory to fluids and vasopressors.",
-        "“Induction agent that suppresses cortisol synthesis?” → etomidate."
+      "pimps": [
+        "Suspected crisis? Treat before tests.",
+        "Can dose alone diagnose suppression? No."
       ],
-      pearls: [
-        "Hydrocortisone is preferred because it covers both glucocorticoid and mineralocorticoid needs.",
-        "Brief courses (<3 weeks) or low daily doses (<5 mg prednisone) generally don't need stress-dosing — treat only if a crisis declares itself.",
-        "In suspected crisis, treat before you confirm: draw a baseline cortisol and give steroid without waiting for the result."
+      "pearls": [
+        "Avoid both missed coverage and unnecessary supraphysiologic steroids."
       ]
     },
-    source: "OpenAnesthesia: 'Adrenal Insufficiency and Perioperative Corticosteroids' (Wright & Gravenstein, 2024-05-24). Cross-cutting reference (not a Jaffe procedure). See the glucose/insulin card."
+    source: "2024 ESE/Endocrine Society guideline (table 8): https://doi.org/10.1210/clinem/dgae250; 2022 ACR/AAHKS elective THA/TKA guideline https://doi.org/10.1002/acr.24893."
   },
   {
     id: "anesthesia-essentials-multimodal-analgesia",
@@ -12087,53 +12084,46 @@ const PROCEDURES = [
       mortality: "Leading cause of death is cardiovascular (accelerated atherosclerosis); high ICU mortality"
     },
     flags: [
-      "**The airway is the headline — three separate problems.** **Atlantoaxial subluxation** (often asymptomatic; risk factors: long-standing/erosive disease, glucocorticoids, high inflammatory markers) → image and use **manual in-line stabilization, avoid the sniffing position**; **cricoarytenoid involvement** (hoarseness/stridor) → a **smaller ETT** and consider facemask/SGA to avoid intubation; **TMJ disease** limits mouth opening. Use **video or fiberoptic laryngoscopy.**",
-      "**Manage the immunosuppression and the steroids deliberately.** Continue corticosteroids and **give stress-dose steroids for patients on >10 mg/day**; **continue nonbiologic DMARDs (methotrexate); hold biologic DMARDs and restart once wound healing is complete (~14 days);** hold JAK inhibitors ~3 days pre-op. Maintain a **high index of suspicion for infection** (disease + treatment immunosuppression).",
-      "**Look beyond the joints — RA is systemic.** Cardiac (pericarditis, ischemic and valvular disease, conduction disease, amyloid), pulmonary (interstitial lung disease, effusions), hematologic (anemia of chronic disease, **Felty → neutropenia**, thrombocytosis); the leading cause of death is cardiovascular. Get a preop ECG; add echo/PFTs/labs as indicated.",
-      "**Regional/neuraxial is often preferred to dodge the airway — with caveats.** Expect **greater block spread** in RA; position carefully around fixed joint deformities; protect fragile skin and the eyes (Sjögren's/keratoconjunctivitis); consider TXA to limit transfusion. Postop, watch for airway obstruction/edema (cricoarytenoid) and delayed cervical-cord signs (myelopathy)."
+      "**Airway:** assess cervical instability, TMJ mobility and cricoarytenoid symptoms. Minimize cervical movement when instability suspected; select video or awake technique when indicated, consider ENT assessment for hoarseness/stridor. Avoid assuming every RA patient has instability.",
+      "**Medication scope:** ACR/AAHKS 2022 applies to elective total hip/knee arthroplasty. Conditional: continue methotrexate, leflunomide, hydroxychloroquine, sulfasalazine; hold biologics until after next dose is due; hold tofacitinib/baricitinib/upadacitinib ≥3 days. Coordinate other surgeries/agents with rheumatology.",
+      "**Steroids:** continue current daily glucocorticoid dose rather than routine supraphysiologic doses in elective THA/TKA per ACR/AAHKS, except distinct adrenal insufficiency risk/indication. Do not use a fixed prednisone threshold to prescribe all RA stress doses.",
+      "Assess systemic cardiovascular, pulmonary, hematologic and infection risks; test by indications, not universal ECG or imaging. Regional may be useful when feasible but assess anatomy and anticoagulation; no universal greater block spread."
     ],
     technique: {
-      summary: "Reference card for the patient with rheumatoid arthritis — the three airway problems, perioperative DMARD/steroid management, the systemic (cardiac/pulmonary/hematologic) burden, and the regional-vs-general decision. Reference content (not a Jaffe procedure).",
-      steps: [
-        "Airway workup: assess Mallampati, mouth opening, mandibular protrusion; image the cervical spine if instability is suspected (long-standing/erosive disease, steroids, high markers); laryngoscopy/CT if cricoarytenoid symptoms (hoarseness/stridor).",
-        "Medications: continue steroids (stress-dose if >10 mg/day) and nonbiologic DMARDs; hold biologics (restart ~14 days, after wound healing) and JAK inhibitors (~3 days); discontinue NSAIDs per bleeding/renal risk; coordinate with rheumatology pre-op.",
-        "Systems review: cardiac (ECG for all; echo if indicated — pericarditis/valvular/ischemic/conduction/amyloid), pulmonary (ILD/effusions — PFTs/ABG/imaging if symptomatic), hematologic (CBC; Felty neutropenia, anemia, thrombocytosis), skin (fragile — gentle handling).",
-        "Airway management: video/fiberoptic laryngoscopy, manual in-line stabilization for all, avoid the sniffing position with instability, smaller ETT for cricoarytenoid disease, facemask/SGA when intubation is avoidable.",
-        "Regional/positioning: prefer regional/neuraxial to avoid airway manipulation; expect greater block extension; pad and position around deformities; ocular protection (Sjögren's); consider TXA; PCA may be hard with hand deformities."
+      "summary": "RA: airway/systemic risks and procedure-specific rheumatologic medication planning.",
+      "steps": [
+        "Review airway, symptoms and spine history; image or consult as indicated.",
+        "Coordinate immunosuppression timing, wound-healing and adrenal coverage with rheumatology and relevant clinicians.",
+        "Plan positioning, skin/ocular protection, cardiopulmonary monitoring and rescue airway."
       ]
     },
     physiology: [
-      "RA is a systemic autoimmune synovitis (anti-CCP/RF, HLA-DRB1) that erodes synovial joints — including the cervical synovial joints (atlantoaxial) and the cricoarytenoid joints — and drives systemic inflammation with accelerated atherosclerosis, the leading cause of death.",
-      "Chronic inflammation and therapy produce anemia of chronic disease, immunosuppression (infection risk), and extra-articular organ involvement (ILD, pericarditis, amyloid) that shape the cardiopulmonary risk and drug handling."
+      "RA can involve cervical synovial joints, TMJ, larynx and cardiopulmonary organs."
     ],
     comorbid: [
-      "Cardiovascular (ischemic/valvular/pericardial/conduction disease, amyloid), pulmonary (ILD, effusions), hematologic (anemia, Felty neutropenia, thrombocytosis), and Sjögren's/dry eyes are common; ~40% have significant disability by 10 years.",
-      "Immunosuppression from disease and DMARDs/biologics/steroids raises perioperative infection risk and dictates medication timing and stress-dose steroids."
+      "Assess infection, ILD, valvular/cardiovascular disease and anemia based on symptoms and disease severity."
     ],
     phases: {
-      pre: [
-        "Cervical-spine and cricoarytenoid/TMJ airway assessment (image if indicated); ECG ± echo/PFTs; CBC; reconcile DMARD/biologic/JAK/steroid timing with rheumatology; plan stress-dose steroids if >10 mg/day."
+      "pre": [
+        "Review actual medication, dose interval, planned operation and competing infection/flare risks."
       ],
-      intra: [
-        "Video/fiberoptic intubation with manual in-line stabilization (avoid sniffing if unstable); smaller ETT for cricoarytenoid disease; prefer regional where feasible (expect greater spread); careful positioning, skin and eye protection; consider TXA."
+      "intra": [
+        "Select airway and anesthetic by anatomy; minimize movement if unstable; protect joints and pressure sites."
       ],
-      post: [
-        "Monitor for airway obstruction/edema (cricoarytenoid), delayed cervical-cord signs (myelopathy/brainstem), infection (immunosuppression); analgesia mindful of joint deformities (PCA usability) and renal/NSAID limits."
+      "post": [
+        "Watch for airway/neurologic symptoms and infection. For held drugs after THA/TKA, restart when wound healing, sutures/staples removed, no significant local inflammation/drainage and no ongoing infection (typically ~14 days)."
       ]
     },
     recall: {
-      pimps: [
-        "“Three airway problems in RA?” → atlantoaxial subluxation, cricoarytenoid arthritis, and TMJ involvement.",
-        "“Perioperative handling of methotrexate vs biologic DMARDs?” → continue methotrexate; hold biologics and restart ~14 days after wound healing.",
-        "“Leading cause of death in RA?” → cardiovascular disease (accelerated atherosclerosis)."
+      "pimps": [
+        "DMARDs? Distinguish conventional, biologic, JAK and procedure-specific guidance.",
+        "Stress dose? Assess HPA risk, not RA diagnosis alone."
       ],
-      pearls: [
-        "Assume an unstable neck until imaging says otherwise — manual in-line stabilization and skip the sniffing position.",
-        "Hoarseness or stridor means cricoarytenoid disease: downsize the tube and have a less-invasive airway plan.",
-        "Regional dodges the airway, but expect the block to climb higher than usual."
+      "pearls": [
+        "Hoarseness or stridor requires assessment rather than assuming all symptoms are cricoarytenoid arthritis."
       ]
     },
-    source: "OpenAnesthesia: 'Rheumatoid Arthritis' (Joslin & Hoang, 2025-09-04; ACR/AAHKS 2017 perioperative DMARD guidance). Cross-cutting reference (not a Jaffe procedure). See the Shoulder/Arm, Hand/Wrist, and Spine entries."
+    source: "ACR/AAHKS 2022 elective THA/TKA guideline: https://doi.org/10.1002/acr.24893; ESE/Endocrine Society 2024: https://doi.org/10.1210/clinem/dgae250; 2024 cervical injury airway consensus (technique considerations): https://doi.org/10.1111/anae.16290."
   },
   {
     id: "anesthesia-essentials-spinal-anesthesia",
@@ -12395,53 +12385,50 @@ const PROCEDURES = [
       mortality: "Agent choice follows the shock type; the wrong pressor for the physiology worsens outcome"
     },
     flags: [
-      "**Match the drug to the shock, not just the number.** MAP = (CO × SVR) + CVP. **Pure vasopressors** (phenylephrine, vasopressin, angiotensin II) raise SVR only; **mixed inopressors** (norepinephrine, epinephrine, dopamine) raise SVR + CO; **pure inotropes** (dobutamine, milrinone, isoproterenol) raise CO and can DROP SVR. **Norepinephrine is first-line for septic AND cardiogenic shock; vasopressin/phenylephrine are second-line; fluids/blood — not pressors — are primary for hypovolemic shock.**",
-      "**Push-dose for the OR while the infusion is being mixed:** **phenylephrine 50–100 µg** boluses (α1; reflex bradycardia, no inotropy) or **epinephrine 5–20 µg** (take 1 mL of 100 µg/mL ACLS epi into 9 mL saline → 10 µg/mL, give 0.5–2 mL). If you keep reaching for push-dose, **start an infusion** — a recurring need is the signal.",
-      "**The pulmonary-circulation and rhythm traps.** **Vasopressin raises SVR while relatively sparing PVR** — favorable in RV dysfunction / pulmonary hypertension, and the go-to for ACE-inhibitor or catecholamine-refractory vasoplegia (**0.01–0.04 U/min, FIXED, not titrated; give centrally — extravasation causes necrosis**). **Phenylephrine causes reflex bradycardia** (bad when CO is rate-dependent). **Dobutamine and milrinone vasodilate** and can drop BP; **milrinone is renally cleared (dose-reduce) and long-acting.** **Dopamine and isoproterenol are the most arrhythmogenic.**",
-      "**Catecholamine-sparing / rescue options when refractory:** **angiotensin II** (1.25–10 ng/kg/min, AT1 agonist; raises SBP catecholamine-sparingly, possible benefit in AKI-on-RRT), **stress-dose steroids**, and **methylene blue** (NO scavenger) for vasoplegia (e.g. post-CPB). Note **vasopressin is no longer part of ACLS.**"
+      "**Treat the shock phenotype, not the pressure alone.** Assess volume, perfusion, rhythm, ventricular function, bleeding, anesthetic and mechanical causes. Correct cause, support oxygenation and perfusion; hemorrhage needs source control and blood/resuscitation rather than pressor-only treatment.",
+      "**Septic shock (SSC 2026):** norepinephrine first-line in most; add vasopressin if escalating, consider epinephrine if still inadequate. Cardiac dysfunction with persistent hypoperfusion despite adequate volume/MAP may justify dobutamine plus norepinephrine or epinephrine alone. Other shock states need different decisions.",
+      "**No generic bedside push-dose mixing recipe.** Use verified pharmacy-standard concentrations and smart-pump library, check dose units, actual product, final label, route, line and pump independently; monitor continuously. Repeated boluses should prompt reassessment and appropriate infusion or definitive treatment.",
+      "**RV failure/cardiogenic shock:** choose pressor/inotrope by hemodynamic phenotype, arrhythmia risk and perfusion. Vasopressin or norepinephrine may be useful in PH; no universal fixed-dose or first-line agent across all shock. Escalate early for refractory instability."
     ],
     technique: {
-      summary: "Reference card for vasoactive infusions — the three pharmacologic classes, agent selection by shock type, receptor profiles, and the OA initial/maintenance dosing table. Reference content (not a Jaffe procedure). The Hemodynamic Monitoring card carries SVR/PVR/CO calculation and fluid-responsiveness; this card carries the drugs.",
-      steps: [
-        "Shock type → agent (OA Table 1): **distributive** — sepsis: norepinephrine then vasopressin; anaphylaxis: epinephrine; neurogenic: norepinephrine/phenylephrine. **Cardiogenic** — inotropes (dobutamine, epinephrine, milrinone) ± antiarrhythmics. **Hypovolemic** — fluids/blood products (not pressors). **Obstructive** — relieve the obstruction (decompress tension pneumothorax, drain tamponade, thrombectomy / pulmonary vasodilators).",
-        "Pure vasopressors (receptor → effect): **Phenylephrine** α1 (↑SVR, ↑PVR, ↓HR, CO −/↓); **Vasopressin** V1 smooth muscle (↑SVR, ↓/spares PVR, ↓HR); **Angiotensin II** AT1 (↑SVR, ↑PVR, ↑HR, ↑CO).",
-        "Mixed inopressors: **Norepinephrine** α1>β1 (↑SVR, ↑HR, CO maintained — first-line septic/cardiogenic); **Epinephrine** β1=α1>β2, dose-dependent (low dose β: ↑CO, ↓SVR; high dose α: ↑SVR — first-line cardiac arrest and anaphylaxis); **Dopamine** β1>α1>β2, dose-dependent (low dopaminergic, mid β1, high α1; arrhythmogenic).",
-        "Pure inotropes: **Dobutamine** β1>β2 (↑CO, ↑HR, ↓SVR/PVR; tachyphylaxis with prolonged infusion); **Milrinone** PDE3 inhibitor ↑cAMP — an INODILATOR (↑CO, ↓SVR, ↓PVR; renal dose-adjust; for decompensated HF / low-CO after cardiac surgery); **Isoproterenol** β1=β2 (↑HR, ↑CO, ↓SVR; for heart block/bradycardia). Non-adrenergic also: **digoxin** (Na/K-pump inhibitor → ↑intracellular Ca, ↑contractility, ↓HR; works despite β-blocker/ACEI) and **levosimendan** (Ca-sensitizer; not FDA-approved).",
-        "Dosing (OA table; infusions mcg/kg/min unless noted): **Epinephrine** 0.01–0.05 (β: ↑CO, ↓SVR) / 0.06–0.2 (α: ↑SVR) → up to 2; **Norepinephrine** 0.025–0.15 → up to 3; **Dopamine** 0.5–2 (dopaminergic) / 2–10 (β1) / 10–20 (α1) → 0.5–20; **Dobutamine** 0.5–5 → up to 20; **Milrinone** 0.125–0.25 → 0.125–0.75 (renal-adjust); **Phenylephrine** 0.25–2 → up to 9; **Vasopressin** 0.03 U/min → 0.01–0.04 U/min; **Angiotensin II** 1.25–10 ng/kg/min → up to 40 ng/kg/min."
+      "summary": "Physiology-based vasoactive selection; no local preparation or universal bolus/infusion ceiling inferred.",
+      "steps": [
+        "Identify mechanism and reversible causes; use echo and invasive monitoring when clinically indicated.",
+        "Choose vasoactive support and fluid/blood based on mechanism and response.",
+        "In unstable septic shock start appropriate pressor concurrently with resuscitation when necessary; peripheral initiation acceptable under appropriate monitoring while definitive access planned.",
+        "Use product- and protocol-specific preparation; monitor infusion site and follow extravasation protocol.",
+        "Reassess end-organ perfusion, rhythm and BP; coordinate ICU/shock team for refractory states."
       ]
     },
     physiology: [
-      "Vasopressors vasoconstrict to raise MAP via SVR; mixed agents add contractility (CO); pure inotropes raise CO but can lower SVR/PVR — so an inotrope alone can DROP the pressure in a vasoplegic patient.",
-      "Endogenous vasopressin is depleted in prolonged/septic shock and after CPB (nitric-oxide-mediated vasoplegia); its potency is preserved in acidosis/hypoxia where catecholamine receptors fade — the rationale for adding it when norepinephrine is climbing and failing."
+      "Phenylephrine primarily raises SVR and can lower heart rate/cardiac output; inotropes can worsen hypotension through vasodilation.",
+      "Effects of vasoactives depend on dose, vascular tone and cardiac function."
     ],
     comorbid: [
-      "Septic/distributive (norepi → vasopressin), cardiogenic (inotrope ± pressor), post-CPB vasoplegia (vasopressin/methylene blue), RV failure / pulmonary hypertension (vasopressin spares PVR; avoid agents that raise PVR), and ACE-inhibitor refractory hypotension (vasopressin).",
-      "Coronary disease / tachyarrhythmia (limit β-agonism; phenylephrine's reflex bradycardia may help or hurt); renal impairment (milrinone accumulates); peripheral access (high-dose pressors risk extravasation necrosis — prefer central, though brief peripheral norepi/phenylephrine/epi is acceptable per protocol)."
+      "Severe aortic stenosis, RV dysfunction, hypovolemia, arrhythmias and vasoplegia require different strategies."
     ],
     phases: {
-      pre: [
-        "Identify the shock type and any reversible obstruction first; ensure adequate volume before chasing SVR; place an arterial line and (for titratable/high-dose pressors) central access; draw up a push-dose pressor for induction."
+      "pre": [
+        "Verify institutional drug library, access, indication and rescue resources."
       ],
-      intra: [
-        "Titrate to a MAP goal (often ≥65, individualized — higher in chronic HTN or stenotic coronaries); norepinephrine first-line, add vasopressin 0.03 U/min if catecholamine-refractory; always treat the cause (anesthetic depth, hypovolemia, anaphylaxis, tamponade); watch for arrhythmia (dopamine/iso/epi) and reflex bradycardia (phenylephrine)."
+      "intra": [
+        "Continuous monitoring, reassess dose and perfusion, avoid unverified dilution/route instructions."
       ],
-      post: [
-        "Wean vasopressin before norepinephrine in recovering septic shock; monitor for digital/mesenteric ischemia and IV-site extravasation; continue inotrope weaning with CO monitoring."
+      "post": [
+        "Handoff dose, actual concentration, access, trend, titration goal and reassessment."
       ]
     },
     recall: {
-      pimps: [
-        "“First-line vasopressor for septic and cardiogenic shock?” → Norepinephrine.",
-        "“Which pressor spares the pulmonary circulation?” → Vasopressin (↑SVR with relative PVR sparing) — useful in RV dysfunction / pulmonary hypertension.",
-        "“Vasopressin infusion dose?” → 0.01–0.04 U/min, fixed (not titrated like catecholamines); ~0.03 U/min typical."
+      "pimps": [
+        "Septic shock first-line? Norepinephrine in most.",
+        "Push-dose recipe from generic reference? No; standardized verification."
       ],
-      pearls: [
-        "An inotrope without a vasopressor can drop the pressure in a vasoplegic patient — dobutamine and milrinone both vasodilate.",
-        "Reach for vasopressin when norepinephrine is climbing and failing, especially in acidosis — catecholamine receptors fade, vasopressin holds.",
-        "Push-dose phenylephrine for the brady-tolerant; push-dose epinephrine when you also need rate/CO — then start an infusion if the need persists."
+      "pearls": [
+        "MAP can improve while cardiac output/perfusion worsens.",
+        "Do not apply septic shock sequence to every low-BP state."
       ]
     },
-    source: "OpenAnesthesia: 'Vasopressors and Inotropes: Overview and Selection of Agents' (Lupei & Moriguchi, 2025-10-16; dosing table, receptor/effect matrices, shock classification), 'Epinephrine and Norepinephrine' (Shah & Ford, 2025-09-25), and 'Vasopressin' (Malark & West, 2025-08-20). Cross-cutting reference (not a Jaffe procedure). See the Hemodynamic Monitoring card (SVR/PVR/CO, fluid responsiveness) and the Anaphylaxis, Intraop ACLS, Maternal Arrest, and Trauma Surgery entries."
+    source: "SSC 2026 adult guideline https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026; ACC 2025 cardiogenic shock consensus https://doi.org/10.1016/j.jacc.2025.02.018; AHA 2023 PH statement; ISMP perioperative medication safety 2022."
   },
 {
     id: "anesthesia-essentials-compartment-syndrome",
@@ -12459,52 +12446,48 @@ const PROCEDURES = [
       mortality: "Delayed decompression → irreversible neuromuscular injury (peripheral) or high-mortality organ failure (abdominal)"
     },
     flags: [
-      "**Peripheral CS is a clinical diagnosis and a race — muscle necroses in 4–6 h.** The earliest, most reliable signs are **pain out of proportion** and **pain on passive stretch**; pallor/paresthesia/paralysis/pulselessness (the rest of the 5 P's) are LATE and may signal irreversible injury. **Pulses can stay palpable until late — do not be reassured by them.** When exam is unreliable, a **delta pressure (diastolic BP − compartment pressure) ≤30 mmHg** is concerning. Definitive treatment is **emergent fasciotomy** — keep the indication liberal.",
-      "**The regional-anesthesia trap.** A dense or long-acting block (or high-dose opioid, or postoperative sedation) can **mask the ischemic pain that is the only early warning** — most dangerous in high-risk lower-leg/forearm fractures (**tibial diaphysis is the most common site**). Regional is defensible WITH safeguards: **dilute LA (0.1–0.2% ropivacaine), single-shot over continuous catheter in high-risk limbs, minimize boluses, run any catheter at analgesic (not dense) rates.** **Breakthrough pain through a working block is a red flag — escalate, do not re-bolus.** Hourly neurovascular checks; keep the limb at heart level (not elevated); reassess tight casts/dressings.",
-      "**Abdominal CS: IAP >20 mmHg + NEW organ dysfunction.** Intra-abdominal hypertension = sustained IAP ≥12; ACS = sustained IAP >20 with new organ failure. **Abdominal perfusion pressure = MAP − IAP.** Effects: **↑PIP / ↓compliance (ventilation), ↓venous return / ↓CO, ↓renal blood flow / oliguria, ↑ICP.** Measure via **bladder pressure** (instil ≤25 mL saline, transducer zeroed at the midaxillary line, read at end-expiration, supine, ideally paralyzed). Temporize with NMB (improves wall compliance), NG/rectal decompression, and drainage of collections; **definitive treatment is decompressive laparotomy** (fascia left open, aim to close in 5–7 d). Forcing a damage-control / loss-of-domain abdomen closed is the anesthetic trigger to watch."
+      "**Acute limb compartment syndrome is a surgical emergency.** Severe or increasing pain, pain on passive stretch, tense swelling or neurologic changes warrant urgent surgical assessment. Findings may be absent or masked; palpable pulses do not exclude it.",
+      "**Pressure measurements supplement assessment, especially with unreliable exam.** Delta pressure ≤30 mmHg is concerning, but interpret with clinical findings and serial observations; do not delay decompression in clinically established ACS.",
+      "**Analgesia is not automatically contraindicated.** Association of Anaesthetists 2021 lower-leg trauma consensus: avoid dense long-duration blocks that outlast surgery; low concentration single-shot or continuous peripheral block without adjuncts may be considered with effective surveillance. Evidence mainly case reports/series. Discuss with surgeon/patient; document plan and trained surveillance.",
+      "**Abdominal compartment syndrome is separate.** Suspect elevated intra-abdominal pressure with new organ dysfunction; coordinate measurement and urgent surgical/ICU management, not a limb protocol."
     ],
     technique: {
-      summary: "Reference card for compartment syndrome in two settings — peripheral (limb; the regional-anesthesia decision) and abdominal (IAP physiology and decompression). Reference content (not a Jaffe procedure). See the Orthopedic Trauma and Trauma Surgery entries for operative context and the Tourniquet, TXA, and Rhabdomyolysis cards.",
-      steps: [
-        "Peripheral pathophysiology: rising pressure in a noncompliant fascial space → venous outflow obstructed → worsening edema → arteriolar/capillary perfusion falls → anaerobic metabolism, endothelial leak, a positive-feedback ischemia loop. Nerve conduction is pressure-sensitive (paresthesia precedes motor loss); muscle necroses by 4–6 h; delayed reperfusion releases K⁺/acid/myoglobin (→ rhabdomyolysis, see that card).",
-        "Peripheral etiology: long-bone fracture (tibial diaphyseal most common; also distal radius, diaphyseal forearm), crush injury, high-energy/penetrating trauma, reperfusion after revascularization, prolonged limb compression, circumferential burns/eschar, IV/contrast extravasation, overly tight casts/dressings, and postoperative bleeding.",
-        "Peripheral diagnosis aids: needle manometry or catheter monitoring (**delta ≤30 mmHg**); NIRS and ultrasound are adjuncts only; MRI/CT rarely useful acutely. Highest-risk-for-missed-diagnosis groups: polytrauma, sedated/ventilated, and regional-block or high-opioid patients.",
-        "Abdominal grading & perfusion: normal critically-ill IAP 5–7 mmHg; **IAH ≥12; ACS >20 with new organ dysfunction**; APP (MAP − IAP) is the perfusion target; clinically, ACS is better defined as IAH-induced new organ failure than a strict number. Risk: trauma, severe burns, liver transplant, abdominal surgery, abdominal/retroperitoneal hemorrhage, sepsis.",
-        "Abdominal management ladder: improve wall compliance (NMB), GI decompression (NG/rectal), evacuate fluid (paracentesis/percutaneous drainage); if progressed → decompressive laparotomy with open abdomen, closure in 5–7 d."
+      "summary": "Peripheral and abdominal compartment syndrome, prompt detection and escalation.",
+      "steps": [
+        "Identify high-risk injuries, impaired examination and evolving symptoms; obtain urgent surgical review.",
+        "Avoid reliance on a single symptom or reassuring pulse; use serial trained exams and objective measurement as appropriate.",
+        "If regional analgesia considered, agree low-density technique, monitoring frequency, escalation, and patient consent; no fixed concentration or default catheter preference.",
+        "Breakthrough pain or new signs require urgent reassessment rather than automatic redosing; arrange decompression when indicated."
       ]
     },
     physiology: [
-      "Peripheral: a closed fascial compartment cannot expand; once pressure nears venous/capillary perfusion pressure the limb infarcts from the inside out — perfusion, not just absolute pressure, is the issue (so delta pressure AND systemic MAP both matter).",
-      "Abdominal: a rigid abdomen behaves like a closed box — raised IAP simultaneously splints the diaphragm (hypoxemia, ↑airway pressures), compresses the IVC (↓preload/CO), throttles renal perfusion (oliguria), and impairs cerebral venous drainage (↑ICP)."
+      "Compartment pressure can impair microvascular perfusion and cause ischemic muscle/nerve injury.",
+      "Abdominal hypertension may impair ventilation, venous return and renal function."
     ],
     comorbid: [
-      "Peripheral: tibial/forearm fractures, crush/polytrauma, vascular repair with reperfusion, burns; sedated/ventilated/regional-block patients are highest risk for delayed diagnosis because pain report is unreliable.",
-      "Abdominal: damage-control laparotomy, massive resuscitation, ruptured AAA, pancreatitis, liver transplant, burns, and loss-of-domain hernia repair forced closed."
+      "Crush/reperfusion, fractures, casts and prolonged surgery/positioning elevate risk; sedated or noncommunicative patients need vigilance."
     ],
     phases: {
-      pre: [
-        "Risk-assess every high-energy limb fracture/crush and every massive-resuscitation abdomen; document a baseline neurovascular exam; agree with surgery/nursing on the monitoring plan and warning signs before any block."
+      "pre": [
+        "Document baseline examination, analgesia and surveillance plan."
       ],
-      intra: [
-        "Maintain MAP/perfusion (hypotension lowers delta pressure — use vasopressors judiciously, not as a substitute for volume); keep the at-risk limb at heart level; for the abdomen, watch rising PIP and falling UOP and warn the surgeon — forcing a loss-of-domain fascia closed spikes IAP and airway pressure and drops venous return."
+      "intra": [
+        "Promptly report clinical deterioration; address cause and coordinate surgery."
       ],
-      post: [
-        "Hourly neurovascular checks per protocol; treat breakthrough pain through a block as compartment syndrome until proven otherwise; after fasciotomy/decompression expect reperfusion (hyperkalemia, acidosis, myoglobinuria) and watch for rhabdomyolysis/AKI."
+      "post": [
+        "Continue trained serial observations, assess rhabdomyolysis/renal and electrolyte complications if indicated."
       ]
     },
     recall: {
-      pimps: [
-        "“Earliest sign of peripheral compartment syndrome?” → Pain out of proportion + pain on passive stretch; the other 5 P's are late.",
-        "“Delta pressure threshold concerning for fasciotomy?” → Diastolic BP − compartment pressure ≤30 mmHg.",
-        "“IAP defining abdominal compartment syndrome?” → Sustained IAP >20 mmHg WITH new organ dysfunction (IAH = ≥12)."
+      "pimps": [
+        "Does palpable pulse exclude ACS? No.",
+        "Single-shot inherently safer than continuous? No evidence-based universal preference; surveillance is crucial."
       ],
-      pearls: [
-        "Palpable pulses do not rule out limb compartment syndrome — perfusion fails at the capillary long before the artery.",
-        "A dense block is the classic way to miss a compartment syndrome; dilute, single-shot, and treat breakthrough pain as ischemia.",
-        "The abdomen you could not close becomes the airway you cannot ventilate and the kidney that stops — measure bladder pressure when PIP climbs and UOP falls."
+      "pearls": [
+        "Do not reflexively bolus regional analgesia for unexpected escalating pain."
       ]
     },
-    source: "OpenAnesthesia: 'Peripheral Compartment Syndrome' (Akinkuolie & Umeh, 2025-12-17; 5 P's, delta pressure ≤30, regional-anesthesia safeguards) and 'Abdominal Compartment Syndrome' (Jung, 2023-09-20; IAH/ACS thresholds, APP, bladder-pressure technique, decompression). Cross-cutting reference (not a Jaffe procedure). See the Orthopedic Trauma, Trauma Surgery, and lower-extremity orthopedic entries, and the Tourniquet, TXA, and Rhabdomyolysis cards."
+    source: "Association of Anaesthetists 2021 lower leg trauma/ACS consensus https://doi.org/10.1111/anae.15504; WSACS 2013 definitions and guidance https://pubmed.ncbi.nlm.nih.gov/23673399/."
   },
 {
     id: "anesthesia-essentials-rhabdomyolysis",
@@ -12519,55 +12502,50 @@ const PROCEDURES = [
       ebl: "—",
       painScore: "—",
       anesthesia: "Reference (muscle breakdown → AKI / electrolyte emergency)",
-      mortality: "1.2–15% (etiology- and AKI-dependent)"
+      mortality: "Severity depends on cause, AKI and electrolyte complications"
     },
     flags: [
-      "**CK makes the diagnosis; hyperkalemia is what kills first.** Marked **CK elevation (typically >5,000 U/L; often >10,000 in exertional)** with myoglobinuria; the classic triad (myalgia, weakness, tea-colored urine) is present in only **1–10%.** Track the **electrolytes: hyperkalemia, hyperphosphatemia, early hypocalcemia, hyperuricemia** — hyperK and arrhythmia are the acute threat. **A urine dipstick positive for blood with NO red cells = myoglobinuria.**",
-      "**Avoidable perioperative triggers in at-risk patients: succinylcholine and volatile anesthetics** — and the MH link is real (**RYR1/CACNA1S** variants confer both MH and perioperative rhabdo susceptibility). Other triggers: **prolonged tourniquet time, reperfusion, crush, prolonged immobilization/positioning, statins.** In anyone at risk → **TIVA, avoid sux, minimize tourniquet time, keep them warm and well-perfused.**",
-      "**Treatment is volume, volume, volume.** Aggressive isotonic crystalloid to a **urine output of 200–300 mL/h**; correct hyperkalemia; **avoid nephrotoxins (NSAIDs, IV contrast)** — myoglobin is the primary nephrotoxin driving AKI. **Urinary alkalinization (bicarbonate)** is adjunctive (consider when CK >30,000 without oliguria/AKI); **mannitol only after UOP is established (≥20 mL/h)** and never in AKI/oliguria; combined mannitol + bicarbonate is not routinely supported."
+      "**Diagnosis:** CK >5 times upper limit of normal or >1,000 IU/L commonly used, interpreted with clinical context. Do not wait for CK >5,000. Dipstick heme with few/no RBCs raises concern for myoglobin but is not specific.",
+      "**Hyperkalemia and AKI:** check ECG, serial potassium, creatinine, phosphate, calcium and CK; treat critical hyperkalemia promptly. Early hypocalcemia usually not corrected unless symptomatic or needed for hyperkalemic cardiac stabilization.",
+      "**Goal-directed fluids, not unlimited fluid.** AAST 2022 adult trauma consensus: LR or saline acceptable; commonly cited urine output goal 1–3 mL/kg/h up to 300 mL/h with reassessment. Do not chase urine output in anuria/overload; consult renal for AKI and standard dialysis indications.",
+      "**No routine bicarbonate/mannitol/loop diuretic to prevent rhabdomyolysis AKI.** Treat separate indications. Identify and stop underlying muscle injury, compression, ischemia, drug or MH trigger; not all rhabdomyolysis requires TIVA."
     ],
     technique: {
-      summary: "Reference card for rhabdomyolysis — recognition (CK, electrolytes, myoglobinuria), the perioperative triggers and at-risk patients, and management (fluids, electrolytes, renal protection). Reference content (not a Jaffe procedure). Closely tied to the Malignant Hyperthermia, Pneumatic Tourniquet, and Compartment Syndrome cards.",
-      steps: [
-        "Pathophysiology: any cause → ↑cytoplasmic ionized Ca → myocyte breakdown → release of myoglobin, K⁺, phosphate, CK, urate; third-spacing/edema → hypovolemia; myoglobin + hypovolemia + renal vasoconstriction → pigment AKI (myoglobin = primary nephrotoxin, worse in acidic urine).",
-        "Etiology spectrum: trauma/crush, prolonged immobilization or restraint, compartment syndrome, prolonged tourniquet / surgical clamping, burns; exertion (worse with hypokalemia / sickle trait), heat stroke, seizures; drugs (statins, fibrates, antipsychotics, SSRIs, colchicine, alcohol, cocaine, amphetamines, succinylcholine); inherited metabolic/muscular disorders; MH (RYR1/CACNA1S); endocrine (adrenal insufficiency, hypothyroidism, DKA); bacterial/viral infections.",
-        "Diagnosis: CK is the most sensitive marker (>5× ULN; >5,000, often >10,000 exertional); serum/urine myoglobin less reliable (rapid clearance); check renal function and electrolytes (hyperK / hyperphosphatemia / hypocalcemia / hyperuricemia), LFTs (AST/ALT from muscle), and urinalysis (heme-positive without RBCs). The **McMahon score** risk-stratifies (≥6 predicts AKI needing RRT or death; <6 low risk).",
-        "Management: isotonic saline to UOP 200–300 mL/h; treat hyperkalemia; avoid NSAIDs/contrast; bicarbonate alkalinization as an adjunct (CK >30,000, no oliguria); mannitol only with established UOP (crush injuries), avoided in AKI/oliguria; treat the cause (fasciotomy for compartment syndrome, dantrolene for MH, antibiotics/pressors for sepsis); serial CK/electrolytes/renal/UOP; early nephrology for AKI.",
-        "Anesthetic plan in at-risk patients: identify preop (neuromuscular disease, prior rhabdo, chronic statins, metabolic disease; baseline CK/electrolytes/renal); intraop avoid sux + volatiles (run TIVA), aggressive hydration, monitor K⁺/acid-base, minimize tourniquet time, maintain perfusion and normothermia; postop surveillance for recurrence (dark urine, rising CK, electrolyte shifts)."
+      "summary": "AAST clinical consensus; monitor and treat cause, electrolytes and renal risk.",
+      "steps": [
+        "Identify etiology (trauma, ischemia, prolonged compression, medication, exertion or inherited muscle condition).",
+        "Evaluate perfusion, serial labs and ECG; promptly treat hyperkalemia with appropriate protocol, assess compartment syndrome and obtain surgical source control.",
+        "Give and reassess crystalloid according to perfusion, urine output and overload; renal consultation for oliguria/anuria or complications.",
+        "Avoid routine prophylactic alkalinization/diuretics; differentiate MH-specific guidance."
       ]
     },
     physiology: [
-      "Whatever the trigger, the final common path is calcium-driven myocyte death → cytotoxic intracellular contents into the blood → capillary injury, third-spacing, metabolic acidosis, and electrolyte derangement.",
-      "The kidney is the organ at stake: hypovolemia + renal vasoconstriction + direct myoglobin tubular toxicity → pigment nephropathy/AKI; severe cases progress to compartment syndrome, DIC, and dysrhythmias."
+      "Muscle injury releases potassium, phosphate, CK and myoglobin; hypovolemia, kidney injury and electrolyte disturbances interact."
     ],
     comorbid: [
-      "Highest risk: crush/trauma, prolonged tourniquet or fixed positioning, MH-susceptible (RYR1/CACNA1S) and other neuromuscular disease, chronic statin use, metabolic myopathies, and heat-stroke/exertion (sickle trait), DKA/endocrinopathy.",
-      "The perioperative angle: succinylcholine and volatiles are avoidable triggers; long cases with tourniquets or fixed positioning add ischemic/pressure load."
+      "Older patients, renal/cardiac dysfunction and severe muscle injury have high overload and AKI risk."
     ],
     phases: {
-      pre: [
-        "Identify at-risk patients and obtain baseline CK/electrolytes/renal function; plan a trigger-free (non-MH) anesthetic where indicated; optimize volume."
+      "pre": [
+        "Review suspected muscle disease or MH susceptibility separately from general rhabdo risk."
       ],
-      intra: [
-        "Avoid succinylcholine and volatiles in at-risk patients (TIVA); aggressive isotonic hydration; monitor K⁺ and acid-base; minimize tourniquet time; maintain perfusion and normothermia; have a hyperkalemia plan ready."
+      "intra": [
+        "Avoid pressure injury and prolonged ischemia; monitor ECG, K, renal function and signs of compartment syndrome."
       ],
-      post: [
-        "Serial CK/electrolytes/renal/UOP; maintain fluids to target UOP; avoid nephrotoxins; early nephrology for AKI or refractory electrolyte instability; watch for recurrence and for compartment syndrome."
+      "post": [
+        "Serial CK until peak then downtrend, electrolytes and renal/perfusion monitoring; dialysis only for standard clinical indications."
       ]
     },
     recall: {
-      pimps: [
-        "“Most sensitive lab for rhabdomyolysis?” → Creatine kinase (>5× ULN; often >5,000–10,000 U/L).",
-        "“Primary nephrotoxin in rhabdomyolysis?” → Myoglobin.",
-        "“Two anesthetic agents to avoid in at-risk patients?” → Succinylcholine and volatile anesthetics (the MH / RYR1 link)."
+      "pimps": [
+        "CK diagnostic reference? >5x ULN or >1,000 IU/L, context matters.",
+        "Routine bicarbonate/mannitol? Not recommended for AKI prophylaxis."
       ],
-      pearls: [
-        "The classic triad shows up in only 1–10% — diagnose on CK plus a heme-positive dipstick with no red cells.",
-        "Fluids to 200–300 mL/h urine; hold the NSAIDs and contrast; bicarbonate/mannitol are caveated adjuncts, not the mainstay.",
-        "RYR1/CACNA1S ties MH and perioperative rhabdo together — a rhabdo history should make you think trigger-free."
+      "pearls": [
+        "Anuric patients may be harmed by escalating fluids."
       ]
     },
-    source: "OpenAnesthesia: 'Rhabdomyolysis' (Pham & Chatterjee, 2025-09-09; CK thresholds, McMahon score, electrolyte derangements, fluid/alkalinization/mannitol management, anesthetic triggers). Cross-cutting reference (not a Jaffe procedure). See the Malignant Hyperthermia, Pneumatic Tourniquet, and Compartment Syndrome cards and the Orthopedic Trauma and Trauma Surgery entries."
+    source: "AAST Critical Care Committee consensus (2022): https://doi.org/10.1136/tsaco-2021-000836."
   },
 {
     id: "orthopedic-trauma",
@@ -12813,54 +12791,49 @@ const PROCEDURES = [
     tags: ["Pulmonary hypertension","RV failure","Lower PVR","iNO","Avoid N2O","Cross-cutting","Reference"],
     snapshot: { position: "—", time: "—", ebl: "—", painScore: "—", anesthesia: "Reference (coexisting disease)", mortality: "High perioperative morbidity/mortality from RV failure" },
     flags: [
-      "**The whole anesthetic protects the right ventricle — keep PVR down and RV coronary perfusion up.** Avoid everything that raises PVR: **hypoxia, hypercarbia, acidosis, pain, hypothermia, and high PEEP** (keep PEEP <8 cmH₂O). Maintain **preload, sinus rhythm, and SVR** — the pressure-loaded RV depends on systemic diastolic pressure for its own coronary supply.",
-      "**Induction and emergence are the killing zones — systemic hypotension → RV ischemia → decompensation → arrest.** Preoxygenate, choose agents that hold hemodynamics, blunt the sympathetic surge, and plan a smooth emergence with good analgesia and normocarbia. **Avoid nitrous oxide** (raises PVR, worsens hypoxemia) and excessive volatile.",
-      "**Have pulmonary vasodilators and RV support ready as rescue: iNO, inhaled epoprostenol, an inotrope (milrinone or dobutamine), and vasopressin/norepinephrine** — **vasopressin raises SVR without raising PVR, the pressor of choice.** **Never interrupt chronic PH therapy** (endothelin antagonists, PDE-5 inhibitors, prostacyclin analogs); an epoprostenol infusion must not be paused even briefly (half-life is minutes).",
-      "**PH is high-risk surgery in its own right.** 2022 ESC/ERS definition: **mPAP ≥20 mmHg with PVR ≥2 WU** by right heart catheterization; pre- vs postcapillary split on PAWP/LVEDP >15 mmHg. Optimize toward euvolemia preop, monitor invasively (arterial line, CVP, often PA catheter, consider TEE for the RV), and recover where there is PH expertise."
+      "**Definition:** resting mPAP >20 mmHg defines PH. Precapillary PH additionally requires PAWP ≤15 mmHg and PVR >2 WU. Postcapillary PH has PAWP >15; PVR distinguishes isolated (≤2) from combined (>2). Do not equate PH with PAH.",
+      "**Protect RV perfusion and output:** avoid hypoxemia, hypercarbia, acidosis, hypotension, pain and excessive airway pressures. Individualize PEEP/recruitment and volume; neither too much nor too little preload is desirable.",
+      "**Risk and therapy are PH-group specific.** Coordinate optimization and perioperative monitoring with PH specialist; avoid interruption of continuous prostacyclin, ensure backup delivery. Not all PH groups benefit from pulmonary vasodilators.",
+      "**Crisis:** correct precipitating cause, protect systemic BP, assess RV by echo if available, consider norepinephrine or vasopressin and appropriate inotrope; selective inhaled pulmonary vasodilators in appropriate patients. Escalate early for refractory RV failure."
     ],
     technique: {
-      summary: "Reference card for the adult with pulmonary hypertension presenting for noncardiac surgery — the PVR-lowering, RV-protective plan, the rescue pulmonary vasodilators, and the avoid-list. Reference content (not a Jaffe procedure). The Pediatric PH & PH Crisis card covers children; the Congenital Cardiac entry carries intraoperative PH-crisis notes.",
-      steps: [
-        "Confirm diagnosis/severity (RHC mPAP ≥20 + PVR ≥2 WU; WHO group; pre- vs postcapillary), RV function (echo: RV/LV basal ratio >1.0, septal flattening, TAPSE/PASP <0.55), and functional class.",
-        "Continue all chronic PH meds without interruption; optimize volume toward euvolemia; treat reversible aggravators.",
-        "Monitor: ASA + arterial line + CVP, often PA catheter (trends in PAP/CVP/CO/SvO₂), consider TEE for RV assessment.",
-        "Ventilate to avoid ↑PVR (normoxia, normocarbia, no acidosis, low tidal volume without overdistention, PEEP <8); keep iNO/inhaled epoprostenol, milrinone/dobutamine, and vasopressin/norepinephrine available."
+      "summary": "AHA 2023 multidisciplinary perioperative PH statement and ESC/ERS 2022 hemodynamic definitions.",
+      "steps": [
+        "Identify PH group, severity, RV function, symptoms, prior decompensation and medications; assess surgical urgency/benefit.",
+        "Plan location, monitoring, uninterrupted medication delivery and rescue resources before high-risk surgery.",
+        "Choose induction, ventilation, anesthetic and analgesia by RV physiology and procedure rather than a universal drug or PEEP target.",
+        "Manage RV failure with cause-specific vasoactive support and appropriate pulmonary vasodilation under specialist guidance."
       ]
     },
     physiology: [
-      "Elevated PVR loads the RV → RV hypertrophy/dilation → eventual uncoupling and right heart failure → ↓CO → death; the stiff, pressure-loaded RV depends on sinus rhythm and on systemic diastolic pressure for its coronary supply.",
-      "WHO groups: 1 pulmonary arterial hypertension; 2 left heart disease (postcapillary); 3 lung disease/hypoxia; 4 chronic thromboembolic (CTEPH); 5 multifactorial. PAH pathobiology = ↓prostacyclin/NO plus ↑endothelin-1 — the basis for the three drug classes."
+      "PVR and RV afterload increase with hypoxemia, hypercarbia, acidosis and adverse lung volumes.",
+      "Systemic hypotension threatens RV perfusion; ventricular interdependence can further reduce LV filling."
     ],
     comorbid: [
-      "Left heart disease (group 2, the commonest), COPD/ILD (group 3), CTEPH (group 4), connective-tissue disease / HIV / portal hypertension / congenital shunts (group 1); RV dysfunction also accompanies significant mitral or tricuspid regurgitation.",
-      "Limited physiologic reserve; arrhythmia is poorly tolerated (loss of atrial kick); progressive disease with poor long-term prognosis."
+      "Left-heart disease, lung disease and chronic thromboembolic disease require different treatment; pulmonary vasodilators may be inappropriate in selected groups."
     ],
     phases: {
-      pre: [
-        "Assess severity, RV function, and functional class; continue PH therapy; optimize volume; ensure iNO/inhaled prostacyclin and inotrope/pressor availability and a monitored recovery bed.",
-        "Group-1 PAH may be on a calcium-channel blocker only if vasoreactive (positive acute vasoreactivity test: mPAP falls ≥10 mmHg to a value ≤40 mmHg); group-specific therapy otherwise."
+      "pre": [
+        "Optimize volume/oxygenation and disease-specific therapy; discuss deferral or higher-acuity site if decompensated."
       ],
-      intra: [
-        "Hold the hemodynamic goals (preload, sinus, SVR, RV contractility); avoid ↑PVR triggers; avoid N₂O and excessive volatile; balanced technique blunting sympathetic responses.",
-        "Rescue an acute RV crisis: 100% O₂, hyperventilate to lower PVR, deepen, vasoconstrictor to hold coronary perfusion, inotrope, iNO/inhaled epoprostenol, correct acidosis, rewarm — be ready for mechanical support."
+      "intra": [
+        "Maintain stability and ventilation, avoid abrupt changes in preload/SVR, assess RV deterioration early."
       ],
-      post: [
-        "Smooth emergence with normocarbia/normoxia and good analgesia (the sympathetic surge raises RV afterload); recover with PH expertise; resume PH meds without interruption; watch for RV failure and arrhythmia."
+      "post": [
+        "Risk-based monitoring/PACU versus critical care; maintain chronic therapy and watch for delayed RV dysfunction."
       ]
     },
     recall: {
-      pimps: [
-        "“Updated 2022 ESC/ERS definition of PH?” → mPAP ≥20 mmHg with PVR ≥2 WU on right heart catheterization.",
-        "“Pressor of choice in PH/RV failure and why?” → vasopressin (raises SVR/coronary perfusion without raising PVR); norepinephrine also used.",
-        "“Which anesthetic gas to avoid in PH?” → nitrous oxide (raises PVR, worsens hypoxemia)."
+      "pimps": [
+        "PH definition? Resting mPAP >20; precapillary requires wedge and PVR criteria.",
+        "Universal PEEP or pressor? No; tailor to physiology."
       ],
-      pearls: [
-        "Everything that raises PVR is the enemy: hypoxia, hypercarbia, acidosis, hypothermia, pain, high PEEP.",
-        "Never interrupt chronic PH therapy — epoprostenol's half-life is minutes; its infusion can't be paused.",
-        "The RV lives on coronary perfusion pressure and the atrial kick — hold SVR and sinus rhythm."
+      "pearls": [
+        "Continuous prostacyclin interruption can be dangerous.",
+        "PH diagnosis alone does not dictate a single vasodilator."
       ]
     },
-    source: "OpenAnesthesia: 'Pulmonary Hypertension in Adults' (Patel & Richter, 2026-03-06); definitions/classification per the 2022 ESC/ERS guidelines (Humbert/Kovacs, Eur Heart J 2022) and the 2022 ISHLT perioperative consensus. Cross-cutting reference (not a Jaffe procedure). See the Pediatric Pulmonary Hypertension & PH Crisis and Vasopressors/Inotropes cards; severe PH is a risk modifier in the Cardiac Risk Stratification card."
+    source: "2022 ESC/ERS guideline, Table 5: https://doi.org/10.1183/13993003.00879-2022; AHA 2023 scientific statement doi:10.1161/CIR.0000000000001136."
   },
   {
     id: "anesthesia-essentials-myasthenia-gravis",
@@ -12871,52 +12844,48 @@ const PROCEDURES = [
     tags: ["Myasthenia gravis","NDMR-sensitive","Sux-resistant","Sugammadex","Myasthenic crisis","LEMS","Cross-cutting","Reference"],
     snapshot: { position: "—", time: "—", ebl: "—", painScore: "—", anesthesia: "Reference (neuromuscular disease)", mortality: "Driven by postoperative respiratory failure / crisis" },
     flags: [
-      "**The NMBA paradox: MG patients are exquisitely SENSITIVE to nondepolarizers (rocuronium) and RESISTANT to succinylcholine** (need a larger dose, prone to phase II block). **Avoid NMBAs entirely if you can** — inhalational and IV agents alone often suffice; if blockade is needed, give small, incremental rocuronium and **reverse with sugammadex, not neostigmine** (an anticholinesterase can tip a treated MG patient into cholinergic crisis).",
-      "**Respiratory failure is the dominant risk — and it's predictable.** The Leventhal predictors of postoperative ventilation: **disease duration >6 yr, coexisting pulmonary disease, pyridostigmine >750 mg/d, and vital capacity <2.9 L**; bulbar weakness adds aspiration risk. **Avoid premedicant opioids/benzodiazepines/barbiturates**, prefer short-acting agents, use strict extubation criteria, and plan ICU/step-down.",
-      "**Continue the MG meds through the morning of surgery — anticholinesterase (pyridostigmine) and daily steroids** (stress-dose if on ≥5 mg prednisone for >3 wk within 6 months). Schedule elective surgery in **remission and in the morning** (peak strength). **Distinguish myasthenic crisis** (under-treatment/stress, improves with edrophonium) from **cholinergic crisis** (over-treatment, muscarinic signs: salivation, lacrimation, diarrhea) — both cause postop respiratory failure but the treatment is opposite.",
-      "**LEMS is the mirror image — and a red flag for occult malignancy.** Weakness **improves** with repeated use (vs worsens in MG); **~60% have an underlying cancer, usually small-cell lung.** Unlike MG, LEMS patients are **sensitive to BOTH depolarizing and nondepolarizing NMBAs.** Regional is attractive in both diseases, but avoid high spinal or phrenic-blocking interscalene blocks that paralyze respiratory muscles."
+      "**Respiratory/bulbar assessment drives risk.** Optimize disease with neurology, evaluate swallowing, baseline strength, respiratory reserve and prior crises; elective surgery when stable; counsel about ventilation/critical care risk.",
+      "**Neuromuscular blockers:** response to nondepolarizers can be exaggerated; avoid if feasible, otherwise carefully titrate with quantitative monitoring. Avoid treating succinylcholine resistance as a reason to reflexively increase dose; anticholinesterase drugs and disease vary. Rocuronium/sugammadex strategy often useful; reversal is not a guarantee of respiratory readiness.",
+      "**Medication continuity:** ENMC 2022 recommends anticholinesterases until prior to surgery, held during anesthesia and restarted promptly afterwards; plan for prolonged procedure/PO interruption with neurology. Continue necessary steroid treatment and assess HPA risk separately.",
+      "**Postoperative weakness:** consider residual block, myasthenic crisis, cholinergic toxicity, pulmonary causes and medication effects. Stabilize airway/ventilation, obtain quantitative monitoring and specialist help. No routine edrophonium diagnostic challenge."
     ],
     technique: {
-      summary: "Reference card for myasthenia gravis (and Lambert-Eaton myasthenic syndrome) — the NMBA sensitivities, the postoperative respiratory-failure predictors, the crisis differential, and the perioperative medication plan. Reference content (not a Jaffe procedure). See the Neuromuscular Blockade and Myotonic Dystrophy cards.",
-      steps: [
-        "Recognize MG: autoimmune loss of postsynaptic ACh receptors (~85% anti-AChR positive; also MuSK/LRP4); ocular → generalized within ~3 yr; ~75% have a thymic abnormality (15% thymoma).",
-        "Preop: optimize and operate in remission and in the morning; assess bulbar/respiratory status, crisis history, and meds; continue anticholinesterase and steroids; avoid sedating premedication.",
-        "Induction/maintenance: prefer no NMBA (inhalational ± propofol); if needed, small incremental rocuronium reversed by sugammadex; don't rely on succinylcholine (resistant, phase II risk); quantitative TOF from baseline (MG shows baseline fade).",
-        "Emergence/postop: short-acting agents; strict extubation criteria (VC <8 mL/kg, tachypnea, or respiratory acidosis = reintubation triggers); opioid-sparing/regional analgesia; ICU/step-down; recognize myasthenic vs cholinergic crisis."
+      "summary": "Myasthenia gravis and Lambert-Eaton syndrome, both neuromuscular junction disorders but not identical treatment pathways.",
+      "steps": [
+        "Assess disease control, bulbar/respiratory function, recent medications and previous crises.",
+        "Coordinate neurologist and anesthesia plan including drug continuation/restart and monitored recovery.",
+        "Choose short-acting anesthetics and minimize respiratory depressants; quantify block if used; plan reversal and ventilation support.",
+        "Review drugs that may impair neuromuscular transmission; monitor for postoperative weakness and escalate if needed."
       ]
     },
     physiology: [
-      "Antibody-mediated reduction of functional postsynaptic nAChRs lowers the motor end-plate potential → fatigable weakness; fewer receptors means less margin for competitive nondepolarizing blockade (hypersensitivity) and a blunted/atypical response to succinylcholine (resistance, phase II block).",
-      "Generalized MG weakens respiratory and bulbar muscles → aspiration and postoperative respiratory failure; inhalational agents themselves produce dose-dependent relaxation in MG."
+      "MG reduces postsynaptic receptor function; LEMS impairs presynaptic release, with distinct drug response.",
+      "Respiratory muscle weakness and residual blockade may overlap."
     ],
     comorbid: [
-      "Thymic hyperplasia/thymoma (~75% have thymic abnormality), secondary autoimmune disease, and the respiratory/bulbar weakness that drives the airway risk; steroid/immunosuppression effects.",
-      "LEMS: presynaptic voltage-gated Ca²⁺-channel antibodies → reduced ACh release; proximal-leg weakness that improves with exercise, autonomic dysfunction, ~60% paraneoplastic (small-cell lung cancer)."
+      "Bulbar dysfunction, limited pulmonary reserve and neuromuscular transmission-impairing drugs can raise postoperative risk."
     ],
     phases: {
-      pre: [
-        "Operate in remission and in the morning; neurology consult; assess bulbar/respiratory reserve and crisis history; continue anticholinesterase and daily steroids (stress-dose if indicated); avoid opioid/benzodiazepine/barbiturate premedication."
+      "pre": [
+        "Optimize disease and pulmonary readiness; assess steroid and medication needs."
       ],
-      intra: [
-        "Avoid NMBA where possible; if used, reduced incremental rocuronium reversed with sugammadex (not neostigmine); quantitative NMB monitoring from baseline; regional preferred but avoid respiratory-muscle paralysis (high spinal, phrenic-blocking blocks); short-acting agents to limit emergence depression."
+      "intra": [
+        "Titrate anesthesia and NMBAs cautiously; use quantitative monitoring and support ventilation."
       ],
-      post: [
-        "Predict ventilation need — classic Leventhal 1980 four-factor score (disease duration >6 yr, coexisting pulmonary disease, pyridostigmine >750 mg/d, VC <2.9 L); the OA summary's broader predictor table also lists BMI >28, MG onset >2 yr, bulbar/respiratory symptoms, prior myasthenic crisis, nAChR antibody >100 nmol/mL, decremental response >18–20%, intraoperative blood loss >1000 mL, and lung resection. Strict extubation criteria; opioid-sparing analgesia; ICU/step-down; distinguish myasthenic from cholinergic crisis (edrophonium improves the myasthenic crisis)."
+      "post": [
+        "Confirm recovery and airway readiness, resume MG medications promptly, arrange risk-appropriate monitoring and neurology/ICU if weakness."
       ]
     },
     recall: {
-      pimps: [
-        "“MG response to succinylcholine vs nondepolarizers?” → resistant to succinylcholine (phase II risk), sensitive to nondepolarizers — reverse with sugammadex, not neostigmine.",
-        "“Predictors of postop ventilation in MG (Leventhal)?” → disease >6 yr, pulmonary disease, pyridostigmine >750 mg/d, VC <2.9 L.",
-        "“MG vs LEMS — weakness with repeated use?” → worsens in MG, improves in LEMS (and LEMS is ~60% paraneoplastic, small-cell lung cancer)."
+      "pimps": [
+        "Is sugammadex proof of safe extubation? No.",
+        "Post-op weakness differential? Residual block, crisis, drug effects and other respiratory pathology."
       ],
-      pearls: [
-        "Continue pyridostigmine and steroids through the morning of surgery; operate in remission and schedule early.",
-        "LEMS patients are sensitive to BOTH depolarizing and nondepolarizing NMBAs (unlike MG).",
-        "Neonatal MG (transient, from placental anti-AChR transfer) affects 10–20% of infants of MG mothers — manage with anticholinesterase and expect resolution."
+      "pearls": [
+        "Do not diagnose or treat crisis solely by a drug challenge."
       ]
     },
-    source: "OpenAnesthesia: 'Myasthenia Gravis' (Miller & Basak, 2024-03-08); postoperative-ventilation predictors per Leventhal et al (Anesthesiology 1980); the broader predictor table (BMI/antibody titer/decremental response/blood loss/lung resection) recovered from the article's Table 1 (PDF extraction R47). Cross-cutting reference (not a Jaffe procedure). See the Neuromuscular Blockade, Myotonic Dystrophy, and Pregnancy & Neurologic Disorders cards; the Thymectomy entry covers surgical thymectomy."
+    source: "ENMC consensus statement 2022 https://pubmed.ncbi.nlm.nih.gov/35971866/; ASA 2023 neuromuscular-blockade guideline https://doi.org/10.1097/ALN.0000000000004379."
   },
   {
     id: "anesthesia-essentials-hyperthyroidism",
@@ -12983,52 +12952,48 @@ const PROCEDURES = [
     tags: ["Buprenorphine","Methadone","OUD","Chronic pain","QTc/torsades","Partial agonist","Cross-cutting","Reference"],
     snapshot: { position: "—", time: "—", ebl: "—", painScore: "—", anesthesia: "Reference (chronic-pain / OUD pharmacology)", mortality: "Methadone: QTc/torsades + delayed respiratory depression" },
     flags: [
-      "**Continue buprenorphine through surgery — do NOT routinely stop it.** It is a **partial mu agonist with very high receptor affinity and slow dissociation** (t½ 24–70 h), so it blocks displacement by full agonists; the modern approach continues buprenorphine and adds **full agonists at the unoccupied receptors** (often effective at lower-than-expected doses). **Reversing buprenorphine-related respiratory depression needs a HIGH naloxone dose — IV bolus 2–3 mg then infusion ~4 mg/h** (the ceiling effect and tight binding defeat standard naloxone dosing).",
-      "**Methadone carries a black-box QTc-prolongation/torsades risk and a treacherous pharmacokinetic trap: its peak respiratory depression occurs LATER and lasts LONGER than its peak analgesia** — the setup for iatrogenic overdose during initiation/titration. It is a **mu agonist + NMDA antagonist + serotonin/norepinephrine-reuptake inhibitor** (the NMDA/SNRI actions help neuropathic pain). Check a baseline ECG; QTc 450–500 ms → weigh risk, **>500 ms → reduce or stop**; watch other QT-prolonging drugs.",
-      "**Methadone-clinic (OUD) patients: verify the dose and timing with the clinic, continue the daily methadone, and treat acute surgical pain with ADDITIONAL short-acting full agonists — never a partial agonist** (buprenorphine/nalbuphine would displace methadone and precipitate withdrawal). Document name/number/dose/time in the record; wean the added short-acting opioids before discharge (extra discharge opioids can violate clinic policy).",
-      "**Methadone's redistribution kinetics are dose-dependent — small boluses act short, large doses act long.** A 5–10 mg dose behaves like a short-acting opioid (3–4 h, terminated by redistribution); ~20 mg parallels the long elimination half-life (~36 h). Intraoperative methadone (0.2 mg/kg or a fixed 20 mg after induction, titrate 3–5 mg ≥20 min apart) gives durable postoperative analgesia with opioid-sparing."
+      "**OUD buprenorphine:** do not routinely discontinue or taper before surgery. Multisociety expert panel 2021 favors multimodal/regional analgesia and additional high-affinity full mu agonists when needed, titrated to effect with monitoring. Changes to baseline regimen require patient/prescriber discussion.",
+      "**Do not assume low supplemental opioid doses suffice** or that a receptor-occupancy model predicts pain relief. Increased requirements may occur; respiratory depression is still possible with combined agents.",
+      "**Methadone:** verify maintenance dose and last administration with program/prescriber, continue established therapy when appropriate; separately treat acute pain, avoid precipitating withdrawal with mixed agonist-antagonists. Review QTc, electrolytes, drug interactions and delayed/prolonged respiratory depression.",
+      "**Discharge planning:** coordinate pain/addiction services, continued MOUD access, taper of newly added full agonists or return to baseline buprenorphine regimen, safe use/storage, overdose education and naloxone. Do not infer clinic policy or abruptly stop necessary analgesia."
     ],
     technique: {
-      summary: "Reference card for the perioperative management of patients on buprenorphine or methadone — for chronic pain or opioid use disorder. Covers the continue-vs-stop decision, reversal, the QTc/respiratory-depression hazards, and OUD-clinic coordination. Reference content (not a Jaffe procedure). See the Opioids, Multimodal Analgesia, and Substance Use cards.",
-      steps: [
-        "Identify the agent, indication (chronic pain vs OUD), dose, route, and last dose; for methadone-clinic patients, contact the clinic to verify dose/timing and document it.",
-        "Buprenorphine: continue perioperatively; plan multimodal/regional analgesia and full-agonist titration on top; counsel that reversal needs high-dose naloxone (2–3 mg + infusion).",
-        "Methadone: continue the daily dose; baseline ECG for QTc; avoid additive QT-prolonging drugs; treat acute pain with short-acting full agonists (never a partial agonist in a methadone patient).",
-        "Consider intraoperative methadone (0.2 mg/kg or 20 mg after induction) for opioid-sparing durable analgesia; titrate 3–5 mg with ≥20 min between doses; monitor for delayed respiratory depression."
+      "summary": "Perioperative MOUD continuity and individualized acute pain care.",
+      "steps": [
+        "Identify medication, indication, dose timing, formulation, tolerance, respiratory risks and prescriber.",
+        "Continue MOUD by default with plan for perioperative administration; specialist input if unusual high-dose regimen or high pain burden.",
+        "Use multimodal therapy and appropriately monitored opioid titration; distinguish baseline maintenance from additional surgical analgesia.",
+        "For opioid respiratory depression provide airway/ventilatory support, use opioid rescue protocol and monitor for recurrence; buprenorphine reversal may be difficult, no fixed bolus/infusion for all patients."
       ]
     },
     physiology: [
-      "Buprenorphine: partial mu agonist, delta/kappa antagonist; high affinity + low intrinsic activity + slow dissociation give a respiratory-depression ceiling but make it hard to displace/reverse; CYP3A4-metabolized (interaction-prone); poor oral bioavailability (sublingual/buccal/transdermal/parenteral routes).",
-      "Methadone: mu agonist + NMDA-receptor antagonist + serotonin/norepinephrine-reuptake inhibitor; longest clinical opioid half-life (elimination 24–36 h) with a short redistribution half-life, so analgesic duration is dose-dependent; blocks the hERG channel → QTc prolongation/torsades."
+      "Buprenorphine high receptor affinity does not make additional full-agonist analgesia impossible.",
+      "Methadone respiratory depression may peak later and last longer than analgesia."
     ],
     comorbid: [
-      "Opioid use disorder (buprenorphine-naloxone or methadone maintenance), chronic noncancer or cancer pain, and the associated psychiatric/social context; methadone patients may have structural heart disease/arrhythmia history relevant to the QTc risk.",
-      "Drug interactions: CYP3A4 modulators alter buprenorphine; QT-prolonging drugs compound methadone's torsades risk; morphine/PPIs blunt some co-prescribed antiplatelet activation (see the Medication Management card)."
+      "OUD recurrence/withdrawal, chronic pain, renal/hepatic function, OSA, QT-prolonging drugs and sedatives influence treatment."
     ],
     phases: {
-      pre: [
-        "Reconcile the agent/dose/indication/last dose; for OUD, verify with the prescriber or methadone clinic and document; baseline ECG (QTc) for methadone; plan a multimodal, opioid-sparing strategy and continue the maintenance drug."
+      "pre": [
+        "Verify regimen and prescriber; agree perioperative and discharge plan."
       ],
-      intra: [
-        "Buprenorphine: titrate full agonists to effect at the unoccupied receptors; regional/multimodal adjuncts. Methadone: if used intraoperatively, 0.2 mg/kg or 20 mg after induction; avoid additive QT-prolonging agents; anticipate that buprenorphine reversal will need high-dose naloxone."
+      "intra": [
+        "Multimodal analgesia, individualized opioid response and monitored ventilation."
       ],
-      post: [
-        "Watch methadone for delayed/prolonged respiratory depression (peaks after analgesia) and QTc/torsades; continue the maintenance agent; for OUD, use short-acting full agonists for breakthrough (no partial agonists) and wean before discharge to avoid relapse and clinic-policy conflicts."
+      "post": [
+        "Coordinate continuing MOUD and any temporary analgesic taper; address safe medication access and follow-up."
       ]
     },
     recall: {
-      pimps: [
-        "“Stop or continue buprenorphine before surgery?” → continue; add full agonists at the unoccupied receptors; reversal needs high-dose naloxone (2–3 mg + ~4 mg/h infusion).",
-        "“Two black-box hazards of methadone?” → QTc prolongation/torsades, and respiratory depression that peaks later and lasts longer than analgesia.",
-        "“Methadone-clinic patient with acute surgical pain — what NOT to give?” → a partial agonist (buprenorphine/nalbuphine) — it precipitates withdrawal; use short-acting full agonists instead."
+      "pimps": [
+        "Routine buprenorphine hold? No.",
+        "Is daily methadone maintenance sufficient for surgical pain? Not necessarily."
       ],
-      pearls: [
-        "Methadone is a mu agonist PLUS an NMDA antagonist and SNRI — the extra mechanisms help neuropathic pain.",
-        "Small methadone doses (5–10 mg) act short via redistribution; ~20 mg parallels the long elimination half-life.",
-        "Buprenorphine's high affinity and slow dissociation are why standard naloxone doses fail — escalate the dose and run an infusion."
+      "pearls": [
+        "Avoid rigid naloxone recipes; airway/ventilation and specialist monitoring are priorities."
       ]
     },
-    source: "OpenAnesthesia: 'Buprenorphine' (Catabona & Shah, 2025-11-04) and 'Chronic Pain: Methadone' (Venugopal & Shah, 2023-03-14); perioperative OUD management per Ward et al (Anesth Analg 2018); intraoperative methadone per Murphy & Szokol (Anesthesiology 2019); methadone QTc guidance per the 2009 FDA expert panel. Cross-cutting reference (not a Jaffe procedure). See the Opioids, Multimodal Analgesia, Substance Use, and Perioperative Medication Management cards."
+    source: "Multisociety perioperative buprenorphine panel (2021): https://doi.org/10.1136/rapm-2021-103007; AHA 2025 special circumstances; methadone US prescribing information https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f4cf84e-165c-489d-a668-0f715053f196."
   },
   {
     id: "anesthesia-essentials-aortic-insufficiency",
@@ -13474,48 +13439,50 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2024",
     tags: ["Burns","Parkland","TBSA","Succinylcholine","Inhalation injury","Carbon monoxide","Cross-cutting","Reference"],
-    snapshot: { position: "\u2014", time: "\u2014", ebl: "Large in excisional grafting", painScore: "\u2014", anesthesia: "Reference (burn resuscitation & anesthesia)", mortality: "Airway loss to edema and succinylcholine hyperkalemia are the avoidable killers" },
+    snapshot: { position: "\u2014", time: "\u2014", ebl: "Large in excisional grafting", painScore: "\u2014", anesthesia: "Reference (burn resuscitation & anesthesia)", mortality: "Airway injury, burn shock and hyperkalemia risk" },
     flags: [
-      "**Secure the airway EARLY \u2014 progressive edema closes it.** Warning signs of inhalation/airway injury: **facial burns, singed nasal hair, soot in the nares/sputum, stridor, hoarseness, dysphagia, carbonaceous sputum.** When in doubt, intubate before swelling makes it impossible; resuscitation fluid worsens airway edema over the first 24\u201348 h.",
-      "**Succinylcholine is contraindicated from ~48 h post-burn to at least 1 year** \u2014 upregulated extrajunctional ACh receptors cause **lethal hyperkalemia**. It is acceptable in the first ~24\u201348 h only. Burns also cause **resistance to nondepolarizers** (need larger doses).",
-      "**Carbon monoxide and cyanide hide behind a normal SpO\u2082.** Pulse oximetry reads carboxyhemoglobin as O\u2082-Hb \u2014 measure **co-oximetry**; treat with **100% O\u2082** (shortens CO half-life), and consider **hyperbaric O\u2082 when COHb >20\u201325%** or with neuro symptoms. Suspect **cyanide** (closed-space fire, persistent lactic acidosis) \u2014 treat with hydroxocobalamin.",
-      "**Fluids: Parkland for >15% TBSA.** **4 mL \u00d7 kg \u00d7 %TBSA of Lactated Ringer\u2019s over 24 h \u2014 half in the first 8 h** (from time of injury), the rest over the next 16 h; titrate to **urine output 0.5\u20131 mL/kg/h (adults), \u22651 mL/kg/h (peds)**. Burns <15% TBSA: oral/IV fluid at ~1.5\u00d7 maintenance. **High-voltage electrical injury needs up to 9 mL/kg/%TBSA** and a higher UOP target (myoglobinuria)."
+      "**Airway risk:** assess suspected inhalation injury and evolving edema; consider early definitive airway when clinically indicated, especially progressive signs or difficult transfer. Facial burns or singed hair alone are not absolute indications.",
+      "**Burn fluids:** ABA 2024 adult guideline applies to burns ≥20% TBSA in first 48 h; initiate resuscitation using 2 mL/kg/%TBSA burn as starting estimate (not fixed 4 mL Parkland prescription), then titrate to perfusion and urine output with frequent reassessment. Consider albumin in selected larger burns; pediatric resuscitation differs.",
+      "**Avoid succinylcholine after acute phase of major burns** due to potentially fatal hyperkalemia; no reliable universal safe window or stop date. Nondepolarizer requirements may change; monitor quantitatively.",
+      "**Inhalation toxins:** conventional SpO2 cannot exclude CO poisoning. Give high-concentration oxygen when suspected, use co-oximetry and obtain specialist/toxicology guidance for CO/cyanide and hyperbaric/antidote decisions; do not delay urgent supportive care."
     ],
     technique: {
-      summary: "Reference card for the acutely burned patient \u2014 burn-depth and %TBSA estimation, fluid resuscitation, the airway/inhalation threat, and the anesthetic pitfalls of excisional/grafting surgery. Reference content (not a Jaffe procedure).",
-      steps: [
-        "Burn depth: **superficial (first-degree)** epidermis only; **superficial partial-thickness** (blisters, painful, blanches, heals <3 wk); **deep partial-thickness** (less sensate, may need grafting); **full-thickness (third-degree)** painless/leathery, needs excision+graft; **fourth-degree** into muscle/bone.",
-        "%TBSA (count partial- and full-thickness only): **Wallace Rule of Nines** (adult), **Lund-Browder chart** (most accurate; accounts for the child\u2019s proportionally larger head), or the **palmar method** (patient\u2019s palm + fingers \u2248 1% TBSA).",
-        "Transfer to a burn center for **>20% TBSA 2nd/3rd-degree**, age <10 or >50, full-thickness >5%, inhalation/electrical/chemical injury, or burns of face/hands/feet/perineum/joints.",
-        "Excisional debridement & grafting: anticipate **large, rapid blood loss** (tourniquet, tumescent epinephrine, type-and-cross), **hypothermia** (warm room/fluids), and high analgesic/anesthetic requirements; lung-protective ventilation (**TV \u22646 mL/kg IBW, plateau <30 cmH\u2082O**) if ARDS."
+      "summary": "ABA adult burn shock guidance and perioperative considerations; pediatric burn protocols are separate.",
+      "steps": [
+        "Assess airway, breathing, burn extent/depth, time from injury, associated trauma and perfusion; coordinate burn center.",
+        "Start individualized burn fluid plan with reassessment, avoiding overload and delayed recognition of compartment syndromes.",
+        "Use age-/injury-specific anesthetic approach; anticipate difficult access, blood loss, temperature management and altered neuromuscular response.",
+        "Assess inhalation injury, possible CO/cyanide exposure and need for expert treatment."
       ]
     },
     physiology: [
-      "Major burns (>25% TBSA) trigger a cytokine response in two phases: an early **ebb / burn-shock phase (first 24\u201348 h)** of capillary leak, hypovolemia and low cardiac output, followed by a **hypermetabolic / flow phase** of tachycardia, high CO, catabolism and impaired thermoregulation lasting weeks-to-months.",
-      "Altered pharmacokinetics: increased volume of distribution and protein-binding changes; **hypermetabolism raises requirements** for opioids and many anesthetics, while extrajunctional ACh-receptor upregulation drives the succinylcholine-hyperkalemia and nondepolarizer-resistance pattern."
+      "Capillary leak and evaporative losses change resuscitation; excess fluid aggravates edema and compartment pressure.",
+      "Denervation-like receptor upregulation after major burns increases succinylcholine hyperkalemia risk."
     ],
     comorbid: [
-      "Inhalation injury markedly increases mortality and fluid needs; electrical injury adds myoglobinuria, arrhythmia and occult deep-tissue damage; chemical burns need decontamination.",
-      "Repeated grafting procedures, chronic pain, difficult vascular/airway access from contractures, and nutritional depletion characterize the later course."
+      "Inhalation injuries, trauma, pre-existing renal/cardiac disease and pediatric status alter resuscitation."
     ],
     phases: {
-      pre: ["Assess airway and inhalation injury and intubate early if threatened; estimate %TBSA and start Parkland-guided LR; obtain co-oximetry (COHb), lactate (cyanide), CK/myoglobin for electrical injury; type & cross for excisional cases."],
-      intra: ["Avoid succinylcholine after 48 h; expect nondepolarizer resistance; aggressive warming; large-bore access and blood available for excision/grafting; titrate to urine output; lung-protective ventilation if inhalation injury/ARDS."],
-      post: ["Ongoing fluid titration to UOP and transition to colloid after ~24 h per protocol; multimodal analgesia for high requirements; monitor for compartment syndrome (circumferential burns \u2192 escharotomy) and infection."]
-    },
-    recall: {
-      pimps: [
-        "\u201cParkland formula?\u201d \u2192 4 mL \u00d7 kg \u00d7 %TBSA LR over 24 h, half in the first 8 h; titrate to UOP 0.5\u20131 mL/kg/h.",
-        "\u201cWhen is succinylcholine safe vs dangerous in burns?\u201d \u2192 acceptable first ~24\u201348 h; contraindicated from 48 h to \u22651 year (hyperkalemia).",
-        "\u201cWhy can SpO\u2082 be normal in a fire victim?\u201d \u2192 pulse ox misreads carboxyhemoglobin \u2014 use co-oximetry; give 100% O\u2082."
+      "pre": [
+        "Assess airway in advance, establish access, blood availability and transfer capability."
       ],
-      pearls: [
-        "Parkland %TBSA counts partial- and full-thickness burns only \u2014 don\u2019t include simple erythema.",
-        "Singed nasal hair / hoarseness / stridor = intubate now; the window closes as you resuscitate.",
-        "Lund-Browder beats the Rule of Nines in children because the head is proportionally much larger."
+      "intra": [
+        "Titrate fluids and ventilation; monitor temperature, bleeding, perfusion and neuromuscular function."
+      ],
+      "post": [
+        "Burn center/critical care if indicated; reassess airway edema, organ support and complications."
       ]
     },
-    source: "OpenAnesthesia: 'Burn Injuries: Initial Evaluation and Management' (2024; burn-depth table, Rule of Nines / Lund-Browder, Parkland formula, CO/carboxyhemoglobin) and 'Anesthesia Considerations for Burn Surgery' (2024; succinylcholine 48 h\u20131 yr contraindication, lung-protective ventilation, transfer criteria). Cross-cutting reference (not a Jaffe procedure)."
+    recall: {
+      "pimps": [
+        "ABA adult burn shock starting estimate? 2 mL/kg/%TBSA for ≥20% TBSA; reassess.",
+        "SpO2 reliably excludes CO? No."
+      ],
+      "pearls": [
+        "Starting estimate is not a target to deliver regardless of response."
+      ]
+    },
+    source: "American Burn Association 2024 burn shock resuscitation guideline https://pubmed.ncbi.nlm.nih.gov/38051821/; ANECTINE US label; CDC CO guidance https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html."
   },
   {
     id: "anesthesia-essentials-heritable-syndromes",
@@ -13787,49 +13754,49 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2026",
     tags: ["Methemoglobinemia","Benzocaine / Prilocaine","Methylene blue","SpO\u2082 85%","Reference"],
-    snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Reference (dyshemoglobinemia)", mortality: "SpO\u2082 stuck ~85% despite O\u2082; methylene blue reverses it (not in G6PD)" },
+    snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Reference (dyshemoglobinemia)", mortality: "Acquired dyshemoglobinemia; severity and comorbidity determine risk" },
     flags: [
-      "**Suspect it when the saturation won\u2019t budge after a local anesthetic.** Oxidized hemoglobin (Fe\u00b3\u207a) can\u2019t carry O\u2082 and left-shifts the curve. **Classic triggers: benzocaine (topical airway sprays), prilocaine/EMLA, dapsone, and nitrites/nitroglycerin/nitroprusside.**",
-      "**The pulse oximeter lies \u2014 it reads ~85% regardless of the true SaO\u2082** (metHb absorbs red and infrared ~1:1). **Co-oximetry is diagnostic;** the **PaO\u2082 on ABG is normal**, the **blood is chocolate-brown**, and the **cyanosis does not improve with oxygen.**",
-      "**Treatment: methylene blue 1\u20132 mg/kg IV.** It is **ineffective/contraindicated in G6PD deficiency** (and can cause hemolysis) \u2014 **use ascorbic acid (vitamin C)** instead. Stop the offending oxidizer.",
-      "**Caveats:** methylene blue itself transiently lowers the SpO\u2082 reading and is a **MAO inhibitor** (serotonin-syndrome risk with serotonergic drugs); high metHb levels (>30%) cause symptoms, >50% are dangerous."
+      "**Suspect acquired methemoglobinemia:** cyanosis, oxygen-resistant low displayed SpO2 (may trend toward 85%), oxidant exposure. Co-oximetry is diagnostic; PaO2 measures dissolved oxygen and may be normal but does not exclude tissue hypoxia or coexisting respiratory disease.",
+      "**Stop oxidant and support oxygenation/ventilation; call toxicology.** Treatment is symptom-, severity- and patient-risk dependent. US methylene blue label: 1 mg/kg IV over 5–30 min; repeat 1 mg/kg after 1 h only if metHb >30% or symptoms persist. Moderate/severe renal impairment (eGFR 15–59): label recommends a single dose; verify product.",
+      "**G6PD deficiency:** methylene blue contraindicated (hemolysis and poor efficacy). Do not treat ascorbate as a rapid interchangeable antidote; severe/refractory or contraindicated cases require urgent expert-directed alternatives, e.g. exchange transfusion or hyperbaric oxygen where appropriate.",
+      "**Boxed warning:** potentially fatal serotonin syndrome with serotonergic drugs and opioids; review medication exposure, specialist risk/benefit and monitoring. Reassess metHb by co-oximetry, symptoms and rebound."
     ],
     technique: {
-      summary: "Reference card for acquired methemoglobinemia \u2014 the drug triggers, the tell-tale \u2018saturation gap\u2019, and the methylene blue vs G6PD decision. Reference content (not a Jaffe procedure).",
-      steps: [
-        "Mechanism: oxidizing drugs convert hemoglobin iron Fe\u00b2\u207a \u2192 Fe\u00b3\u207a (methemoglobin), which cannot bind O\u2082 and shifts the curve left \u2014 functional anemia despite a normal PaO\u2082.",
-        "Recognize: cyanosis + low SpO\u2082 (~85%) unresponsive to O\u2082, normal PaO\u2082, chocolate-brown blood, recent benzocaine/prilocaine/dapsone/nitrate exposure.",
-        "Confirm: co-oximetry (measures metHb fraction) \u2014 standard pulse oximetry and ABG-calculated SaO\u2082 are misleading.",
-        "Treat: stop the trigger; methylene blue 1\u20132 mg/kg IV over 5 min (repeat once if needed); if G6PD-deficient or refractory, ascorbic acid \u00b1 exchange transfusion/hyperbaric O\u2082.",
-        "Prevent: limit benzocaine spray exposure, cap prilocaine/EMLA dose, and consider risk in neonates and G6PD-deficient patients."
+      "summary": "Acquired methemoglobinemia in a monitored clinical setting; product-specific antidote guidance and toxicology escalation.",
+      "steps": [
+        "Stop suspected oxidant (e.g. benzocaine, prilocaine, dapsone, nitrites); oxygenation, hemodynamic and airway support.",
+        "Obtain co-oximetry, ECG and labs; assess symptoms, exposures, G6PD status, renal function and interacting drugs.",
+        "Use toxicology-guided rescue and labeled dosing when appropriate; verify formulation for actual administration.",
+        "Escalate urgently for severe illness, inadequate response or contraindication; repeat co-oximetry and monitor recurrence."
       ]
     },
     physiology: [
-      "Methemoglobin both removes functional O\u2082-carrying capacity and left-shifts the dissociation curve (impairing offloading), so tissue hypoxia exceeds what the SpO\u2082 suggests.",
-      "Pulse oximetry saturates toward 85% because metHb absorbs the 660 and 940 nm wavelengths almost equally \u2014 the reason the number gets \u2018stuck\u2019."
+      "Methemoglobin cannot transport oxygen normally; color and pulse oximetry may be misleading."
     ],
     comorbid: [
-      "G6PD deficiency (methylene blue ineffective/harmful), neonates (low NADH-methemoglobin reductase), and patients on multiple oxidizing drugs are highest risk.",
-      "Concurrent serotonergic medications raise the risk of serotonin syndrome from methylene blue (an MAOI)."
+      "Anemia, cardiac/respiratory disease, G6PD deficiency and renal impairment influence treatment risk."
     ],
     phases: {
-      pre: ["Note G6PD status and prior reactions; minimize benzocaine/prilocaine exposure in at-risk patients."],
-      intra: ["Suspect methemoglobinemia when SpO\u2082 plateaus ~85% after topical airway anesthesia/EMLA; send co-oximetry, give methylene blue (or vitamin C if G6PD-deficient), and stop the trigger."],
-      post: ["Monitor SpO\u2082/co-oximetry for rebound; counsel the patient on the offending agent and document the reaction."]
-    },
-    recall: {
-      pimps: [
-        "\u201cSpO\u2082 reads 85% and won\u2019t rise on 100% O\u2082 \u2014 diagnosis and confirmatory test?\u201d \u2192 methemoglobinemia; co-oximetry.",
-        "\u201cTreatment, and the one exception?\u201d \u2192 methylene blue 1\u20132 mg/kg; not in G6PD deficiency (use ascorbic acid).",
-        "\u201cTwo classic anesthesia triggers?\u201d \u2192 benzocaine and prilocaine (also dapsone, nitrates)."
+      "pre": [
+        "Avoid unnecessary topical oxidant exposure in susceptible patients."
       ],
-      pearls: [
-        "Normal PaO\u2082 + low SpO\u2082 + chocolate blood = methemoglobinemia until proven otherwise.",
-        "Ask about G6PD before giving methylene blue.",
-        "Methylene blue is an MAOI \u2014 beware serotonin syndrome with SSRIs/SNRIs."
+      "intra": [
+        "Recognize unexplained saturation discrepancy, provide oxygen, confirm diagnosis and treat."
+      ],
+      "post": [
+        "Observe for recurrence/hemolysis/serotonin syndrome; assess culprit and document."
       ]
     },
-    source: "OpenAnesthesia: 'Methemoglobinemia' (2026; trigger drugs, the 85% saturation gap, co-oximetry, methylene blue vs ascorbic acid in G6PD). Reference content (not a Jaffe procedure)."
+    recall: {
+      "pimps": [
+        "Diagnostic test? Co-oximetry.",
+        "G6PD deficiency? Avoid methylene blue; consult toxicology."
+      ],
+      "pearls": [
+        "Normal PaO2 does not ensure normal oxygen carriage."
+      ]
+    },
+    source: "Methylene blue US label updated 2025/2026: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=eb87d31c-3a8e-4089-9693-20bc17279650; AHA 2025 Special Circumstances of Resuscitation."
   },
   {
     id: "anesthesia-essentials-hypothyroidism",
@@ -14284,51 +14251,51 @@ const PROCEDURES = [
     ebl: "—",
     painScore: "—",
     anesthesia: "Reference (paraneoplastic / mediator-release syndrome)",
-    mortality: "Carcinoid heart disease is the initial presentation in up to 20% of patients and occurs in more than 50% of these patients"
+    mortality: "Hemodynamic collapse and right-heart disease"
   },
   flags: [
-    "**Carcinoid crisis is the killer — and it can be triggered by induction or by simply handling the tumor.** It may be precipitated by **physical manipulation of the tumor (including bedside palpation)**, chemical stimulation or tumor necrosis from chemotherapy, hepatic artery ligation/embolization, spontaneously, or **during the induction of anesthesia**. Manifestations are **severe flushing with dramatic blood pressure changes, cardiac arrhythmias, bronchoconstriction, and mental status changes**. The perioperative goal is to prevent mediator release by avoiding triggers.",
-    "**Octreotide is the rescue and the prophylaxis — have it running.** An **octreotide infusion (up to 300 µg/hour)** may be required and is continued for **up to 48 hours after surgery**; given subcutaneously preop it provides symptomatic relief and prevents perioperative hypotension. It treats bronchospasm, hypotension, and flushing **as quickly as 15 seconds**. Because octreotide antagonizes several hormones including **insulin**, maintain tight glucose monitoring (treat postoperative hyperglycemia from elevated serotonin with an insulin infusion).",
-    "**Don't let induction hypotension trigger a crisis — get the arterial line in first.** Rapid changes in blood pressure are common, so beyond standard monitors, **invasive arterial monitoring is placed prior to induction** since hypotension from induction agents may trigger a carcinoid crisis. **Propofol** suppresses the sympathetic response to intubation most profoundly and may be the best induction agent; avoid catecholamine release. **Succinylcholine is debated** — fasciculation-driven increases in intra-abdominal pressure may trigger mediator release. Use opioids **not associated with histamine release**.",
-    "**Right heart is the vulnerable chamber.** Carcinoid heart disease is the initial presentation in **up to 20%** and occurs in **>50%** of those patients, with **right-sided** lesions predominating (lung vasculature inactivates humoral substances); **tricuspid regurgitation is nearly universal**. Left-sided involvement (5-10%) suggests intracardiac shunting, extensive liver metastases, or bronchial carcinoid. Avoid factors that increase RV work and precipitate acute RV failure, and avoid hypoxemia, hypercarbia, and light anesthesia."
+    "**Carcinoid crisis:** abrupt hemodynamic disturbance, possible flushing or bronchospasm during NET surgery or spontaneously. Consider competing causes (hemorrhage, anaphylaxis, RV failure, anesthetic effects); treat instability promptly.",
+    "**Octreotide prophylaxis is not reliably protective.** 2022 systematic review (8 studies, 943 operations) did not establish prevention; regimens heterogeneous. Continue established disease-directed somatostatin therapy and discuss perioperative plan with NET team; no universal infusion dose/duration.",
+    "**Do not delay vasoactives for octreotide.** 2024 nonrandomized cohort comparing sequential first-line strategies found shorter crises with vasopressors first; most octreotide-first crises subsequently required vasopressors. No proven universal optimal drug; use physiology-guided pressors, fluids and adjunct octreotide per specialist plan.",
+    "**Carcinoid heart disease:** assess right-sided valves/RV function; coordinate echo and cardiac/NET team in high-risk patients. Avoid conditions increasing RV afterload and maintain perfusion."
   ],
   technique: {
-    summary: "Reference card for carcinoid tumors and carcinoid syndrome — a paraneoplastic syndrome from neuroendocrine tumors (most arise in the GI tract; lung is the most common extra-GI site) where serotonin is the primary mediator and the anesthetic threat is mediator release/carcinoid crisis and carcinoid heart disease. Reference content (not a Jaffe procedure).",
-    steps: [
-      "Risk-stratify preop: history/exam for flushing, diarrhea, bronchospasm, and valvular heart disease; labs include chemistry, CBC, LFTs, glucose, ECG, type and screen, and urinary 5-HIAA; premedicate with benzodiazepines and antihistamines.",
-      "Optimize with somatostatin analogs: octreotide subcutaneously preop for symptom relief and to prevent perioperative hypotension; have an octreotide infusion (up to 300 µg/hour) ready.",
-      "Monitor invasively: arterial catheter before induction; consider PA catheter for LV dysfunction, or TEE for right-sided/valvular disease.",
-      "Induce avoiding catecholamine release and triggers — propofol (best at blunting the intubation response) preferred; debate succinylcholine; use non-histamine-releasing opioids; maintain with a balanced technique (volatile, nondepolarizing NMB, fentanyl; nitrous oxide safe).",
-      "Treat crisis/mediator release with octreotide (effect within ~15 seconds), antihistamines for flushing/bronchospasm, and corticosteroids to reduce bradykinin; avoid hypoxemia, hypercarbia, and light anesthesia; protect the right ventricle.",
-      "Monitor postoperatively for ongoing mediator release and delayed/prolonged recovery (high serotonin levels) — ICU/acute care, continue octreotide and taper slowly over the first week, monitor fluids/electrolytes and glucose."
+    "summary": "Perioperative NET surgery/carcinoid syndrome; evidence for octreotide prophylaxis and treatment is uncertain, with comparative observational support for prompt vasopressors.",
+    "steps": [
+      "Assess syndrome activity, liver metastases, heart disease, nutritional status and volume/electrolytes; review somatostatin therapy.",
+      "Plan monitoring and rapid rescue, including appropriate vasoactives and access to octreotide if specialist plan calls for it.",
+      "If hypotensive, communicate with surgeon, pause trigger when feasible, support circulation promptly; investigate other causes and tailor therapy to findings.",
+      "Monitor for recurrence, RV failure, glucose/electrolyte issues and ongoing disease-directed treatment."
     ]
   },
   physiology: [
-    "Tumor-secreted humoral factors (polypeptides, vasoactive amines, prostaglandins) reach systemic circulation when extensive liver metastases overwhelm hepatic/pulmonary inactivation, when a patent foramen ovale exists, or when the tumor is bronchial — only ~25% of carcinoid tumors produce symptom-causing mediators.",
-    "More than 40 substances are implicated; serotonin (5-HT) is the primary marker, alongside histamine, kallikrein, prostaglandins, and tachykinins.",
-    "Mediator release produces vasomotor changes, GI hypermotility, hypotension, tachycardia, bronchospasm, and venous telangiectasia, and ultimately fibrotic complications (mesenteric/retroperitoneal fibrosis and carcinoid heart disease).",
-    "Carcinoid heart disease deposits plaque-like fibrous tissue (smooth muscle, myofibroblasts, ECM, overlying endothelium) on valves/chambers/great vessels → stenosis and/or regurgitation (regurgitation more common), right-sided predominant; serotonin-driven fibrosis can also interrupt electrical pathways causing arrhythmias."
+    "NET mediators may cause flushing, diarrhea, bronchospasm and hemodynamic instability; crisis mechanisms remain incompletely understood.",
+    "Carcinoid heart disease often affects right-sided valves."
   ],
   comorbid: [
-    "Neuroendocrine tumors arise predominantly from midgut, rectum, and ileum (>75% of carcinoid tumors originate in the GI tract); lung is the most common extra-GI site, with rarer pancreatic NETs.",
-    "Patients may present with right-sided heart failure (edema, hepatomegaly, exertional fatigue, low cardiac output) from valvular lesions; bronchial tumors can add left-sided lesions, pulmonary hypertension, and bronchospasm.",
-    "Diagnosis: 24-hour urinary 5-HIAA (normal <10 mg; >25 mg/24 h diagnostic, though up to 20% have normal levels), chromogranin A as a general marker, and echocardiography to grade cardiac lesions."
+    "Liver metastases and carcinoid heart disease influence risk; severity/phenotype determines monitoring."
   ],
   phases: {
-    pre: [
-      "Assess severity of flushing, diarrhea, bronchospasm, and valvular disease; obtain urinary 5-HIAA and standard labs/ECG; premedicate with benzodiazepines and antihistamines.",
-      "Give octreotide (subcutaneous) for symptom relief and to prevent perioperative hypotension; prepare an octreotide infusion."
+    "pre": [
+      "Discuss perioperative plan with NET/cardiac team; no assumed local octreotide infusion protocol."
     ],
-    intra: [
-      "Place an arterial line before induction; induce avoiding catecholamine release/triggers (propofol favored); maintain a balanced technique; protect the right ventricle and avoid hypoxemia/hypercarbia/light anesthesia.",
-      "Treat carcinoid crisis with octreotide infusion (up to 300 µg/hour, effect within ~15 seconds), antihistamines, and corticosteroids; monitor glucose closely (octreotide antagonizes insulin)."
+    "intra": [
+      "Promptly treat hemodynamic deterioration; no mandatory avoidance of vasopressors."
     ],
-    post: [
-      "Watch for prolonged/delayed recovery and ongoing mediator release (undetected metastases may still secrete peptides) — ICU/acute care monitoring.",
-      "Continue octreotide and taper slowly over the first week; monitor fluids/electrolytes and treat hyperglycemia with an insulin infusion; prioritize analgesia to limit sympathetic stress."
+    "post": [
+      "Risk-based monitored recovery; resume/continue established therapy per treating team."
     ]
   },
-  source: "OpenAnesthesia, 2023 (Carcinoid Syndrome). Distilled; figure(s) © as captioned."
+  recall: {
+    "pimps": [
+      "Does octreotide prevent every crisis? No.",
+      "First-line hemodynamic rescue? Prompt physiology-guided vasopressors; comparative evidence observational."
+    ],
+    "pearls": [
+      "Do not wait for octreotide to restore perfusion."
+    ]
+  },
+  source: "2022 systematic review/meta-analysis https://pubmed.ncbi.nlm.nih.gov/35740631/; 2024 first-line strategy comparative cohort https://pubmed.ncbi.nlm.nih.gov/38227166/."
 },
 {
   id: "anesthesia-essentials-cerebral-autoregulation",
@@ -14659,51 +14626,54 @@ const PROCEDURES = [
     ebl: "—",
     painScore: "—",
     anesthesia: "Reference (perioperative emergency / shock state)",
-    mortality: "Perioperative sepsis is highly lethal and a significant proportion of perioperative cardiac arrests are associated with sepsis; early recognition and treatment improve mortality"
+    mortality: "Time-sensitive organ dysfunction and shock"
   },
   flags: [
-    "**Under anesthesia the classic signs are masked — clinical deterioration may be the first manifestation of sepsis.** Fever, tachypnea, and altered mental status can be hidden by general anesthesia and by drugs such as **beta-blockers or antipyretics**; stay vigilant for **unexplained hypotension, a new need for vasopressors, or metabolic derangements**. Suspect sepsis in any patient with infection plus acute organ dysfunction — even without fever or focal signs, especially with acute decompensation of chronic disease. Measure **serum lactate in all patients** to detect occult hypoperfusion.",
-    "**Hemodynamic instability is central to anesthetic risk — vasoplegia, relative hypovolemia, and sepsis-induced cardiomyopathy collide at induction.** Septic patients are highly sensitive to anesthetic agents and at high risk for **severe hypotension on induction**. **Reduce anesthetic doses**, optimize hemodynamics first, and have invasive arterial monitoring and **vasopressors immediately available or already running**. Prefer **ketamine or etomidate** (favorable hemodynamics — note etomidate adrenal suppression and ketamine myocardial depression from catecholamine depletion in shock); **avoid or carefully titrate propofol** for its vasodilatory and myocardial-depressant effects.",
-    "**Antibiotics within 1 hour — do not let cultures delay treatment.** Give **broad-spectrum antibiotics within 1 hour** of suspected sepsis, guided by source, local resistance, and patient risk; obtain blood cultures first only when feasible. If infection likelihood is low and shock is absent, rapid evaluation within 3 hours with selective antibiotic use is reasonable. **Antibiotic redosing may be needed** from increased volume of distribution and altered pharmacokinetics, particularly for hydrophilic drugs.",
-    "**Norepinephrine is first-line — start it early, peripherally if needed, and don't chase higher MAPs.** Begin **balanced crystalloids (up to 30 mL/kg in the first 3 hours)** and start **norepinephrine** if hypotension persists, even while volume is still being optimized — it can be **safely initiated via a peripheral vein** while central access is established. Target **MAP ≥65 mmHg**; higher targets show no mortality benefit and **↑ atrial fibrillation risk**. Use dynamic fluid-responsiveness measures (passive leg raise, SVV, PPV, echo) over static CVP."
+    "**Suspect infection with acute organ dysfunction even without fever.** Measure lactate, obtain cultures promptly (ideally before antibiotics), assess perfusion and competing diagnoses, and start treatment without delay.",
+    "**Antimicrobial timing (SSC 2026 adults):** possible/probable/definite septic shock or probable/definite sepsis without shock: immediately, ideally within 1 h. Possible sepsis without shock: rapid investigation; give within 3 h if concern persists. Low likelihood without shock: close monitoring and defer antibiotics while evaluating.",
+    "**Resuscitate with repeated reassessment.** SSC suggests at least 30 mL/kg crystalloid in the first 3 h for sepsis-induced hypoperfusion or shock (low certainty); individualize for comorbidity, response and overload, use actual weight or adjusted/ideal weight in obesity per guideline. Balanced crystalloid generally preferred; traumatic brain injury is an exception. Start pressors concurrently if unstable.",
+    "**Pressors:** norepinephrine first-line in most septic shock; peripheral initiation with appropriate monitoring rather than delaying for central access. Initial adult MAP target 65 mmHg; SSC 2026 suggests 60–65 mmHg initially for age ≥65 (individualize for organ perfusion). Add vasopressin for escalating norepinephrine, then consider epinephrine if still inadequate. Coordinate urgent source control."
   ],
   technique: {
-    summary: "Reference card for sepsis and septic shock as a perioperative emergency: acute organ dysfunction with high mortality where the anesthesiologist drives early recognition, hemodynamic resuscitation, antibiotic delivery, and facilitation of urgent source control. Definitions follow Sepsis-3 (SOFA rise ≥2; septic shock = vasopressor-dependent MAP ≥65 mmHg plus lactate >2 mmol/L despite adequate fluids). Reference content (not a Jaffe procedure).",
-    steps: [
-      "Recognize and define: sepsis = infection + acute organ dysfunction (SOFA ↑ ≥2); septic shock = persistent hypotension needing vasopressors for MAP ≥65 mmHg plus lactate >2 mmol/L despite fluids; SIRS criteria are no longer required.",
-      "Focus the preop on acute organ dysfunction via SOFA (not a comprehensive workup); assess cardiac function (sepsis-induced cardiomyopathy) ideally with bedside echo, plus oxygenation, renal function, hemoglobin (target 7-9 g/dL), and coagulation (standard tests may underestimate; TEG/ROTEM may guide transfusion).",
-      "Resuscitate before induction: balanced crystalloids up to 30 mL/kg over 3 hours with dynamic fluid-responsiveness assessment; start norepinephrine early (peripheral acceptable) for persistent hypotension; target MAP ≥65 mmHg.",
-      "Deliver broad-spectrum antibiotics within 1 hour; obtain cultures first only if it doesn't delay therapy; facilitate urgent/emergent source control.",
-      "Induce with RSI (urgency + aspiration risk) using reduced doses and ketamine/etomidate; avoid/titrate propofol; use lung-protective ventilation (low tidal volume, cautious PEEP) and advanced hemodynamic monitoring to guide fluid/vasopressor/inotrope therapy.",
-      "Plan postoperative ICU care (typically within 6 hours) with ongoing organ support and re-evaluation for persistent or recurrent infection that may need further source control."
+    "summary": "Adult perioperative sepsis and shock; SSC 2026 and Sepsis-3 definitions, not an automatic fluid or induction order.",
+    "steps": [
+      "Evaluate suspected source, organ dysfunction, perfusion, lactate trend, cultures and potential mimics; involve surgery/ICU early.",
+      "Select antimicrobial regimen by source, local resistance and allergy/organ function; obtain cultures without delaying indicated therapy.",
+      "Use dynamic reassessment, capillary refill, echo as appropriate; avoid chasing lactate with fluid despite overload.",
+      "Optimize oxygenation and circulation before induction as feasible without delaying necessary source control; titrate anesthetics to shock physiology and choose airway strategy by aspiration and oxygenation risk.",
+      "Plan ongoing critical care and prompt source control; reassess antibiotics with microbiology and clinical trajectory."
     ]
   },
   physiology: [
-    "Dysregulated hyperinflammatory host response causes widespread microvascular injury: ↑ vascular permeability, a prothrombotic state, and impaired fibrinolysis, producing tissue hypoperfusion, organ dysfunction, and frequently multiorgan failure.",
-    "Hemodynamic collapse is driven by vasoplegia, relative hypovolemia, and sepsis-induced cardiomyopathy (myocardial depression) → profound induction hypotension.",
-    "Cellular metabolic and energy failure means tissues cannot use delivered oxygen even with adequate macrocirculatory flow — lactate rises despite seemingly adequate perfusion.",
-    "Sepsis reduces volatile anesthetic MAC and impaired pulmonary function makes delivery less predictable; depth-of-anesthesia monitoring helps avoid overdose and awareness."
+    "Vasoplegia, capillary leak and myocardial dysfunction can coexist; apparent fluid responsiveness does not necessarily imply need for more fluid.",
+    "Lactate may reflect impaired clearance and adrenergic stress as well as hypoperfusion."
   ],
   comorbid: [
-    "Most common sources: lungs (40-60%), abdomen (15-30%), genitourinary tract (15-30%), bloodstream, and skin/soft tissue; most often gram-positive or gram-negative bacteria, with rising viral causes.",
-    "Patients frequently require urgent or emergent surgery for source control; presentation is highly heterogeneous by source, pathogen, organ dysfunction, and baseline health.",
-    "Common labs: leukocytosis or leukopenia, increased immature granulocytes, hyperglycemia, elevated creatinine, and elevated lactate; signs may be masked in chronic disease decompensation."
+    "Heart failure, renal failure and pulmonary disease complicate volume resuscitation; suspected TBI changes fluid and perfusion choices.",
+    "Persistent hypoperfusion despite adequate volume/MAP and cardiac dysfunction may warrant inotropy (SSC: dobutamine added to norepinephrine or epinephrine alone)."
   ],
   phases: {
-    pre: [
-      "Prevent/recognize: SOFA-focused assessment of organ dysfunction; echo for cardiac function; check oxygenation, renal function, hemoglobin (7-9 g/dL), coagulation (consider TEG/ROTEM).",
-      "Resuscitate (crystalloid up to 30 mL/kg/3 h, early norepinephrine, MAP ≥65 mmHg) and give broad-spectrum antibiotics within 1 hour before induction."
+    "pre": [
+      "Recognize, call for help, start indicated antibiotics/resuscitation; coordinate source control and monitoring."
     ],
-    intra: [
-      "RSI with reduced doses; ketamine/etomidate preferred, avoid/titrate propofol; norepinephrine first-line with vasopressin, angiotensin II, dobutamine (low cardiac output), and methylene blue/hydroxocobalamin for refractory vasoplegia as adjuncts.",
-      "Lung-protective ventilation; advanced hemodynamic monitoring to guide fluid/vasopressor/inotrope; consider low-dose hydrocortisone (± fludrocortisone) in vasopressor-dependent shock; redose antibiotics for altered pharmacokinetics."
+    "intra": [
+      "Titrate anesthetic, ventilate appropriately, monitor perfusion; avoid unmonitored peripheral pressor infusion or reflex repeated fluid boluses."
     ],
-    post: [
-      "Admit to ICU (typically within 6 hours) for continued vasopressor support, mechanical ventilation, possible renal replacement therapy, and close metabolic monitoring.",
-      "Re-evaluate for persistent or recurrent infection — additional surgical/procedural source control may be required."
+    "post": [
+      "For adults requiring ICU, SSC suggests admission within 6 h; reassess organ function, cultures and source control."
     ]
   },
-  source: "OpenAnesthesia, 2026 (Sepsis and Septic Shock). Distilled; figure(s) © as captioned."
+  recall: {
+    "pimps": [
+      "Antibiotic timing? Depends on shock and probability of infection.",
+      "Fluid estimate? SSC conditional initial strategy, not a mandate to give fluid despite overload."
+    ],
+    "pearls": [
+      "Treat shock while arranging source control; do not require full normalization before time-critical surgery.",
+      "Septic shock requires serial reassessment."
+    ]
+  },
+  source: "Surviving Sepsis Campaign 2026 adult guideline: https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026; Sepsis-3 (2016)."
 },
 {
   id: "anesthesia-essentials-spinal-cord-injury",
@@ -14744,55 +14714,53 @@ const PROCEDURES = [
     ebl: "—",
     painScore: "—",
     anesthesia: "Reference (acute/chronic SCI, cervical trauma, autonomic dysreflexia)",
-    mortality: "~18,000 new traumatic SCI/yr in the US (79% male, mean age 43); MVCs lead (37.6%), then falls (31.5%)"
+    mortality: "Acute cord hypoperfusion, respiratory compromise and autonomic crises"
   },
   flags: [
-    "**Succinylcholine is contraindicated starting 48 h after SCI** because of extrajunctional receptor upregulation and **lethal hyperkalemia**; use nondepolarizing agents and/or remifentanil for akinesis instead. The same caution applies in chronic SCI. In cervical injury the article frames it as avoiding depolarizing agents 'starting a few days following injury.'",
-    "**High SCI culminates in neurogenic + hypovolemic shock.** Neurogenic shock (part of spinal shock, common in complete cervical SCI) is loss of sympathetic tone → **severe hypotension, bradycardia, hypothermia, and arrhythmias**. Maintain **MAP > 85-90 mmHg for at least 5-7 days** (SBP > 90 mmHg) to perfuse the cord; use fluids plus norepinephrine/epinephrine/dopamine/phenylephrine (no agent proven superior). Anticholinergics should be ready for severe bradycardia in thoracic/cervical SCI, since suctioning or airway insertion can trigger vagal arrest.",
-    "**Assume the cervical spine is unstable: minimize neck movement with manual in-line stabilization (MILS) during mask ventilation and intubation.** Do RSI for aspiration risk but **avoid cricoid pressure** — it can worsen distraction/translation of the unstable spine and its efficacy is unproven. Video laryngoscopy under immobilization improves glottic view, reduces c-spine motion, and raises first-pass success vs direct laryngoscopy; awake fiberoptic is preferred in cooperative patients with an anticipated difficult airway. **Ligamentous injury (not bony fracture) is the bigger driver of instability**, and up to one-third of delayed-diagnosis CSI develop neurologic deficits.",
-    "**Autonomic dysreflexia is a life-threatening hypertensive emergency at or above T6** (~85% of lesions at/above T6 exhibit it; rare below T10; most common in chronic, complete SCI). A noxious stimulus below the lesion (bladder distention, bowel impaction, pressure ulcer, surgical/pain stimulus) drives uninhibited sympathetic vasoconstriction → **SBP often > 200 mmHg with reflex bradycardia**, pounding headache, facial flushing/diaphoresis above the lesion, pale/dry skin below. Untreated it can cause **MI, seizures, intracranial hemorrhage, or death**."
+    "**Acute traumatic SCI:** 2024 AO Spine/Praxis suggests augmenting MAP to a lower limit of 75–80 mmHg, without actively augmenting beyond an upper limit of 90–95 mmHg, for 3–7 days. Weak recommendation, very low certainty; individualize with spine/ICU team and other injuries. Not a fixed 85–90 minimum for every case.",
+    "**Neurogenic shock:** hypotension with possible bradycardia from sympathetic loss; exclude hemorrhage and other causes urgently. Support cord perfusion, oxygenation and ventilation; individualize vasoactives. Avoid succinylcholine after acute phase of denervation injury; no universal guaranteed safe timing.",
+    "**Cervical spine airway:** minimize motion, prioritize oxygenation and successful airway. 2024 multisociety adult guidance favors videolaryngoscopy where possible; remove anterior rigid collar for intubation while maintaining appropriate stabilization. Plan awake technique case-by-case, not universal; do not persist with measures that impair ventilation or intubation.",
+    "**Autonomic dysreflexia:** often with chronic injury at or above T6; sudden rise in BP from baseline, with or without bradycardia, may be dangerous. Promptly stop stimulus, check bladder/catheter, bowel/other causes, monitor closely and treat persistent severe hypertension with local short-acting protocol."
   ],
   technique: {
-    summary: "Reference card combining acute and chronic spinal cord injury anesthetic management, cervical spine injury classification/airway, and autonomic dysreflexia. The unifying threats are cord hypoperfusion, an unstable airway, succinylcholine-induced hyperkalemia, and AD-driven hypertensive crisis.",
-    steps: [
-      "Localize and grade the injury: ASIA exam maps the most caudal intact dermatome (sensory, 0-2) and myotome (motor, 0-5, threshold 3/5) to set the neurological level (NLI), classified A (complete, no sacral sparing) to E (normal).",
-      "Protect the cord: keep MAP > 85-90 mmHg for 5-7 days with fluids + vasopressors (norepinephrine/epinephrine/dopamine/phenylephrine); SCIs at T1-T4 lose cardiac sympathetic innervation and usually need an alpha + beta-1 agent (e.g., norepinephrine).",
-      "Secure the airway with MILS, RSI without cricoid pressure, video laryngoscopy or awake fiberoptic; have anticholinergics/atropine ready for vagal bradycardia; avoid large propofol/ketamine doses that drop perfusion pressure.",
-      "Avoid succinylcholine from ~48 h post-injury; do not give steroids routinely (meta-analyses show no neurologic benefit and more infection, pneumonia, hyperglycemia).",
-      "Recognize AD: severe hypertension with bradycardia after a stimulus below a T6+ lesion; obtain a history of prior AD triggers/symptoms/management; consider an arterial line in high-risk patients.",
-      "Treat AD: remove the inciting stimulus (pause surgery, remove endoscope, evacuate bladder), deepen anesthetic (propofol bolus or ↑ volatile), give 100% O2, raise the head of bed, give short-acting vasodilator (nicardipine 0.2-0.5 mg IV bolus + infusion, nitroglycerin or nitroprusside), treat arrhythmias with beta blockers/anticholinergics, place an arterial line if it does not resolve quickly."
+    "summary": "Acute/chronic SCI, cervical trauma and autonomic dysreflexia; distinguish cord perfusion from neurogenic shock and chronic autonomic emergencies.",
+    "steps": [
+      "Coordinate trauma/spine/ICU; assess neurologic baseline, respiratory status, associated hemorrhage/TBI and cervical stability.",
+      "Avoid hypotension; use guideline MAP augmentation range and duration in acute traumatic SCI with ongoing reassessment.",
+      "Prepare cervical-spine airway with rescue plan; use video where appropriate; choose induction based on cardiovascular and airway status.",
+      "For dysreflexia remove trigger, elevate head if safe, loosen constrictive devices, deepen anesthesia if appropriate; use monitored short-acting treatment if BP persists and reassess for hypotension after resolution.",
+      "Discuss corticosteroid questions with spine team; do not automatically administer high-dose steroids."
     ]
   },
   physiology: [
-    "Acute SCI: spinal shock = flaccid paralysis, lost sensation, absent reflexes, absent bowel/bladder function below the level, lasting days to weeks; neurogenic shock (sympathetic loss) adds hypotension, bradycardia, hypothermia, arrhythmias. Spinal shock is usually not diagnosed immediately, appearing ~24-48 h after injury.",
-    "Respiratory effect tracks level: above C3 fully ventilator-dependent (diaphragmatic paralysis); C3-C4 severely impaired; C5 often initial support; C6-C8 breathe independently with pectoral cough; T1-T4 intercostals intact but weak cough; T4-T12 improving abdominal strength; below T12 essentially normal.",
-    "AD pathophysiology: stimulation below the lesion drives afferents that activate the sympathetic chain → diffuse vasoconstriction/hypertension below; descending inhibition is blocked, so only a compensatory parasympathetic response above the lesion follows → bradycardia and vasodilation/flushing above.",
-    "Cervical anatomy: spinal cord fills more of the canal lower down (~75% of the space at C6); normal atlas-dens interval is 3 mm; hyperflexion distracts the posterior column, hyperextension distracts the anterior column."
+    "Acute spinal shock (loss of reflexes) differs from neurogenic circulatory shock.",
+    "Autonomic dysreflexia results from unmodulated sympathetic activity below injury; hypertension can occur without classic symptoms."
   ],
   comorbid: [
-    "Trauma patients may carry concurrent hemorrhagic/obstructive shock, full-stomach aspiration risk, facial/skull-base or laryngeal injuries, and airway edema; nasal intubation is relatively contraindicated with skull-base injury.",
-    "Chronic SCI: 3-10x increased CAD risk; often anemic, hypotensive, hypovolemic at baseline; hyponatremia from RAAS disruption; thermoregulatory dysfunction; chronic pain on high opioids with tolerance.",
-    "AD is most common in chronic, complete SCI at/above T6 but can occur acutely; triggers are bladder distention, bowel impaction, pressure ulcers, or pain in insensate areas.",
-    "Cervical injury incidence is ~2% of blunt trauma, higher with GCS < 8 or a focal neurologic deficit."
+    "Other injuries, baseline hypotension, ventilatory weakness and chronic bladder/bowel issues affect plan."
   ],
   phases: {
-    pre: [
-      "Determine SCI level/completeness and any prior AD history (triggers, symptoms, management); empty the bladder and manage constipation; consider pharmacologic AD prophylaxis (e.g., nifedipine, nitrates).",
-      "Focused airway assessment (mouth opening, dentition, maxillofacial/head trauma, cooperation); assume unstable c-spine; fluid-resuscitate to correct baseline hypovolemia before induction; premedicate sedatives cautiously (respiratory depression).",
-      "Cervical clearance: NEXUS criteria for clinical clearance (alert, GCS 15, no distracting injury, no intoxication, no midline tenderness, full painless ROM, no deficit); CT preferred initial screen, MRI for ligamentous injury; plain films miss up to 15%; EAST guidelines clear collars in obtunded patients after high-quality negative CT."
+    "pre": [
+      "Clarify injury level, time, neurological baselines and spinal precautions; check autonomic dysreflexia history."
     ],
-    intra: [
-      "Minimize c-spine manipulation in all phases with MILS; RSI without cricoid pressure; video laryngoscopy or awake fiberoptic; maintain MAP > 85-90 mmHg; active warming; arterial line for high thoracic/cervical SCI or high AD risk.",
-      "Maintain normocapnia (avoid hyperventilation, which reduces cord perfusion); treat glucose > 200 mg/dL aggressively; for IONM use TIVA or < 1 MAC volatile (SSEPs allow muscle relaxants; MEPs need no relaxants); goal-directed fluids with balanced blood products.",
-      "Prevent AD with adequate anesthetic depth and neuraxial/regional techniques (general, neuraxial, and regional are all safe and protective); treat an AD episode by removing the stimulus, deepening anesthesia, and short-acting vasodilators."
+    "intra": [
+      "Preserve oxygenation/perfusion; prevent cervical movement where feasible; urgently investigate hypotension or marked hypertension."
     ],
-    post: [
-      "Manage in the ICU for neurologic, hemodynamic, and respiratory monitoring; respiratory failure may recur within the first 7-10 days; longer PACU/recovery stays for hemodynamic, airway, and temperature stabilization.",
-      "AD may first manifest postoperatively as anesthetic effects wear off — monitor BP/HR closely, continue bladder/bowel vigilance, keep rescue meds available, document and communicate any intraoperative AD episode.",
-      "Multimodal analgesia for chronic-pain/opioid-tolerant patients; thromboembolic prophylaxis (LMWH + compression stockings) recommended for 3 months."
+    "post": [
+      "ICU/spine follow-up with individualized MAP and respiratory support, repeat neuro assessment."
     ]
   },
-  source: "OpenAnesthesia: 'Spinal Cord Injury' (Ayubcha & Akano, 2023), 'Autonomic Dysreflexia' (Chiang & Hoang, 2025), and 'Cervical Spine Injuries' (Chen & Akano, 2023). Distilled; figure(s) © as captioned."
+  recall: {
+    "pimps": [
+      "Updated acute SCI MAP recommendation? Augment to at least 75–80; don't actively augment beyond 90–95, 3–7 days, weak evidence.",
+      "Neurogenic shock vs spinal shock? Circulatory vs neurologic phenomenon."
+    ],
+    "pearls": [
+      "Do not attribute trauma hypotension to neurogenic shock until hemorrhage assessed.",
+      "Remove dysreflexia stimulus without delaying needed BP treatment."
+    ]
+  },
+  source: "AO Spine/Praxis 2024 hemodynamic guideline https://pubmed.ncbi.nlm.nih.gov/38526923/; 2024 multisociety adult cervical spine airway guideline https://doi.org/10.1111/anae.16290; SCI autonomic dysreflexia guideline (2021) https://pmc.ncbi.nlm.nih.gov/articles/PMC8152175/; ANECTINE label."
 },
 {
   id: "anesthesia-essentials-venous-air-embolism",
