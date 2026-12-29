@@ -260,6 +260,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .drug .d-ml { font-size: 12px; color: var(--text-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
   .drug .d-cap { font-size: 10px; color: var(--warn-fg); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
   .drug .d-range { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .dose-rule { flex-wrap: wrap; }
+  .dose-rule .d-calc { max-width: 190px; }
+  .dose-rule .d-status { font-size: 12px; color: var(--text-2); line-height: 1.35; }
+  .dose-rule .d-echo { font-size: 11px; color: var(--text-2); margin-top: 3px; line-height: 1.35; }
+  .dose-rule .d-warn { font-size: 11px; color: var(--warn-fg); margin-top: 4px; line-height: 1.35; }
+  .dose-rule.has-dose { border-color: var(--accent); }
+  .dose-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 7px 0; font-size: 13px; color: var(--text); width: 100%; }
+  .dose-q[hidden] { display: none; }
+  .dose-q > span { flex: 1 1 180px; line-height: 1.35; }
+  .dose-q select, .dose-q input[type=number] { font: inherit; font-size: 16px; min-height: 40px; min-width: 110px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--border-2); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+  .dose-q input[type=checkbox] { width: 22px; height: 22px; flex: 0 0 auto; }
+  .dose-qs { flex: 1 0 100%; border-top: 1px solid var(--border); margin-top: 6px; }
+  .rev-panel { border: 1px solid var(--border-2); border-radius: var(--radius); background: var(--surface); padding: 8px 12px; margin-bottom: 10px; }
+  .rev-panel h3 { font-size: 14px; font-weight: 600; margin: 2px 0 4px; }
   .drug-section-head {
     font-size: 12px;
     font-weight: 600;
@@ -611,7 +625,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div id="stage"></div>
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
-    Always verify doses against the actual vial concentration and current institutional protocols. Reference only: automated medication doses, volumes and shock-energy outputs are paused pending clinical/pharmacy validation.<br>
+    Always verify doses against the actual vial concentration and current institutional protocols. Calculated doses (mg only) are on for routine rocuronium, sugammadex, neostigmine, ondansetron and dexamethasone. All other drug doses, every volume (mL) and shock energies are reference only.<br>
     Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
@@ -710,7 +724,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // Final calc weight: typed kg > typed lb (÷2.2) > age estimate
   function calcWeight() {
     if (patient.weightKg != null && patient.weightKg !== '') { const n=Number(patient.weightKg); return Number.isFinite(n) && n>0 ? n : null; }
-    if (patient.weightLb != null && patient.weightLb !== '') { const n=Number(patient.weightLb); return Number.isFinite(n) && n>0 ? n/2.2 : null; }
+    if (patient.weightLb != null && patient.weightLb !== '') { const n=Number(patient.weightLb); return Number.isFinite(n) && n>0 ? n/2.20462 : null; }
     return patient.estimatedOK ? estimatedWeight() : null;
   }
   function isWeightEstimated() {
@@ -732,6 +746,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (v < 10) return Number(v.toFixed(1));
     return Math.round(v);
   }
+  function fmtKg(v) { return String(Number(v.toFixed(v < 10 ? 2 : 1))); }
   function fmtMg(v, unit) {
     if (v == null) return '—';
     unit = unit || 'mg';
@@ -874,6 +889,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function draw() {
     window.__oracleBooted = 1;   // reaching a render means the data parsed OK
     document.body.classList.remove('home-empty');  // banner hidden only on the empty welcome (set by renderHome)
+    resetDoseAnswers();  // calculator answers never carry to another screen or patient
     renderPatientBanner();
     renderCrumbs();
     stage.innerHTML = '';
@@ -909,12 +925,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       if (m < 24) ageStr = Math.round(m * 10) / 10 + ' mo';
       else ageStr = Math.round(m / 12 * 10) / 10 + ' yr';
     }
-    const wStr = roundMg(w) + ' kg';
+    const wStr = fmtKg(w) + ' kg';
     const main = ageStr ? (ageStr + ' · ' + wStr) : wStr;
     let sub = '';
     if (estimated) sub = '⚠ Weight estimated from age · no calculated doses';
-    else if (m == null) sub = 'No age entered · references only';
-    else sub = 'Patient context · references only, no calculated doses';
+    else if (m == null) sub = 'No age entered · no calculated doses';
+    else sub = 'Calculated doses for five routine drugs only';
     div.innerHTML = '<div class="pt-info"><div class="pt-main">' + main + '</div><div class="pt-sub">' + sub + '</div></div>';
     const btn = document.createElement('button');
     btn.className = 'pt-edit';
@@ -1405,9 +1421,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         html += '<div class="note info"><strong>Age-based estimate:</strong> ' + roundMg(ew) + ' kg<br><span style="font-size:11px;opacity:0.8">Age estimate can be inaccurate. Prefer measured weight or resuscitation length-based method. Only use the estimate in emergencies after explicit confirmation.</span></div>';
       }
       if (w != null) {
-        const lb = w * 2.2;
+        const lb = w * 2.20462;
         const used = wTyped ? 'typed weight' : 'age estimate';
-        html += '<div class="note success"><strong>Active weight:</strong> ' + roundMg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. No automatic medication doses.</span></div>';
+        html += '<div class="note success"><strong>Active weight:</strong> ' + fmtKg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. ' + (wTyped ? 'Five routine drugs can calculate a dose from this.' : 'No doses are calculated from an estimate.') + '</span></div>';
       }
       est.innerHTML = html;
     }
@@ -1481,7 +1497,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       };
       stage.appendChild(done);
       const browse = el('button','btn-primary','Browse references without patient'); browse.onclick=()=>{referenceOnly=true;goHome();};stage.appendChild(browse);
-      stage.appendChild(el('div', 'note', '<strong>Reference mode:</strong> drug doses, volumes and calculated shock energies are withheld pending clinical validation. Patient context is optional for browsing.'));
+      stage.appendChild(el('div', 'note', '<strong>Without a patient:</strong> browse references only. With a measured weight and age, five routine drugs calculate a dose in mg. No volumes or shock energies are calculated.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
@@ -1492,7 +1508,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
     // Patient is set — show home with sections in order of frequency-of-use
     title('Home');
-    note('Reference-only review mode: no automated patient-specific medication doses, volumes or shock energies. Use current local protocols and independently verified calculations. Legacy drug references remain subject to indication-specific review.','warn');
+    note('Calculated doses (mg only) are on for routine rocuronium intubation, sugammadex, neostigmine, and ondansetron and dexamethasone for PONV prevention. Everything else is reference only: no calculated doses, volumes or shock energies.','warn');
 
     // Favorites first (if any) — user-customized pins
     if (favorites.length > 0) {
@@ -1605,16 +1621,136 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
 
 
+  // ============ PEDS DOSE ENGINE (START) ============
+  // Pure function: input in, dose in mg or a reason for no dose out. No DOM, no volumes.
+  // Each rule is released separately. To roll one back, remove its id from RELEASED:
+  // the card returns to reference only. Tests: review/peds-dose-engine.test.cjs,
+  // review/peds-dose-browser.test.cjs. Rationale: validation/peds-dose-release-2026-12-29.md
+  const PEDS_DOSE_ENGINE = (function () {
+    const RELEASED = Object.freeze(['rocuronium_intubation_iv', 'sugammadex_t2_iv', 'sugammadex_ptc_iv',
+      'neostigmine_minimal_block_iv', 'neostigmine_twitch_iv', 'ondansetron_ponv_iv', 'dexamethasone_ponv_iv']);
+    const STEROIDAL = ['rocuronium', 'vecuronium'];
+    const NONDEPOLARIZING = ['rocuronium', 'vecuronium', 'cisatracurium', 'atracurium'];
+    const num = v => typeof v === 'number' && Number.isFinite(v);
+    const no = (code, reason) => Object.freeze({ status: 'none', code, reason, mg: null });
+    // decimals: how finely the dose is shown. The cap applies before and after rounding.
+    function dose(raw, decimals, cap, basis) {
+      const f = Math.pow(10, decimals);
+      let mg = Math.round((raw + 1e-9) * f) / f;
+      const capped = cap != null && raw > cap + 1e-9;
+      if (cap != null && mg > cap) mg = cap;
+      if (!(mg > 0)) return no('rounding', 'No dose: too small to show safely');
+      return Object.freeze({ status: 'dose', mg, text: String(mg), capped, basis });
+    }
+    // Rough expected weight, used only to catch kg/lb slips and typos. Never used for a dose.
+    function weightLooksWrong(ageYears, kg) {
+      if (ageYears >= 13) return kg < 20 || kg > 200;
+      const m = ageYears * 12;
+      const exp = m < 12 ? 0.5 * m + 4 : m < 24 ? 2 * ageYears + 8 : ageYears <= 5 ? 2 * ageYears + 8 : 3 * ageYears + 7;
+      return kg < 0.4 * exp || kg > 2.5 * exp;
+    }
+    function patientProblem(i, minYears, minLabel) {
+      if (i.weightKg == null) return no('weight_missing', 'Enter a measured weight');
+      if (!num(i.weightKg) || i.weightKg <= 0 || i.weightKg > 300) return no('weight_invalid', 'Check the weight');
+      if (i.weightSource !== 'measured') return no('weight_not_measured', 'No dose from an estimated weight');
+      if (i.ageYears == null) return no('age_missing', 'Enter the age');
+      if (!num(i.ageYears) || i.ageYears < 0) return no('age_invalid', 'Check the age');
+      if (i.ageYears < minYears - 1e-9) return no('age_below', 'No calculated dose under ' + minLabel);
+      if (i.ageYears >= 18) return no('age_above', 'Pediatric rule: under 18 only');
+      if (weightLooksWrong(i.ageYears, i.weightKg) && i.weightRechecked !== true)
+        return no('weight_implausible', 'Weight looks wrong for age. Recheck it, and check kg vs lb');
+      return null;
+    }
+    function depth(i) {
+      const has = v => v != null;
+      if (!has(i.tofCount)) return { problem: no('depth_missing', 'Enter the twitch count') };
+      if (!Number.isInteger(i.tofCount) || i.tofCount < 0 || i.tofCount > 4) return { problem: no('depth_invalid', 'Check the twitch count') };
+      if (has(i.ptc) && (i.tofCount !== 0 || !Number.isInteger(i.ptc) || i.ptc < 0 || i.ptc > 20))
+        return { problem: no('depth_invalid', 'Check the post-tetanic count') };
+      if (has(i.tofRatio) && (i.tofCount !== 4 || !num(i.tofRatio) || i.tofRatio <= 0 || i.tofRatio > 1.5))
+        return { problem: no('depth_invalid', 'Check the TOF ratio (use a decimal, such as 0.7)') };
+      if (i.tofCount === 0) {
+        if (!has(i.ptc)) return { problem: no('ptc_missing', 'No twitches: enter the post-tetanic count') };
+        return { band: i.ptc === 0 ? 'none' : 'deep' };
+      }
+      if (i.tofCount === 1) return { band: 'one' };
+      if (i.tofCount < 4) return { band: 'two_three' };
+      if (!has(i.tofRatio)) return { band: 'four' };
+      return { band: i.tofRatio < 0.4 ? 'shallow' : i.tofRatio < 0.9 ? 'minimal' : 'recovered' };
+    }
+    function answered(v, code, reason) {
+      if (v === false) return null;
+      return v === true ? no(code, reason) : no('question_open', 'Answer the safety question');
+    }
+    // Limits the clinician can choose between, by depth. Four twitches without a ratio could be
+    // shallow or minimal block, so only doses inside both ranges are offered.
+    const NEO = Object.freeze({
+      one: [0.03, 0.07], two_three: [0.03, 0.07], shallow: [0.03, 0.07], four: [0.03, 0.04], minimal: [0.015, 0.04] });
+    function neostigmine(id, i) {
+      if (!i.blocker) return no('blocker_missing', 'Choose the relaxant');
+      if (!NONDEPOLARIZING.includes(i.blocker)) return no('blocker_wrong', 'Not for this relaxant');
+      const d = depth(i); if (d.problem) return d.problem;
+      if (d.band === 'none' || d.band === 'deep') return no('too_deep', 'No neostigmine without a twitch');
+      if (d.band === 'recovered') return no('recovered', 'TOF ratio is already 0.9 or higher');
+      const minimalRow = id === 'neostigmine_minimal_block_iv';
+      if (minimalRow !== (d.band === 'minimal')) return no('other_row', 'Use the other neostigmine row at this depth');
+      if (d.band === 'one' && i.firstTwitchAtLeast10Percent !== true) return no('twitch_weak', 'First twitch must be at least 10% of baseline');
+      const ex = answered(i.neoExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
+      if (i.antimuscarinic !== true) return no('antimuscarinic', 'Confirm glycopyrrolate or atropine is ready');
+      const r = NEO[d.band];
+      if (i.selectedMgPerKg == null) return no('choose_dose', 'Choose the mg/kg');
+      if (!num(i.selectedMgPerKg) || i.selectedMgPerKg < r[0] - 1e-9 || i.selectedMgPerKg > r[1] + 1e-9)
+        return no('dose_out_of_range', 'Outside ' + r[0] + '–' + r[1] + ' mg/kg for this depth');
+      return dose(i.weightKg * i.selectedMgPerKg, 2, 5, i.selectedMgPerKg + ' mg/kg');
+    }
+    function sugammadex(id, i) {
+      if (!i.blocker) return no('blocker_missing', 'Choose the relaxant');
+      if (!STEROIDAL.includes(i.blocker)) return no('blocker_wrong', 'Rocuronium or vecuronium only');
+      const d = depth(i); if (d.problem) return d.problem;
+      if (d.band === 'none') return no('too_deep', 'PTC 0: no routine dose');
+      if (d.band === 'recovered') return no('recovered', 'TOF ratio is already 0.9 or higher');
+      const deep = d.band === 'deep' || d.band === 'one';
+      if ((id === 'sugammadex_ptc_iv') !== deep) return no('other_row', 'Use the ' + (deep ? '4' : '2') + ' mg/kg row at this depth');
+      const ex = answered(i.sugExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
+      return dose(i.weightKg * (deep ? 4 : 2), 1, null, (deep ? '4' : '2') + ' mg/kg');
+    }
+    function evaluate(id, input) {
+      const i = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+      if (!RELEASED.includes(id)) return no('not_released', 'Verify dose');
+      const month = 1 / 12;
+      const p = id === 'dexamethasone_ponv_iv' ? patientProblem(i, 2, '2 years') : patientProblem(i, month, '1 month');
+      if (p) return p;
+      if (id === 'rocuronium_intubation_iv') {
+        if (i.routineIntubation !== true) return no('indication', 'Confirm routine intubation, not RSI');
+        const ex = answered(i.rocExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
+        return dose(i.weightKg * 0.6, 1, null, '0.6 mg/kg');
+      }
+      if (id.startsWith('sugammadex')) return sugammadex(id, i);
+      if (id.startsWith('neostigmine')) return neostigmine(id, i);
+      if (id === 'ondansetron_ponv_iv') {
+        const ex = answered(i.ondExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
+        // "Older than 12 years" is read as 13th birthday onward. Age 12 stays weight based, the lower dose.
+        if (i.ageYears >= 13) return dose(4, 1, 4, 'fixed dose over age 12');
+        return dose(i.weightKg * 0.1, 1, 4, '0.1 mg/kg');
+      }
+      const ex = answered(i.dexExclusion, 'exclusion', 'No calculated dose: exclusion present'); if (ex) return ex;
+      return dose(i.weightKg * 0.15, 1, 4, '0.15 mg/kg');
+    }
+    return Object.freeze({ evaluate, isReleased: id => RELEASED.includes(id), released: RELEASED,
+      depthBand: i => depth(i || {}).band || null, neostigmineLimits: band => NEO[band] || null });
+  })();
+  // ============ PEDS DOSE ENGINE (END) ============
+
   // ============ SHARED ROUTINE MEDICATION RULES ============
-  // Structural consolidation of existing reference definitions, not clinical
-  // validation or release approval. Factories preserve render-time age checks.
+  // Reference text for each rule. Calculated doses come only from PEDS_DOSE_ENGINE below.
   const ROUTINE_MEDICATION_RULES = Object.freeze({
     rocuronium_intubation_iv: () => Object.freeze({ name: 'Rocuronium', dose: '0.6 mg/kg IV', perKg: 0.6, conc: 'rocuronium' }),
     sugammadex_t2_iv: () => Object.freeze({ name: 'Sugammadex', dose: '2 mg/kg IV', perKg: 2, conc: 'sugammadex' }),
     sugammadex_ptc_iv: () => Object.freeze({ name: 'Sugammadex', dose: '4 mg/kg IV', perKg: 4, conc: 'sugammadex' }),
-    neostigmine_minimal_block_iv: () => Object.freeze({ name:'Neostigmine', dose:'0.015–0.04 mg/kg IV', perKgLow:0.015, perKgHigh:0.04, cap:5, conc:'neostigmine' }),
-    ondansetron_ponv_iv: () => Object.freeze({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron' }),
-    dexamethasone_ponv_iv: () => Object.freeze({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', perKg: 0.15, cap: 4, conc: 'dexamethasone' })
+    neostigmine_minimal_block_iv: () => Object.freeze({ name:'Neostigmine', dose:'0.015–0.04 mg/kg IV (max 5 mg)', perKgLow:0.015, perKgHigh:0.04, cap:5, conc:'neostigmine' }),
+    neostigmine_twitch_iv: () => Object.freeze({ name:'Neostigmine', dose:'0.03–0.07 mg/kg IV (max 5 mg)', perKgLow:0.03, perKgHigh:0.07, cap:5, conc:'neostigmine' }),
+    ondansetron_ponv_iv: () => Object.freeze({ name: 'Ondansetron', dose: 'Age 1 month–12 years: 0.1 mg/kg IV (max 4 mg). Over 12: 4 mg IV', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron' }),
+    dexamethasone_ponv_iv: () => Object.freeze({ name: 'Dexamethasone', dose: '0.15 mg/kg IV (max 4 mg)', perKg: 0.15, cap: 4, conc: 'dexamethasone' })
   });
   const MEDICATION_PRESENTATION_KEYS = Object.freeze(['sub', 'src', 'indications']);
   // Schema checks only: these do not validate clinical appropriateness or calculate doses.
@@ -1655,9 +1791,141 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       }
     });
     const definition = validateRoutineMedicationDefinition(ROUTINE_MEDICATION_RULES[id]());
+    if (PEDS_DOSE_ENGINE.isReleased(id)) return doseRuleCard(id, definition, view);
     return drug(Object.assign({}, definition, view));
   }
   // ============ END SHARED ROUTINE MEDICATION RULES ============
+
+  // ============ CALCULATED DOSE CARDS ============
+  const ROC_SRC = 'US label: 0.6 mg/kg based on actual body weight, including in obesity. Studies in obese adults support ideal body weight, so consider a lower dose. Not recommended for pediatric RSI on the US label. Confirm paralysis with a monitor; onset and duration vary. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0';
+  const SUG_SRC = 'BRIDION US label: 2 mg/kg once the second twitch is back; 4 mg/kg at PTC 1–2 with no twitches; actual body weight. The label is silent on 1 twitch and on PTC above 2. There, 4 mg/kg follows the APSF summary of the 2023 ASA guideline, which is not specific to children. Some generic labels start at age 2. Confirm TOF ratio ≥0.9 before extubation. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5171d883-fe8f-482c-97ab-40b00975b64a';
+  const NEO_SRC = 'US label, children included: 0.03–0.07 mg/kg, max 5 mg, once the first twitch is at least 10% of baseline. It recommends 0.03 when a second twitch is present, and 0.07 for a weak first twitch, a longer-acting relaxant or faster recovery. ASA 2023: neostigmine is an alternative at minimal block; for rocuronium or vecuronium deeper than that, sugammadex is recommended. From 1–2 twitches, median recovery to a ratio of 0.9 was about 20 minutes in adults given cisatracurium. Give over at least 1 minute. Confirm TOF ratio ≥0.9 at the adductor pollicis before extubation. https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1fb5c812-1e63-4bd9-a68e-7f9dc5e7a33a';
+  const DEX_SRC = 'Fifth Consensus PONV guideline: 0.15 mg/kg, max 4 mg. Calculated from age 2, where the tonsillectomy trials start. This is the PONV dose, not the airway-swelling dose.';
+  let doseAnswers = {};
+  let doseCards = [];
+  let doseQuestions = [];
+  function resetDoseAnswers() { doseAnswers = {}; doseCards = []; doseQuestions = []; }
+  function doseInput() {
+    return Object.assign({}, doseAnswers, { ageYears: ageYears(), weightKg: calcWeight(),
+      weightSource: calcWeight() == null ? null : isWeightEstimated() ? 'estimated' : 'measured' });
+  }
+  function refreshDoses() {
+    const input = doseInput();
+    doseQuestions.forEach(q => q(input));
+    const now = doseInput();
+    doseCards.forEach(c => c(now));
+  }
+  function questionRow(host, label, control, visible) {
+    const row = el('label', 'dose-q');
+    row.appendChild(el('span', null, label));
+    row.appendChild(control);
+    host.appendChild(row);
+    if (visible) doseQuestions.push(i => { row.hidden = !visible(i); });
+    return row;
+  }
+  function askSelect(host, key, label, options, visible) {
+    const sel = document.createElement('select'); sel.dataset.q = key;
+    [['', 'Choose']].concat(options).forEach(o => { const e = document.createElement('option'); e.value = o[0]; e.textContent = o[1]; sel.appendChild(e); });
+    sel.onchange = () => {
+      const v = sel.value;
+      doseAnswers[key] = v === '' ? null : v === 'yes' ? true : v === 'no' ? false : Number.isFinite(Number(v)) ? Number(v) : v;
+      if (key === 'tofCount') { doseAnswers.ptc = null; doseAnswers.tofRatio = null; doseAnswers.firstTwitchAtLeast10Percent = null; stage.querySelectorAll('[data-q=ptc],[data-q=tofRatio]').forEach(e => { e.value = ''; }); stage.querySelectorAll('[data-q=firstTwitchAtLeast10Percent]').forEach(e => { e.checked = false; }); }
+      refreshDoses();
+    };
+    return questionRow(host, label, sel, visible);
+  }
+  function askNumber(host, key, label, step, visible) {
+    const inp = document.createElement('input'); inp.type = 'number'; inp.inputMode = 'decimal'; inp.step = step; inp.min = '0'; inp.dataset.q = key;
+    inp.oninput = () => { const v = inp.value.trim(); doseAnswers[key] = v === '' ? (inp.validity.badInput ? NaN : null) : Number(v); refreshDoses(); };
+    return questionRow(host, label, inp, visible);
+  }
+  function askCheck(host, key, label, visible) {
+    const c = document.createElement('input'); c.type = 'checkbox'; c.dataset.q = key;
+    c.onchange = () => { doseAnswers[key] = c.checked; stage.querySelectorAll('[data-q=' + key + ']').forEach(e => { e.checked = c.checked; }); refreshDoses(); };
+    return questionRow(host, label, c, visible);
+  }
+  const YESNO = [['no', 'No'], ['yes', 'Yes']];
+  function reversalPanel() {
+    const p = el('div', 'rev-panel', '<h3>Reversal: what does the monitor show?</h3>');
+    askSelect(p, 'blocker', 'Relaxant to reverse', [['rocuronium', 'Rocuronium'], ['vecuronium', 'Vecuronium'], ['cisatracurium', 'Cisatracurium'], ['atracurium', 'Atracurium']]);
+    askSelect(p, 'tofCount', 'Twitches (TOF count)', [['0', '0'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']]);
+    askNumber(p, 'ptc', 'Post-tetanic count', '1', i => i.tofCount === 0);
+    askCheck(p, 'firstTwitchAtLeast10Percent', 'First twitch is at least 10% of baseline (for neostigmine)', i => i.tofCount === 1);
+    askNumber(p, 'tofRatio', 'TOF ratio, if measured (such as 0.7)', '0.01', i => i.tofCount === 4);
+    // Asked once here, never per row, so an answer can't act on a row where it isn't showing.
+    const band = i => PEDS_DOSE_ENGINE.depthBand(i);
+    askSelect(p, 'sugExclusion', 'For sugammadex: CrCl under 30, dialysis, or sugammadex allergy?', YESNO, i => ['rocuronium', 'vecuronium'].includes(i.blocker) && !!band(i) && !['none', 'recovered'].includes(band(i)));
+    askSelect(p, 'neoExclusion', 'For neostigmine: bowel or urinary obstruction, peritonitis, or neostigmine allergy?', YESNO, i => !!i.blocker && !!PEDS_DOSE_ENGINE.neostigmineLimits(band(i)));
+    askCheck(p, 'antimuscarinic', 'For neostigmine: glycopyrrolate or atropine ready to give with it', i => !!i.blocker && !!PEDS_DOSE_ENGINE.neostigmineLimits(band(i)));
+    stage.appendChild(p);
+  }
+  const CARD_QUESTIONS = {
+    rocuronium_intubation_iv: h => {
+      askCheck(h, 'routineIntubation', 'Routine intubation, not RSI');
+      askSelect(h, 'rocExclusion', 'Allergy to a relaxant, or myasthenia or another neuromuscular disease?', YESNO);
+    },
+    neostigmine_minimal_block_iv: h => neoQuestions(h, ['minimal']),
+    neostigmine_twitch_iv: h => neoQuestions(h, ['one', 'two_three', 'four', 'shallow']),
+    ondansetron_ponv_iv: h => askSelect(h, 'ondExclusion', 'Long QT, apomorphine, ondansetron allergy, or a dose already given?', YESNO),
+    dexamethasone_ponv_iv: h => askSelect(h, 'dexExclusion', 'Steroid allergy, systemic fungal infection, possible leukemia or lymphoma, diabetes, or another steroid dose given or planned?', YESNO)
+  };
+  function neoQuestions(h, bands) {
+    const vis = i => bands.includes(PEDS_DOSE_ENGINE.depthBand(i));
+    // The list is rebuilt, and any choice cleared, whenever the depth changes the allowed range.
+    const sel = document.createElement('select'); sel.dataset.q = 'selectedMgPerKg';
+    let last = null;
+    doseQuestions.push(i => {
+      const b = PEDS_DOSE_ENGINE.depthBand(i);
+      const key = bands.includes(b) ? b : '';
+      if (key === last) return;
+      last = key; if (key) doseAnswers.selectedMgPerKg = null;
+      const lim = key ? PEDS_DOSE_ENGINE.neostigmineLimits(key) : null;
+      sel.innerHTML = '<option value="">Choose</option>';
+      [0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.05, 0.06, 0.07].filter(v => lim && v >= lim[0] && v <= lim[1]).forEach(v => { const o = document.createElement('option'); o.value = String(v); o.textContent = v + ' mg/kg'; sel.appendChild(o); });
+    });
+    sel.onchange = () => { doseAnswers.selectedMgPerKg = sel.value === '' ? null : Number(sel.value); refreshDoses(); };
+    questionRow(h, 'Your dose', sel, vis);
+  }
+  function doseRuleCard(id, definition, view) {
+    if (_indexingMode) return drug(Object.assign({}, definition, view));
+    if (/^(sugammadex|neostigmine)/.test(id) && !stage.querySelector('.rev-panel')) reversalPanel();
+    const row = el('div', 'drug dose-rule'); row.dataset.rule = id;
+    const left = el('div', 'd-left');
+    left.appendChild(el('div', 'd-name', definition.name));
+    left.appendChild(el('div', 'd-sub', [definition.dose, view.sub].filter(Boolean).join(' · ')));
+    if (view.src) {
+      const tg = el('button', 'src-toggle', 'Source'), body = el('div', 'src-body', view.src);
+      tg.onclick = () => { tg.classList.toggle('open'); body.classList.toggle('open'); };
+      left.appendChild(tg); left.appendChild(body);
+    }
+    const calc = el('div', 'd-right d-calc'); calc.setAttribute('role', 'status'); calc.setAttribute('aria-live', 'polite');
+    const qs = el('div', 'dose-qs');
+    askCheck(qs, 'weightRechecked', 'I rechecked this weight and the units', i => i.weightRechecked === true || PEDS_DOSE_ENGINE.evaluate(id, i).code === 'weight_implausible');
+    if (CARD_QUESTIONS[id]) CARD_QUESTIONS[id](qs);
+    row.appendChild(left); row.appendChild(calc); row.appendChild(qs);
+    stage.appendChild(row);
+    doseCards.push(i => {
+      const r = PEDS_DOSE_ENGINE.evaluate(id, i);
+      row.classList.toggle('has-dose', r.status === 'dose');
+      calc.innerHTML = '';
+      if (r.status === 'dose') {
+        const mg = el('div', 'd-mg'); mg.textContent = r.text + ' mg'; calc.appendChild(mg);
+        const seen = /^(sugammadex|neostigmine)/.test(id) ? ', ' + i.blocker + ', ' + (i.tofCount === 0 ? 'PTC ' + i.ptc : i.tofRatio != null ? 'ratio ' + i.tofRatio : i.tofCount + (i.tofCount === 1 ? ' twitch' : ' twitches')) : '';
+        const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', capped' : '') + ' · ' + fmtKg(i.weightKg) + ' kg' + seen; calc.appendChild(echo);
+        const say = [];
+        if (id === 'neostigmine_twitch_iv') { say.push('Slow from here: about 20 min from 1–2 twitches in adults.'); if (['rocuronium', 'vecuronium'].includes(i.blocker)) say.push('ASA recommends sugammadex at this depth.'); }
+        if (id === 'sugammadex_ptc_iv' && (i.tofCount === 1 || i.ptc > 2)) say.push('Depth not named on the label; dose per APSF.');
+        if (/^(sugammadex|neostigmine)/.test(id)) say.push('Confirm TOF ratio ≥0.9 before extubation.');
+        if (say.length) { const w = el('div', 'd-warn'); w.textContent = say.join(' '); calc.appendChild(w); }
+      } else { const st = el('div', 'd-status'); st.textContent = r.reason; calc.appendChild(st); }
+      const open = Array.from(qs.children).some(q => !q.hidden); qs.hidden = !open;
+    });
+    refreshDoses();
+    return row;
+  }
+  // Read-only hook for tests. It cannot change a rule or a patient.
+  window.ORACLE_PEDS_DOSE = Object.freeze({ evaluate: PEDS_DOSE_ENGINE.evaluate, released: PEDS_DOSE_ENGINE.released });
+
 
   // ============ DRUG CATEGORY PAGES ============
 
@@ -1726,7 +1994,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Succinylcholine — emergency IV',dose:'US label: 2 mg/kg infants/small children; 1 mg/kg older children/adolescents',sub:'Reserve pediatric use for emergency airway securing, e.g. laryngospasm or immediate intubation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c. Pharmacology discussion of higher relative requirements in infants is not a separate mandatory age-tiered emergency dose. The 150 mg label limit applies to IM, not universally IV. Boxed warning: hyperkalemic arrest with occult myopathy.'});
     drug({name:'Succinylcholine — IM',dose:'US label: 3–4 mg/kg, max 150 mg total',sub:'If no suitable IV access; monitor and support ventilation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'});
     sectionHead('Rocuronium');
-    drugRule('rocuronium_intubation_iv', { sub: 'Standard intubation', src: 'Onset 60–90 sec. Duration 30–45 min. Reverse with sugammadex.' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
     drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
       src: 'Pediatric RSI is not recommended in the US product label; selected off-label use supported by a small pediatric emergency surgery trial (1.2 mg/kg under specified induction conditions). Duration can be prolonged; do not rely on immediate pediatric sugammadex reversal. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0; trial: https://pubmed.ncbi.nlm.nih.gov/9842809/' });
     drug({ name: 'Rocuronium', dose: '0.15 mg/kg IV', sub: 'Maintenance', perKg: 0.15, conc: 'rocuronium' });
@@ -1754,10 +2022,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Reversal', 'Paralytic, opioid, benzo, anticholinergic reversal.', 'cat-reversal');
 
     sectionHead('Neuromuscular blockade (non-depolarizers)');
-    drugRule('sugammadex_t2_iv', { sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
-    drugRule('sugammadex_ptc_iv', { sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium' });
+    drugRule('sugammadex_t2_iv', { sub: '2 or more twitches; rocuronium or vecuronium only; actual body weight', src: SUG_SRC });
+    drugRule('sugammadex_ptc_iv', { sub: 'PTC 1 or more, up to 1 twitch; rocuronium or vecuronium only; actual body weight', src: SUG_SRC });
     note('Immediate reversal with 16 mg/kg after high-dose rocuronium has not been studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. BRIDION label includes pediatric patients from birth, but some generic labels retain age ≥2 years; verify actual product. Not recommended in severe renal impairment including dialysis. Monitor for marked bradycardia and hypersensitivity. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5171d883-fe8f-482c-97ab-40b00975b64a.', 'warn');
-    drugRule('neostigmine_minimal_block_iv', { sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic', src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.' });
+    drugRule('neostigmine_minimal_block_iv', { sub: 'Minimal block: TOF ratio 0.4 to <0.9; give with an antimuscarinic', src: NEO_SRC });
+    drugRule('neostigmine_twitch_iv', { sub: '1 to 4 twitches, before the ratio reaches 0.4; give with an antimuscarinic', src: NEO_SRC });
     drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with actual selected neostigmine dose; verify product', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('Opioid');
@@ -1814,8 +2083,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAntiemetics() {
     titleWithFav('Antiemetics', 'PONV prophylaxis + rescue.', 'cat-antiemetics');
     note('Fifth Consensus Guidelines (2026): if no risk factors, one prophylactic agent unless contraindicated; 1–2 risk factors, two agents (often ondansetron plus dexamethasone); ≥3, at least two agents plus baseline risk mitigation. Evidence for routine third pediatric agent is insufficient. Rescue from a different class. <a href="https://doi.org/10.1213/ANE.0000000000007816" target="_blank" rel="noopener">Guideline</a>.','info');
-    drugRule('ondansetron_ponv_iv', { sub: 'PONV prophylaxis, age ≥1 month; end of case per consensus', src: 'Fifth Consensus PONV guideline, supplement 3 table 3; US label age ≥1 month. Avoid congenital long QT; assess QT drugs/electrolytes and severe hepatic impairment. Label timing differs (before induction).' });
-    drugRule('dexamethasone_ponv_iv', { sub: 'PONV prophylaxis, after induction', src: 'PONV: 0.15 mg/kg, cap 4 mg (Fifth Consensus PONV guideline, supplement 3 table 3). Onset slow — give early.' });
+    drugRule('ondansetron_ponv_iv', { sub: 'PONV prevention; end of case per consensus', src: 'US label: age 1 month through 12 years, 0.1 mg/kg up to 40 kg and 4 mg above 40 kg; over 12 years, 4 mg. Give over at least 30 seconds, preferably 2–5 minutes. Fifth Consensus PONV guideline. Avoid congenital long QT; assess QT drugs/electrolytes and severe hepatic impairment. Label timing differs (before induction).' });
+    drugRule('dexamethasone_ponv_iv', { sub: 'PONV prevention, after induction', src: DEX_SRC });
     drug({ name: 'Droperidol', dose: 'Prophylaxis reference: 10–15 mcg/kg IV (max 1.25 mg)', sub: 'Not a default rescue dose; specialist protocol', custom: 'Verify',
       src: 'Fifth Consensus PONV Guidelines, supplement 3, table 3 (pediatric prophylaxis), not a rescue regimen. US boxed warning requires pretreatment ECG; avoid prolonged QT and review electrolyte/QT-drug risks; ECG monitoring for 2–3 h after administration. Reserve for patients in whom alternatives are ineffective or inappropriate. Pediatric rescue dose and age eligibility require local protocol.' });
     note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
@@ -2243,19 +2512,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Pre-prop, reduces injection pain', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
 
     sectionHead('3 — Paralytic');
-    drugRule('rocuronium_intubation_iv', { sub: 'Reversible with sugammadex' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
 
     sectionHead('4 — Antibiotics');
     drug({ name: 'Cefazolin', dose: '25 mg/kg IV', sub: 'Some sites use 30 mg/kg · re-dose q4h', perKg: 25, cap: 2000, src: 'Re-dose q4h (Metropolitan & ASHP); q2h cardiac/CPB. Within 60 min of incision; vanco within 120 min. Dose: guidelines 30 mg/kg, 25 also used.' });
 
     sectionHead('5 — PONV prophylaxis');
-    drugRule('ondansetron_ponv_iv', { sub: 'Age ≥1 month; end of case per consensus' });
-    drugRule('dexamethasone_ponv_iv', { sub: 'After induction' });
+    drugRule('ondansetron_ponv_iv', { sub: 'PONV prevention; end of case per consensus' });
+    drugRule('dexamethasone_ponv_iv', { sub: 'PONV prevention, after induction', src: DEX_SRC });
 
     sectionHead('6 — Reversal (end of case)');
-    drugRule('sugammadex_t2_iv', { sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight' });
-    drugRule('sugammadex_ptc_iv', { sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium' });
-    drugRule('neostigmine_minimal_block_iv', { sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic', src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.' });
+    drugRule('sugammadex_t2_iv', { sub: '2 or more twitches; rocuronium or vecuronium only; actual body weight', src: SUG_SRC });
+    drugRule('sugammadex_ptc_iv', { sub: 'PTC 1 or more, up to 1 twitch; rocuronium or vecuronium only; actual body weight', src: SUG_SRC });
+    drugRule('neostigmine_minimal_block_iv', { sub: 'Minimal block: TOF ratio 0.4 to <0.9; give with an antimuscarinic', src: NEO_SRC });
+    drugRule('neostigmine_twitch_iv', { sub: '1 to 4 twitches, before the ratio reaches 0.4; give with an antimuscarinic', src: NEO_SRC });
     drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with selected neostigmine dose', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('7 — Postop analgesia');
@@ -2277,7 +2547,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Once IV is in');
     note('If transitioning to IV anesthesia, individualize hypnotic dose based on existing volatile depth, age and cardiorespiratory status; see '+pl('cat-induction','induction reference')+'.','warn');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', perKgLow: 1, perKgHigh: 2, cap: 100, unit: 'mcg', conc: 'fentanyl' });
-    drugRule('rocuronium_intubation_iv', { sub: 'Intubation' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
 
     sectionHead('Laryngospasm rescue (have these drawn up)');
     drug({ name: 'Propofol', dose: '0.5–1 mg/kg IV', sub: 'First-line break', perKgLow: 0.5, perKgHigh: 1, conc: 'propofol' });

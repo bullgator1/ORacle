@@ -37,7 +37,7 @@ console.log(`${checks} non-arithmetic scope tests passed. No clinical/numerical 
  const concStart=html.indexOf('  const CONC = {');
  const concEnd=html.indexOf('  // Local pediatric emergency concentrations',concStart);
  assert(concStart>=0&&concEnd>concStart,'concentration registry markers');
- const context={currentAge:null,drug:d=>d};
+ const context={currentAge:null,drug:d=>d,PEDS_DOSE_ENGINE:{isReleased:()=>false}}; // reference-only path; released doses are tested in peds-dose-*.test.cjs
  context.ageMonths=()=>context.currentAge;
  vm.createContext(context);
  vm.runInContext(html.slice(concStart,concEnd)+html.slice(start,end)+';globalThis.registry=ROUTINE_MEDICATION_RULES;globalThis.renderRule=drugRule;globalThis.validateDefinition=validateRoutineMedicationDefinition;',context);
@@ -57,7 +57,7 @@ console.log(`${checks} non-arithmetic scope tests passed. No clinical/numerical 
  }
  assert.doesNotThrow(()=>context.validateDefinition({name:'x',dose:'x',custom:'Reference'}));
  assert(Object.isFrozen(context.registry));
- assert.equal(Object.keys(context.registry).length,6);
+ assert.equal(Object.keys(context.registry).length,7);
  for(const id of Object.keys(context.registry)){
   assert(Object.isFrozen(context.registry[id]()));
   const rule=context.renderRule(id,{sub:'presentation only'});
@@ -75,7 +75,7 @@ console.log(`${checks} non-arithmetic scope tests passed. No clinical/numerical 
  context.currentAge=1;assert.notEqual(ondansetron().perKg,null);
  context.currentAge=null;assert.equal(ondansetron().perKg,null);
  const calls=Array.from(html.matchAll(/drugRule\('([^']+)'/g),m=>m[1]);
- assert.equal(calls.length,13);
+ assert.equal(calls.length,15);
  for(const id of calls)assert(Object.hasOwn(context.registry,id),id);
- console.log('Shared medication registry: frozen definitions, 13 call sites, age refresh, unknown IDs and clinical override rejection passed. No dose arithmetic evaluated.');
+ console.log('Shared medication registry: frozen definitions, 15 call sites, age refresh, unknown IDs and clinical override rejection passed. No dose arithmetic evaluated.');
 }
