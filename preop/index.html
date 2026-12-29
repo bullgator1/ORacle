@@ -2201,8 +2201,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1Aspiration() {
-    title("GLP-1 and aspiration","Risk-based assessment, not an automatic hold.");
-    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    title("GLP-1 and aspiration","Metropolitan weekly hold plus individual aspiration-risk assessment.");
+    rec({tone:'warn',label:'Metropolitan practice — weekly GLP-1 / GIP-GLP-1 agents',main:'For planned elective surgery, hold weekly agents for 7 days before the procedure.',detail:'Local clinician-reported operational default, retained for straightforward scheduling and patient instructions; not a claim that a seven-day hold prevents aspiration. Confirm actual agent, dosing frequency, last dose and indication. Daily-agent local timing is not confirmed. Coordinate diabetes/metabolic management when withholding; assess symptoms and dose escalation even after a hold. If not held or symptomatic, attending reviews procedure urgency, risk, possible gastric ultrasound, modified airway plan or elective delay. Do not automatically cancel urgent care.',cite:'Metropolitan clinician report (2026-12-28); historical ASA 2023 approach; 2024 multisociety guidance, PMID 39370500.'});
+    rec({"tone":"info","label":"External multisociety guidance — low risk","main":"Most low-risk patients may continue GLP-1 agents under 2024 guidance.","detail":"This differs from the Metropolitan weekly-hold default. Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"info","label":"Medication pathway","main":"Review timing and current guidance.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 medication guidance",render:renderGLP1}]});
@@ -3029,8 +3030,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderGLP1() {
-    title("GLP-1 medications — risk based","Daily and weekly formulations.");
-    rec({"tone":"info","label":"Low risk","main":"Most stable low-risk patients can continue daily or weekly GLP-1 agents.","detail":"Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan. Confirm actual institutional policy.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
+    title("GLP-1 medications","Metropolitan weekly hold; external guidance and individual risk.");
+    rec({tone:'warn',label:'Metropolitan practice — weekly GLP-1 / GIP-GLP-1 agents',main:'For planned elective surgery, hold weekly agents for 7 days before the procedure.',detail:'Local clinician-reported operational default, retained for straightforward scheduling and patient instructions; not a claim that a seven-day hold prevents aspiration. Confirm actual agent, dosing frequency, last dose and indication. Daily-agent local timing is not confirmed. Coordinate diabetes/metabolic management when withholding; assess symptoms and dose escalation even after a hold. If not held or symptomatic, attending reviews procedure urgency, risk, possible gastric ultrasound, modified airway plan or elective delay. Do not automatically cancel urgent care.',cite:'Metropolitan clinician report (2026-12-28); historical ASA 2023 approach; 2024 multisociety guidance, PMID 39370500.'});
+    rec({"tone":"info","label":"External multisociety guidance — low risk","main":"Most low-risk patients may continue GLP-1 agents under 2024 guidance.","detail":"This differs from the Metropolitan weekly-hold default. Review dose, phase of therapy, symptoms, other gastric emptying disorders, and surgical/anesthetic plan.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"warn","label":"Higher risk","main":"Escalation phase, higher doses, weekly formulation, significant GI symptoms or known dysmotility.","detail":"Consider a preoperative liquid-only diet for at least 24 h, gastric ultrasound by trained clinician if available, and full-stomach precautions or delay if retained contents suspected. Delay elective surgery during escalation with significant symptoms until improved. Obesity indication alone is not a reason to withhold.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"warn","label":"If withholding is appropriate","main":"Duration of withholding is uncertain.","detail":"If shared decision favors holding, the multisociety document suggests using the earlier ASA schedule (daily: day of surgery; weekly: 7 days). This is not a universal requirement. Arrange glucose plan and day-of aspiration assessment; a hold does not guarantee empty stomach.","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16."});
     rec({"tone":"info","label":"Airway pathway","main":"Review aspiration risk and mitigation.","detail":"","cite":"2024 multisociety GLP-1 guidance (Kindel et al., doi:10.1007/s00464-024-11263-2); ADA Standards 2027 §16.",related:[{label:"GLP-1 aspiration risk",render:renderGLP1Aspiration}]});
@@ -3262,8 +3264,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Repaglinide, nateglinide — HOLD',
       detail:'Same rationale as sulfonylureas (insulin secretagogues).'});
     rec({tone:'warn', label:'GLP-1 agonists',
-      main:'Semaglutide, liraglutide, dulaglutide, exenatide, tirzepatide — context-dependent hold',
-      detail:'See the full GLP-1 section for 2024 multi-society guidance — the old uniform 7-day hold is no longer the default.',
+      main:'Metropolitan: hold weekly GLP-1/GIP-GLP-1 agents 7 days before elective surgery',
+      detail:'Local operational default for weekly formulations; external guidance permits continuation in selected patients. See the full GLP-1 section for metabolic and aspiration-risk review. Daily local timing not confirmed.',
       related:[{label:'GLP-1 full guidance', render:renderGLP1}]});
     rec({tone:'warn', label:'Amylin mimetics',
       main:'Pramlintide — HOLD',
@@ -4507,7 +4509,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'Metropolitan practice reported by department clinician; generally follows ASA guidance; established guidance: ASA 2017 (PMID 28045707), 2023 modular update (PMID 36629465).'});
     rec({tone:'info', label:'GLP-1 considerations',
       main:'See airway/aspiration section',
-      detail:'Risk-stratify rather than uniformly hold; 24-h clear liquid diet for higher-risk subgroups.',
+      detail:'Metropolitan default: hold weekly GLP-1 agents 7 days before elective surgery; assess residual aspiration risk and metabolic needs. External guidance differs.',
       related:[
         {label:'GLP-1 + aspiration', render: renderGLP1Aspiration, title:'GLP-1 aspiration'}
       ]});
