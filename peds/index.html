@@ -1617,6 +1617,33 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     dexamethasone_ponv_iv: () => Object.freeze({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', perKg: 0.15, cap: 4, conc: 'dexamethasone' })
   });
   const MEDICATION_PRESENTATION_KEYS = Object.freeze(['sub', 'src', 'indications']);
+  // Schema checks only: these do not validate clinical appropriateness or calculate doses.
+  function validateRoutineMedicationDefinition(d) {
+    if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('Medication definition must be an object');
+    ['name', 'dose'].forEach(key => {
+      if (typeof d[key] !== 'string' || !d[key].trim()) throw new Error('Missing medication ' + key);
+    });
+    ['perKg', 'perKgLow', 'perKgHigh', 'min', 'cap'].forEach(key => {
+      if (d[key] != null && (typeof d[key] !== 'number' || !Number.isFinite(d[key]) || d[key] <= 0)) {
+        throw new Error('Invalid medication numeric field: ' + key);
+      }
+    });
+    const scalar = d.perKg != null;
+    const low = d.perKgLow != null;
+    const high = d.perKgHigh != null;
+    if (low !== high) throw new Error('Both range endpoints are required');
+    if (scalar && low) throw new Error('Scalar and range cannot be combined');
+    if (low && d.perKgLow > d.perKgHigh) throw new Error('Medication range is reversed');
+    if (d.min != null && d.cap != null && d.min > d.cap) throw new Error('Minimum exceeds maximum');
+    if (!scalar && !low && (typeof d.custom !== 'string' || !d.custom.trim())) {
+      throw new Error('Ineligible rule needs explicit reference status');
+    }
+    if (d.unit != null && !['mg', 'mcg'].includes(d.unit)) throw new Error('Unsupported medication unit');
+    if (d.conc != null && (typeof d.conc !== 'string' || !Object.prototype.hasOwnProperty.call(CONC, d.conc))) {
+      throw new Error('Unknown concentration key');
+    }
+    return d;
+  }
   function drugRule(id, presentation) {
     if (!Object.prototype.hasOwnProperty.call(ROUTINE_MEDICATION_RULES, id)) {
       throw new Error('Unknown medication rule: ' + id);
@@ -1627,7 +1654,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         throw new Error('Clinical override is not permitted: ' + key);
       }
     });
-    return drug(Object.assign({}, ROUTINE_MEDICATION_RULES[id](), view));
+    const definition = validateRoutineMedicationDefinition(ROUTINE_MEDICATION_RULES[id]());
+    return drug(Object.assign({}, definition, view));
   }
   // ============ END SHARED ROUTINE MEDICATION RULES ============
 
