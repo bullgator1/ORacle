@@ -1,6 +1,6 @@
 {
- "status": "Worked by hand by Claude, then checked by Dr. Young: all 36 rows of the Volumes tab, 2026-12-29.",
- "strengths": "From Dr. Young's vial list, 2026-12-29. Corrected from his entry: epinephrine 1 mg (not 1 g) in 10 mL; midazolam 1 mg/mL (he confirmed 2 mg in 2 mL). Atropine is left out: 0.5 mg/mL not confirmed.",
+ "status": "Worked by hand by Claude, then checked by Dr. Young: all 39 rows of the Volumes tab, 2026-12-29.",
+ "strengths": "From Dr. Young's vial list, 2026-12-29. Corrected from his entry: epinephrine 1 mg (not 1 g) in 10 mL; midazolam 1 mg/mL (he confirmed 2 mg in 2 mL). Atropine 0.4 mg/mL: pharmacy syringe, 0.8 mg in 2 mL. Naloxone: Omnicell screen shows 2 mg/2 mL; 0.4 mL plus 9.6 mL saline makes 40 mcg/mL.",
  "cases": [
   {
    "rule": "rocuronium_intubation_iv",
@@ -217,6 +217,18 @@
    "dose": 200,
    "strength": 2,
    "mL": 100
+  },
+  {
+   "rule": "atropine_intubation_iv",
+   "dose": 0.2,
+   "strength": 0.4,
+   "mL": 0.5
+  },
+  {
+   "rule": "atropine_bradycardia_iv",
+   "dose": 0.5,
+   "strength": 0.4,
+   "mL": 1.25
   }
  ]
 }
