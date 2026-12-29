@@ -765,18 +765,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     var l = capN(lo, cap), h = capN(hi, cap);
     return (l === h ? ('' + h) : (l + '–' + h)) + ' ' + unit + capTag(hi, cap);
   }
-  // Blood-product display: capped mL volume + an "(≈ N units/pools)" equivalent, shown only
-  // once the high end reaches ≥1 unit (below that, just mL). label = 'u' or 'pools'.
-  function capRangeU(lo, hi, capMl, mlPerUnit, label) {
-    var l = capN(lo, capMl), h = capN(hi, capMl);
-    var mlStr = (l === h ? ('' + h) : (l + '–' + h)) + ' mL';
-    var ul = l / mlPerUnit, uh = h / mlPerUnit;
-    var fmt = function(x){ return x >= 10 ? ('' + Math.round(x)) : ('' + (Math.round(x * 10) / 10)); };
-    var parts = [];
-    if (uh >= 1) parts.push('≈ ' + (Math.round(ul * 10) === Math.round(uh * 10) ? fmt(uh) : (fmt(ul) + '–' + fmt(uh))) + ' ' + label);
-    if (hi > capMl) parts.push('adult max');
-    return mlStr + (parts.length ? ' (' + parts.join(', ') + ')' : '');
-  }
+  // Blood-component volume/unit conversion intentionally withheld pending local product and protocol validation.
   // mL given mg and concentration (mg/mL)
   function mgToMl(mg, conc) {
     if (mg == null || conc == null || conc === 0) return null;
@@ -1574,7 +1563,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       { title: 'Prophylaxis by surgery type', sub: 'Which antibiotic for which case + PCN-allergy alt', onClick: () => go('Prophylaxis by surgery type', 'b-abx-surgery', renderAbxBySurgery) },
       { title: 'Mask induction', sub: 'Inhalational, then IV access', onClick: () => go('Mask induction', 'b-mask', renderBundleMask) },
       { title: 'RSI', sub: 'Rapid sequence — preox, hypnotic + paralytic', onClick: () => go('RSI', 'b-rsi', renderBundleRSI) },
-      { title: 'MABL', sub: 'Maximum allowable blood loss — set transfusion threshold', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
+      { title: 'MABL', sub: 'Blood-loss planning estimate — reference only pending validation', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
     ]);
 
     // 2 — DRUG CLASSES
@@ -2330,92 +2319,39 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
     drug({ name: 'Maintenance', dose: '4-2-1 rule', sub: '4 mL/kg/hr first 10 kg, 2 next 10, 1 thereafter', custom: maint == null ? '—' : Math.round(maint) + ' mL/hr' });
 
-    sectionHead('Surgical requirements');
-    drug({ name: 'Minor surgery', dose: '3 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 3) + ' mL/hr' });
-    drug({ name: 'Moderate surgery', dose: '5 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 5) + ' mL/hr' });
-    drug({ name: 'Major surgery', dose: '7 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 7) + ' mL/hr' });
+    note('The 4-2-1 estimate is a starting reference, not a universal perioperative prescription. Neonates (especially preterm), renal/cardiac disease, glucose requirements and abnormal water balance need individualized fluids. Fixed surgical loss rates and automatically capped resuscitation boluses are not a hemorrhage prescription.', 'warn');
 
-    sectionHead('Resuscitation boluses');
-    drug({ name: 'Bolus — 10 mL/kg', sub: 'Cardiogenic/septic concern', dose: '10 mL/kg', custom: w == null ? '—' : capN(Math.round(w * 10), 1000) + ' mL' + capTag(Math.round(w * 10), 1000) });
-    drug({ name: 'Bolus — 20 mL/kg', sub: 'Standard resuscitation', dose: '20 mL/kg', custom: w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000) });
+    sectionHead('Surgical fluids and resuscitation');
+    note('Replace measured/estimated losses and reassess perfusion, urine output, glucose, electrolytes and fluid balance; avoid automatic third-space replacement. Septic, cardiogenic and hemorrhagic shock require distinct strategies. AHA/AAP PALS 2025 allows 10 or 20 mL/kg crystalloid aliquots in septic shock with reassessment after each; in cardiogenic shock, seek expert guidance and avoid volume overload. For life-threatening hemorrhage, call for blood early and use blood products rather than repeated crystalloid boluses when available. See ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
 
-    sectionHead('Estimated blood volume');
-    let ebvPerKg = null, ebvLabel = '';
-    if (m != null) {
-      if (m < 1) { ebvPerKg = 85; ebvLabel = '85 mL/kg (neonate)'; }
-      else if (m < 12) { ebvPerKg = 80; ebvLabel = '80 mL/kg (1–12mo)'; }
-      else if (m < 24) { ebvPerKg = 75; ebvLabel = '75 mL/kg (12–24mo)'; }
-      else if (m < 72) { ebvPerKg = 70; ebvLabel = '70 mL/kg (2–6yr)'; }
-      else { ebvPerKg = 65; ebvLabel = '65 mL/kg (>6yr)'; }
-    } else if (w != null) {
-      ebvPerKg = 70; ebvLabel = '70 mL/kg (default — enter age for age-graded value)';
-    }
-    drug({ name: 'EBV', dose: ebvLabel, custom: (ebvPerKg == null || w == null) ? '—' : Math.round(w * ebvPerKg) + ' mL' });
-
-    sectionHead('Transfusion');
-    drug({ name: 'Packed RBCs', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 700, 350, 'u') });
-    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k', custom: w == null ? '—' : capRangeU(Math.round(w * 5), Math.round(w * 10), 300, 300, 'u') });
-    drug({ name: 'Fresh frozen plasma', dose: '10–15 mL/kg', sub: 'Factor levels ↑ 15–20%', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 500, 250, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. Metropolitan cryo is reported to be requested separately from the MTP cooler; pediatric-specific workflow and pool size remain unconfirmed. No automatic pool or volume calculation until local component confirmed.' });
+    renderPediatricEBVReference();
+    renderPediatricComponentReference();
+    sectionHead('Stable-patient transfusion thresholds — not active hemorrhage');
+    note('AABB 2023: consider RBC transfusion at Hb &lt;7 g/dL in hemodynamically stable critically ill children without hemoglobinopathy, cyanotic heart disease or severe hypoxemia (strong recommendation, moderate certainty). In stable congenital heart disease, suggested thresholds differ by repair stage: 7 g/dL after biventricular repair, 9 after single-ventricle palliation, 7–9 if uncorrected (conditional, low certainty). Do not extrapolate to unstable hemorrhage, ECMO, severe hypoxemia or neonates.', 'info');
+    note('Very preterm neonates (&lt;30 weeks gestation): 2024 guideline thresholds vary by postnatal week and respiratory support in anemia management. On respiratory support: 11 / 10 / 9 g/dL for weeks 1 / 2 / ≥3; no/minimal support: 10 / 8.5 / 7 g/dL. Not active hemorrhage thresholds; coordinate with neonatology. AABB/ICTMG 2025 recommends platelets at &lt;25,000/µL for neonatal consumptive thrombocytopenia without major bleeding; PlaNeT-2 found harm at the more liberal prophylactic threshold. Not a platelet rule for actively bleeding infants or surgery.', 'warn');
+    note('Sources: AABB 2023 RBC (PMID 37824153); very preterm neonatal RBC guideline (PMID 38874929); AABB/ICTMG platelets 2025 (PMID 40440268); PlaNeT-2 (PMID 30387697); 2025 AHA/AAP PALS.', 'info');
   }
   registerStep('eq-fluids', 'Fluids & blood', renderFluids, ['Home', 'Equipment']);
 
+  function renderPediatricEBVReference() {
+    sectionHead('Estimated blood volume (EBV) — planning only');
+    note('Reference ranges differ across texts and by gestation, age, body habitus and physiology. ACCP 2022 pediatric perioperative opinion: preterm neonate 90–100 mL/kg, term neonate ~80 mL/kg; after 3 months ~70 mL/kg. Other neonatal surgical references use term 80–90 mL/kg and infants &gt;3 months 70–75 mL/kg. The ranges are not measured blood volume. Use clinician-verified measured weight and age/gestation-specific EBV; no default age-derived numeric output pending validation. Sources: PMC9400189; PMC7807903.', 'info');
+  }
+
+  function renderPediatricComponentReference() {
+    sectionHead('Component reference doses — not an order');
+    note('AABB Circular 2024 Table 3 applies to pediatric patients &lt;50 kg. Actual labeled volume, hematocrit/concentration, product choice, current bleeding, tolerance and blood-bank guidance determine prescribed aliquot and rate. No automatic mL, adult caps or bag/unit equivalents pending local transfusion protocol and independent calculator validation. In life-threatening bleeding, do not wait for routine crossmatch if emergency-release blood is indicated under blood-bank protocol.', 'warn');
+    drug({ name: 'RBCs (additive solution)', dose: '10–15 mL/kg', sub: 'CPD/CPDA-1 RBCs: 5–15 mL/kg; confirm product Hct and clinical response', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3. Hemoglobin increment varies with product, patient and ongoing bleeding.' });
+    drug({ name: 'Plasma components', dose: '10–15 mL/kg', sub: 'Use for indicated factor replacement/hemorrhage; not a minimally elevated INR alone', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3 and plasma section; do not transfuse solely for INR ≤1.7.' });
+    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: 'Confirm component type, dose, compatibility and response; no fixed count increment', custom: 'Blood bank', src: 'AABB Circular of Information 2024 Table 3. Single-donor/whole-blood-derived vs apheresis product volumes differ.' });
+    drug({ name: 'Cryoprecipitate', dose: '1–2 individual units/10 kg or 2–3 mL/kg', sub: 'For indicated fibrinogen replacement; repeat fibrinogen; pool size varies', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024 Table 3. Metropolitan cryo reported requested separately; pediatric workflow and pool size unconfirmed. No automatic unit or pool conversion.' });
+  }
+
   function renderMABL() {
-    titleWithFav('MABL — maximum allowable blood loss', 'MABL = EBV × (Starting Hct − Min Hct) / Starting Hct', 'eq-mabl');
-    const w = calcWeight();
-    const m = ageMonths();
-
-    // EBV
-    let ebvPerKg = 70;
-    if (m != null) {
-      if (m < 1) ebvPerKg = 85;
-      else if (m < 12) ebvPerKg = 80;
-      else if (m < 24) ebvPerKg = 75;
-      else if (m < 72) ebvPerKg = 70;
-      else ebvPerKg = 65;
-    }
-    const ebv = (w == null || m == null) ? null : w * ebvPerKg;
-
-    // Editable Hcts via ctx
-    // Require actual starting Hct and clinician-selected minimum; no default transfusion threshold.
-
-    function input(label, key, unit) {
-      const r = el('div', 'input-row');
-      r.appendChild(el('label', null, label));
-      const inp = document.createElement('input');
-      inp.type = 'number';
-      inp.inputMode = 'decimal';
-      inp.step = 'any';
-      inp.value = ctx[key];
-      inp.style.maxWidth = '120px';
-      inp.addEventListener('input', () => {
-        ctx[key] = inp.value === '' ? null : Number(inp.value);
-        recompute();
-      });
-      r.appendChild(inp);
-      r.appendChild(el('span', 'unit', unit));
-      stage.appendChild(r);
-    }
-    sectionHead('Inputs');
-    const ebvRow = el('div', 'note info');
-    ebvRow.innerHTML = '<strong>EBV:</strong> ' + (ebv == null ? '—' : Math.round(ebv) + ' mL') + ' (' + ebvPerKg + ' mL/kg' + (w != null ? ' × ' + roundMg(w) + ' kg' : '') + ')';
-    stage.appendChild(ebvRow);
-    input('Starting Hct', 'mablStart', '% (enter patient pre-op Hct)');
-    input('Minimum accepted Hct', 'mablMin', '% (individualized by clinician)');
-
-    sectionHead('Result');
-    const resultDiv = el('div');
-    resultDiv.id = '__mabl_result';
-    stage.appendChild(resultDiv);
-    function recompute() {
-      if (ebv == null || ctx.mablStart == null || ctx.mablMin == null || !Number.isFinite(ctx.mablStart) || !Number.isFinite(ctx.mablMin) || ctx.mablStart <= 0 || ctx.mablStart > 100 || ctx.mablMin <= 0 || ctx.mablMin > ctx.mablStart) {
-        resultDiv.innerHTML = '<div class="note">Enter age, weight, measured starting Hct and a valid clinician-selected minimum Hct.</div>';
-        return;
-      }
-      const mabl = ebv * (ctx.mablStart - ctx.mablMin) / ctx.mablStart;
-      resultDiv.innerHTML = '<div class="note success"><strong>MABL: ' + Math.round(mabl) + ' mL</strong><br><span style="font-size:12px;opacity:0.8">Planning estimate only; not a transfusion trigger. Reassess measured Hct, bleeding, physiology and clinical context.</span></div>';
-    }
-    recompute();
+    titleWithFav('MABL — maximum allowable blood loss', 'Planning reference only; not a transfusion trigger.', 'eq-mabl');
+    note('Published planning approximation: MABL = EBV × (starting Hct − lowest acceptable Hct) / starting Hct. Use clinician-verified EBV and contemporaneous measured Hct; lowest acceptable Hct is individualized by age, gestation, cardiac disease, respiratory support, oxygen delivery and clinical context. Assumes isovolemic dilution and is not valid as a trigger during uncontrolled hemorrhage. Automated result paused pending independent clinical validation of EBV selection and calculation. Use a locally validated tool while this is under review.', 'warn');
+    renderPediatricEBVReference();
+    note('Reassess measured blood loss, physiology, serial Hct/Hb and adequacy of source control; do not wait for a calculated MABL before treating shock. Source: pediatric perioperative review PMC6761773; AABB 2023 (PMID 37824153).', 'info');
   }
   registerStep('eq-mabl', 'MABL', renderMABL, ['Home', 'Equipment']);
 
@@ -2752,62 +2688,37 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ HEMORRHAGE / MASSIVE TRANSFUSION ============
 
   function renderHemorrhage() {
-    titleWithFav('Hemorrhage / massive transfusion', 'Massive transfusion in peds: >40 mL/kg PRBC in 24h OR >50% of EBV in 3h. Recognize early, transfuse balanced, replace calcium.', 'em-hemorrhage');
-    note('<strong>Sequence:</strong> recognize → call for blood → large-bore access → balanced resuscitation (1:1:1 plasma:plt:RBC) → replace calcium → TXA early → warm everything → monitor labs (Hgb, ionized Ca, K+, lactate, fibrinogen).', 'danger');
-
-    const w = calcWeight();
-    const m = ageMonths();
-
-    // EBV
-    let ebvPerKg = 70;
-    if (m != null) {
-      if (m < 1) ebvPerKg = 85;
-      else if (m < 12) ebvPerKg = 80;
-      else if (m < 24) ebvPerKg = 75;
-      else if (m < 72) ebvPerKg = 70;
-      else ebvPerKg = 65;
-    }
-    const ebv = w == null ? null : w * ebvPerKg;
-
-    sectionHead('Estimated blood volume (EBV)');
-    drug({ name: 'EBV', dose: ebvPerKg + ' mL/kg', sub: 'Massive transfusion threshold: 50% EBV in 3 h, or >40 mL/kg PRBC in 24 h',
-      custom: ebv == null ? '—' : Math.round(ebv) + ' mL (50% = ' + Math.round(ebv/2) + ' mL)' });
-
-    sectionHead('Components (per dose)');
-    drug({ name: 'Packed RBC', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 700, 350, 'u') });
-    drug({ name: 'FFP', dose: '10–15 mL/kg', sub: '↑ factors 15–20%; goal INR <1.5', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 500, 250, 'u') });
-    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k; goal >50k (or >100k if intracranial/spinal)', custom: w == null ? '—' : capRangeU(Math.round(w*5), Math.round(w*10), 300, 300, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. Metropolitan cryo is reported to be requested separately from the MTP cooler; pediatric-specific workflow and pool size remain unconfirmed. No automatic pool or volume calculation until local component confirmed.' });
-
-    sectionHead('Balanced ratio (MTP)');
-    note('<strong>1:1:1 PRBC : FFP : plt</strong> in volumes. Practical peds: every 10–15 mL/kg PRBC, give 10–15 mL/kg FFP + 5–10 mL/kg plt. Activate institutional Massive Transfusion Protocol (MTP) early — don\'t wait for it to be definitely needed.', 'info');
-
+    titleWithFav('Hemorrhage / massive transfusion', 'Life-threatening bleeding: activate pediatric MTP early and control source.', 'em-hemorrhage');
+    note('<strong>Act now:</strong> recognize compensated shock (hypotension may be late), summon anesthesia/surgical/trauma and blood-bank help, obtain suitable IV or temporary IO access, send urgent compatibility and coagulation labs without delaying emergency-release blood, start pediatric hemorrhage resuscitation and definitive hemorrhage control in parallel. If pediatric resources are insufficient, activate escalation/transfer support. Maintain age-appropriate perfusion, especially with suspected brain injury; avoid adult permissive hypotension.', 'danger');
+    note('Research definitions differ: MATIC included children receiving &gt;40 mL/kg total blood products over 6 h or under MTP activation. Neonatal large-volume definitions differ. These are not minimum requirements before activation. Metropolitan adult pack arrangements have been reported; no pediatric institutional MTP/pack or dosing scheme verified.', 'warn');
+    renderPediatricEBVReference();
+    renderPediatricComponentReference();
+    sectionHead('Balanced resuscitation — pediatric trauma evidence');
+    note('Prioritize early blood products over repeated crystalloid in traumatic hemorrhagic shock (AHA/AAP PALS 2025; pediatric trauma consensus 2023). TAXI-CAB suggests RBC:plasma:platelets ratios between 2:1:1 and 1:1:1 may be considered in critically injured children with hemorrhagic shock; low-certainty consensus, not a universal weight-based component shipping prescription. Pediatric LTOWB may be considered where blood-bank approved and available; evidence is predominantly observational and age/titer limits are protocol-specific. Follow local emergency issue and pediatric MTP, then individualize to bleeding, lab/VET results and response; coordinate ongoing components and deactivation with blood bank.', 'info');
     sectionHead('Adjuncts');
-    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under the trauma/MTP protocol; pediatric efficacy evidence remains limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
-    note('Citrate-related hypocalcemia: monitor ionized calcium during rapid transfusion; replace using pediatric MTP and measured ionized calcium. Do not use a fixed adult units-of-PRBC trigger for children. Verify salt, concentration, access and repeat testing; calcium salts are not volume-equivalent. No automated dose pending blood bank/pharmacy review.','warn');
-    drug({ name: 'Bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Only if pH <7.2 with adequate ventilation', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq' });
-
-    sectionHead('Targets (lab goals)');
+    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under trauma/MTP protocol; pediatric efficacy evidence is limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
+    note('Citrate-related hypocalcemia: monitor ionized calcium and ECG during rapid transfusion; replace toward normal using pediatric protocol and measured ionized calcium. Verify salt, concentration, secure access and repeat testing; calcium salts not volume-equivalent; do not co-infuse with citrated blood. No automated dose pending blood bank/pharmacy review.', 'warn');
+    note('Acidosis: correct hemorrhage, tissue perfusion and ventilation. Do not give bicarbonate automatically for a pH cutoff; severe refractory acidemia or a specific indication needs individualized critical care assessment, including ventilation/electrolytes. No automated bicarbonate dose here.', 'warn');
+    sectionHead('Serial assessment — not automatic transfusion triggers');
     const tbl = el('table', 'ref');
     const thead = el('thead'); const hr = el('tr');
-    ['Parameter', 'Target', 'Action if abnormal'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
+    ['Parameter', 'Assessment/action'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
     thead.appendChild(hr); tbl.appendChild(thead);
     const tbody = el('tbody');
     [
-      ['Hgb', '7–8 g/dL minimum', 'PRBC 10–15 mL/kg'],
-      ['INR', '<1.5', 'FFP 10–15 mL/kg'],
-      ['Platelets', '>50k (>100k if CNS/spine)', 'Plt 5–10 mL/kg'],
-      ['Fibrinogen', '>150–200 mg/dL', 'Cryo per blood bank / MTP; see component guidance above'],
-      ['Ionized Ca++', '>1.1 mmol/L', 'Replace per pediatric MTP and measured ionized calcium'],
-      ['K+', '<5.5 mEq/L', 'Treat hyperK (Ca, insulin/D, albuterol)'],
-      ['pH', '>7.2', 'Improve ventilation + perfusion; bicarb if severe'],
-      ['Temperature', '>36 °C', 'Warmer, forced air, warmed fluids'],
-      ['Lactate', '<2 mmol/L', 'Trend — marker of perfusion'],
+      ['Hb/Hct', 'Trend with actual blood loss and perfusion; do not wait for stable-patient thresholds during shock.'],
+      ['PT/INR, aPTT, VET if available', 'Assess coagulopathy in context; avoid plasma for mildly elevated INR alone; goal-directed therapy after empiric resuscitation.'],
+      ['Platelets', 'Consider bleeding site/severity, count and function; neonatal prophylactic thresholds are distinct.'],
+      ['Fibrinogen', 'Assess deficit and serial response; replace when indicated per pediatric protocol; no universal bleeding-setting target.'],
+      ['Ionized Ca / K / glucose', 'Use age-specific ranges and ECG; repeat frequently during resuscitation; suspected significant hyperkalemia needs urgent assessment and linked hyperkalemia pathway.'],
+      ['pH, lactate, perfusion', 'Trend and treat underlying bleeding/shock; avoid automatic bicarbonate or universal lactate cutoff.'],
+      ['Temperature', 'Prevent hypothermia; warm patient and eligible products using compatible cleared device.']
     ].forEach(r => { const tr = el('tr'); r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); });
     tbl.appendChild(tbody); stage.appendChild(tbl);
-
-    sectionHead('Pitfalls');
-    note('<strong>Hyperkalemia from old PRBC</strong> — units >2 weeks old leak K+; in massive transfusion or fast infusion, ECG changes can occur. Use fresh blood when available, especially in neonates. <strong>Hypothermia, acidosis, hypoCa</strong> form the "lethal trinity + 1" of trauma coagulopathy. Warm everything. <strong>Don\'t forget the cause</strong> — surgical bleeding needs surgical control; medical bleeding (DIC, dilutional) needs components.', 'warn');
+    sectionHead('Neonatal and small-patient safety');
+    note('Blood storage and irradiation increase extracellular potassium; rapid large-volume transfusion is particularly risky in neonates and small infants. Alert blood bank early for age-specific compatibility, aliquots, irradiation/CMV requirements when indicated and potassium-reduction strategy (e.g., selected fresher or modified RBCs under blood-bank policy). ABC-PICU found no outcome advantage of routinely fresh vs standard-issue RBC in its general critically ill pediatric population; it does not negate neonatal large-volume precautions. Do not delay life-saving blood solely to obtain a particular storage age.', 'warn');
+    note('Document actual delivered volume, monitor temperature/ECG/serial labs and avoid over-transfusion or incompatible circuit use. If reaction suspected, stop affected transfusion, assess/support patient and notify blood bank immediately; continue lifesaving resuscitation with a safe alternative per blood bank.', 'warn');
+    note('Sources: PALS 2025; PTHSCC 2023 (PMID 36245074); TAXI-CAB (PMC8820267); MATIC (PMID 33990098); AABB Circular 2024; ABC-PICU (PMID 31821429); Canadian Blood Services neonatal guide 2024. Pediatric MTP, product inventory and calculation validation pending at Metropolitan.', 'info');
   }
   registerStep('em-hemorrhage', 'Hemorrhage / massive transfusion', renderHemorrhage, ['Home', 'Emergent']);
 
