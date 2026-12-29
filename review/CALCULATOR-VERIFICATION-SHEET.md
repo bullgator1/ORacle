@@ -6,7 +6,7 @@ Proposed release scope; not a clinical protocol or completed validation. No calc
 
 Proposal: routine, non-emergency use in children age 2 years and older; measured weight only; medication amount in mg/mcg, not mL; per-indication allowlist. This deliberately narrow software-release population is not a claim that younger patients lack approved treatment. No auto-dose from emergency age-estimated weight. No generic age cap or adult ceiling copied between drugs.
 
-Owner decision: pending. Narrower scope still requires per-drug eligibility, organ-function, prior-dose, interaction and monitoring review; age/weight alone is insufficient.
+Owner accepted initial release scope: routine cases, age at least 2 years, measured weight, mass outputs first (conversation approval). This is not clinical or numerical validation. Narrower scope still requires per-drug eligibility, organ-function, prior-dose, interaction and monitoring review; age/weight alone is insufficient.
 
 ## Decision 2: PONV dosing pathway
 
@@ -14,13 +14,13 @@ Ondansetron: choose explicitly between current US label age-banded PONV rule and
 
 Dexamethasone: publisher-indexed Fifth Consensus supplement explicitly reports 0.15 mg/kg up to 4 mg for pediatric PONV. Full PDF remains inaccessible, so complete age/timing/safety specification is not yet verified. University of Illinois Chicago Drug Information Group May 2026 guidance corroborates the dose but does not replace the full primary guideline. Do not conflate PONV with airway edema or tonsillectomy regimens. Do not mark implementation-ready.
 
-Owner decision: choose intended PONV framework; pending. Source work for timing and complete dexamethasone eligibility continues independently.
+Owner selected clearly labeled pediatric consensus PONV framework (conversation approval); individual rules remain subject to verification. Source work for timing and complete dexamethasone eligibility continues independently.
 
 ## Decision 3: acetaminophen
 
 Proposal: IV perioperative pain only, age 2 years and older, with explicit schedule selection, age/weight branch and absolute limits from the verified label in batch 2. Prior amount/time and all-route exposure required for eligibility review. No automatic oral/rectal/neonatal transfer. Hepatic risk and organ-function review required.
 
-Owner decision: approve proposed scope or specify different route; pending. Independent expected-result fixtures absent.
+Working first implementation candidate: IV acetaminophen for perioperative pain; no activation approval or numerical acceptance recorded. Independent expected-result fixtures absent.
 
 ## Decision 4: glycopyrrolate and neuromuscular drugs
 
