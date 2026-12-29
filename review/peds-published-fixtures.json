@@ -30,6 +30,14 @@
   "apls": {
    "title": "APLS age formulas, as printed in O'Leary 2016 (Arch Dis Child) and Marikar (Arch Dis Child)",
    "url": "https://doi.org/10.1136/archdischild-2016-310917"
+  },
+  "ambu": {
+   "title": "Ambu AuraGain US data sheet and AuraOnce information sheet: patient weight bands (identical)",
+   "url": "https://www.life-assist.com/Content/Docs/AuraGain-Datasheet-US_Life-Assist.pdf"
+  },
+  "rch": {
+   "title": "Royal Children's Hospital Melbourne, hyperkalaemia guideline: nebulised salbutamol bands",
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/Hyperkalaemia/"
   }
  },
  "notUsed": [
@@ -1809,6 +1817,126 @@
    "weightKg": 25,
    "expected": 65,
    "source": "mgh"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 4,
+   "expected": 1,
+   "shown": "Size 1",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 5,
+   "expected": 1.5,
+   "shown": "Size 1.5",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 8,
+   "expected": 1.5,
+   "shown": "Size 1.5",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 10,
+   "expected": 1.5,
+   "shown": "Size 1.5 or 2",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 15,
+   "expected": 2,
+   "shown": "Size 2",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 20,
+   "expected": 2,
+   "shown": "Size 2 or 2.5",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 25,
+   "expected": 2.5,
+   "shown": "Size 2.5",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 30,
+   "expected": 2.5,
+   "shown": "Size 2.5 or 3",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 40,
+   "expected": 3,
+   "shown": "Size 3",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 50,
+   "expected": 3,
+   "shown": "Size 3 or 4",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 60,
+   "expected": 4,
+   "shown": "Size 4",
+   "source": "ambu"
+  },
+  {
+   "rule": "lma_ambu_size",
+   "weightKg": 80,
+   "expected": 5,
+   "shown": "Size 5",
+   "source": "ambu"
+  },
+  {
+   "rule": "albuterol_hyperkalemia_neb",
+   "weightKg": 10,
+   "expected": 2.5,
+   "source": "rch"
+  },
+  {
+   "rule": "albuterol_hyperkalemia_neb",
+   "weightKg": 25,
+   "expected": 2.5,
+   "source": "rch"
+  },
+  {
+   "rule": "albuterol_hyperkalemia_neb",
+   "weightKg": 26,
+   "expected": 5,
+   "source": "rch"
+  },
+  {
+   "rule": "albuterol_hyperkalemia_neb",
+   "weightKg": 40,
+   "expected": 5,
+   "source": "rch"
+  },
+  {
+   "rule": "tranexamic_trauma_iv",
+   "weightKg": 16,
+   "expected": 240,
+   "source": "credd"
+  },
+  {
+   "rule": "tranexamic_trauma_iv",
+   "weightKg": 40,
+   "expected": 600,
+   "source": "credd"
   }
  ],
  "estimateNote": "Weights worked by hand from the printed APLS formulas. Doses are then the published chart doses at that weight.",
