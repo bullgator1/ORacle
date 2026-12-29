@@ -1,10 +1,10 @@
 # Pediatric calculators, third release
 
-33 more cards on (64 total), in two steps the same day: 25, then 8 antibiotics. 4 built but off. 30 held. Full list: `review/peds-calculator-inventory-v2.md`.
+36 more cards on (67 total), in three steps the same day: 25, then 8 antibiotics, then rocuronium and atracurium maintenance and nasal tube depth. 1 built but off. 30 held. Full list: `review/peds-calculator-inventory-v2.md`.
 
 ## Where the expected answers come from
 
-- 92 worked doses in `review/peds-worksheet-fixtures.json`: worked by hand by Claude from the stated rule, then checked by Dr. Young on the worksheet. They are not his original 26 fixtures, which are unchanged.
+- 101 worked doses in `review/peds-worksheet-fixtures.json`: worked by hand by Claude from the stated rule, then checked by Dr. Young on the worksheet. They are not his original 26 fixtures, which are unchanged.
 - TXA (Queensland chart), albuterol (Royal Children's Hospital Melbourne) and LMA size (Ambu data sheets) use published values.
 - The hand math found two faults in cards that were still off: acetaminophen every 4 h rounded 612.5 mg up to 613, and a cuffed tube at age 5 came out 5.0 instead of 4.5. Both are fixed.
 

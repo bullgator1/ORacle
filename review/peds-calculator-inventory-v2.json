@@ -230,8 +230,8 @@
    "group": "routine",
    "item": "Rocuronium 0.15 mg/kg, maintenance, at the third twitch",
    "pages": "cat-nmb",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab).",
+   "state": "released",
+   "dependency": "",
    "rule": "rocuronium_maintenance_iv"
   },
   {
@@ -270,9 +270,9 @@
    "group": "routine",
    "item": "Atracurium 0.08-0.1 mg/kg, maintenance, age 2 and up",
    "pages": "cat-nmb",
-   "state": "built_awaiting_verification",
+   "state": "released",
    "rule": "atracurium_maintenance_iv",
-   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab)."
+   "dependency": ""
   },
   {
    "group": "routine",
@@ -742,8 +742,8 @@
    "group": "nonmedication",
    "item": "Nasal tube depth",
    "pages": "eq-ett b-room",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab).",
+   "state": "released",
+   "dependency": "",
    "rule": "ett_nasal_depth_cm"
   },
   {

@@ -1645,7 +1645,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       'mabl_ml',
       // 2026-12-29, surgical antibiotics
       'cefazolin_prophylaxis_iv', 'cefoxitin_prophylaxis_iv', 'ceftriaxone_prophylaxis_iv', 'vancomycin_prophylaxis_iv',
-      'clindamycin_prophylaxis_iv', 'ampicillin_sulbactam_prophylaxis_iv', 'metronidazole_prophylaxis_iv', 'ciprofloxacin_prophylaxis_iv']);
+      'clindamycin_prophylaxis_iv', 'ampicillin_sulbactam_prophylaxis_iv', 'metronidazole_prophylaxis_iv', 'ciprofloxacin_prophylaxis_iv',
+      'rocuronium_maintenance_iv', 'atracurium_maintenance_iv', 'ett_nasal_depth_cm']);
     const STEROIDAL = ['rocuronium', 'vecuronium'];
     const NONDEPOLARIZING = ['rocuronium', 'vecuronium', 'cisatracurium', 'atracurium'];
     const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -1797,7 +1798,6 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       vancomycin_prophylaxis_iv: { perKg: 15, cap: 1500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Vancomycin allergy, kidney disease, or already on antibiotics?' },
       metronidazole_prophylaxis_iv: { perKg: 15, cap: 500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Metronidazole allergy, liver disease, or already on antibiotics?' },
       ciprofloxacin_prophylaxis_iv: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 1, ask: 'Quinolone allergy, long QT, myasthenia, or already on antibiotics?' },
-      // Built, not released: waiting for Dr. Young to check the worked doses.
       rocuronium_maintenance_iv: { perKg: 0.15, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'Third twitch is back, on sevoflurane or isoflurane', ask: NMBA_ASK },
       atracurium_maintenance_iv: { pick: [0.08, 0.1], unit: 'mg', dp: 1, from: 2, confirm: 'The monitor shows the block wearing off', ask: NMBA_ASK },
       ett_nasal_depth_cm: { ageOnly: true, formula: 'ettNasal', unit: 'cm at the nostril', dp: 1, from: 1, to: 13 },
@@ -2017,6 +2017,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     ceftriaxone_prophylaxis_iv: 'Never mix with calcium.', vancomycin_prophylaxis_iv: 'Over at least 60 min. Start 60–120 min before incision.',
     clindamycin_prophylaxis_iv: 'Within 60 min of incision. Infuse slowly.', ampicillin_sulbactam_prophylaxis_iv: 'This is the ampicillin part. Each 1.5 g of the combined drug has 1 g of ampicillin.',
     metronidazole_prophylaxis_iv: 'Within 60 min of incision.', ciprofloxacin_prophylaxis_iv: 'Over 60 min. Start 60–120 min before incision.',
+    ett_nasal_depth_cm: 'Confirm with capnography and both sides of the chest.',
     lma_ambu_size: 'Check the package and the fit.', ebv_ml: 'An estimate for planning.', mabl_ml: 'For planning only. Do not wait for this number if the child is unstable.',
     maintenance_421: 'An estimate for isotonic fluid. Adjust for losses, glucose and sodium.'
   };
@@ -2797,7 +2798,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     row('Circuit / bag / face mask', 'Verify patient-size fit', 'Check equipment, dead space/compliance, seal and backup.');
     row('OPA / SGA / laryngoscope', 'Prepare appropriate sizes and rescue devices', 'See ' + 'Airway adjuncts for device-specific references; verify package and fit.');
     renderETTDoses();
-    row('Nasal ETT, and any tube under age 2', 'Verify size and depth', 'Use the age and weight references; prepare adjacent sizes.');
+    row('Nasal tube size, and any tube under age 2', 'Verify size and depth', 'Use the age and weight references; prepare adjacent sizes.');
     note('See ' + pl('eq-ett','Endotracheal tube') + ' and ' + pl('eq-airway','Airway adjuncts') + ' for shared reference guidance.', 'info');
     sectionHead('Monitoring');
     renderBPCuffReference();
