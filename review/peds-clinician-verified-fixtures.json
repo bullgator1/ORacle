@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "source": "ORacle_Dose_Verification_Worksheet_v1_1_completed.docx",
+  "provenance": "Values transcribed, not recomputed. Initially AI-drafted; user subsequently explicitly confirmed independent verification in chat. No signature, specific verification method or build test inferred.",
+  "status": "Clinician-verified expected numerical fixtures only; clinical extensions require source reconciliation; not a release switch or passing test report.",
+  "cases": [
+    {
+      "id": "R01",
+      "drug": "rocuronium",
+      "input": {
+        "ageYears": 2,
+        "weightKg": 10,
+        "weightSource": "measured"
+      },
+      "expectedMg": 6,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "R02",
+      "drug": "rocuronium",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured"
+      },
+      "expectedMg": 12,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "R03",
+      "drug": "rocuronium",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 35,
+        "weightSource": "measured"
+      },
+      "expectedMg": 21,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "R04",
+      "drug": "rocuronium",
+      "input": {
+        "ageYears": 16,
+        "weightKg": 60,
+        "weightSource": "measured"
+      },
+      "expectedMg": 36,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "R09",
+      "drug": "rocuronium",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 70,
+        "weightSource": "measured"
+      },
+      "expectedMg": 42,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S01",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "depth": "T2"
+      },
+      "expectedMg": 40,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S02",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 35,
+        "weightSource": "measured",
+        "blocker": "vecuronium",
+        "depth": "T2"
+      },
+      "expectedMg": 70,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S03",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "tofCount": 0,
+        "ptc": 1
+      },
+      "expectedMg": 80,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S04",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 16,
+        "weightKg": 60,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "tofCount": 0,
+        "ptc": 2
+      },
+      "expectedMg": 240,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S09",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "tofCount": 4,
+        "tofRatio": 0.5
+      },
+      "expectedMg": 40,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S10",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "tofCount": 1
+      },
+      "expectedMg": 80,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "S11",
+      "drug": "sugammadex",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "rocuronium",
+        "tofCount": 0,
+        "ptc": 5
+      },
+      "expectedMg": 80,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "N01",
+      "drug": "neostigmine",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "tofRatio": 0.7,
+        "selectedMgPerKg": 0.015
+      },
+      "expectedMg": 0.3,
+      "prerequisite": "Antimuscarinic plan required by reviewed specification",
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "N02",
+      "drug": "neostigmine",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "tofRatio": 0.7,
+        "selectedMgPerKg": 0.03
+      },
+      "expectedMg": 0.6,
+      "prerequisite": "Antimuscarinic plan required by reviewed specification",
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "N03",
+      "drug": "neostigmine",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 35,
+        "weightSource": "measured",
+        "tofRatio": 0.4,
+        "selectedMgPerKg": 0.04
+      },
+      "expectedMg": 1.4,
+      "prerequisite": "Antimuscarinic plan required by reviewed specification",
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "N09",
+      "drug": "neostigmine",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured",
+        "blocker": "cisatracurium",
+        "tofCount": 2,
+        "selectedMgPerKg": 0.05
+      },
+      "expectedMg": 1,
+      "prerequisite": "Antimuscarinic plan required by reviewed specification",
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "N10",
+      "drug": "neostigmine",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 35,
+        "weightSource": "measured",
+        "blocker": "cisatracurium",
+        "tofCount": 1,
+        "firstTwitchAtLeast10Percent": true,
+        "selectedMgPerKg": 0.05
+      },
+      "expectedMg": 1.75,
+      "prerequisite": "Antimuscarinic plan required by reviewed specification",
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "O01",
+      "drug": "ondansetron",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured"
+      },
+      "expectedMg": 2,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "O02",
+      "drug": "ondansetron",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 39,
+        "weightSource": "measured"
+      },
+      "expectedMg": 3.9,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "O03",
+      "drug": "ondansetron",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 40,
+        "weightSource": "measured"
+      },
+      "expectedMg": 4,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "O04",
+      "drug": "ondansetron",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 41,
+        "weightSource": "measured"
+      },
+      "expectedMg": 4,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "O05",
+      "drug": "ondansetron",
+      "input": {
+        "ageYears": 13,
+        "weightKg": 30,
+        "weightSource": "measured"
+      },
+      "expectedMg": 4,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "D01",
+      "drug": "dexamethasone",
+      "input": {
+        "ageYears": 5,
+        "weightKg": 20,
+        "weightSource": "measured"
+      },
+      "expectedMg": 3,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "D02",
+      "drug": "dexamethasone",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 26,
+        "weightSource": "measured"
+      },
+      "expectedMg": 3.9,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "D03",
+      "drug": "dexamethasone",
+      "input": {
+        "ageYears": 10,
+        "weightKg": 27,
+        "weightSource": "measured"
+      },
+      "expectedMg": 4,
+      "softwareStatus": "not_run"
+    },
+    {
+      "id": "D04",
+      "drug": "dexamethasone",
+      "input": {
+        "ageYears": 16,
+        "weightKg": 60,
+        "weightSource": "measured"
+      },
+      "expectedMg": 4,
+      "softwareStatus": "not_run"
+    }
+  ]
+}
