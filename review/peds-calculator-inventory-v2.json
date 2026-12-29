@@ -572,10 +572,10 @@
   },
   {
    "group": "volume",
-   "item": "All drug volumes in mL",
+   "item": "mL for atropine, powder antibiotics, ibuprofen and albuterol",
    "pages": "all",
    "state": "held",
-   "dependency": "Built and off. Needs Dr. Young to check the Volumes tab, and to confirm the midazolam and atropine strengths. Powder antibiotics stay mg only until a mixed strength is given.",
+   "dependency": "mL is on for every other drug with a dose. Atropine: needs the pharmacy syringe label (0.5 mg/mL not confirmed). Powder antibiotics: need the strength after mixing. Ibuprofen: only tablets stocked. Albuterol: only the inhaler reported.",
    "rule": null
   },
   {
@@ -786,5 +786,39 @@
    "dependency": "Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only.",
    "rule": null
   }
+ ],
+ "volumesOn": [
+  "roc",
+  "sux",
+  "vec",
+  "cis",
+  "atr",
+  "sug",
+  "neo",
+  "gly",
+  "ket",
+  "eto",
+  "mid",
+  "fen",
+  "mor",
+  "nal",
+  "lid",
+  "tor",
+  "apap",
+  "ond",
+  "dex",
+  "epi",
+  "epiIm",
+  "amio",
+  "ade",
+  "txa",
+  "dan",
+  "lev",
+  "fos",
+  "val",
+  "cef",
+  "cli",
+  "met",
+  "cip"
  ]
 }

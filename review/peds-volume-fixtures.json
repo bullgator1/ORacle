@@ -1,6 +1,6 @@
 {
- "status": "Worked by hand by Claude. NOT yet checked by Dr. Young; no volume is shown in the app until he does.",
- "strengths": "From Dr. Young's vial list, 2026-12-29. Corrected from his entry: epinephrine 1 mg (not 1 g) in 10 mL; midazolam 1 mg/mL (he wrote 2 mg/mL; US vials are 1 or 5). Atropine is left out: 0.5 mg/mL not confirmed.",
+ "status": "Worked by hand by Claude, then checked by Dr. Young: all 36 rows of the Volumes tab, 2026-12-29.",
+ "strengths": "From Dr. Young's vial list, 2026-12-29. Corrected from his entry: epinephrine 1 mg (not 1 g) in 10 mL; midazolam 1 mg/mL (he confirmed 2 mg in 2 mL). Atropine is left out: 0.5 mg/mL not confirmed.",
  "cases": [
   {
    "rule": "rocuronium_intubation_iv",

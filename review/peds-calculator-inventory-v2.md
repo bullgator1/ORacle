@@ -8,6 +8,8 @@
 
 Cardiac arrest drugs and the two defibrillation cards may use an age-estimated weight if the clinician ticks it (Dr. Young, 2026-12-29). Nothing else may. Tube size and depth use age only.
 
+Drug volumes: on for 32 products. The clinician must pick the strength on the label each time.
+
 ## Routine drugs, dose only
 
 | Item | Screens | State | What it waits on |
@@ -94,7 +96,7 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Item | Screens | State | What it waits on |
 |---|---|---|---|
 | Lipid bolus 1.5 mL/kg, under 70 kg | em-last | On | — |
-| All drug volumes in mL | all | Held | Built and off. Needs Dr. Young to check the Volumes tab, and to confirm the midazolam and atropine strengths. Powder antibiotics stay mg only until a mixed strength is given. |
+| mL for atropine, powder antibiotics, ibuprofen and albuterol | all | Held | mL is on for every other drug with a dose. Atropine: needs the pharmacy syringe label (0.5 mg/mL not confirmed). Powder antibiotics: need the strength after mixing. Ibuprofen: only tablets stocked. Albuterol: only the inhaler reported. |
 | Calcium chloride and gluconate | em-hyperk | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Lipid infusion for LAST, 0.25 mL/kg/min | em-last | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Vasoactive infusions | cat-vasoactive | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
