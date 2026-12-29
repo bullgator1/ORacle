@@ -1965,8 +1965,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderLA() {
     titleWithFav('Local anesthetics','Route-specific dosing and systemic toxicity','cat-la');
     note('The previous universal maximum-dose and caudal volume calculator is withdrawn pending pediatric regional anesthesia review. Choose the dose by age, agent, block, concentration, volume, injection site, comorbidities and cumulative exposure. A maximum single-injection reference is not an IV toxicity threshold or a limit on an entire continuous epidural course.','warn');
-    note('Use the lowest effective dose, account for all local anesthetics, aspirate and inject incrementally with monitoring and LAST rescue available. For caudal blocks, assess the total mg/kg as well as spread and concentration; infants require particular caution.','info');
+    note('Use the lowest effective dose, account for all local anesthetics, aspirate and inject incrementally with monitoring and LAST rescue available. For caudal blocks, assess the total mg/kg as well as spread and concentration; infants require particular caution. Include the test dose and any surgical infiltration. The 2018 ASRA/ESRA expert recommendations suggest 0.5–1.5 mg/kg bupivacaine or ropivacaine for upper-extremity peripheral nerve blocks; this is not a universal pediatric dose range.','info');
     note('<a href="https://doi.org/10.1097/AAP.0000000000000702" target="_blank" rel="noopener">ASRA/ESRA pediatric regional anesthesia dosing recommendations (2018)</a>','info');
+    note('Have 20% lipid rescue immediately available: '+pl('em-last','LAST checklist')+'.','warn');
   }
   registerStep('cat-la', 'Local anesthetics', renderLA, ['Home']);
 
@@ -1977,6 +1978,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Code blue / PALS', 'Patient-specific weight-based PALS doses.', 'em-pals');
     note('<strong>Cycle:</strong> Compressions, epi q3–5min, rhythm check q2min, shock if shockable. High-quality CPR is the #1 intervention.', 'danger');
 
+    note('If arrest may be due to local anesthetic systemic toxicity, use the dedicated '+pl('em-last','LAST checklist')+' (reduced initial epinephrine dose; no additional local anesthetics), not routine PALS drug doses.','danger');
     sectionHead('Vasopressors / inotropes');
     drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg (1:10,000)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
     note('Established guidance — AHA/AAP PALS 2025: rapidly obtain IV or IO access; preferred over endotracheal administration. Neonatal resuscitation has a separate algorithm.','warn');
@@ -2075,8 +2077,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Under 70 kg — infusion',dose:'0.25 mL/kg/min'});
     drug({name:'Over 70 kg — bolus',dose:'Approximately 100 mL over 2–3 min'});
     drug({name:'Over 70 kg — infusion',dose:'Approximately 250 mL over 15–20 min'});
-    note('If still unstable, repeat bolus and double infusion. Continue lipid at least 15 min after stability. Maximum total 12 mL/kg. Observe at least 2 h after seizure, 4–6 h after cardiovascular instability; individualized after arrest. Refer to checklist at the bedside.','warn');
-    note('<a href="https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf" target="_blank" rel="noopener">ASRA LAST checklist (2020)</a>','info');
+    note('For patients under 40 kg consider a pump; at the 70 kg boundary consult the checklist/team. If still unstable, repeat bolus and double infusion. Continue lipid at least 15 min after stability. Maximum total 12 mL/kg. Observe at least 2 h after seizure, 4–6 h after cardiovascular instability; individualized after arrest. Refer to checklist at the bedside. Consider cardiopulmonary bypass/ECMO early for refractory instability. AHA 2025: sodium bicarbonate is reasonable for life-threatening wide-complex tachycardia caused by LAST. Propofol is not a lipid substitute.','warn');
+    note('<a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA LAST checklist (2020)</a> — update anticipated early 2027; re-review when released. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">AHA 2025 special circumstances</a>.','info');
   }
   registerStep('em-last', 'LAST', renderLAST, ['Home', 'Scenarios']);
 
