@@ -1,15 +1,20 @@
 /* ORacle service worker — offline support for OR dead-zones.
  *
  * Strategy:
- *   - App pages + scripts: NETWORK-FIRST. When you have signal you always get the
- *     freshest content (no stale-dosing risk); when you're offline you fall back to
- *     the last cached copy. Because it's network-first, content updates propagate
- *     automatically online — you do NOT need to bump the version for content edits.
- *   - Images / fonts: CACHE-FIRST (fast, and available offline once seen).
+ *   - App pages + scripts: NETWORK FIRST, WITH A TIME LIMIT. Good signal always gives the current version.
+ *     If the whole file has not arrived in WAIT_MS, or there is no connection, the saved copy opens instead and is
+ *     marked data-oracle-saved="1". The page then says it is a saved copy, shows its build, and keeps checking.
+ *     A saved copy is never shown as if it were current.
+ *   - Images / fonts: CACHE-FIRST, with the same limit so a font can't hold up a page.
  *
- * Only bump CACHE below if you change THIS file's logic or the precache list.
+ * One copy is stored per page. Bump CACHE only if you change THIS file's logic or the precache list.
+ * After changing any app file run: node tools/stamp-build.cjs
  */
-const CACHE = 'oracle-v6';
+const WAIT_MS = 5000;       // longest wait for the network when a saved copy exists
+const WAIT_WEAK_MS = 500;   // used for WEAK_FOR_MS after a timeout, so four pages don't each wait in turn
+const WEAK_FOR_MS = 20000;
+const WAIT_NO_COPY_MS = 30000;
+const CACHE = 'oracle-v7';
 
 // Precached on install so the apps work offline even before each one is opened.
 const CORE = [
@@ -42,33 +47,72 @@ function pageKey(req) {
   return u.href;
 }
 
+let weakUntil = 0;
+const overdue = new Map(); // page address -> stop(), for requests that ran past the limit
+const after = (ms, value) => new Promise((done) => setTimeout(() => done(value), ms));
+
+// Fetches a whole file, not just its headers, and saves it. A stalled download counts as no answer.
+async function fromNetwork(url, key) {
+  // A request that never answered would hold up the next one for the same page, so drop it first.
+  if (overdue.has(key)) { overdue.get(key)(); overdue.delete(key); }
+  const ctl = new AbortController(), stop = () => ctl.abort();
+  const limit = setTimeout(() => overdue.set(key, stop), WAIT_WEAK_MS), giveUp = setTimeout(stop, WAIT_NO_COPY_MS);
+  let res, body;
+  try { res = await fetch(url, {cache: 'no-cache', signal: ctl.signal}); body = await res.arrayBuffer(); }
+  finally { clearTimeout(limit); clearTimeout(giveUp); if (overdue.get(key) === stop) overdue.delete(key); }
+  const headers = {'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream'};
+  if (res.status === 200) {
+    weakUntil = 0;
+    try { const c = await caches.open(CACHE); await c.put(key, new Response(body.slice(0), {headers})); } catch (e) {}
+  }
+  return new Response(body, {status: res.status, headers});
+}
+
+async function savedCopy(key) {
+  const page = await (await caches.open(CACHE)).match(key);
+  if (!page) return null;
+  const type = page.headers.get('Content-Type') || '', headers = {'Content-Type': type, 'X-Oracle-Saved': '1'};
+  if (!type.includes('text/html')) return new Response(await page.arrayBuffer(), {headers});
+  return new Response((await page.text()).replace('<html', '<html data-oracle-saved="1"'), {headers});
+}
+
+function networkFirst(event) {
+  const req = event.request, key = pageKey(req);
+  // The page's own "is there an update?" question: a real answer from the network, or a failure. Never the saved copy.
+  if (req.headers.get('X-Oracle-Check')) return Promise.race([fromNetwork(key, key), after(WAIT_NO_COPY_MS, null)]).then((r) => r || Response.error()).catch(() => Response.error());
+  const net = fromNetwork(key, key).catch(() => null);
+  event.waitUntil(net);     // a late answer is still saved for next time
+  return (async () => {
+    const first = await Promise.race([net, after(Date.now() < weakUntil ? WAIT_WEAK_MS : WAIT_MS, 'late')]);
+    if (first && first !== 'late' && first.status < 500) return first;
+    if (first === 'late') weakUntil = Date.now() + WEAK_FOR_MS;
+    const saved = await savedCopy(key);
+    if (saved) return saved;
+    const last = first === 'late' ? await Promise.race([net, after(WAIT_NO_COPY_MS, null)]) : first;
+    if (last) return last;
+    if (req.mode !== 'navigate') return Response.error();
+    return new Response('ORacle: this page is not cached. Reconnect to load the requested clinical reference.', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+  })();
+}
+
 function putInCache(req, res) {
   try { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } catch (e) {}
   return res;
 }
 
-function networkFirst(req) {
-  const key = pageKey(req);
-  return fetch(req, {cache:'no-cache'})
-    .then((res) => (res && res.status === 200) ? putInCache(key, res) : res)
-    .catch(() => caches.open(CACHE).then(async c => {
-      const page = await c.match(key); if (page) return page;
-      if (req.mode !== 'navigate') return Response.error();
-      return new Response('ORacle: this page is not cached. Reconnect to load the requested clinical reference.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
-    }));
-}
-
 function cacheFirst(req) {
-  return caches.open(CACHE).then((c) => c.match(req)).then((m) => m || fetch(req)
-    .then((res) => (res && (res.status === 200 || res.type === 'opaque')) ? putInCache(req, res) : res)
-    .catch(() => m || Response.error()));
+  return caches.open(CACHE).then((c) => c.match(req)).then((m) => m || Promise.race([
+    fetch(req).then((res) => (res && (res.status === 200 || res.type === 'opaque')) ? putInCache(req, res) : res),
+    after(WAIT_MS, null)
+  ]).then((res) => res || Response.error()).catch(() => Response.error()));
 }
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  let path = '';
-  try { path = new URL(req.url).pathname; } catch (e) {}
-  const fresh = req.mode === 'navigate' || path.endsWith('.js') || path.endsWith('index.html') || path.endsWith('/');
-  event.respondWith(fresh ? networkFirst(req) : cacheFirst(req));
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  const own = url.origin === self.location.origin, p = url.pathname;
+  const fresh = own && (req.mode === 'navigate' || p.endsWith('.js') || p.endsWith('index.html') || p.endsWith('/'));
+  event.respondWith(fresh ? networkFirst(event) : cacheFirst(req));
 });

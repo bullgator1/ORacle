@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8d4566"><title>ORacle · OB Anesthesia</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="oracle-build" content="2026-12-29-ffde623"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8d4566"><title>ORacle · OB Anesthesia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f6f4ef;--paper:#fffdf9;--ink:#23201d;--muted:#6b645c;--line:#e2dcd2;--pink:#8d4566;--soft:#f4e5ec;--red:#a62239;--danger:#fae9e9;--warn:#7a5416;--warnbg:#fbf1d9;--teal:#2f6f6a}
@@ -45,4 +45,37 @@ function render(id){const s=byId.get(id);if(!s){home();return;}current=id;stage.
 function goto(id){if(id&&!byId.has(id))return;search.value='';if(id)render(id);else home();const hash=id?'#'+id:'';if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);window.scrollTo(0,0)}
 window.ORACLE_GOTO=goto;window.ORACLE_CURRENT=()=>current;window.ORACLE_TOOLS={home:()=>goto(''),search:()=>{goto('');search.focus()}};
 document.getElementById('home-btn').onclick=()=>goto('');document.getElementById('clear').onclick=()=>{goto('');search.focus()};search.oninput=()=>{home(search.value);if(location.hash)history.replaceState(null,'',location.pathname+location.search)};window.addEventListener('hashchange',()=>goto(location.hash.slice(1)));goto(location.hash.slice(1));
-</script></body></html>
+</script><!-- saved-copy:start -->
+<style>
+  .oracle-build{padding:10px 12px 14px;text-align:center;font:400 11px/1.4 system-ui,sans-serif;opacity:.7}
+  .oracle-saved{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#8a2f00;color:#fff;font:500 13px/1.35 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+  .oracle-saved b{font-weight:700}
+  .oracle-saved button{font:inherit;min-height:36px;padding:4px 14px;border:1px solid #fff;border-radius:8px;background:transparent;color:#fff}
+  .oracle-saved.current{background:#1f5c3a}
+  @media print{.oracle-saved{position:static}}
+</style>
+<script>
+(function () {
+  // The service worker marks a page it had to open from the saved copy. This says so, and keeps checking until it has an answer.
+  var root = document.documentElement, meta = document.querySelector('meta[name="oracle-build"]'), build = meta && meta.content || 'unknown';
+  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Build ' + build; document.body.appendChild(foot);
+  if (root.getAttribute('data-oracle-saved') !== '1') return;
+  var bar = document.createElement('div'), text = document.createElement('span'), btn = document.createElement('button'), busy = false, done = false, timer;
+  bar.className = 'oracle-saved'; bar.setAttribute('role', 'status'); btn.type = 'button';
+  function say(strong, rest, label, act) { text.textContent = ''; var b = document.createElement('b'); b.textContent = strong; text.appendChild(b); text.appendChild(document.createTextNode(' ' + rest)); btn.hidden = !label; btn.textContent = label || ''; btn.onclick = act || null; root.style.scrollPaddingBottom = document.body.style.paddingBottom = Math.max(bar.offsetHeight, 64) + 'px'; }
+  function unchecked() { say('Saved copy.', 'Could not check for an update. Build ' + build, 'Check again', check); }
+  function check() {
+    if (busy || done) return; busy = true; btn.disabled = true; btn.textContent = 'Checking…';
+    fetch(location.pathname, { cache: 'no-cache', headers: { 'X-Oracle-Check': '1' } }).then(function (r) { if (!r.ok || r.headers.get('X-Oracle-Saved')) throw 0; return r.text(); }).then(function (html) {
+      var m = html.match(/<meta name="oracle-build" content="([^"]*)"/); if (!m) throw 0;
+      done = true; clearInterval(timer);
+      if (m[1] === build) { bar.className += ' current'; say('Checked.', 'This is the current version. Build ' + build); setTimeout(function () { bar.remove(); document.body.style.paddingBottom = root.style.scrollPaddingBottom = ''; }, 5000); }
+      else say('Old copy.', 'A newer version is ready. You are using build ' + build + '. Reloading clears the patient.', 'Reload', function () { location.reload(); });
+    }).catch(function () { unchecked(); }).then(function () { busy = false; btn.disabled = false; });
+  }
+  bar.appendChild(text); bar.appendChild(btn); document.body.appendChild(bar); unchecked();
+  timer = setInterval(check, 30000); window.addEventListener('online', check); setTimeout(check, 1500);
+})();
+</script>
+<!-- saved-copy:end -->
+</body></html>

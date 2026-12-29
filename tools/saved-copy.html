@@ -1,0 +1,31 @@
+<style>
+  .oracle-build{padding:10px 12px 14px;text-align:center;font:400 11px/1.4 system-ui,sans-serif;opacity:.7}
+  .oracle-saved{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#8a2f00;color:#fff;font:500 13px/1.35 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;text-align:center}
+  .oracle-saved b{font-weight:700}
+  .oracle-saved button{font:inherit;min-height:36px;padding:4px 14px;border:1px solid #fff;border-radius:8px;background:transparent;color:#fff}
+  .oracle-saved.current{background:#1f5c3a}
+  @media print{.oracle-saved{position:static}}
+</style>
+<script>
+(function () {
+  // The service worker marks a page it had to open from the saved copy. This says so, and keeps checking until it has an answer.
+  var root = document.documentElement, meta = document.querySelector('meta[name="oracle-build"]'), build = meta && meta.content || 'unknown';
+  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Build ' + build; document.body.appendChild(foot);
+  if (root.getAttribute('data-oracle-saved') !== '1') return;
+  var bar = document.createElement('div'), text = document.createElement('span'), btn = document.createElement('button'), busy = false, done = false, timer;
+  bar.className = 'oracle-saved'; bar.setAttribute('role', 'status'); btn.type = 'button';
+  function say(strong, rest, label, act) { text.textContent = ''; var b = document.createElement('b'); b.textContent = strong; text.appendChild(b); text.appendChild(document.createTextNode(' ' + rest)); btn.hidden = !label; btn.textContent = label || ''; btn.onclick = act || null; root.style.scrollPaddingBottom = document.body.style.paddingBottom = Math.max(bar.offsetHeight, 64) + 'px'; }
+  function unchecked() { say('Saved copy.', 'Could not check for an update. Build ' + build, 'Check again', check); }
+  function check() {
+    if (busy || done) return; busy = true; btn.disabled = true; btn.textContent = 'Checking…';
+    fetch(location.pathname, { cache: 'no-cache', headers: { 'X-Oracle-Check': '1' } }).then(function (r) { if (!r.ok || r.headers.get('X-Oracle-Saved')) throw 0; return r.text(); }).then(function (html) {
+      var m = html.match(/<meta name="oracle-build" content="([^"]*)"/); if (!m) throw 0;
+      done = true; clearInterval(timer);
+      if (m[1] === build) { bar.className += ' current'; say('Checked.', 'This is the current version. Build ' + build); setTimeout(function () { bar.remove(); document.body.style.paddingBottom = root.style.scrollPaddingBottom = ''; }, 5000); }
+      else say('Old copy.', 'A newer version is ready. You are using build ' + build + '. Reloading clears the patient.', 'Reload', function () { location.reload(); });
+    }).catch(function () { unchecked(); }).then(function () { busy = false; btn.disabled = false; });
+  }
+  bar.appendChild(text); bar.appendChild(btn); document.body.appendChild(bar); unchecked();
+  timer = setInterval(check, 30000); window.addEventListener('online', check); setTimeout(check, 1500);
+})();
+</script>
