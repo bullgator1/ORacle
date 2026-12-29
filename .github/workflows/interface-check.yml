@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,3 +24,4 @@ jobs:
       - run: node review/peds-dose-browser.test.cjs
       - run: node review/peds-round2-browser.test.cjs
       - run: BROWSERS=chromium,webkit node review/peds-volume.test.cjs
+      - run: node review/peds-release-verify.test.cjs
