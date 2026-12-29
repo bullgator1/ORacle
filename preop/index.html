@@ -2281,22 +2281,22 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderNPOExceptions() {
     title('NPO exceptions / unclear fasting');
-    rec({tone:'info', label:'Standard 2023 ASA fasting guidelines',
-      main:'Clear liquids 2 h · breast milk 4 h · formula/light meal 6 h · fatty meal 8 h',
-      detail:'2023 update added: chewing gum is allowed up to time of surgery; CHO drinks (12.5%) acceptable up to 2 h pre-op (ERAS protocols).',
-      cite:'2023 ASA Practice Guidelines for Preoperative Fasting.'});
-    rec({tone:'warn', label:'NPO violation — how to handle',
-      main:'Risk-based decision; not all violations require delay',
-      detail:'<ul><li><strong>Clear liquids &lt;2 h ago:</strong> usually proceed with standard induction (minimal volume)</li><li><strong>Light meal 2-6 h ago:</strong> consider delay if elective; modified plan (RSI, gastric US) if urgent</li><li><strong>Fatty meal &lt;8 h ago:</strong> treat as full stomach</li><li><strong>Unclear timing:</strong> err on the side of caution; gastric US can help</li></ul>'});
-    rec({tone:'warn', label:'Emergency / trauma',
-      main:'Always treat as full stomach regardless of fasting time',
-      detail:'Trauma + pain + opioids + sympathetic activation = delayed gastric emptying. NPO timing in trauma is unreliable. RSI is standard.'});
-    rec({tone:'info', label:'Cognitively impaired / dementia / language barrier',
-      main:'Gastric ultrasound is your friend',
-      detail:'When you can\'t get a reliable NPO history: a 2-minute gastric ultrasound gives you objective data. Better than guessing.'});
-    rec({tone:'success', label:'When NPO violations are actually fine',
-      main:'A sip of water with morning meds at routine NPO times is universally accepted',
-      detail:'2023 ASA explicitly endorses oral medications with sips of water up to time of surgery. Don\'t cancel for this. Same for ERAS carbohydrate drinks up to 2 h pre-op.'});
+    rec({tone:'info', label:'Metropolitan default — ASA fasting',
+      main:'Clear liquids 2 h · breast milk 4 h · formula/light meal 6 h · fatty meal ≥8 h',
+      detail:'Healthy elective patients: encourage clear liquids until the two-hour cutoff, not prolonged fasting. The ASA 2023 update did not recommend a one-hour pediatric interval over two hours. European liberal-clear policies and later studies are educational context, not adopted as the Metropolitan default.',
+      cite:'Metropolitan practice reported by department clinician; generally follows ASA guidance; ASA 2017 (PMID 28045707), 2023 (PMID 36629465).'});
+    rec({tone:'warn', label:'NPO violation — elective procedure',
+      main:'Do not routinely proceed before the ASA minimum interval',
+      detail:'Verify type, quantity and timing. If the requisite interval is not met, wait until it is met unless the attending makes an individualized, documented risk-benefit decision. Consider additional delay when gastric emptying may be impaired. Gastric ultrasound by a trained clinician may assist, but does not eliminate aspiration risk.'});
+    rec({tone:'warn', label:'Urgent / emergency procedure',
+      main:'Balance aspiration risk against harm from delay',
+      detail:'Emergency pathology, pain, opioids and impaired gastric emptying can increase aspiration risk despite fasting. Establish urgency with surgery; choose airway and induction strategy according to risk and airway difficulty. Do not delay time-critical care solely to meet elective fasting intervals.'});
+    rec({tone:'info', label:'Uncertain fasting history',
+      main:'Clarify history with patient/caregiver/interpreter and assess risk',
+      detail:'If the history remains unreliable, consider gastric ultrasound if trained and available. An indeterminate or reassuring scan is not a guarantee against aspiration.'});
+    rec({tone:'info', label:'Approved medications and gum',
+      main:'Follow anesthesia instructions for specific medications',
+      detail:'A small sip with specifically approved oral medication is distinct from unrestricted clear-liquid intake. In healthy adults, gum chewing alone need not delay anesthesia after gum is removed. Clear carbohydrate drinks follow the two-hour cutoff when appropriate.'});
   }
 
   // ============ LABS / TESTING ============
@@ -4501,10 +4501,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderNPO() {
     title('NPO / fasting (2023 ASA)');
-    rec({tone:'success', label:'Standard adult fasting times',
-      main:'Clear liquids 2 h · breast milk 4 h · light meal 6 h · fatty meal 8 h',
-      detail:'<ul><li>Clear liquids: water, clear juice, black coffee/tea, sports drinks — 2 h</li><li>Breast milk — 4 h</li><li>Infant formula or light meal (toast, dry cereal) — 6 h</li><li>Heavy/fatty meal (meat, fried foods) — 8 h</li><li>Chewing gum allowed up to time of surgery</li><li>Oral medications with sips of water allowed up to time of surgery</li><li>ERAS carbohydrate drinks (12.5%) — 2 h</li></ul>',
-      cite:'2023 ASA Practice Guidelines for Preoperative Fasting (Joshi modular update).'});
+    rec({tone:'success', label:'Metropolitan default — ASA fasting (healthy elective patients)',
+      main:'Clear liquids 2 h · breast milk 4 h · formula/light meal 6 h · fatty meal ≥8 h',
+      detail:'<ul><li>Clear liquids: water, pulp-free juice, black coffee/tea — 2 h</li><li>Breast milk — 4 h</li><li>Infant formula, nonhuman milk or light meal — 6 h</li><li>Heavy/fatty meal (meat, fried foods) — at least 8 h; consider quantity/type</li><li>Healthy adults chewing gum: remove before sedation/anesthesia; gum alone need not delay</li><li>Take specifically approved medications with a small sip as directed by anesthesia</li><li>Clear carbohydrate drinks: 2 h, when appropriate</li></ul>These minima apply to healthy elective patients; individualize for aspiration risk.',
+      cite:'Metropolitan practice reported by department clinician; generally follows ASA guidance; established guidance: ASA 2017 (PMID 28045707), 2023 modular update (PMID 36629465).'});
     rec({tone:'info', label:'GLP-1 considerations',
       main:'See airway/aspiration section',
       detail:'Risk-stratify rather than uniformly hold; 24-h clear liquid diet for higher-risk subgroups.',
