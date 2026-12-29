@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "status": "Worked by hand by Claude from each stated rule, not copied from the app, then checked by Dr. Young on 2026-12-29: 67 of the 73 rows on the Doses tab, and all 25 rows on the Antibiotics tab. Separate from his 26 original fixtures.",
+ "status": "Worked by hand by Claude from each stated rule, not copied from the app, then checked by Dr. Young on 2026-12-29: 67 of the 73 rows on the Doses tab, all 25 rows on the Antibiotics tab, and all 9 rows on the Last three tab. Separate from his 26 original fixtures.",
  "worksheet": "https://claude.ai/artifact/MVxUwsd5jnTEsTpJGSoNn3",
  "notUsed": [
   "3 fentanyl 4-10 mcg/kg rows: that dose stays reference text",
@@ -594,6 +594,63 @@
    "ageYears": 14,
    "weightKg": 50,
    "expected": 400
+  },
+  {
+   "rule": "rocuronium_maintenance_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 1.5
+  },
+  {
+   "rule": "rocuronium_maintenance_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 3
+  },
+  {
+   "rule": "rocuronium_maintenance_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 7.5
+  },
+  {
+   "rule": "atracurium_maintenance_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 1.2,
+   "pick": 0.1
+  },
+  {
+   "rule": "atracurium_maintenance_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 1.6,
+   "pick": 0.08
+  },
+  {
+   "rule": "atracurium_maintenance_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 5,
+   "pick": 0.1
+  },
+  {
+   "rule": "ett_nasal_depth_cm",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 16
+  },
+  {
+   "rule": "ett_nasal_depth_cm",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 17.5
+  },
+  {
+   "rule": "ett_nasal_depth_cm",
+   "ageYears": 10,
+   "weightKg": 35,
+   "expected": 20
   }
  ]
 }
