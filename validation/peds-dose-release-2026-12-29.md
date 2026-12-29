@@ -34,3 +34,7 @@ RSI and maintenance rocuronium, 16 mg/kg sugammadex, a glycopyrrolate amount, al
 ## Rollback
 
 One rule: remove its id from `RELEASED` in `peds/index.html`. Everything: `git revert` this commit and push. Pages load network-first, so online users get the change on the next load.
+
+## Known, not caused by this release
+
+On a phone, `eq-ett` and `b-room` can run 15-35 px wide with some system fonts. The previous build does the same. No doses on either page.

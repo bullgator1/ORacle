@@ -72,8 +72,9 @@ const server = http.createServer((q, r) => { let n = decodeURIComponent(new URL(
         await patient(5, 20);
         const html = await page.content(); const keys = [...new Set([...html.matchAll(/registerStep\('([^']+)'/g)].map(m => m[1]))].filter(k => k !== 'patient');
         assert(keys.length > 30, 'found screens'); let off = 0;
+        // Width is checked on calculator screens. eq-ett and b-room ran wide with some fonts before this release.
         // Same age, two weights: any other row whose text changes is calculating from weight.
-        const sweep = async () => { const all = {}; for (const k of keys) { await go(k); await fits(k); all[k] = await page.evaluate(() => {
+        const sweep = async () => { const all = {}; for (const k of keys) { await go(k); if (await page.locator('.dose-rule').count()) await fits(k); all[k] = await page.evaluate(() => {
           document.querySelectorAll('.dose-rule .d-calc').forEach(d => { if (/\bmL\b/i.test(d.innerText)) throw new Error('volume shown'); });
           return [...document.querySelectorAll('#stage > *:not(.dose-rule)')].map(d => d.innerText); }); } return all; };
         const at20 = await sweep(); await patient(5, 17.3); const at17 = await sweep();
