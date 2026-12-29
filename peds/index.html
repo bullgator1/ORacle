@@ -611,7 +611,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div id="stage"></div>
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
-    Always verify doses against the actual vial concentration and current institutional protocols. Dose caps reflect typical adult maxima; individualize for the patient.<br>
+    Always verify doses against the actual vial concentration and current institutional protocols. Reference only: automated medication doses, volumes and shock-energy outputs are paused pending clinical/pharmacy validation.<br>
     Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
@@ -723,16 +723,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   // ============ DOSE CALCULATION HELPERS ============
-  // calc(perKg, capMg) → { mg, capped, calcMg }
-  // perKg can be a number (mg/kg) or null
-  function calc(perKg, capMg, minMg) {
-    const w = calcWeight();
-    if (w == null || perKg == null) return { mg: null, capped: false, calcMg: null };
-    const raw = w * perKg;
-    if (minMg != null && raw < minMg) return {mg:minMg,capped:false,calcMg:raw,minimum:true};
-    if (capMg != null && raw > capMg) return { mg: capMg, capped: true, calcMg: raw };
-    return { mg: raw, capped: false, calcMg: raw };
-  }
+  // Patient-specific medication calculations withdrawn pending clinical validation.
   // Round mg sensibly: <1 → 2 sigfigs, 1-10 → 1 decimal, >10 → integer
   function roundMg(v) {
     if (v == null) return null;
@@ -921,9 +912,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const wStr = roundMg(w) + ' kg';
     const main = ageStr ? (ageStr + ' · ' + wStr) : wStr;
     let sub = '';
-    if (estimated) sub = '⚠ Weight estimated from age';
-    else if (m == null) sub = 'No age entered — some equipment & ETT calcs unavailable';
-    else sub = 'Drug doses & equipment based on this patient';
+    if (estimated) sub = '⚠ Weight estimated from age · no calculated doses';
+    else if (m == null) sub = 'No age entered · references only';
+    else sub = 'Patient context · references only, no calculated doses';
     div.innerHTML = '<div class="pt-info"><div class="pt-main">' + main + '</div><div class="pt-sub">' + sub + '</div></div>';
     const btn = document.createElement('button');
     btn.className = 'pt-edit';
@@ -1020,59 +1011,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
 
     const right = el('div', 'd-right');
-    // Compute display: either single value or range
-    if (d.perKg != null) {
-      const r = calc(d.perKg, d.cap, d.min);
-      const unit = d.unit || 'mg';
-      if (r.mg == null) {
-        right.innerHTML = '<div class="d-mg">—</div>';
-      } else {
-        let mgHtml = '<div class="d-mg">' + roundMg(r.mg) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-        if (r.minimum) mgHtml += '<div class="d-cap">minimum dose</div>';
-        if (r.capped) {
-          row.classList.add('cap-hit');
-          mgHtml += '<div class="d-cap">capped</div>';
-        }
-        // mL if conc provided. Note: if unit is mcg, we want mg = r.mg / 1000 for mL calc.
-        if (d.conc) {
-          const mgForMl = (unit === 'mcg') ? r.mg / 1000 : r.mg;
-          const ml = mlOf(mgForMl, d.conc);
-          if (ml != null) {
-            const c = CONC[d.conc];
-            const concDisp = (unit === 'mcg') ? (c * 1000) + ' mcg/mL' : c + ' mg/mL';
-            mgHtml += '<div class="d-ml">' + roundMl(ml) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
-          }
-        }
-        if (d.conc) mgHtml += '<div class="d-ml">Verify actual concentration; volume not calculated</div>';
-        right.innerHTML = mgHtml;
-      }
-    } else if (d.perKgLow != null && d.perKgHigh != null) {
-      const rLow = calc(d.perKgLow, d.cap);
-      const rHigh = calc(d.perKgHigh, d.cap);
-      const unit = d.unit || 'mg';
-      if (rLow.mg == null) {
-        right.innerHTML = '<div class="d-mg">—</div>';
-      } else {
-        let mgHtml = '<div class="d-mg">' + roundMg(rLow.mg) + '–' + roundMg(rHigh.mg) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-        if (rHigh.capped) {
-          row.classList.add('cap-hit');
-          mgHtml += '<div class="d-cap">cap ' + d.cap + ' ' + unit + '</div>';
-        }
-        if (d.conc) {
-          const lowMg = (unit === 'mcg') ? rLow.mg / 1000 : rLow.mg;
-          const highMg = (unit === 'mcg') ? rHigh.mg / 1000 : rHigh.mg;
-          const mlLow = mlOf(lowMg, d.conc), mlHigh = mlOf(highMg, d.conc);
-          if (mlLow != null) {
-            const c = CONC[d.conc];
-            const concDisp = (unit === 'mcg') ? (c * 1000) + ' mcg/mL' : c + ' mg/mL';
-            mgHtml += '<div class="d-ml">' + roundMl(mlLow) + '–' + roundMl(mlHigh) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
-          }
-        }
-        if (d.conc) mgHtml += '<div class="d-ml">Verify actual concentration; volume not calculated</div>';
-        right.innerHTML = mgHtml;
-      }
-    } else if (d.custom) {
-      right.innerHTML = '<div class="d-range">' + d.custom + '</div>';
+    // Reference-only mode: no patient-specific dose or volume is emitted.
+    // Stored dosing metadata remains for future pharmacist/clinician validation.
+    const weightBased = d.perKg != null || d.perKgLow != null || d.perKgHigh != null;
+    if (weightBased || d.conc) {
+      right.appendChild(el('div','d-range','Verify dose'));
+      right.appendChild(el('div','d-ml','No automatic dose or volume'));
+    } else if (typeof d.custom === 'string') {
+      right.appendChild(el('div','d-range',d.custom));
     }
     row.appendChild(left);
     row.appendChild(right);
@@ -1460,7 +1406,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       if (w != null) {
         const lb = w * 2.2;
         const used = wTyped ? 'typed weight' : 'age estimate';
-        html += '<div class="note success"><strong>Active weight:</strong> ' + roundMg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. All doses use this.</span></div>';
+        html += '<div class="note success"><strong>Active weight:</strong> ' + roundMg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. No automatic medication doses.</span></div>';
       }
       est.innerHTML = html;
     }
@@ -1504,7 +1450,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     renderEst();
   }
   function renderPatientInput() {
-    title('Patient', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
+    title('Patient', 'Enter patient context if known, or browse references without a patient.');
     buildPatientFields(stage);
     const done = el('button', 'btn-primary', 'Done');
     done.onclick = function() {
@@ -1521,10 +1467,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('patient', 'Patient', renderPatientInput, []);
 
   // ============ HOME ============
+  let referenceOnly = false;
   function renderHome() {
-    if (!hasAnyPatient()) {
+    if (!hasAnyPatient() && !referenceOnly) {
       document.body.classList.add('home-empty');  // hide the redundant top banner — the fields below are the single prompt
-      title('Welcome', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
+      title('Welcome', 'Enter measured weight and age when known. Age-based weight estimates require emergency confirmation.');
       buildPatientFields(stage);
       const done = el('button', 'btn-primary', 'Done →');
       done.onclick = function() {
@@ -1532,17 +1479,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         goHome();
       };
       stage.appendChild(done);
-      stage.appendChild(el('div', 'note', '<strong>Tip:</strong> Age alone does not enable weight-based dosing. Prefer measured weight or a resuscitation length-based estimate. If neither is available in an emergency, enter age and check the Emergency only box to enable the age-based estimate. Doses are flagged as estimated. Editing age or weight clears this confirmation.'));
+      const browse = el('button','btn-primary','Browse references without patient'); browse.onclick=()=>{referenceOnly=true;goHome();};stage.appendChild(browse);
+      stage.appendChild(el('div', 'note', '<strong>Reference mode:</strong> drug doses, volumes and calculated shock energies are withheld pending clinical validation. Patient context is optional for browsing.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
         { title: 'Normal labs by age', sub: 'Hgb, Hct, K+, glucose, BUN', onClick: () => go('Normal labs', 'ref-labs', renderLabs) },
-        { title: 'Drug concentrations', sub: 'Editable lookup table', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
+        { title: 'Drug concentrations', sub: 'Verified product/route distinctions', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
       ]);
       return;
     }
     // Patient is set — show home with sections in order of frequency-of-use
     title('Home');
+    note('Reference-only review mode: no automated patient-specific medication doses, volumes or shock energies. Use current local protocols and independently verified calculations. Legacy drug references remain subject to indication-specific review.','warn');
 
     // Favorites first (if any) — user-customized pins
     if (favorites.length > 0) {
@@ -1616,8 +1565,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       { title: 'Opioid conversion', sub: 'Morphine equivalents', onClick: () => go('Opioid conversion', 'ref-opioid-conv', renderOpioidConv) },
       { title: 'Midazolam route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Midazolam routes', 'ref-midaz-routes', renderMidazRoutes) },
       { title: 'Ketamine route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Ketamine routes', 'ref-ketamine-routes', renderKetamineRoutes) },
-      { title: 'Drug concentrations', sub: 'Editable lookup table', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
-      { title: 'Dose caps', sub: 'What\'s capped, where, why', onClick: () => go('Dose caps', 'ref-caps', renderCaps) },
+      { title: 'Drug concentrations', sub: 'Verified product/route distinctions', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
+      { title: 'Dose caps', sub: 'Indication-specific limits and verification', onClick: () => go('Dose caps', 'ref-caps', renderCaps) },
       { title: 'Surgical prophylaxis redosing', sub: 'Intra-op re-dose intervals', onClick: () => go('Surgical prophylaxis redosing', 'ref-redose', renderRedosing) },
     ]);
   }
@@ -1709,22 +1658,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Muscle relaxants', 'Succinylcholine + non-depolarizers. Intubation + maintenance doses.', 'cat-nmb');
 
     sectionHead('Succinylcholine (depolarizing)');
-    const m = ageMonths();
-    let succLow = 1, succHigh = 1;
-    if (m != null && m < 6) { succLow = 2; succHigh = 3; }
-    else if (m != null && m < 24) { succLow = 1; succHigh = 2; }
-    if (m == null) note('⚠ <strong>No age entered.</strong> The calculated IV dose below uses the ≥2 yr ratio (1 mg/kg). Infants need more — &lt;6 mo: 2–3 mg/kg · 6–24 mo: 1–2 mg/kg. Enter age for a correct calculated value.', 'warn');
-    drug({ name: 'Succinylcholine', dose: '<6mo: 2–3 · 6–24mo: 1–2 · ≥2yr: 1 mg/kg IV', sub: 'Age-tiered per FDA label',
-      perKgLow: succLow, perKgHigh: succHigh, cap: 150, conc: 'succinylcholine',
-      src: 'FDA label: infants/small peds 2 mg/kg, older peds/adolescents 1 mg/kg. <6mo 3 mg/kg reflects larger Vd. Cap 150 mg single. Black-box: hyperK in undiagnosed myopathy.' });
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'Laryngospasm / no IV', perKg: 4, cap: 150, conc: 'succinylcholine',
-      src: 'Onset 2–3 min IM. Common indication: laryngospasm during mask induction with no IV. Often given with atropine to prevent bradycardia. FDA IM cap 150 mg.' });
-
+    drug({name:'Succinylcholine — emergency IV',dose:'US label: 2 mg/kg infants/small children; 1 mg/kg older children/adolescents',sub:'Reserve pediatric use for emergency airway securing, e.g. laryngospasm or immediate intubation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c. Pharmacology discussion of higher relative requirements in infants is not a separate mandatory age-tiered emergency dose. The 150 mg label limit applies to IM, not universally IV. Boxed warning: hyperkalemic arrest with occult myopathy.'});
+    drug({name:'Succinylcholine — IM',dose:'US label: 3–4 mg/kg, max 150 mg total',sub:'If no suitable IV access; monitor and support ventilation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'});
     sectionHead('Rocuronium');
     drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Standard intubation', perKg: 0.6, conc: 'rocuronium',
       src: 'Onset 60–90 sec. Duration 30–45 min. Reverse with sugammadex.' });
-    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'RSI dose', perKg: 1.2, conc: 'rocuronium',
-      src: 'Onset 45–60 sec (similar to succ). Duration 60+ min — be sure to have sugammadex.' });
+    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
+      src: 'Pediatric RSI is not recommended in the US product label; selected off-label use supported by a small pediatric emergency surgery trial (1.2 mg/kg under specified induction conditions). Duration can be prolonged; do not rely on immediate pediatric sugammadex reversal. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0; trial: https://pubmed.ncbi.nlm.nih.gov/9842809/' });
     drug({ name: 'Rocuronium', dose: '0.15 mg/kg IV', sub: 'Maintenance', perKg: 0.15, conc: 'rocuronium' });
 
     sectionHead('Vecuronium');
@@ -1742,7 +1682,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Histamine release at higher doses — can drop BP, cause bronchospasm.' });
     drug({ name: 'Atracurium', dose: '0.1 mg/kg IV', sub: 'Maintenance', perKg: 0.1, conc: 'atracurium' });
 
-    note('Contraindications to succinylcholine in peds: known/suspected myopathy (Duchenne), denervation injury >72h old, severe burns >24h old, severe hyperK, known MH susceptibility, prolonged immobilization.', 'warn');
+    note('Avoid succinylcholine with known/suspected myopathy, MH susceptibility, or high-risk hyperkalemia (including after the acute phase of major burns/denervation injury). Reserve pediatric use for emergency airway indications; review product contraindications.', 'warn');
   }
   registerStep('cat-nmb', 'Muscle relaxants', renderNMB, ['Home']);
 
@@ -1753,22 +1693,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex',
       src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
     drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
-    note('Immediate reversal with 16 mg/kg after high-dose rocuronium is an adult indication; not studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. Verify product age indication and renal function.', 'warn');
+    note('Immediate reversal with 16 mg/kg after high-dose rocuronium has not been studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. BRIDION label includes pediatric patients from birth, but some generic labels retain age ≥2 years; verify actual product. Not recommended in severe renal impairment including dialysis. Monitor for marked bradycardia and hypersensitivity. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5171d883-fe8f-482c-97ab-40b00975b64a.', 'warn');
     drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with actual selected neostigmine dose; verify product', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('Opioid');
-    drug({ name: 'Naloxone — full reversal', dose: '0.1 mg/kg IV', sub: 'Overdose / arrest', perKg: 0.1, cap: 2, conc: 'naloxone',
-      src: 'PALS full-reversal / arrest dose: 0.1 mg/kg, max 2 mg, repeat q2–3 min as needed. For postop respiratory depression preserving analgesia, use the lower titrated dose below.' });
+    drug({ name: 'Naloxone — full reversal', dose: 'Use opioid emergency protocol', sub: 'Suspected overdose with respiratory compromise: support ventilation and administer naloxone. In arrest do not interrupt CPR.', src: 'AHA 2025 special circumstances; see PALS card. No fixed universal dose across indications/products.' });
     drug({ name: 'Naloxone — postop', dose: '0.001–0.005 mg/kg IV', sub: 'Titrate to RR, avoid pain crisis', perKgLow: 0.001, perKgHigh: 0.005, conc: 'naloxone',
       src: '1–5 mcg/kg titrated q2min. Full doses precipitate severe pain + sympathetic surge + APO.' });
 
     sectionHead('Benzodiazepine');
-    drug({ name: 'Flumazenil', dose: '0.01 mg/kg IV', sub: 'May repeat q1min', perKg: 0.01, cap: 0.2, conc: 'flumazenil',
-      src: 'Avoid in chronic benzo users (seizure risk).' });
+    note('Flumazenil: consider only selected iatrogenic sedation reversal under a verified product/age-specific protocol. Avoid suspected mixed overdose, chronic benzodiazepine dependence or other seizure risks. Support airway and monitor for resedation. AHA 2025 special circumstances.','warn');
 
     sectionHead('Anticholinergic toxicity');
-    drug({ name: 'Physostigmine', dose: '0.02 mg/kg IV', sub: 'Crosses BBB', perKg: 0.02, cap: 2, conc: 'physostigmine' });
+    note('Suspected anticholinergic toxicity: consult poison center/medical toxicology for ECG assessment, contraindications and monitored treatment; no automatic physostigmine order.','warn');
   }
   registerStep('cat-reversal', 'Reversal', renderReversal, ['Home']);
 
@@ -1828,25 +1766,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderEmergency() {
     titleWithFav('Emergency drugs', 'Code, anaphylaxis, MH, refractory hypoTN. See scenario pages for treatment algorithms.', 'cat-emergency');
-    note('Metropolitan local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check the dose and intended volume. Automatic drug-volume results based on assumed concentrations are withheld pending local validation.','warn');
+    note('Metropolitan local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check dose and intended volume. Automatic medication-dose and volume results are withheld pending local validation.','warn');
 
     sectionHead('Anticholinergic / vagolytic');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
       src: 'AHA PALS 2025 bradycardia: min 0.1 mg, max 0.5 mg; may repeat once.' });
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'Doesn\'t cross BBB', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IV (max 0.1 mg per dose)', sub: 'Labeled pediatric intraoperative dose, distinct from reversal pairing', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
-    sectionHead('Vasopressors');
-    drug({ name: 'Ephedrine', dose: '0.2 mg/kg IV', sub: 'Indirect — ↑HR & ↑BP', perKg: 0.2, cap: 25, conc: 'ephedrine' });
-    drug({ name: 'Phenylephrine', dose: '1–10 mcg/kg IV', sub: 'Pure α — pressor without inotropy', perKgLow: 1, perKgHigh: 10, cap: 200, unit: 'mcg', conc: 'phenylephrine',
-      src: 'Reflex bradycardia. Use cautiously in pts where you need preserved HR.' });
-
-    sectionHead('β-blockers');
-    drug({ name: 'Labetalol', dose: '0.1–0.4 mg/kg IV', sub: 'Mixed α/β — for HTN', perKgLow: 0.1, perKgHigh: 0.4, cap: 20, conc: 'labetalol' });
-    drug({ name: 'Esmolol', dose: '0.1–0.5 mg/kg IV', sub: 'Ultra-short β — for HR control', perKgLow: 0.1, perKgHigh: 0.5, cap: 100, conc: 'esmolol' });
-
+    sectionHead('Vasopressors / hemodynamics');
+    note('Select medication by cause and perfusion; use '+pl('cat-hemodynamic','hemodynamic medication reference')+' and local verified pediatric bolus/infusion protocol. No universal pressor bolus or ceiling.','warn');
     sectionHead('Epinephrine');
-    drug({ name: 'Epi — arrest (IV/IO)', dose: '0.01 mg/kg of 1:10,000', sub: '10 mcg/kg, q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k',
-      src: 'PALS dose. 1:10,000 = 0.1 mg/mL.' });
+    drug({ name: 'Epi — arrest (IV/IO)', dose: '0.01 mg/kg IV/IO (max 1 mg; 0.1 mg/mL)', sub: '10 mcg/kg, q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k',
+      src: 'AHA/AAP 2025 arrest algorithm; verify 0.1 mg/mL product.' });
     note('Established guidance — AHA/AAP PALS 2025: obtain IV or IO access rapidly; vascular administration is preferred over ETT administration because absorption during CPR is unreliable. No automatic ETT dose.','warn');
     drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
     note('See '+pl('em-anaphylaxis','Anaphylaxis')+' for monitored OR IV management and autoinjector labeling.','info');
@@ -1855,21 +1786,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Calcium is not routine during arrest (AHA/AAP PALS 2025). Hyperkalemia with ECG changes: see '+pl('em-hyperk','hyperkalemia')+'. Citrate-related hypocalcemia: see '+pl('em-hemorrhage','hemorrhage / MTP')+'. Symptomatic hypocalcemia and calcium-channel blocker poisoning require their own protocols. Calcium chloride and gluconate are not interchangeable by volume. Monitor ECG, ionized calcium and IV site; do not co-infuse with bicarbonate.','warn');
 
     sectionHead('Other');
-    drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis, hyperK, TCA OD', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq',
-      src: '8.4% = 1 mEq/mL. Slow push. NOT routine in arrest per PALS.' });
+    note('Sodium bicarbonate: not routine in arrest; use cause-specific protocol and verify actual concentration/units. No generic dose ceiling.','warn');
     drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
     note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
     note('Hydrocortisone: separate indications (adrenal stress coverage or selected adjunct after stabilization). Not established as prevention of biphasic anaphylaxis; see '+pl('em-anaphylaxis','Anaphylaxis')+'.','info');
-    drug({ name: 'Magnesium sulfate', dose: '25–50 mg/kg IV', sub: 'Torsades, hypoMg, bronchospasm', perKgLow: 25, perKgHigh: 50, cap: 2000, conc: 'magnesium_sulfate',
-      src: 'Over 10–20 min (faster if torsades). 10% solution = 100 mg/mL.' });
-    drug({ name: 'Fluid bolus', dose: '10 mL/kg', sub: 'Shock — repeat as needed', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 10), 1000) + ' mL' + capTag(Math.round(w * 10), 1000); }() });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Standard resuscitation', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
+    note('Magnesium: indication-specific administration and monitoring (torsades, hypomagnesemia, selected severe bronchospasm). Verify formulation and protocol; no generic dose.','warn');
+    note('For shock see '+pl('em-pals','PALS')+' and cause-specific resuscitation. Do not use a universal bolus or adult cap.','warn');
 
     sectionHead('MH (' + pl('em-mh', 'see scenario page') + ')');
-    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat to response; >10 mg/kg may be needed; reconsider diagnosis if no response (MHAUS)', perKg: 2.5,
-      src: 'Reconstitute 20 mg vial with 60 mL sterile water (preservative-free). For a 30 kg child = 75 mg = 3.75 vials. Ryanodex 250 mg/vial reconstitutes faster.' });
-    drug({ name: 'Ryanodex', dose: '2.5 mg/kg IV', sub: 'Same dose, faster prep', perKg: 2.5,
-      src: '250 mg/vial. Reconstitute with 5 mL sterile water. MUCH faster than classic dantrolene.' });
+    note('Follow '+pl('em-mh','MH crisis card')+' for initial dantrolene and product-specific preparation.','danger');
 
     sectionHead('LAST');
     note('For lipid rescue, use the dedicated '+pl('em-last','LAST checklist')+' (ASRA 2020); avoid competing dose recipes.','warn');
@@ -1877,13 +1802,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('cat-emergency', 'Emergency drugs', renderEmergency, ['Home']);
 
   function renderHemodynamic() {
-    titleWithFav('Hemodynamic meds', 'Bolus doses for BP/HR control. See ' + pl('cat-vasoactive', 'infusions') + ' for continuous.', 'cat-hemodynamic');
-    drug({ name: 'Ephedrine', dose: '0.1–0.3 mg/kg IV', sub: 'Indirect — ↑BP + ↑HR', perKgLow: 0.1, perKgHigh: 0.3, cap: 25, conc: 'ephedrine' });
-    drug({ name: 'Phenylephrine', dose: '1–10 mcg/kg IV', sub: 'Pure α — ↑BP, reflex ↓HR', perKgLow: 1, perKgHigh: 10, cap: 200, unit: 'mcg', conc: 'phenylephrine' });
-    drug({ name: 'Labetalol', dose: '0.1–0.4 mg/kg IV', sub: 'Mixed α/β — for HTN', perKgLow: 0.1, perKgHigh: 0.4, cap: 20, conc: 'labetalol' });
-    drug({ name: 'Esmolol', dose: '0.1–0.5 mg/kg IV', sub: 'Ultra-short β — for HR/BP', perKgLow: 0.1, perKgHigh: 0.5, cap: 100, conc: 'esmolol' });
-    drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Diuretic', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
+    titleWithFav('Hemodynamic meds','Select by physiology; verify pediatric regimen and preparation.','cat-hemodynamic');
+    note('No standardized pediatric emergency concentrations reported locally. Prior generic bolus ranges/caps withdrawn pending indication-specific clinical/pharmacy review. Confirm BP trend, HR/rhythm, perfusion, ventilation, circulating volume, access and formulation. Use institutional protocol and independent verification.','warn');
+    drug({name:'Ephedrine',sub:'Indirect sympathomimetic; consider HR and cause of hypotension'});
+    drug({name:'Phenylephrine',sub:'Alpha agonist; reflex bradycardia may occur'});
+    drug({name:'Labetalol / esmolol',sub:'For selected monitored indications; avoid worsening shock or bradycardia'});
+    drug({name:'Furosemide',sub:'Use indication-, volume- and renal-specific regimen'});
+    note('For bradycardia with compromise see '+pl('em-pals','PALS')+'; for persistent shock see '+pl('cat-vasoactive','vasoactive infusion safety')+'.','info');
   }
   registerStep('cat-hemodynamic', 'Hemodynamic meds', renderHemodynamic, ['Home']);
 
@@ -1975,37 +1900,36 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ EMERGENCY SCENARIO PAGES ============
 
   function renderPALS() {
-    titleWithFav('Code blue / PALS', 'Patient-specific weight-based PALS doses.', 'em-pals');
-    note('<strong>Cycle:</strong> Compressions, epi q3–5min, rhythm check q2min, shock if shockable. High-quality CPR is the #1 intervention.', 'danger');
+    titleWithFav('Code blue / PALS', 'AHA/AAP 2025 indication-specific reference; no auto dose or energy output.', 'em-pals');
+    note('<strong>High-quality CPR and ventilation.</strong> Shock VF/pVT promptly; epinephrine ASAP for nonshockable arrest and after the second shock in shockable arrest per AHA/AAP 2025; repeat every 3–5 min. Check rhythm every 2 min.', 'danger');
 
     note('If arrest may be due to local anesthetic systemic toxicity, use the dedicated '+pl('em-last','LAST checklist')+' (reduced initial epinephrine dose; no additional local anesthetics), not routine PALS drug doses.','danger');
     sectionHead('Vasopressors / inotropes');
-    drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg (1:10,000)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
+    drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg IV/IO (max 1 mg; 0.1 mg/mL)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
     note('Established guidance — AHA/AAP PALS 2025: rapidly obtain IV or IO access; preferred over endotracheal administration. Neonatal resuscitation has a separate algorithm.','warn');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Antiarrhythmics');
-    drug({ name: 'Amiodarone', dose: '5 mg/kg IV/IO', sub: 'Refractory VF/pVT — may repeat ×2', perKg: 5, cap: 300,
-      src: 'Cumulative max 15 mg/kg.' });
-    drug({ name: 'Lidocaine', dose: '1 mg/kg IV/IO', sub: 'Alternative to amiodarone', perKg: 1, cap: 100, conc: 'lidocaine_iv',
-      src: 'Infusion 20–50 mcg/kg/min after bolus.' });
-    drug({ name: 'Adenosine — 1st', dose: '0.1 mg/kg IV', sub: 'SVT — rapid push + flush', perKg: 0.1, cap: 6 });
-    drug({ name: 'Adenosine — 2nd', dose: '0.2 mg/kg IV', sub: 'If 1st ineffective', perKg: 0.2, cap: 12 });
-    drug({ name: 'Magnesium sulfate', dose: '25–50 mg/kg IV', sub: 'Torsades, hypoMg', perKgLow: 25, perKgHigh: 50, cap: 2000, conc: 'magnesium_sulfate' });
+    drug({ name: 'Amiodarone', dose: '5 mg/kg IV/IO', sub: 'Refractory VF/pVT: max 300 mg first dose, max 150 mg each subsequent dose; up to 3 total doses', src: 'AHA/AAP 2025 cardiac arrest algorithm: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf' });
+    drug({ name: 'Lidocaine', dose: '1 mg/kg IV/IO', sub: 'Alternative to amiodarone for refractory VF/pVT (not LAST)', src: 'AHA/AAP 2025 cardiac arrest algorithm: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf' });
+    drug({ name: 'Adenosine — 1st', dose: '0.1 mg/kg IV/IO (max 6 mg)', sub: 'Appropriate SVT — rapid push followed by flush' });
+    drug({ name: 'Adenosine — 2nd', dose: '0.2 mg/kg IV/IO (max 12 mg)', sub: 'If first ineffective; rapid push followed by flush' });
+    note('Magnesium for torsades or clinically significant hypomagnesemia: use indication-specific verified protocol; not routine arrest medication.','warn');
 
     sectionHead('Volume / metabolic');
     note('Calcium is NOT routine in arrest. Consider only for specific causes (hyperkalemia, hypocalcemia, calcium-channel blocker poisoning). Use cause-specific protocol; see '+pl('em-hyperk','hyperkalemia')+'. AHA/AAP PALS 2025.','warn');
-    drug({ name: 'Sodium bicarbonate', dose: '1 mEq/kg IV', sub: 'Severe acidosis, hyperK, TCA OD — NOT routine in arrest', perKg: 1, cap: 50, unit: 'mEq' });
+    note('Bicarbonate is not routine during arrest; consider cause-specific management such as sodium-channel blocker toxicity or hyperkalemia under the respective protocol. No generic bolus ceiling.','warn');
     drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
     note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
-    drug({ name: 'Naloxone', dose: '0.1 mg/kg IV', sub: 'Opioid OD with arrest', perKg: 0.1, cap: 2, conc: 'naloxone' });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Shock — repeat; 10 mL/kg if cardiogenic/septic concern', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
+    note('Suspected opioid toxicity: prioritize ventilation and oxygenation; administer naloxone per opioid emergency protocol. In cardiac arrest do not delay or interrupt CPR or standard resuscitation to administer naloxone. AHA 2025 special circumstances.','warn');
+    note('Fluid resuscitation depends on cause. In septic shock use reassessed 10 or 20 mL/kg aliquots as appropriate; avoid automatic repeated boluses in cardiogenic shock/overload, and prioritize hemorrhage-specific resuscitation when indicated.','warn');
 
     sectionHead('Electricity');
-    drug({ name: 'Defibrillation', dose: '2 → 4 → ≥4 J/kg', sub: 'VF / pulseless VT', custom: function() { const w = calcWeight(); return w == null ? '—' : Math.round(w * 4) > 200 ? 'Check device' : Math.round(w * 2) + ' → ' + Math.round(w * 4) + ' J'; }(),
-      src: 'AHA/AAP PALS 2025: subsequent shocks at least 4 J/kg, not exceeding 10 J/kg or device-specific adult maximum. Verify device before use. Numeric estimates are withheld when the 4 J/kg estimate exceeds 200 J; 200 J is not a universal cap.' });
-    drug({ name: 'Cardioversion', dose: '0.5–1 → 2 J/kg', sub: 'Unstable SVT/VT with pulse — synchronized', custom: function() { const w = calcWeight(); return w == null ? '—' : Math.round(w * 2) > 200 ? 'Check device' : Math.round(w * 0.5) + '–' + Math.round(w * 1) + ' → ' + Math.round(w * 2) + ' J'; }(),
-      src: 'Sedate if possible.' });
+    drug({ name: 'Defibrillation', dose: '2 → 4 → ≥4 J/kg', sub: 'VF / pulseless VT', custom: 'Verify protocol',
+      src: 'AHA/AAP PALS 2025: subsequent shocks at least 4 J/kg, not exceeding 10 J/kg or device-specific adult maximum. Verify device before use. No calculated energy output. 200 J is not a universal cap.' });
+    drug({ name: 'Cardioversion', dose: '0.5–1 → 2 J/kg', sub: 'Unstable SVT/VT with pulse — synchronized', custom: 'Verify protocol',
+      src: 'Sedate if needed but do not delay cardioversion. AHA/AAP 2025 tachyarrhythmia algorithm.' });
+    note('Official algorithms: <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf" target="_blank" rel="noopener">arrest</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf" target="_blank" rel="noopener">bradycardia</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Tachyarrhythmia-250117.pdf" target="_blank" rel="noopener">tachyarrhythmia</a> · <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">special circumstances</a>.','info');
   }
   registerStep('em-pals', 'Code blue / PALS', renderPALS, ['Home', 'Scenarios']);
 
@@ -2035,8 +1959,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Step 5 — Paralyze');
     drug({ name: 'Succinylcholine IV', dose: '0.5–1 mg/kg', sub: 'Intermediate dose often sufficient', perKgLow: 0.5, perKgHigh: 1, cap: 150, conc: 'succinylcholine',
       src: 'Some institutions use lower dose (0.1 mg/kg) for laryngospasm. Have atropine ready for brady.' });
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'No IV — anterolateral thigh or tongue', perKg: 4, cap: 150, conc: 'succinylcholine',
-      src: 'Onset 2–3 min. Give atropine 0.02 mg/kg with it (or separately) — vagolytic.' });
+    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'No suitable IV access — use appropriate IM site', perKg: 4, cap: 150, conc: 'succinylcholine',
+      src: 'Onset 2–3 min. Consider atropine where indicated under pediatric protocol; prepare for bradycardia.' });
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Prevent succ-induced bradycardia', perKg: 0.02, cap: 0.5, conc: 'atropine' });
 
     note('Negative-pressure pulmonary edema (NPPE) can develop after a breath against closed cords. Watch SpO2, airway pressures, and for pink frothy sputum during emergence/recovery.', 'warn');
@@ -2045,13 +1969,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderMH() {
     titleWithFav('Malignant hyperthermia', 'Triggered by volatiles + succ. Earliest signs: unexplained ↑EtCO2, masseter spasm, tachycardia. Late: hyperthermia, rigidity, dark urine, acidosis.', 'em-mh');
-    note('<strong>Call MHAUS hotline: 1-800-644-9737</strong> · Stop triggers, switch to TIVA, hyperventilate 100% O2, cool aggressively, treat hyperK + acidosis.', 'danger');
+    note('<strong>Call MHAUS hotline: 1-800-644-9737</strong> · Stop triggers, call for help/MH cart, notify surgeon to stop when possible, use nontriggering anesthesia if needed, hyperventilate 100% O2, treat hyperK + acidosis; cool when indicated.', 'danger');
 
     sectionHead('Dantrolene');
-    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat q5 min — total can exceed 10 mg/kg', perKg: 2.5,
-      src: 'Classic dantrolene: 20 mg vials, reconstitute each with 60 mL preservative-free sterile water. 30 kg child needs 75 mg = ~4 vials = 240 mL water. Slow.' });
+    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Give rapidly; repeat as frequently as needed to response; >10 mg/kg may be required, reconsider diagnosis if no response.', perKg: 2.5,
+      src: 'MHAUS: Dantrium/Revonto 20 mg vial with 60 mL sterile water for injection without bacteriostatic agent; shake until clear. Verify product.' });
     drug({ name: 'Ryanodex', dose: '2.5 mg/kg IV', sub: 'Faster prep (250 mg/vial w/ 5 mL water)', perKg: 2.5,
-      src: 'Strongly preferred if available — orders of magnitude faster reconstitution.' });
+      src: 'MHAUS: Ryanodex 250 mg vial; use 5 mL sterile water for injection without bacteriostatic agent; shake to uniform opaque orange suspension. Use stocked product promptly.' });
 
     sectionHead('Cooling');
     note('Actively cool if core temperature >39°C or rapidly rising; stop at <38°C. Prioritize dantrolene, hyperventilation and metabolic management (MHAUS).', 'info');
@@ -2059,13 +1983,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Hyperkalemia (treat aggressively)');
     note('For hyperkalemia with ECG changes see '+pl('em-hyperk','Hyperkalemia')+' for calcium guidance; do not delay MH crisis care or dantrolene.','warn');
     note('Established guidance — MHAUS crisis protocol includes IV regular insulin with dextrose for pediatric MH hyperkalemia and hourly glucose checks. Follow MH cart protocol and '+pl('em-hyperk','hyperkalemia')+' safety checks; no automatic insulin/dextrose calculation.','warn');
-    drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis + K+ shift', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq' });
+    note('MHAUS lists sodium bicarbonate 1–2 mEq/kg for MH metabolic acidosis/hyperkalemia when indicated; use blood gas and potassium to guide therapy, verify product and dose. Avoid calcium channel blockers with dantrolene.','warn');
     note('For refractory hyperkalemia consider inhaled beta-agonist and emergency dialysis/ECMO as appropriate; see <a href="https://www.mhaus.org/healthcare-professionals/managing-a-crisis/" target="_blank" rel="noopener">MHAUS crisis guidance</a>.','info');
 
     sectionHead('Other');
-    drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Promote myoglobin clearance', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Mannitol', dose: '0.5 g/kg IV', sub: 'Osmotic diuresis', perKg: 0.5, unit: 'g' });
-    note('Send labs: ABG, K+, lactate, CK, myoglobin, coags. Insert arterial line + Foley. Transfer to ICU for at least 24h post-event (recrudescence risk).', 'info');
+    note('Assess urine output, renal function, volume and myoglobinuria; individualize diuresis/alkalinization with MH/critical care team. Avoid empiric duplicate mannitol from dantrolene products and additional diuretics.','warn');
+    note('Send labs: ABG, K+, lactate, CK, myoglobin, coags. Insert arterial line + Foley. Transfer when stable to monitored PACU/ICU for at least 24 h; follow MHAUS post-acute management for maintenance dantrolene and recrudescence surveillance.', 'info');
   }
   registerStep('em-mh', 'Malignant hyperthermia', renderMH, ['Home', 'Scenarios']);
 
@@ -2233,27 +2156,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('eq-mabl', 'MABL', renderMABL, ['Home', 'Equipment']);
 
   function renderDefib() {
-    titleWithFav('Defibrillation / cardioversion', 'J/kg by indication.', 'eq-defib');
-    note('AHA/AAP PALS 2025. Verify the device and local resuscitation protocol. Numeric estimates above 200 J are withheld rather than silently capped: 200 J is not a universal adult maximum.','warn');
-    const w = calcWeight();
-    function row(label, val, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (val || '—') + '</div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
+    titleWithFav('Defibrillation / cardioversion','AHA/AAP 2025 — weight-based reference, no calculated energy.','eq-defib');
+    note('Confirm measured/resuscitation weight and device-specific adult maximum; independently verify energy. No automatic shock setting.','warn');
     sectionHead('Defibrillation (VF / pulseless VT)');
-    row('1st shock', w == null ? null : Math.round(w * 2) > 200 ? 'Check device' : Math.round(w * 2) + ' J', '2 J/kg');
-    row('2nd shock', w == null ? null : Math.round(w * 4) > 200 ? 'Check device' : Math.round(w * 4) + ' J', '4 J/kg');
-    row('Subsequent', 'Check device', '≥4 J/kg, max 10 J/kg or device-specific adult maximum; whichever is lower');
-
-    sectionHead('Synchronized cardioversion (SVT/VT w/ pulse)');
-    row('1st shock', w == null ? null : Math.round(w * 1) > 200 ? 'Check device' : Math.round(w * 0.5) + '–' + Math.round(w * 1) + ' J', '0.5–1 J/kg, sedate if possible');
-    row('2nd shock', w == null ? null : Math.round(w * 2) > 200 ? 'Check device' : Math.round(w * 2) + ' J', '2 J/kg');
+    drug({name:'First shock',dose:'2 J/kg'});
+    drug({name:'Second shock',dose:'4 J/kg'});
+    drug({name:'Subsequent',dose:'At least 4 J/kg; maximum 10 J/kg or adult dose (whichever is lower)'});
+    sectionHead('Synchronized cardioversion (tachyarrhythmia with pulse)');
+    drug({name:'First shock',dose:'0.5–1 J/kg'});
+    drug({name:'If ineffective',dose:'2 J/kg',sub:'Sedate if needed but do not delay cardioversion'});
+    note('<a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf" target="_blank" rel="noopener">AHA/AAP 2025 arrest card</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Tachyarrhythmia-250117.pdf" target="_blank" rel="noopener">tachyarrhythmia card</a>.','info');
   }
   registerStep('eq-defib', 'Defibrillation', renderDefib, ['Home', 'Equipment']);
 
@@ -2287,7 +2199,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex' });
     drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
     drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine — blocks muscarinic', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with selected neostigmine dose', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('7 — Postop analgesia');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', sub: 'PRN — peri-emergence', perKgLow: 1, perKgHigh: 2, unit: 'mcg', conc: 'fentanyl' });
@@ -2335,13 +2247,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Ketamine', dose: '1–2 mg/kg IV', sub: 'Hemodynamically unstable, asthma, sepsis', perKgLow: 1, perKgHigh: 2, cap: 200, conc: 'ketamine_iv' });
 
     sectionHead('Paralytic');
-    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'RSI dose — onset ~45 sec. Have sugammadex.', perKg: 1.2, conc: 'rocuronium' });
-    const m = ageMonths();
-    let succDose = 1;
-    if (m != null && m < 6) succDose = 3;
-    else if (m != null && m < 24) succDose = 2;
-    drug({ name: 'Succinylcholine', dose: '<6mo: 3 · <2yr: 2 · ≥2yr: 1 mg/kg', sub: 'RSI — high end of the FDA age bands for rapid, complete block', perKg: succDose, cap: 150, conc: 'succinylcholine' });
-    if (m == null) note('⚠ <strong>No age entered.</strong> The calculated succ dose above uses the ≥2 yr ratio (1 mg/kg). Infants need more — &lt;6 mo: 3 mg/kg · 6–24 mo: 2 mg/kg. Enter age for a correct calculated value.', 'warn');
+    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI; prolonged block possible; immediate pediatric reversal not studied', src:'See '+pl('cat-nmb','muscle relaxant reference')+' for label and trial.' });
+    note('If using succinylcholine for emergency airway securing, refer to '+pl('cat-nmb','muscle relaxant reference')+' for age-specific label guidance, contraindications and boxed warning. No default dose if age is unknown.','warn');
 
     note('In a child who can\'t be preoxygenated or with severe hypoxia risk, modified RSI with gentle mask ventilation (pressure <12 cm H2O) is preferred over apnea.', 'warn');
   }
@@ -2596,60 +2503,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('ref-ketamine-routes', 'Ketamine routes', renderKetamineRoutes, ['Home', 'Reference']);
 
   function renderConcentrations() {
-    titleWithFav('Drug concentrations', 'Unverified example concentrations — not a Metropolitan stock or dilution list.', 'ref-conc');
-    note('No standardized pediatric emergency concentrations reported at Metropolitan. The reference entries are not a confirmed formulary. Automatic medication volumes from this table are disabled pending pharmacy review of actual formulations and preparation.','warn');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'Concentration', 'Display'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    Object.keys(CONC).forEach(k => {
-      const tr = el('tr');
-      const c = CONC[k];
-      const name = k.replace(/_/g, ' ');
-      const disp = c < 1 ? c + ' mg/mL (' + (c * 1000) + ' mcg/mL)' : c + ' mg/mL';
-      [name, disp, ''].forEach((c2, i) => { const td = el('td'); td.textContent = c2; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Confirm the actual product and route-specific concentration on the label; use a validated preparation pathway and independently verify intended dose and volume. No automatic medication-volume result from this table is currently available. Previously displayed doses also require independent local verification.', 'info');
+    titleWithFav('Drug concentrations','Verify the actual product and route; not a local stock or mixing list.','ref-conc');
+    note('The previous unverified stock/dilution table is withheld pending pharmacy confirmation. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently. No automatic medication volume.','warn');
+    drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
+    drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
+    note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
   }
   registerStep('ref-conc', 'Drug concentrations', renderConcentrations, ['Home', 'Reference']);
 
   function renderCaps() {
-    titleWithFav('Dose caps', 'Where doses cap at adult max — and why.', 'ref-caps');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'Cap', 'Rationale'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Midazolam IV', '2 mg single', 'Titration cap; adult bolus typical'],
-      ['Midazolam PO syrup', '15 mg', 'Institutional convention (some 20)'],
-      ['Atropine (PALS bradycardia)', '0.5 mg single', 'PALS treatment cap; minimum does not apply to selective preintubation use'],
-      ['Glycopyrrolate', '0.2 mg', 'Adult typical max'],
-      ['Cefazolin', '2 g', '3 g if ≥120 kg per SCIP'],
-      ['Toradol', '15 mg IV', 'Existing cap; pediatric protocol verification pending; adult studies are indirect'],
-      ['Ondansetron (PONV)', '4 mg single', 'Pediatric Fifth Consensus PONV guideline; age ≥1 month per label'],
-      ['Dexamethasone (PONV)', '4 mg', 'Pediatric Fifth Consensus PONV guideline; indication specific'],
-      ['Vancomycin (prophylaxis)', '1.5 g (some 1 g)', 'Renal/oto; slower infusion'],
-      ['Sugammadex 2 / 4 mg/kg', 'Actual body weight; no fixed 200 mg cap', 'US label, depth-specific dose; verify age indication and renal function'],
-      ['Sugammadex 16 mg/kg', 'Adult indication only', 'Immediate reversal not studied in pediatric patients'],
-      ['Succinylcholine IV', '150 mg single', 'FDA labeling; same as adult'],
-      ['Acetaminophen', 'Age / route specific', 'See pre-op or non-opioid analgesics; all routes count toward age-specific daily limit'],
-      ['Diphenhydramine', '50 mg', 'Adult typical max'],
-      ['Hydroxyzine', '50 mg', 'Adult typical max'],
-      ['Naloxone (reversal)', '0.4 mg titrated', 'Goal RR, not full reversal'],
-      ['Calcium salts', 'Indication and product specific', 'See hyperkalemia or hemorrhage; no universal cap'],
-      ['Magnesium sulfate', '2000 mg single', 'Adult typical max'],
-      ['Defibrillation', '10 J/kg or device-specific adult maximum', 'AHA/AAP PALS 2025; whichever is lower'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Caps reflect adult maxima where applicable. In a 60-kg adolescent, weight-based dosing often equals or exceeds these caps — drug rows flag this with "capped".', 'info');
+    titleWithFav('Dose caps','Indication-specific limits; no universal adult cap.','ref-caps');
+    note('Prior generic adult-cap table withdrawn. Do not treat an adult maximum as a pediatric limit. Verify specific drug, indication, route, age, dosing weight, organ function, redosing and cumulative dose. No automated result.','warn');
+    sectionHead('Verified examples');
+    drug({name:'Epinephrine — PALS arrest',dose:'Max 1 mg IV/IO per dose; 0.1 mg/mL preparation',src:'AHA/AAP 2025 arrest algorithm'});
+    drug({name:'Amiodarone — PALS refractory VF/pVT',dose:'Max 300 mg first dose; max 150 mg subsequent doses',src:'AHA/AAP 2025 arrest algorithm'});
+    drug({name:'Atropine — PALS bradycardia',dose:'Min 0.1 mg; max 0.5 mg single dose; may repeat once',sub:'Does not establish a minimum for selective emergency intubation premedication',src:'AHA/AAP 2025'});
+    drug({name:'Succinylcholine IM',dose:'Max 150 mg total IM',src:'ANECTINE label; not a universal IV cap'});
+    drug({name:'Glycopyrrolate intraoperative',dose:'Max 0.1 mg per IV dose under pediatric label; reversal uses neostigmine pairing',src:'DailyMed product label'});
+    note('For other drug-specific limits refer to the relevant product label and institutional protocol. See '+pl('em-pals','PALS')+', '+pl('cat-reversal','reversal')+' and '+pl('cat-nmb','NMBA')+'.','info');
   }
   registerStep('ref-caps', 'Dose caps', renderCaps, ['Home', 'Reference']);
 
