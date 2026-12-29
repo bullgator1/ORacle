@@ -611,7 +611,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div id="stage"></div>
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
-    Always verify doses against the actual vial concentration and current institutional protocols. Dose caps reflect typical adult maxima; individualize for the patient.<br>
+    Always verify doses against the actual vial concentration and current institutional protocols. Reference only: automated medication doses, volumes and shock-energy outputs are paused pending clinical/pharmacy validation.<br>
     Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
@@ -723,16 +723,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   // ============ DOSE CALCULATION HELPERS ============
-  // calc(perKg, capMg) → { mg, capped, calcMg }
-  // perKg can be a number (mg/kg) or null
-  function calc(perKg, capMg, minMg) {
-    const w = calcWeight();
-    if (w == null || perKg == null) return { mg: null, capped: false, calcMg: null };
-    const raw = w * perKg;
-    if (minMg != null && raw < minMg) return {mg:minMg,capped:false,calcMg:raw,minimum:true};
-    if (capMg != null && raw > capMg) return { mg: capMg, capped: true, calcMg: raw };
-    return { mg: raw, capped: false, calcMg: raw };
-  }
+  // Patient-specific medication calculations withdrawn pending clinical validation.
   // Round mg sensibly: <1 → 2 sigfigs, 1-10 → 1 decimal, >10 → integer
   function roundMg(v) {
     if (v == null) return null;
@@ -765,18 +756,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     var l = capN(lo, cap), h = capN(hi, cap);
     return (l === h ? ('' + h) : (l + '–' + h)) + ' ' + unit + capTag(hi, cap);
   }
-  // Blood-product display: capped mL volume + an "(≈ N units/pools)" equivalent, shown only
-  // once the high end reaches ≥1 unit (below that, just mL). label = 'u' or 'pools'.
-  function capRangeU(lo, hi, capMl, mlPerUnit, label) {
-    var l = capN(lo, capMl), h = capN(hi, capMl);
-    var mlStr = (l === h ? ('' + h) : (l + '–' + h)) + ' mL';
-    var ul = l / mlPerUnit, uh = h / mlPerUnit;
-    var fmt = function(x){ return x >= 10 ? ('' + Math.round(x)) : ('' + (Math.round(x * 10) / 10)); };
-    var parts = [];
-    if (uh >= 1) parts.push('≈ ' + (Math.round(ul * 10) === Math.round(uh * 10) ? fmt(uh) : (fmt(ul) + '–' + fmt(uh))) + ' ' + label);
-    if (hi > capMl) parts.push('adult max');
-    return mlStr + (parts.length ? ' (' + parts.join(', ') + ')' : '');
-  }
+  // Blood-component volume/unit conversion intentionally withheld pending local product and protocol validation.
   // mL given mg and concentration (mg/mL)
   function mgToMl(mg, conc) {
     if (mg == null || conc == null || conc === 0) return null;
@@ -829,9 +809,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     'NaHCO3': 84,                     // 8.4% = 1 mEq/mL — but using mg/mL here is awkward; we'll use mEq separately
     'magnesium_sulfate': 100,         // 10% = 100 mg/mL (also 500 mg/mL avail)
   };
-  // mL from mg using concentration key
+  // Local pediatric emergency concentrations are not standardized/verified.
+  // Withhold drug-volume results based on a presumed stock concentration pending pharmacy validation.
   function mlOf(mg, concKey) {
-    return mgToMl(mg, CONC[concKey]);
+    return null;
   }
   // Display string like "0.7 mL of 5 mg/mL"
   function mlDisp(mg, concKey, unit) {
@@ -931,9 +912,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const wStr = roundMg(w) + ' kg';
     const main = ageStr ? (ageStr + ' · ' + wStr) : wStr;
     let sub = '';
-    if (estimated) sub = '⚠ Weight estimated from age';
-    else if (m == null) sub = 'No age entered — some equipment & ETT calcs unavailable';
-    else sub = 'Drug doses & equipment based on this patient';
+    if (estimated) sub = '⚠ Weight estimated from age · no calculated doses';
+    else if (m == null) sub = 'No age entered · references only';
+    else sub = 'Patient context · references only, no calculated doses';
     div.innerHTML = '<div class="pt-info"><div class="pt-main">' + main + '</div><div class="pt-sub">' + sub + '</div></div>';
     const btn = document.createElement('button');
     btn.className = 'pt-edit';
@@ -1030,57 +1011,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
 
     const right = el('div', 'd-right');
-    // Compute display: either single value or range
-    if (d.perKg != null) {
-      const r = calc(d.perKg, d.cap, d.min);
-      const unit = d.unit || 'mg';
-      if (r.mg == null) {
-        right.innerHTML = '<div class="d-mg">—</div>';
-      } else {
-        let mgHtml = '<div class="d-mg">' + roundMg(r.mg) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-        if (r.minimum) mgHtml += '<div class="d-cap">minimum dose</div>';
-        if (r.capped) {
-          row.classList.add('cap-hit');
-          mgHtml += '<div class="d-cap">capped</div>';
-        }
-        // mL if conc provided. Note: if unit is mcg, we want mg = r.mg / 1000 for mL calc.
-        if (d.conc) {
-          const mgForMl = (unit === 'mcg') ? r.mg / 1000 : r.mg;
-          const ml = mlOf(mgForMl, d.conc);
-          if (ml != null) {
-            const c = CONC[d.conc];
-            const concDisp = (unit === 'mcg') ? (c * 1000) + ' mcg/mL' : c + ' mg/mL';
-            mgHtml += '<div class="d-ml">' + roundMl(ml) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
-          }
-        }
-        right.innerHTML = mgHtml;
-      }
-    } else if (d.perKgLow != null && d.perKgHigh != null) {
-      const rLow = calc(d.perKgLow, d.cap);
-      const rHigh = calc(d.perKgHigh, d.cap);
-      const unit = d.unit || 'mg';
-      if (rLow.mg == null) {
-        right.innerHTML = '<div class="d-mg">—</div>';
-      } else {
-        let mgHtml = '<div class="d-mg">' + roundMg(rLow.mg) + '–' + roundMg(rHigh.mg) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-        if (rHigh.capped) {
-          row.classList.add('cap-hit');
-          mgHtml += '<div class="d-cap">cap ' + d.cap + ' ' + unit + '</div>';
-        }
-        if (d.conc) {
-          const lowMg = (unit === 'mcg') ? rLow.mg / 1000 : rLow.mg;
-          const highMg = (unit === 'mcg') ? rHigh.mg / 1000 : rHigh.mg;
-          const mlLow = mlOf(lowMg, d.conc), mlHigh = mlOf(highMg, d.conc);
-          if (mlLow != null) {
-            const c = CONC[d.conc];
-            const concDisp = (unit === 'mcg') ? (c * 1000) + ' mcg/mL' : c + ' mg/mL';
-            mgHtml += '<div class="d-ml">' + roundMl(mlLow) + '–' + roundMl(mlHigh) + ' mL <span style="opacity:0.7">@ ' + concDisp + '</span></div>';
-          }
-        }
-        right.innerHTML = mgHtml;
-      }
-    } else if (d.custom) {
-      right.innerHTML = '<div class="d-range">' + d.custom + '</div>';
+    // Reference-only mode: no patient-specific dose or volume is emitted.
+    // Stored dosing metadata remains for future pharmacist/clinician validation.
+    const weightBased = d.perKg != null || d.perKgLow != null || d.perKgHigh != null;
+    if (weightBased || d.conc) {
+      right.appendChild(el('div','d-range','Verify dose'));
+      right.appendChild(el('div','d-ml','No automatic dose or volume'));
+    } else if (typeof d.custom === 'string') {
+      right.appendChild(el('div','d-range',d.custom));
     }
     row.appendChild(left);
     row.appendChild(right);
@@ -1468,7 +1406,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       if (w != null) {
         const lb = w * 2.2;
         const used = wTyped ? 'typed weight' : 'age estimate';
-        html += '<div class="note success"><strong>Active weight:</strong> ' + roundMg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. All doses use this.</span></div>';
+        html += '<div class="note success"><strong>Active weight:</strong> ' + roundMg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. No automatic medication doses.</span></div>';
       }
       est.innerHTML = html;
     }
@@ -1512,7 +1450,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     renderEst();
   }
   function renderPatientInput() {
-    title('Patient', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
+    title('Patient', 'Enter patient context if known, or browse references without a patient.');
     buildPatientFields(stage);
     const done = el('button', 'btn-primary', 'Done');
     done.onclick = function() {
@@ -1529,10 +1467,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('patient', 'Patient', renderPatientInput, []);
 
   // ============ HOME ============
+  let referenceOnly = false;
   function renderHome() {
-    if (!hasAnyPatient()) {
+    if (!hasAnyPatient() && !referenceOnly) {
       document.body.classList.add('home-empty');  // hide the redundant top banner — the fields below are the single prompt
-      title('Welcome', 'Enter measured weight and age when known. Age-only dosing requires emergency confirmation.');
+      title('Welcome', 'Enter measured weight and age when known. Age-based weight estimates require emergency confirmation.');
       buildPatientFields(stage);
       const done = el('button', 'btn-primary', 'Done →');
       done.onclick = function() {
@@ -1540,17 +1479,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         goHome();
       };
       stage.appendChild(done);
-      stage.appendChild(el('div', 'note', '<strong>Tip:</strong> Age alone does not enable weight-based dosing. Prefer measured weight or a resuscitation length-based estimate. If neither is available in an emergency, enter age and check the Emergency only box to enable the age-based estimate. Doses are flagged as estimated. Editing age or weight clears this confirmation.'));
+      const browse = el('button','btn-primary','Browse references without patient'); browse.onclick=()=>{referenceOnly=true;goHome();};stage.appendChild(browse);
+      stage.appendChild(el('div', 'note', '<strong>Reference mode:</strong> drug doses, volumes and calculated shock energies are withheld pending clinical validation. Patient context is optional for browsing.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
         { title: 'Normal labs by age', sub: 'Hgb, Hct, K+, glucose, BUN', onClick: () => go('Normal labs', 'ref-labs', renderLabs) },
-        { title: 'Drug concentrations', sub: 'Editable lookup table', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
+        { title: 'Drug concentrations', sub: 'Verified product/route distinctions', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
       ]);
       return;
     }
     // Patient is set — show home with sections in order of frequency-of-use
     title('Home');
+    note('Reference-only review mode: no automated patient-specific medication doses, volumes or shock energies. Use current local protocols and independently verified calculations. Legacy drug references remain subject to indication-specific review.','warn');
 
     // Favorites first (if any) — user-customized pins
     if (favorites.length > 0) {
@@ -1571,7 +1512,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       { title: 'Prophylaxis by surgery type', sub: 'Which antibiotic for which case + PCN-allergy alt', onClick: () => go('Prophylaxis by surgery type', 'b-abx-surgery', renderAbxBySurgery) },
       { title: 'Mask induction', sub: 'Inhalational, then IV access', onClick: () => go('Mask induction', 'b-mask', renderBundleMask) },
       { title: 'RSI', sub: 'Rapid sequence — preox, hypnotic + paralytic', onClick: () => go('RSI', 'b-rsi', renderBundleRSI) },
-      { title: 'MABL', sub: 'Maximum allowable blood loss — set transfusion threshold', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
+      { title: 'MABL', sub: 'Blood-loss planning estimate — reference only pending validation', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
     ]);
 
     // 2 — DRUG CLASSES
@@ -1621,11 +1562,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     optGrid([
       { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
       { title: 'Normal labs by age', sub: 'Hgb, Hct, K+, glucose, BUN', onClick: () => go('Normal labs', 'ref-labs', renderLabs) },
-      { title: 'Opioid conversion', sub: 'Morphine equivalents', onClick: () => go('Opioid conversion', 'ref-opioid-conv', renderOpioidConv) },
-      { title: 'Midazolam route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Midazolam routes', 'ref-midaz-routes', renderMidazRoutes) },
-      { title: 'Ketamine route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Ketamine routes', 'ref-ketamine-routes', renderKetamineRoutes) },
-      { title: 'Drug concentrations', sub: 'Editable lookup table', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
-      { title: 'Dose caps', sub: 'What\'s capped, where, why', onClick: () => go('Dose caps', 'ref-caps', renderCaps) },
+      { title: 'Opioid conversion', sub: 'Conversion safety; specialist review', onClick: () => go('Opioid conversion', 'ref-opioid-conv', renderOpioidConv) },
+      { title: 'Midazolam routes', sub: 'Product-specific safety reference', onClick: () => go('Midazolam routes', 'ref-midaz-routes', renderMidazRoutes) },
+      { title: 'Ketamine routes', sub: 'Indication-specific safety reference', onClick: () => go('Ketamine routes', 'ref-ketamine-routes', renderKetamineRoutes) },
+      { title: 'Drug concentrations', sub: 'Verified product/route distinctions', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
+      { title: 'Dose caps', sub: 'Indication-specific limits and verification', onClick: () => go('Dose caps', 'ref-caps', renderCaps) },
       { title: 'Surgical prophylaxis redosing', sub: 'Intra-op re-dose intervals', onClick: () => go('Surgical prophylaxis redosing', 'ref-redose', renderRedosing) },
     ]);
   }
@@ -1669,14 +1610,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Sedation / anxiolysis');
     drug({ name: 'Midazolam', dose: '0.05 mg/kg IV', sub: 'Induction adjunct / anxiolysis', perKg: 0.05, cap: 2, conc: 'midazolam_iv',
       src: 'Adult cap 2 mg single dose; titrate. Coté.' });
-    drug({ name: 'Midazolam', dose: '0.5 mg/kg PO syrup', sub: 'Premed, 20–30 min onset', perKg: 0.5, cap: 15, conc: 'midazolam_po_syrup',
-      src: 'Cap 15 mg (some institutions 20). Onset 15–30 min, peak 30 min. Coté.' });
-    drug({ name: 'Midazolam', dose: '0.2 mg/kg intranasal', sub: 'No IV, 3–5 min onset', perKg: 0.2, cap: 5, conc: 'midazolam_iv',
-      src: 'Bitter, stings. Use IV-form 5 mg/mL. Cap ~5 mg/nostril. Coté.' });
+    drug({name:'Midazolam PO syrup',dose:'US label usual single 0.25–0.5 mg/kg, max 20 mg',sub:'Studied age 6 months to under 16 years; choose lower dose for higher-risk/other CNS depressants; obese children use ideal body weight per label',src:'US syrup label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0be63f63-6a93-4782-8f9c-d13ca5ae44bd. Individualize and monitor cardiorespiratory status with airway rescue available. No Metropolitan-specific cap established.'});
+    drug({name:'Midazolam intranasal premedication',dose:'Use age-/formulation-specific off-label protocol',sub:'Verify actual product, device and total dose; no generalized per-nostril ceiling',src:'No local intranasal preparation confirmed; do not extrapolate seizure rescue product to pediatric premedication.'});
     drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
-      src: 'RCT PMID 22950484; monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
-    drug({ name: 'Ketamine', dose: '3–6 mg/kg PO', sub: 'Premed, mix in juice', perKgLow: 3, perKgHigh: 6, cap: 150,
-      src: 'Use 100 mg/mL IM conc orally mixed with sweet juice. Onset 20–30 min. Coté.' });
+      src: 'Randomized premedication comparison, ages 1–8, PMID 22950484; does not establish a universal pediatric dose. Monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
+    drug({name:'Ketamine oral premedication',dose:'Off-label; verify age-, route- and product-specific protocol',sub:'No unverified injectable-to-oral preparation recipe; monitor and prepare airway rescue',src:'Pharmacy/clinical verification pending.'});
 
     sectionHead('Antisialagogue / vagolysis');
     drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IM', sub: 'Pre-induction, dries secretions', perKg: 0.004, conc: 'glycopyrrolate',
@@ -1685,11 +1623,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'AHA/AAP PALS 2025: when indicated for emergency intubation, no minimum dose. The 0.1 mg minimum is for bradycardia treatment, not this indication. Verify local upper dose and vial.' });
 
     sectionHead('Pre-op analgesia');
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg PO/IV q6h', sub: 'Loading dose', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
-      src: 'Adult max single 1000 mg. Same dose PO or IV.' });
-    drug({ name: 'Acetaminophen', dose: '40 mg/kg PR', sub: 'Single PR loading dose', perKg: 40, cap: 1000,
-      src: 'Higher PR dose for variable absorption. Per-dose cap 1000 mg; mind the 75 mg/kg or 4 g/24h total.' });
-    note('<strong>Acetaminophen 24-h max:</strong> the lesser of 75 mg/kg or 4 g — all routes (PO/IV/PR) combined.', 'warn');
+    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
+      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
+    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
+      src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', perKg: 10, cap: 400,
       src: 'q6h. Avoid in renal/bleeding concerns.' });
   }
@@ -1697,14 +1635,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderInduction() {
     titleWithFav('Induction', 'IV induction agents. Doses for healthy ASA 1-2.', 'cat-induction');
-    drug({ name: 'Propofol', dose: '2–3.5 mg/kg IV', sub: 'Standard induction', perKgLow: 2, perKgHigh: 3.5, cap: 200, conc: 'propofol',
-      src: 'Cap 200 mg single bolus (adult equivalent). Higher end for healthy young patients, lower end if hemodynamic concerns.' });
-    drug({ name: 'Ketamine', dose: '1–3 mg/kg IV', sub: 'Hemodynamically stable induction', perKgLow: 1, perKgHigh: 3, cap: 200, conc: 'ketamine_iv',
-      src: 'Sympathomimetic — useful in shock. Co-administer glyco/atropine for secretions.' });
+    drug({name:'Propofol',dose:'Age-, technique- and physiology-specific',sub:'US label: GA induction ≥3 years, maintenance ≥2 months; younger use is off-label; pediatric MAC not recommended and pediatric ICU sedation not indicated',src:'US propofol label (2026): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10272dc1-657d-4798-a34a-b6341b92e560. Titrate in monitored anesthesia; no generic 200 mg ceiling. Cardiorespiratory depression with opioids and other sedatives, strict asepsis/single-patient vial.'});
+    drug({ name: 'Ketamine', dose: '1–3 mg/kg IV', sub: 'Induction under monitored anesthesia; individualize to shock physiology', src: 'Legacy reference range pending age/indication-specific review. Do not assume hemodynamic stability in catecholamine-depleted shock; no automatic antisialagogue or dose cap.' });
     drug({ name: 'Ketamine', dose: 'IM: verify indication-specific protocol', sub: 'No IV access; dissociative sedation is not equivalent to surgical anesthesia', custom: 'Verify vial',
       src: 'FDA ketamine label: 50 and 100 mg/mL formulations exist; do not assume concentration. RCH pediatric procedural sedation guideline uses 4 mg/kg IM initially; not a surgical induction regimen. No automated dose or volume until local protocol verified; full monitoring and airway rescue required.' });
-    drug({ name: 'Etomidate', dose: '0.2–0.3 mg/kg IV', sub: 'Cardiac-stable induction', perKgLow: 0.2, perKgHigh: 0.3, cap: 40,
-      src: 'Adrenal suppression even with single dose — debated significance. Useful in unstable cardiac patients.' });
+    drug({name:'Etomidate',dose:'US label usual 0.3 mg/kg IV for adults and children above age 10; individualize',sub:'Below age 10 use not recommended in US label (insufficient dosing data); selected off-label practice requires clinician judgment',src:'AMIDATE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53522fae-90a1-4e72-b73e-3186aa23e95c. Consider adrenal suppression, especially in critical illness; not a universal cardiac-stable option.'});
     drug({ name: 'Lidocaine', dose: '1–1.5 mg/kg IV', sub: 'Pre-induction, blunt response', perKgLow: 1, perKgHigh: 1.5, cap: 100, conc: 'lidocaine_iv',
       src: '1–2 min before propofol. Reduces injection pain, blunts laryngoscopy response.' });
 
@@ -1717,22 +1652,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Muscle relaxants', 'Succinylcholine + non-depolarizers. Intubation + maintenance doses.', 'cat-nmb');
 
     sectionHead('Succinylcholine (depolarizing)');
-    const m = ageMonths();
-    let succLow = 1, succHigh = 1;
-    if (m != null && m < 6) { succLow = 2; succHigh = 3; }
-    else if (m != null && m < 24) { succLow = 1; succHigh = 2; }
-    if (m == null) note('⚠ <strong>No age entered.</strong> The calculated IV dose below uses the ≥2 yr ratio (1 mg/kg). Infants need more — &lt;6 mo: 2–3 mg/kg · 6–24 mo: 1–2 mg/kg. Enter age for a correct calculated value.', 'warn');
-    drug({ name: 'Succinylcholine', dose: '<6mo: 2–3 · 6–24mo: 1–2 · ≥2yr: 1 mg/kg IV', sub: 'Age-tiered per FDA label',
-      perKgLow: succLow, perKgHigh: succHigh, cap: 150, conc: 'succinylcholine',
-      src: 'FDA label: infants/small peds 2 mg/kg, older peds/adolescents 1 mg/kg. <6mo 3 mg/kg reflects larger Vd. Cap 150 mg single. Black-box: hyperK in undiagnosed myopathy.' });
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'Laryngospasm / no IV', perKg: 4, cap: 150, conc: 'succinylcholine',
-      src: 'Onset 2–3 min IM. Common indication: laryngospasm during mask induction with no IV. Often given with atropine to prevent bradycardia. FDA IM cap 150 mg.' });
-
+    drug({name:'Succinylcholine — emergency IV',dose:'US label: 2 mg/kg infants/small children; 1 mg/kg older children/adolescents',sub:'Reserve pediatric use for emergency airway securing, e.g. laryngospasm or immediate intubation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c. Pharmacology discussion of higher relative requirements in infants is not a separate mandatory age-tiered emergency dose. The 150 mg label limit applies to IM, not universally IV. Boxed warning: hyperkalemic arrest with occult myopathy.'});
+    drug({name:'Succinylcholine — IM',dose:'US label: 3–4 mg/kg, max 150 mg total',sub:'If no suitable IV access; monitor and support ventilation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'});
     sectionHead('Rocuronium');
     drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Standard intubation', perKg: 0.6, conc: 'rocuronium',
       src: 'Onset 60–90 sec. Duration 30–45 min. Reverse with sugammadex.' });
-    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'RSI dose', perKg: 1.2, conc: 'rocuronium',
-      src: 'Onset 45–60 sec (similar to succ). Duration 60+ min — be sure to have sugammadex.' });
+    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
+      src: 'Pediatric RSI is not recommended in the US product label; selected off-label use supported by a small pediatric emergency surgery trial (1.2 mg/kg under specified induction conditions). Duration can be prolonged; do not rely on immediate pediatric sugammadex reversal. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0; trial: https://pubmed.ncbi.nlm.nih.gov/9842809/' });
     drug({ name: 'Rocuronium', dose: '0.15 mg/kg IV', sub: 'Maintenance', perKg: 0.15, conc: 'rocuronium' });
 
     sectionHead('Vecuronium');
@@ -1750,7 +1676,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Histamine release at higher doses — can drop BP, cause bronchospasm.' });
     drug({ name: 'Atracurium', dose: '0.1 mg/kg IV', sub: 'Maintenance', perKg: 0.1, conc: 'atracurium' });
 
-    note('Contraindications to succinylcholine in peds: known/suspected myopathy (Duchenne), denervation injury >72h old, severe burns >24h old, severe hyperK, known MH susceptibility, prolonged immobilization.', 'warn');
+    note('Avoid succinylcholine with known/suspected myopathy, MH susceptibility, or high-risk hyperkalemia (including after the acute phase of major burns/denervation injury). Reserve pediatric use for emergency airway indications; review product contraindications.', 'warn');
   }
   registerStep('cat-nmb', 'Muscle relaxants', renderNMB, ['Home']);
 
@@ -1761,22 +1687,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex',
       src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
     drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
-    note('Immediate reversal with 16 mg/kg after high-dose rocuronium is an adult indication; not studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. Verify product age indication and renal function.', 'warn');
+    note('Immediate reversal with 16 mg/kg after high-dose rocuronium has not been studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. BRIDION label includes pediatric patients from birth, but some generic labels retain age ≥2 years; verify actual product. Not recommended in severe renal impairment including dialysis. Monitor for marked bradycardia and hypersensitivity. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5171d883-fe8f-482c-97ab-40b00975b64a.', 'warn');
     drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with actual selected neostigmine dose; verify product', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('Opioid');
-    drug({ name: 'Naloxone — full reversal', dose: '0.1 mg/kg IV', sub: 'Overdose / arrest', perKg: 0.1, cap: 2, conc: 'naloxone',
-      src: 'PALS full-reversal / arrest dose: 0.1 mg/kg, max 2 mg, repeat q2–3 min as needed. For postop respiratory depression preserving analgesia, use the lower titrated dose below.' });
+    drug({ name: 'Naloxone — full reversal', dose: 'Use opioid emergency protocol', sub: 'Suspected overdose with respiratory compromise: support ventilation and administer naloxone. In arrest do not interrupt CPR.', src: 'AHA 2025 special circumstances; see PALS card. No fixed universal dose across indications/products.' });
     drug({ name: 'Naloxone — postop', dose: '0.001–0.005 mg/kg IV', sub: 'Titrate to RR, avoid pain crisis', perKgLow: 0.001, perKgHigh: 0.005, conc: 'naloxone',
       src: '1–5 mcg/kg titrated q2min. Full doses precipitate severe pain + sympathetic surge + APO.' });
 
     sectionHead('Benzodiazepine');
-    drug({ name: 'Flumazenil', dose: '0.01 mg/kg IV', sub: 'May repeat q1min', perKg: 0.01, cap: 0.2, conc: 'flumazenil',
-      src: 'Avoid in chronic benzo users (seizure risk).' });
+    note('Flumazenil: consider only selected iatrogenic sedation reversal under a verified product/age-specific protocol. Avoid suspected mixed overdose, chronic benzodiazepine dependence or other seizure risks. Support airway and monitor for resedation. AHA 2025 special circumstances.','warn');
 
     sectionHead('Anticholinergic toxicity');
-    drug({ name: 'Physostigmine', dose: '0.02 mg/kg IV', sub: 'Crosses BBB', perKg: 0.02, cap: 2, conc: 'physostigmine' });
+    note('Suspected anticholinergic toxicity: consult poison center/medical toxicology for ECG assessment, contraindications and monitored treatment; no automatic physostigmine order.','warn');
   }
   registerStep('cat-reversal', 'Reversal', renderReversal, ['Home']);
 
@@ -1806,17 +1730,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAnalgesics() {
     titleWithFav('Non-opioid analgesics', 'Multimodal pain control.', 'cat-analgesics');
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg IV/PO q6h', perKg: 15, cap: 1000, conc: 'acetaminophen_iv',
-      src: 'Adult max single 1000 mg. Daily max 75 mg/kg or 4 g.' });
-    drug({ name: 'Acetaminophen', dose: '12.5 mg/kg IV q4h', sub: 'Scheduled q4h', perKg: 12.5, cap: 1000, conc: 'acetaminophen_iv' });
-    drug({ name: 'Acetaminophen', dose: '40 mg/kg PR', sub: 'Single loading dose', perKg: 40, cap: 1000,
-      src: 'Higher PR dose for variable absorption. Per-dose cap 1000 mg; single dose only — don\'t repeat.' });
-    note('<strong>Acetaminophen 24-h max:</strong> the lesser of 75 mg/kg or 4 g — all routes (PO/IV/PR) combined.', 'warn');
+    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
+      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
+    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
+      src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
-      src: 'Evidence (Motov 2017, Duttchen 2017, Drwiega 2023): 15 mg IV equianalgesic to 30 mg with theoretically lower bleeding risk. FDA labels 30 mg for adults <65 / ≥50 kg; 15 mg is clinician choice supported by evidence.' });
+      src: 'Off-label pediatric use: verify age-specific institutional protocol and assess renal function, volume status, surgical hemostasis and concurrent NSAIDs. Adult ED/spine studies (PMID 27993418, 28802594) do not validate a pediatric cap or establish less bleeding; the spine trial failed its prespecified noninferiority criterion. US injection label does not indicate pediatric use. Local pediatric dosing/cap review pending.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', sub: 'q6h', perKg: 10, cap: 400 });
     drug({ name: 'Dexmedetomidine', dose: '0.5–1 mcg/kg IV bolus', sub: 'Adjunct analgesia + sedation', perKgLow: 0.5, perKgHigh: 1, unit: 'mcg', conc: 'dexmedetomidine_iv',
-      src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Perioperative trials: PMID 29752853, 34918443.' });
+      src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Randomized evidence: PMID 29752853 (prevention of emergence delirium in propofol tonsillectomy) and 34918443 (treatment of established emergence delirium); results are context-specific, not validation of every analgesic use.' });
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Antiemetic / antihistamine', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
   registerStep('cat-analgesics', 'Non-opioid analgesics', renderAnalgesics, ['Home']);
@@ -1824,12 +1747,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAntiemetics() {
     titleWithFav('Antiemetics', 'PONV prophylaxis + rescue.', 'cat-antiemetics');
     note('Fifth Consensus Guidelines (2026): if no risk factors, one prophylactic agent unless contraindicated; 1–2 risk factors, two agents (often ondansetron plus dexamethasone); ≥3, at least two agents plus baseline risk mitigation. Evidence for routine third pediatric agent is insufficient. Rescue from a different class. <a href="https://doi.org/10.1213/ANE.0000000000007816" target="_blank" rel="noopener">Guideline</a>.','info');
-    drug({ name: 'Ondansetron', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, end of case', perKg: 0.15, cap: 4, conc: 'ondansetron',
-      src: 'Cap 4 mg. QT prolongation — caution with other QT-prolonging agents.' });
+    drug({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', sub: 'PONV prophylaxis, age ≥1 month; end of case per consensus', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron',
+      src: 'Fifth Consensus PONV guideline, supplement 3 table 3; US label age ≥1 month. Avoid congenital long QT; assess QT drugs/electrolytes and severe hepatic impairment. Label timing differs (before induction).' });
     drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, after induction', perKg: 0.15, cap: 4, conc: 'dexamethasone',
-      src: 'PONV: 0.15 mg/kg, cap 4 mg (2020 Fourth Consensus PONV guidelines). Onset slow — give early.' });
-    drug({ name: 'Droperidol', dose: '0.03 mg/kg IV', sub: 'Rescue / refractory PONV', perKg: 0.03, cap: 1.25, conc: 'droperidol',
-      src: 'FDA black box for QT. Use with monitoring. Effective rescue.' });
+      src: 'PONV: 0.15 mg/kg, cap 4 mg (Fifth Consensus PONV guideline, supplement 3 table 3). Onset slow — give early.' });
+    drug({ name: 'Droperidol', dose: 'Prophylaxis reference: 10–15 mcg/kg IV (max 1.25 mg)', sub: 'Not a default rescue dose; specialist protocol', custom: 'Verify',
+      src: 'Fifth Consensus PONV Guidelines, supplement 3, table 3 (pediatric prophylaxis), not a rescue regimen. US boxed warning requires pretreatment ECG; avoid prolonged QT and review electrolyte/QT-drug risks; ECG monitoring for 2–3 h after administration. Reserve for patients in whom alternatives are ineffective or inappropriate. Pediatric rescue dose and age eligibility require local protocol.' });
     note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
     drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Vestibular component', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
   }
@@ -1837,51 +1760,35 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderEmergency() {
     titleWithFav('Emergency drugs', 'Code, anaphylaxis, MH, refractory hypoTN. See scenario pages for treatment algorithms.', 'cat-emergency');
+    note('Metropolitan local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check dose and intended volume. Automatic medication-dose and volume results are withheld pending local validation.','warn');
 
     sectionHead('Anticholinergic / vagolytic');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine',
       src: 'AHA PALS 2025 bradycardia: min 0.1 mg, max 0.5 mg; may repeat once.' });
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'Doesn\'t cross BBB', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IV (max 0.1 mg per dose)', sub: 'Labeled pediatric intraoperative dose, distinct from reversal pairing', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
-    sectionHead('Vasopressors');
-    drug({ name: 'Ephedrine', dose: '0.2 mg/kg IV', sub: 'Indirect — ↑HR & ↑BP', perKg: 0.2, cap: 25, conc: 'ephedrine' });
-    drug({ name: 'Phenylephrine', dose: '1–10 mcg/kg IV', sub: 'Pure α — pressor without inotropy', perKgLow: 1, perKgHigh: 10, cap: 200, unit: 'mcg', conc: 'phenylephrine',
-      src: 'Reflex bradycardia. Use cautiously in pts where you need preserved HR.' });
-
-    sectionHead('β-blockers');
-    drug({ name: 'Labetalol', dose: '0.1–0.4 mg/kg IV', sub: 'Mixed α/β — for HTN', perKgLow: 0.1, perKgHigh: 0.4, cap: 20, conc: 'labetalol' });
-    drug({ name: 'Esmolol', dose: '0.1–0.5 mg/kg IV', sub: 'Ultra-short β — for HR control', perKgLow: 0.1, perKgHigh: 0.5, cap: 100, conc: 'esmolol' });
-
+    sectionHead('Vasopressors / hemodynamics');
+    note('Select medication by cause and perfusion; use '+pl('cat-hemodynamic','hemodynamic medication reference')+' and local verified pediatric bolus/infusion protocol. No universal pressor bolus or ceiling.','warn');
     sectionHead('Epinephrine');
-    drug({ name: 'Epi — arrest (IV/IO)', dose: '0.01 mg/kg of 1:10,000', sub: '10 mcg/kg, q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k',
-      src: 'PALS dose. 1:10,000 = 0.1 mg/mL.' });
-    drug({ name: 'Epi — ETT', dose: '0.1 mg/kg of 1:1000', sub: 'No IV/IO access', perKg: 0.1, cap: 2.5, conc: 'epi_1_1k',
-      src: 'Bridge until IV/IO obtained. 1:1000 = 1 mg/mL.' });
-    drug({ name: 'Epi — anaphylaxis IM', dose: '0.01 mg/kg of 1:1000', sub: 'Anterolateral thigh', perKg: 0.01, cap: 0.5, conc: 'epi_1_1k',
-      src: 'Repeat q5–15 min PRN. Max 0.5 mg single (adult max).' });
+    drug({ name: 'Epi — arrest (IV/IO)', dose: '0.01 mg/kg IV/IO (max 1 mg; 0.1 mg/mL)', sub: '10 mcg/kg, q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k',
+      src: 'AHA/AAP 2025 arrest algorithm; verify 0.1 mg/mL product.' });
+    note('Established guidance — AHA/AAP PALS 2025: obtain IV or IO access rapidly; vascular administration is preferred over ETT administration because absorption during CPR is unreliable. No automatic ETT dose.','warn');
+    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    note('See '+pl('em-anaphylaxis','Anaphylaxis')+' for monitored OR IV management and autoinjector labeling.','info');
 
-    sectionHead('Calcium');
-    drug({ name: 'Calcium chloride', dose: '10–20 mg/kg IV', sub: 'Central line preferred', perKgLow: 10, perKgHigh: 20, cap: 1000, conc: 'CaCl',
-      src: 'For hyperK, hypoCa, CCB OD, hyperMg. 3x more elemental Ca than gluconate. Sclerosing — extravasation = necrosis.' });
-    drug({ name: 'Calcium gluconate', dose: '30–60 mg/kg IV', sub: 'Peripheral OK', perKgLow: 30, perKgHigh: 60, cap: 3000, conc: 'CaGluc',
-      src: 'Less sclerosing. Preferred if no central access.' });
+    sectionHead('Calcium — indication first');
+    note('Calcium is not routine during arrest (AHA/AAP PALS 2025). Hyperkalemia with ECG changes: see '+pl('em-hyperk','hyperkalemia')+'. Citrate-related hypocalcemia: see '+pl('em-hemorrhage','hemorrhage / MTP')+'. Symptomatic hypocalcemia and calcium-channel blocker poisoning require their own protocols. Calcium chloride and gluconate are not interchangeable by volume. Monitor ECG, ionized calcium and IV site; do not co-infuse with bicarbonate.','warn');
 
     sectionHead('Other');
-    drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis, hyperK, TCA OD', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq',
-      src: '8.4% = 1 mEq/mL. Slow push. NOT routine in arrest per PALS.' });
-    drug({ name: 'Dextrose', dose: '0.5 g/kg IV', sub: 'Hypoglycemia', perKg: 0.5, cap: 25, unit: 'g',
-      src: 'D10 5 mL/kg or D25 2 mL/kg (1 mL/kg if neonate of D10).' });
-    drug({ name: 'Hydrocortisone', dose: '2 mg/kg IV', sub: 'Anaphylaxis adjunct, stress dose', perKg: 2, cap: 100, conc: 'hydrocortisone' });
-    drug({ name: 'Magnesium sulfate', dose: '25–50 mg/kg IV', sub: 'Torsades, hypoMg, bronchospasm', perKgLow: 25, perKgHigh: 50, cap: 2000, conc: 'magnesium_sulfate',
-      src: 'Over 10–20 min (faster if torsades). 10% solution = 100 mg/mL.' });
-    drug({ name: 'Fluid bolus', dose: '10 mL/kg', sub: 'Shock — repeat as needed', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 10), 1000) + ' mL' + capTag(Math.round(w * 10), 1000); }() });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Standard resuscitation', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
+    note('Sodium bicarbonate: not routine in arrest; use cause-specific protocol and verify actual concentration/units. No generic dose ceiling.','warn');
+    drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
+    note('Hydrocortisone: separate indications (adrenal stress coverage or selected adjunct after stabilization). Not established as prevention of biphasic anaphylaxis; see '+pl('em-anaphylaxis','Anaphylaxis')+'.','info');
+    note('Magnesium: indication-specific administration and monitoring (torsades, hypomagnesemia, selected severe bronchospasm). Verify formulation and protocol; no generic dose.','warn');
+    note('For shock see '+pl('em-pals','PALS')+' and cause-specific resuscitation. Do not use a universal bolus or adult cap.','warn');
 
     sectionHead('MH (' + pl('em-mh', 'see scenario page') + ')');
-    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat q5min, max 10 mg/kg', perKg: 2.5,
-      src: 'Reconstitute 20 mg vial with 60 mL sterile water (preservative-free). For a 30 kg child = 75 mg = 3.75 vials. Ryanodex 250 mg/vial reconstitutes faster.' });
-    drug({ name: 'Ryanodex', dose: '2.5 mg/kg IV', sub: 'Same dose, faster prep', perKg: 2.5,
-      src: '250 mg/vial. Reconstitute with 5 mL sterile water. MUCH faster than classic dantrolene.' });
+    note('Follow '+pl('em-mh','MH crisis card')+' for initial dantrolene and product-specific preparation.','danger');
 
     sectionHead('LAST');
     note('For lipid rescue, use the dedicated '+pl('em-last','LAST checklist')+' (ASRA 2020); avoid competing dose recipes.','warn');
@@ -1889,13 +1796,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('cat-emergency', 'Emergency drugs', renderEmergency, ['Home']);
 
   function renderHemodynamic() {
-    titleWithFav('Hemodynamic meds', 'Bolus doses for BP/HR control. See ' + pl('cat-vasoactive', 'infusions') + ' for continuous.', 'cat-hemodynamic');
-    drug({ name: 'Ephedrine', dose: '0.1–0.3 mg/kg IV', sub: 'Indirect — ↑BP + ↑HR', perKgLow: 0.1, perKgHigh: 0.3, cap: 25, conc: 'ephedrine' });
-    drug({ name: 'Phenylephrine', dose: '1–10 mcg/kg IV', sub: 'Pure α — ↑BP, reflex ↓HR', perKgLow: 1, perKgHigh: 10, cap: 200, unit: 'mcg', conc: 'phenylephrine' });
-    drug({ name: 'Labetalol', dose: '0.1–0.4 mg/kg IV', sub: 'Mixed α/β — for HTN', perKgLow: 0.1, perKgHigh: 0.4, cap: 20, conc: 'labetalol' });
-    drug({ name: 'Esmolol', dose: '0.1–0.5 mg/kg IV', sub: 'Ultra-short β — for HR/BP', perKgLow: 0.1, perKgHigh: 0.5, cap: 100, conc: 'esmolol' });
-    drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Diuretic', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
+    titleWithFav('Hemodynamic meds','Select by physiology; verify pediatric regimen and preparation.','cat-hemodynamic');
+    note('No standardized pediatric emergency concentrations reported locally. Prior generic bolus ranges/caps withdrawn pending indication-specific clinical/pharmacy review. Confirm BP trend, HR/rhythm, perfusion, ventilation, circulating volume, access and formulation. Use institutional protocol and independent verification.','warn');
+    drug({name:'Ephedrine',sub:'Indirect sympathomimetic; consider HR and cause of hypotension'});
+    drug({name:'Phenylephrine',sub:'Alpha agonist; reflex bradycardia may occur'});
+    drug({name:'Labetalol / esmolol',sub:'For selected monitored indications; avoid worsening shock or bradycardia'});
+    drug({name:'Furosemide',sub:'Use indication-, volume- and renal-specific regimen'});
+    note('For bradycardia with compromise see '+pl('em-pals','PALS')+'; for persistent shock see '+pl('cat-vasoactive','vasoactive infusion safety')+'.','info');
   }
   registerStep('cat-hemodynamic', 'Hemodynamic meds', renderHemodynamic, ['Home']);
 
@@ -1915,21 +1822,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Cefoxitin (Mefoxin)', dose: '30–40 mg/kg IV', sub: 'Colorectal, GU surgery · re-dose q2h', perKgLow: 30, perKgHigh: 40, cap: 2000,
       src: 'MD Anderson 2025 & Met use 40 mg/kg (max 2 g) for prophylaxis. Intraop re-dose q2h (q4h at CrCl 30–50, q8h at 10–29). q6h × 24h post-op if continued.' });
     drug({ name: 'Ceftriaxone (Rocephin)', dose: '50 mg/kg IV', sub: 'Daily dosing · no intraop re-dose', perKg: 50, cap: 2000,
-      src: 'MD Anderson 2025 uses 50 mg/kg (max 2 g) for prophylaxis (e.g., plastics through the oral cavity). Long half-life — single intraop dose, no re-dose. Treatment 50–75 mg/kg, max 4 g/d.' });
+      src: 'MD Anderson 2025 prophylaxis reference (50 mg/kg, max 2 g; procedure-specific). Treatment separate: US label serious nonmeningeal infections 50–75 mg/kg/day max 2 g/day; meningitis 100 mg/kg/day max 4 g. Avoid in premature neonates up to 41 weeks PMA, hyperbilirubinemic neonates, and neonates ≤28 days needing or expected to need IV calcium (including PN). Never mix or co-infuse with calcium; non-neonates may receive sequentially through thoroughly flushed compatible lines per label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f3fc1e-84f4-4e9b-91ac-19a1692f227a. Verify age and indication before use.' });
     drug({ name: 'Vancomycin', dose: '15 mg/kg IV', sub: 'MRSA / severe PCN allergy · single dose, no routine re-dose', perKg: 15, cap: 1500,
       src: 'Metropolitan AND MD Anderson 2025 both state re-dosing is not routinely required (long half-life); some older peds tables re-dose q6h on long cases. Re-dose any agent after ~30 mL/kg blood loss. Slow infusion over 60 min (avoid red-man); start 60–120 min before incision. Met caps prophylaxis at 1.5 g; MD Anderson max 2 g/dose. 10–20 mg/kg range.' });
     drug({ name: 'Clindamycin (Cleocin)', dose: '10 mg/kg IV', sub: 'Anaerobic / PCN allergy (see note ⚑) · re-dose q6h', perKg: 10, cap: 900,
       src: '⚑ MD Anderson 2025 no longer recommends clindamycin as the beta-lactam-allergy alternative due to rising Staphylococcus resistance — they use vancomycin (± ciprofloxacin or metronidazole) instead. Still widely used for anaerobic coverage. Re-dose q6h. 6.25–10 mg/kg range. Max 4.8 g/d. C. diff risk.' });
-    drug({ name: 'Gentamicin', dose: '5 mg/kg IV', sub: 'Gram-negative · single dose, no re-dose · 2 mg/kg urology', perKg: 5, cap: 500,
-      src: 'Prophylaxis 5 mg/kg (2 mg/kg urology) per Metropolitan & Coté — single dose 60–120 min before incision, not re-dosed intraop. ⚑ MD Anderson 2025 uses 2.5 mg/kg (max 80 mg), but only as a low-dose adjunct to cefazolin for implanted orthopedic prosthesis — not as primary GNR coverage. Weight basis: Met adjusts for obesity (ABW = IBW + 0.4 × (actual − IBW) if >20% over IBW); MD Anderson doses a single prophylaxis dose on ACTUAL body weight. No fixed peds prophylaxis cap (~5 mg/kg; adult single dose generally ≤500 mg). Treatment: 2–2.5 mg/kg q8h conventional, or 5–7 mg/kg q24h extended-interval. Nephro/ototoxic; tobramycin/acyclovir use ABW too.' });
-    drug({ name: 'Ampicillin', dose: '50 mg/kg IV', sub: 'Listeria, enterococcus, GBS · re-dose q2h', perKg: 50, cap: 3000,
-      src: 'Prophylaxis intraop re-dose q2h. Treatment q4–6h. 25–50 mg/kg range. Max 2–3 g/d.' });
+    drug({ name: 'Gentamicin', dose: 'Verify pediatric surgical prophylaxis protocol', sub: 'Gram-negative coverage · no routine automatic dose', custom: 'Verify',
+      src: 'ASHP/IDSA/SIS/SHEA 2013 Table 2 lists a pediatric single prophylaxis dose of 2.5 mg/kg dosing weight versus adult 5 mg/kg. Reported local adult/procedure-specific regimens are not confirmation of a pediatric protocol. Verify renal function, dosing weight, indication and pharmacy-approved pediatric regimen; treatment dosing is separate.' });
+    drug({name:'Ampicillin',dose:'Verify prophylaxis versus treatment regimen',sub:'Neonatal age, indication, renal function and pathogen determine treatment dose/interval; avoid generic daily cap',src:'Use procedure-specific prophylaxis or neonatal/pediatric infection pathway.'});
     drug({ name: 'Ampicillin/sulbactam (Unasyn)', dose: '50 mg/kg IV', sub: 'ENT/oral clean-contaminated, some ortho · re-dose q2h', perKg: 50, cap: 2000,
       src: 'Dose based on ampicillin component (max 2 g ampicillin). Prophylaxis agent for head & neck / plastics through the oral cavity (MD Anderson 2025) and some orthopedic cases (Metropolitan). Intraop re-dose q2h (q4h CrCl 30–50, q8h 10–29).' });
     drug({ name: 'Metronidazole (Flagyl)', dose: '15 mg/kg IV', sub: 'Anaerobic prophylaxis · no intraop re-dose', perKg: 15, cap: 500,
       src: 'Prophylaxis 15 mg/kg (max 500) per MD Anderson 2025 & peds stewardship tables. Long half-life — single intraop dose covers the case. Treatment dosing is lower per dose: 10 mg/kg q8h (appendicitis 30 mg/kg q24h).' });
-    drug({ name: 'Piperacillin/tazobactam (Zosyn)', dose: '100 mg/kg IV', sub: 'Broad-spectrum, includes pseudomonas', perKg: 100, cap: 4500,
-      src: 'Pip-component. q6–8h. Max single dose 4.5 g.' });
+    drug({name:'Piperacillin/tazobactam (Zosyn)',dose:'Verify age-, indication- and renal-specific regimen',sub:'Specify piperacillin component versus total combination mass; do not mix component and combination caps',src:'No universal pediatric dosing/interval from the previous mixed-unit entry; use pharmacy-verified order.'});
     drug({ name: 'Ciprofloxacin (Cipro)', dose: '10 mg/kg IV', sub: 'Urologic; PCN-allergy alt (MDA) · no routine re-dose', perKg: 10, cap: 400,
       src: 'Prophylaxis 10 mg/kg (max 400) per MD Anderson 2025 — part of PCN-allergy regimens (lower GI, ortho pelvic) and urologic per Metropolitan. Start 60–120 min before incision (longer infusion). Single dose for typical cases. Tendon-rupture risk noted but acceptable for single-dose prophylaxis.' });
     note('Choosing by procedure? See ' + pl('b-abx-surgery', 'Prophylaxis by surgery type') + ' (Routine scenarios) for site → drug + allergy alternative.', 'info');
@@ -1939,7 +1844,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAbxBySurgery() {
     titleWithFav('Prophylaxis by surgery type', 'Site → first-line + PCN-allergy alternative. Tap a drug on the ' + pl('cat-abx', 'Antibiotics page') + ' for mL.', 'b-abx-surgery');
     note('Base list follows <strong>Metropolitan</strong> (your hospital); sites Met doesn\'t cover are added from the <strong>MD Anderson 2025</strong> peds algorithm. <strong>⚑</strong> = sources differ — both shown. Antibiotics within 60 min of incision; <strong>vancomycin, ciprofloxacin, gentamicin</strong> 60–120 min before.', 'info');
-    note('Standard peds single pre-op doses: cefazolin 25–30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin is the one that varies by procedure: 5 mg/kg (2 urology; 2.5 ortho-prosthesis adjunct).</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
+    note('Standard peds single pre-op doses: cefazolin 25–30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin: confirm pediatric prophylaxis protocol; adult/procedure-specific defaults are not pediatric orders.</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
     note('<strong>⚑ PCN-allergy choice differs by source.</strong> Metropolitan uses <strong>clindamycin</strong>-based alternatives (± gentamicin). MD Anderson 2025 <strong>dropped clindamycin</strong> (rising Staph resistance) and uses <strong>vancomycin</strong> (± ciprofloxacin or metronidazole). Met-sourced rows show clindamycin with ⚑; MD Anderson rows show vancomycin.', 'warn');
 
     const tbl = el('table', 'ref');
@@ -1949,12 +1854,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const tbody = el('tbody');
     [
       ['Gastroduodenal / biliary / hernia (Met)', 'Cefazolin', 'Clindamycin ⚑ or ciprofloxacin'],
-      ['Appendectomy / small bowel / colorectal — lower GI (Met + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin <strong>5 mg/kg</strong> ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
-      ['OB / GYN — C-section, hysterectomy (Met)', 'Cefazolin', 'Clindamycin + gentamicin <strong>5 mg/kg</strong> ⚑'],
-      ['Urologic — lower-tract instrumentation (Met)', 'Ciprofloxacin, or cefazolin', 'Gentamicin <strong>2 mg/kg</strong> ± clindamycin ⚑'],
-      ['Urologic — implanted prosthesis / clean-contaminated (Met)', 'Cefazolin ± gentamicin <strong>2 mg/kg</strong> (± metronidazole)', 'Gentamicin <strong>2 mg/kg</strong> ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
+      ['Appendectomy / small bowel / colorectal — lower GI (Met + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin (verify pediatric dose) ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
+      ['OB / GYN — C-section, hysterectomy (Met)', 'Cefazolin', 'Clindamycin + gentamicin (verify pediatric dose) ⚑'],
+      ['Urologic — lower-tract instrumentation (Met)', 'Ciprofloxacin, or cefazolin', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑'],
+      ['Urologic — implanted prosthesis / clean-contaminated (Met)', 'Cefazolin ± gentamicin (verify pediatric dose) (± metronidazole)', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
       ['Orthopedic — clean, spinal, hip fracture, total joint (Met + MDA)', 'Cefazolin (± ampicillin-sulbactam, Met)', 'Clindamycin ⚑ (MDA: vancomycin)'],
-      ['Orthopedic — implanted prosthesis (MDA)', 'Cefazolin + gentamicin <strong>2.5 mg/kg</strong> (max 80)', 'Vancomycin'],
+      ['Orthopedic — implanted prosthesis (MDA)', 'Cefazolin + gentamicin (verify pediatric dose)', 'Vancomycin'],
       ['Orthopedic — pelvic (MDA)', 'Ceftriaxone, then cefazolin q4h if significant blood loss', 'Vancomycin + ciprofloxacin'],
       ['Cardiac / vascular thoracic (MDA)', 'Cefazolin (cardiac re-dose q2h)', 'Vancomycin'],
       ['Head &amp; neck (ENT, clean) (MDA)', 'Cefazolin', 'Vancomycin'],
@@ -1977,8 +1882,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderLA() {
     titleWithFav('Local anesthetics','Route-specific dosing and systemic toxicity','cat-la');
     note('The previous universal maximum-dose and caudal volume calculator is withdrawn pending pediatric regional anesthesia review. Choose the dose by age, agent, block, concentration, volume, injection site, comorbidities and cumulative exposure. A maximum single-injection reference is not an IV toxicity threshold or a limit on an entire continuous epidural course.','warn');
-    note('Use the lowest effective dose, account for all local anesthetics, aspirate and inject incrementally with monitoring and LAST rescue available. For caudal blocks, assess the total mg/kg as well as spread and concentration; infants require particular caution.','info');
+    note('Use the lowest effective dose, account for all local anesthetics, aspirate and inject incrementally with monitoring and LAST rescue available. For caudal blocks, assess the total mg/kg as well as spread and concentration; infants require particular caution. Include the test dose and any surgical infiltration. The 2018 ASRA/ESRA expert recommendations suggest 0.5–1.5 mg/kg bupivacaine or ropivacaine for upper-extremity peripheral nerve blocks; this is not a universal pediatric dose range.','info');
     note('<a href="https://doi.org/10.1097/AAP.0000000000000702" target="_blank" rel="noopener">ASRA/ESRA pediatric regional anesthesia dosing recommendations (2018)</a>','info');
+    note('Have 20% lipid rescue immediately available: '+pl('em-last','LAST checklist')+'.','warn');
   }
   registerStep('cat-la', 'Local anesthetics', renderLA, ['Home']);
 
@@ -1986,61 +1892,52 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ EMERGENCY SCENARIO PAGES ============
 
   function renderPALS() {
-    titleWithFav('Code blue / PALS', 'Patient-specific weight-based PALS doses.', 'em-pals');
-    note('<strong>Cycle:</strong> Compressions, epi q3–5min, rhythm check q2min, shock if shockable. High-quality CPR is the #1 intervention.', 'danger');
+    titleWithFav('Code blue / PALS', 'AHA/AAP 2025 indication-specific reference; no auto dose or energy output.', 'em-pals');
+    note('<strong>High-quality CPR and ventilation.</strong> Shock VF/pVT promptly; epinephrine ASAP for nonshockable arrest and after the second shock in shockable arrest per AHA/AAP 2025; repeat every 3–5 min. Check rhythm every 2 min.', 'danger');
 
+    note('If arrest may be due to local anesthetic systemic toxicity, use the dedicated '+pl('em-last','LAST checklist')+' (reduced initial epinephrine dose; no additional local anesthetics), not routine PALS drug doses.','danger');
     sectionHead('Vasopressors / inotropes');
-    drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg (1:10,000)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
-    drug({ name: 'Epi — ETT', dose: '0.1 mg/kg (1:1000)', sub: 'No IV/IO access', perKg: 0.1, cap: 2.5, conc: 'epi_1_1k' });
+    drug({ name: 'Epi — arrest IV/IO', dose: '0.01 mg/kg IV/IO (max 1 mg; 0.1 mg/mL)', sub: 'Repeat q3–5 min', perKg: 0.01, cap: 1, conc: 'epi_1_10k' });
+    note('Established guidance — AHA/AAP PALS 2025: rapidly obtain IV or IO access; preferred over endotracheal administration. Neonatal resuscitation has a separate algorithm.','warn');
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'PALS bradycardia: increased vagal tone or primary AV block; min 0.1 mg, max 0.5 mg; repeat once', perKg: 0.02, min: 0.1, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Antiarrhythmics');
-    drug({ name: 'Amiodarone', dose: '5 mg/kg IV/IO', sub: 'Refractory VF/pVT — may repeat ×2', perKg: 5, cap: 300,
-      src: 'Cumulative max 15 mg/kg.' });
-    drug({ name: 'Lidocaine', dose: '1 mg/kg IV/IO', sub: 'Alternative to amiodarone', perKg: 1, cap: 100, conc: 'lidocaine_iv',
-      src: 'Infusion 20–50 mcg/kg/min after bolus.' });
-    drug({ name: 'Adenosine — 1st', dose: '0.1 mg/kg IV', sub: 'SVT — rapid push + flush', perKg: 0.1, cap: 6 });
-    drug({ name: 'Adenosine — 2nd', dose: '0.2 mg/kg IV', sub: 'If 1st ineffective', perKg: 0.2, cap: 12 });
-    drug({ name: 'Magnesium sulfate', dose: '25–50 mg/kg IV', sub: 'Torsades, hypoMg', perKgLow: 25, perKgHigh: 50, cap: 2000, conc: 'magnesium_sulfate' });
+    drug({ name: 'Amiodarone', dose: '5 mg/kg IV/IO', sub: 'Refractory VF/pVT: max 300 mg first dose, max 150 mg each subsequent dose; up to 3 total doses', src: 'AHA/AAP 2025 cardiac arrest algorithm: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf' });
+    drug({ name: 'Lidocaine', dose: '1 mg/kg IV/IO', sub: 'Alternative to amiodarone for refractory VF/pVT (not LAST)', src: 'AHA/AAP 2025 cardiac arrest algorithm: https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf' });
+    drug({ name: 'Adenosine — 1st', dose: '0.1 mg/kg IV/IO (max 6 mg)', sub: 'Appropriate SVT — rapid push followed by flush' });
+    drug({ name: 'Adenosine — 2nd', dose: '0.2 mg/kg IV/IO (max 12 mg)', sub: 'If first ineffective; rapid push followed by flush' });
+    note('Magnesium for torsades or clinically significant hypomagnesemia: use indication-specific verified protocol; not routine arrest medication.','warn');
 
     sectionHead('Volume / metabolic');
-    drug({ name: 'Calcium chloride', dose: '20 mg/kg IV', sub: 'HyperK, hypoCa, CCB OD', perKg: 20, cap: 1000, conc: 'CaCl' });
-    drug({ name: 'Calcium gluconate', dose: '30–60 mg/kg IV', sub: 'Peripheral OK', perKgLow: 30, perKgHigh: 60, cap: 3000, conc: 'CaGluc' });
-    drug({ name: 'Sodium bicarbonate', dose: '1 mEq/kg IV', sub: 'Severe acidosis, hyperK, TCA OD — NOT routine in arrest', perKg: 1, cap: 50, unit: 'mEq' });
-    drug({ name: 'D10W', dose: '5 mL/kg', sub: 'Hypoglycemia (glucose <60)', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 5), 250) + ' mL' + capTag(Math.round(w * 5), 250); }(),
-      src: 'Or D25 2 mL/kg = 0.5 g/kg. Neonates use D10 only.' });
-    drug({ name: 'Naloxone', dose: '0.1 mg/kg IV', sub: 'Opioid OD with arrest', perKg: 0.1, cap: 2, conc: 'naloxone' });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'Shock — repeat; 10 mL/kg if cardiogenic/septic concern', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }() });
+    note('Calcium is NOT routine in arrest. Consider only for specific causes (hyperkalemia, hypocalcemia, calcium-channel blocker poisoning). Use cause-specific protocol; see '+pl('em-hyperk','hyperkalemia')+'. AHA/AAP PALS 2025.','warn');
+    note('Bicarbonate is not routine during arrest; consider cause-specific management such as sodium-channel blocker toxicity or hyperkalemia under the respective protocol. No generic bolus ceiling.','warn');
+    drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
+    note('Suspected opioid toxicity: prioritize ventilation and oxygenation; administer naloxone per opioid emergency protocol. In cardiac arrest do not delay or interrupt CPR or standard resuscitation to administer naloxone. AHA 2025 special circumstances.','warn');
+    note('Fluid resuscitation depends on cause. In septic shock use reassessed 10 or 20 mL/kg aliquots as appropriate; avoid automatic repeated boluses in cardiogenic shock/overload, and prioritize hemorrhage-specific resuscitation when indicated.','warn');
 
     sectionHead('Electricity');
-    drug({ name: 'Defibrillation', dose: '2 → 4 → ≥4 J/kg', sub: 'VF / pulseless VT', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 2), 200) + ' → ' + capN(Math.round(w * 4), 200) + ' → ' + capN(Math.round(w * 4), 200) + ' J' + capTag(Math.round(w * 4), 200); }(),
-      src: 'Max 10 J/kg or adult dose (200 J biphasic).' });
-    drug({ name: 'Cardioversion', dose: '0.5–1 → 2 J/kg', sub: 'Unstable SVT/VT with pulse — synchronized', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 0.5), 200) + '–' + capN(Math.round(w * 1), 200) + ' → ' + capN(Math.round(w * 2), 200) + ' J' + capTag(Math.round(w * 2), 200); }(),
-      src: 'Sedate if possible.' });
+    drug({ name: 'Defibrillation', dose: '2 → 4 → ≥4 J/kg', sub: 'VF / pulseless VT', custom: 'Verify protocol',
+      src: 'AHA/AAP PALS 2025: subsequent shocks at least 4 J/kg, not exceeding 10 J/kg or device-specific adult maximum. Verify device before use. No calculated energy output. 200 J is not a universal cap.' });
+    drug({ name: 'Cardioversion', dose: '0.5–1 → 2 J/kg', sub: 'Unstable SVT/VT with pulse — synchronized', custom: 'Verify protocol',
+      src: 'Sedate if needed but do not delay cardioversion. AHA/AAP 2025 tachyarrhythmia algorithm.' });
+    note('Official algorithms: <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf" target="_blank" rel="noopener">arrest</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf" target="_blank" rel="noopener">bradycardia</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Tachyarrhythmia-250117.pdf" target="_blank" rel="noopener">tachyarrhythmia</a> · <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">special circumstances</a>.','info');
   }
   registerStep('em-pals', 'Code blue / PALS', renderPALS, ['Home', 'Scenarios']);
 
   function renderAnaphylaxis() {
-    titleWithFav('Anaphylaxis', 'Recognize, give epi, fluid, adjuncts. Most common intraop triggers: NMBs, latex, antibiotics, chlorhexidine.', 'em-anaphylaxis');
-    note('<strong>Recognize early:</strong> sudden hypotension, ↑PAP, ↓EtCO2, bronchospasm, rash. <strong>Give epi early — it\'s the only thing that fixes anaphylaxis.</strong>', 'danger');
-
-    sectionHead('First-line');
-    drug({ name: 'Epi — IM 1:1000', dose: '0.01 mg/kg IM', sub: 'Anterolateral thigh, repeat q5–15 min', perKg: 0.01, cap: 0.5, conc: 'epi_1_1k',
-      src: 'Use if no IV. Auto-injector approximation: <15 kg use 0.15 mg (peds), ≥15 kg can use 0.3 mg (adult).' });
-    drug({ name: 'Epi — IV 1:10,000', dose: '1–10 mcg/kg IV bolus', sub: 'Titrate to BP', perKgLow: 1, perKgHigh: 10, unit: 'mcg', conc: 'epi_1_10k',
-      src: 'Start with 1 mcg/kg if mild. Escalate quickly to 10 mcg/kg if hypotensive/arrest. Have an epi infusion ready (0.05–1 mcg/kg/min).' });
-    drug({ name: 'Fluid bolus', dose: '20 mL/kg', sub: 'May need 60+ mL/kg total', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000); }(),
-      src: 'Massive plasma extravasation — large volume needed.' });
-
-    sectionHead('Adjuncts (do not delay epi for these)');
-    drug({ name: 'Hydrocortisone', dose: '2 mg/kg IV', sub: 'Slow onset — for biphasic prevention', perKg: 2, cap: 100, conc: 'hydrocortisone' });
-    drug({ name: 'Diphenhydramine', dose: '1 mg/kg IV', sub: 'H1 — for urticaria', perKg: 1, cap: 50, conc: 'diphenhydramine' });
-    drug({ name: 'Famotidine', dose: '0.25 mg/kg IV', sub: 'H2 blocker', perKg: 0.25, cap: 20 });
-    drug({ name: 'Albuterol', dose: '4–8 puffs via spacer/ETT', sub: 'Bronchospasm', custom: '4–8 puffs' });
-    drug({ name: 'Methylene blue', dose: '1–2 mg/kg IV', sub: 'Refractory vasoplegia', perKgLow: 1, perKgHigh: 2, cap: 100,
-      src: 'Reserve for cases unresponsive to epi + fluid. Causes blue urine, transient SpO2 drop.' });
-
-    note('Send tryptase at 1 hr (and ideally 4–6 hr) post-event. Refer for allergy testing 4–6 weeks later. Document trigger if known.', 'info');
+    titleWithFav('Anaphylaxis','Early epinephrine, remove trigger, airway/oxygen and volume; distinguish perfusing rhythm from arrest.','em-anaphylaxis');
+    note('<strong>Recognize:</strong> unexplained hypotension, bronchospasm, falling EtCO2 or collapse; rash may be absent. Stop suspected trigger, call for help/crisis cart, provide 100% oxygen and support airway/ventilation. Do not await tryptase.','danger');
+    sectionHead('First-line — epinephrine');
+    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    note('Established guidance — US AUVI-Q label: 7.5 to &lt;15 kg: 0.1 mg; 15 to &lt;30 kg: 0.15 mg; ≥30 kg: 0.3 mg. Other devices have their own labeled weight bands. Autoinjectors are not IV preparations.','info');
+    drug({name:'Epinephrine — titrated IV (perfusing rhythm)',dose:'Use monitored perioperative crisis protocol',sub:'Experienced anesthesia clinician; continuous ECG and BP; verify dilute concentration',custom:'Verify protocol',src:'Expert consensus — ANZAAG/ANZCA 2022 pediatric card (0–12 yr) bases IV bolus on severity (moderate 2 mcg/kg, life-threatening 4–10 mcg/kg) with early infusion. Different dilution from arrest; not a Metropolitan-approved order. No automated IV dose or infusion.'});
+    note('If pulseless, start CPR and use '+pl('em-pals','PALS cardiac arrest')+'; do not confuse arrest dosing/concentration with titrated IV dosing in a perfusing patient.','danger');
+    drug({name:'Isotonic crystalloid',dose:'20 mL/kg initial bolus in hypotension (ANZAAG/ANZCA pediatric card)',sub:'Reassess perfusion, BP and response; repeat as needed',custom:'Verify',src:'Expert consensus — titrate volume to response and comorbidities; prepare for refractory shock and early epinephrine infusion under crisis protocol.'});
+    sectionHead('Refractory / after stabilization');
+    note('Escalate to refractory anaphylaxis protocol and critical care. Inhaled beta-agonist may supplement epinephrine for bronchospasm. Antihistamines can address cutaneous symptoms after stabilization; steroids are not reliable prevention of biphasic reactions. Neither should delay epinephrine or fluids. No automatic adjunct/rescue dosing pending review.','warn');
+    note('Acute tryptase as early as practical (ideally within 2 h of onset), plus later baseline. Normal tryptase does not exclude anaphylaxis. Document suspected agents and timing, observe until resolution with extended/ICU monitoring for severe or refractory reactions, and refer to allergy.','info');
+    note('Sources: <a href="https://www.anzca.edu.au/resources/professional-documents/endorsed-guidelines/anaphylaxis-guideline-2022.pdf" target="_blank" rel="noopener">ANZAAG/ANZCA 2022 guideline</a> (external expert consensus); <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b" target="_blank" rel="noopener">US injection label</a>; <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6180fb40-7fca-4602-b3da-ce62b8cd2470" target="_blank" rel="noopener">AUVI-Q label</a>; AAAAI/ACAAI <a href="https://www.aaaai.org/Aaaai/media/MediaLibrary/PDF%20Documents/Practice%20and%20Parameters/Anaphylaxis-2020-grade-document.pdf" target="_blank" rel="noopener">2020</a> and <a href="https://www.aaaai.org/Aaaai/media/Media-Library-PDFs/Allergist%20Resources/Statements%20and%20Practice%20Parameters/Anaphylaxis-Practice-Paramaters-2023.pdf" target="_blank" rel="noopener">2023 practice parameters</a>.','info');
   }
   registerStep('em-anaphylaxis', 'Anaphylaxis', renderAnaphylaxis, ['Home', 'Scenarios']);
 
@@ -2054,8 +1951,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Step 5 — Paralyze');
     drug({ name: 'Succinylcholine IV', dose: '0.5–1 mg/kg', sub: 'Intermediate dose often sufficient', perKgLow: 0.5, perKgHigh: 1, cap: 150, conc: 'succinylcholine',
       src: 'Some institutions use lower dose (0.1 mg/kg) for laryngospasm. Have atropine ready for brady.' });
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'No IV — anterolateral thigh or tongue', perKg: 4, cap: 150, conc: 'succinylcholine',
-      src: 'Onset 2–3 min. Give atropine 0.02 mg/kg with it (or separately) — vagolytic.' });
+    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'No suitable IV access — use appropriate IM site', perKg: 4, cap: 150, conc: 'succinylcholine',
+      src: 'Onset 2–3 min. Consider atropine where indicated under pediatric protocol; prepare for bradycardia.' });
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Prevent succ-induced bradycardia', perKg: 0.02, cap: 0.5, conc: 'atropine' });
 
     note('Negative-pressure pulmonary edema (NPPE) can develop after a breath against closed cords. Watch SpO2, airway pressures, and for pink frothy sputum during emergence/recovery.', 'warn');
@@ -2064,27 +1961,26 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderMH() {
     titleWithFav('Malignant hyperthermia', 'Triggered by volatiles + succ. Earliest signs: unexplained ↑EtCO2, masseter spasm, tachycardia. Late: hyperthermia, rigidity, dark urine, acidosis.', 'em-mh');
-    note('<strong>Call MHAUS hotline: 1-800-644-9737</strong> · Stop triggers, switch to TIVA, hyperventilate 100% O2, cool aggressively, treat hyperK + acidosis.', 'danger');
+    note('<strong>Call MHAUS hotline: 1-800-644-9737</strong> · Stop triggers, call for help/MH cart, notify surgeon to stop when possible, use nontriggering anesthesia if needed, hyperventilate 100% O2, treat hyperK + acidosis; cool when indicated.', 'danger');
 
     sectionHead('Dantrolene');
-    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Repeat q5 min — total can exceed 10 mg/kg', perKg: 2.5,
-      src: 'Classic dantrolene: 20 mg vials, reconstitute each with 60 mL preservative-free sterile water. 30 kg child needs 75 mg = ~4 vials = 240 mL water. Slow.' });
+    drug({ name: 'Dantrolene', dose: '2.5 mg/kg IV', sub: 'Give rapidly; repeat as frequently as needed to response; >10 mg/kg may be required, reconsider diagnosis if no response.', perKg: 2.5,
+      src: 'MHAUS: Dantrium/Revonto 20 mg vial with 60 mL sterile water for injection without bacteriostatic agent; shake until clear. Verify product.' });
     drug({ name: 'Ryanodex', dose: '2.5 mg/kg IV', sub: 'Faster prep (250 mg/vial w/ 5 mL water)', perKg: 2.5,
-      src: 'Strongly preferred if available — orders of magnitude faster reconstitution.' });
+      src: 'MHAUS: Ryanodex 250 mg vial; use 5 mL sterile water for injection without bacteriostatic agent; shake to uniform opaque orange suspension. Use stocked product promptly.' });
 
     sectionHead('Cooling');
     note('Actively cool if core temperature >39°C or rapidly rising; stop at <38°C. Prioritize dantrolene, hyperventilation and metabolic management (MHAUS).', 'info');
 
     sectionHead('Hyperkalemia (treat aggressively)');
-    drug({ name: 'Calcium chloride', dose: '10–20 mg/kg IV', sub: 'Membrane stabilization', perKgLow: 10, perKgHigh: 20, cap: 1000, conc: 'CaCl' });
-    drug({ name: 'Insulin + glucose', dose: '0.1 U/kg insulin + 0.5 g/kg dextrose', sub: 'Shift K+ into cells', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(roundMg(w * 0.1), 10) + ' U + ' + capN(roundMg(w * 0.5), 25) + ' g' + (roundMg(w * 0.1) > 10 || roundMg(w * 0.5) > 25 ? ' (adult max)' : ''); }() });
-    drug({ name: 'Sodium bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Acidosis + K+ shift', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq' });
-    drug({ name: 'Albuterol', dose: '4–8 puffs', sub: 'β2 K+ shift', custom: '4–8 puffs' });
+    note('For hyperkalemia with ECG changes see '+pl('em-hyperk','Hyperkalemia')+' for calcium guidance; do not delay MH crisis care or dantrolene.','warn');
+    note('Established guidance — MHAUS crisis protocol includes IV regular insulin with dextrose for pediatric MH hyperkalemia and hourly glucose checks. Follow MH cart protocol and '+pl('em-hyperk','hyperkalemia')+' safety checks; no automatic insulin/dextrose calculation.','warn');
+    note('MHAUS lists sodium bicarbonate 1–2 mEq/kg for MH metabolic acidosis/hyperkalemia when indicated; use blood gas and potassium to guide therapy, verify product and dose. Avoid calcium channel blockers with dantrolene.','warn');
+    note('For refractory hyperkalemia consider inhaled beta-agonist and emergency dialysis/ECMO as appropriate; see <a href="https://www.mhaus.org/healthcare-professionals/managing-a-crisis/" target="_blank" rel="noopener">MHAUS crisis guidance</a>.','info');
 
     sectionHead('Other');
-    drug({ name: 'Furosemide', dose: '0.5–1 mg/kg IV', sub: 'Promote myoglobin clearance', perKgLow: 0.5, perKgHigh: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Mannitol', dose: '0.5 g/kg IV', sub: 'Osmotic diuresis', perKg: 0.5, unit: 'g' });
-    note('Send labs: ABG, K+, lactate, CK, myoglobin, coags. Insert arterial line + Foley. Transfer to ICU for at least 24h post-event (recrudescence risk).', 'info');
+    note('Assess urine output, renal function, volume and myoglobinuria; individualize diuresis/alkalinization with MH/critical care team. Avoid empiric duplicate mannitol from dantrolene products and additional diuretics.','warn');
+    note('Send labs: ABG, K+, lactate, CK, myoglobin, coags. Insert arterial line + Foley. Transfer when stable to monitored PACU/ICU for at least 24 h; follow MHAUS post-acute management for maintenance dantrolene and recrudescence surveillance.', 'info');
   }
   registerStep('em-mh', 'Malignant hyperthermia', renderMH, ['Home', 'Scenarios']);
 
@@ -2096,48 +1992,42 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Under 70 kg — infusion',dose:'0.25 mL/kg/min'});
     drug({name:'Over 70 kg — bolus',dose:'Approximately 100 mL over 2–3 min'});
     drug({name:'Over 70 kg — infusion',dose:'Approximately 250 mL over 15–20 min'});
-    note('If still unstable, repeat bolus and double infusion. Continue lipid at least 15 min after stability. Maximum total 12 mL/kg. Observe at least 2 h after seizure, 4–6 h after cardiovascular instability; individualized after arrest. Refer to checklist at the bedside.','warn');
-    note('<a href="https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf" target="_blank" rel="noopener">ASRA LAST checklist (2020)</a>','info');
+    note('For patients under 40 kg consider a pump; at the 70 kg boundary consult the checklist/team. If still unstable, repeat bolus and double infusion. Continue lipid at least 15 min after stability. Maximum total 12 mL/kg. Observe at least 2 h after seizure, 4–6 h after cardiovascular instability; individualized after arrest. Refer to checklist at the bedside. Consider cardiopulmonary bypass/ECMO early for refractory instability. AHA 2025: sodium bicarbonate is reasonable for life-threatening wide-complex tachycardia caused by LAST. Propofol is not a lipid substitute.','warn');
+    note('<a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener">ASRA LAST checklist (2020)</a> — update anticipated early 2027; re-review when released. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation" target="_blank" rel="noopener">AHA 2025 special circumstances</a>.','info');
   }
   registerStep('em-last', 'LAST', renderLAST, ['Home', 'Scenarios']);
 
   function renderHyperK() {
     titleWithFav('Hyperkalemia', 'Membrane stabilization → K+ shift → K+ removal. Common intraop causes: succ in denervated muscle, massive transfusion, crush, tumor lysis.', 'em-hyperk');
-    note('<strong>Sequence:</strong> Stabilize membrane (Ca) → shift K+ (insulin/D, β2, bicarb) → remove K+ (lasix, kayex, dialysis).', 'warn');
+    note('<strong>Sequence:</strong> stop potassium sources; ECG and IV access; confirm a second sample but do not delay treatment of likely critical hyperkalemia. Stabilize membrane when indicated, shift potassium and arrange removal. Serial potassium and glucose; monitor rebound.','warn');
 
     sectionHead('Membrane stabilization');
-    drug({ name: 'Calcium chloride', dose: '5–10 mg/kg IV', sub: 'Central preferred', perKgLow: 5, perKgHigh: 10, cap: 1000, conc: 'CaCl',
-      src: 'Repeat until ECG normalizes.' });
-    drug({ name: 'Calcium gluconate', dose: '15–30 mg/kg IV', sub: 'Peripheral OK', perKgLow: 15, perKgHigh: 30, cap: 3000, conc: 'CaGluc' });
+    note('Continuous ECG; treat life-threatening hyperkalemia with ECG changes promptly. Calcium stabilizes myocardium but does not lower potassium. A normal ECG does not exclude risk. Reference doses from Royal Children’s Hospital Melbourne (not a verified Metropolitan protocol).','warn');
+    drug({name:'Calcium chloride 10%',dose:'0.2 mL/kg (max 10 mL) IV/IO',sub:'Central access preferred; verify product, dose and access',custom:'Verify',src:'RCH hyperkalemia guideline: 0.14 mmol/kg, max 6.8 mmol. Slow over 2–5 min if unstable, 15–20 min if stable; continuous ECG, assess response and extravasation. Do not give simultaneously with bicarbonate.'});
+    drug({name:'Calcium gluconate 10%',dose:'0.68 mL/kg (max 30 mL) IV/IO',sub:'Prefer when only peripheral access; verify product and dose',custom:'Verify',src:'RCH hyperkalemia guideline: 0.15 mmol/kg, max 6.6 mmol. Slow over 2–5 min if unstable, 15–20 min if stable. Reassess ECG; repeat/titrate per protocol. Consult toxicology if digoxin toxicity suspected.'});
+    note('Source: <a href="https://www.rch.org.au/clinicalguide/guideline_index/hyperkalaemia/" target="_blank" rel="noopener">RCH pediatric hyperkalemia guideline</a>. Verify US formulation and local emergency protocol. No automated calcium dose pending local review.','info');
 
     sectionHead('Shift K+ into cells');
-    drug({ name: 'Insulin + dextrose', dose: '0.1 U/kg insulin + 0.5 g/kg dextrose', sub: 'Over 30 min — monitor late hypoglycemia', custom: function() { const w = calcWeight(); return w == null ? '—' : capN(roundMg(w * 0.1), 10) + ' U + ' + capN(roundMg(w * 0.5), 25) + ' g' + (roundMg(w * 0.1) > 10 || roundMg(w * 0.5) > 25 ? ' (adult max)' : ''); }() });
-    drug({ name: 'Albuterol', dose: '4–8 puffs (or 2.5–5 mg neb)', sub: 'β2 shift — onset 30 min', custom: '4–8 puffs' });
-    drug({ name: 'Sodium bicarbonate', dose: '1 mEq/kg IV', sub: 'Only if acidosis present', perKg: 1, cap: 50, unit: 'mEq' });
-
+    drug({name:'IV insulin + glucose',dose:'Use pediatric hyperkalemia protocol',sub:'Check current glucose, electrolytes and renal function; IV regular insulin with glucose per severity/protocol',custom:'Verify order',src:'External protocol — RCH distinguishes severe bolus and moderate infusion pathways. Standardized preparation and independent dose/concentration check; check glucose before and every 30–60 min per RCH, continue monitoring for delayed hypoglycemia; repeat potassium. No automated dose or infusion.'});
+    drug({name:'Albuterol (salbutamol)',dose:'RCH nebulized: ≤25 kg 2.5 mg; >25 kg 5 mg',sub:'Adjunct, not sole treatment when life-threatening; monitor HR',custom:'Verify',src:'External protocol — RCH pediatric hyperkalemia; nebulized preparation, not interchangeable inhaler puff count.'});
+    note('Bicarbonate only when metabolic acidosis supports use (RCH); not simultaneously with calcium. Verify concentration and indication-specific regimen.','warn');
     sectionHead('Remove K+');
-    drug({ name: 'Furosemide', dose: '1 mg/kg IV', sub: 'If renal function intact', perKg: 1, cap: 40, conc: 'furosemide' });
-    drug({ name: 'Kayexalate (SPS)', dose: '1 g/kg q4h PO/PR', sub: 'Slow onset — not for crisis', perKg: 1, cap: 40, unit: 'g' });
-    note('Dialysis for refractory or severe hyperK in renal failure. Continuous monitoring + frequent labs.', 'info');
+    note('Consult pediatric renal/ICU early for moderate or severe hyperkalemia; arrange urgent dialysis for severe/refractory cases as appropriate. Potassium-binding resins have delayed onset and are not emergency rescue; avoid in ileus or recent abdominal surgery. No automatic resin or diuretic order; select removal strategy based on renal function, volume and bowel status.','info');
   }
   registerStep('em-hyperk', 'Hyperkalemia', renderHyperK, ['Home', 'Scenarios']);
 
   function renderStatus() {
-    titleWithFav('Status epilepticus', 'Generalized seizure >5 min or recurrent without recovery. Check glucose, Na+, reversible causes.', 'em-status');
-    note('<strong>Tiered approach:</strong> 1st line benzos (5–20 min) → 2nd line loading (20–40 min) → 3rd line anesthetic + neuro consult (>40 min).', 'warn');
-
-    sectionHead('First-line — benzodiazepines');
-    drug({ name: 'Midazolam IV', dose: '0.1–0.2 mg/kg', sub: 'May repeat ×1, max 10 mg/dose', perKgLow: 0.1, perKgHigh: 0.2, cap: 10, conc: 'midazolam_iv' });
-    drug({ name: 'Midazolam IM/IN', dose: '0.2 mg/kg', sub: 'When no IV — IM thigh or IN', perKg: 0.2, cap: 10, conc: 'midazolam_iv' });
-    drug({ name: 'Lorazepam', dose: '0.1 mg/kg IV slow', sub: 'Longer duration than midaz', perKg: 0.1, cap: 4 });
-    drug({ name: 'Diazepam IV', dose: '0.1–0.3 mg/kg IV slow', sub: 'Or PR (Diastat) 0.5 mg/kg if no IV', perKgLow: 0.1, perKgHigh: 0.3, cap: 10 });
-
-    sectionHead('Second-line — anticonvulsant loading');
-    drug({ name: 'Levetiracetam', dose: '60 mg/kg IV', sub: 'Increasingly 1st choice 2nd-line', perKg: 60, cap: 4500,
-      src: 'Over 5–15 min. Few side effects.' });
-    drug({ name: 'Fosphenytoin', dose: '15–20 mg/kg IV (PE)', sub: 'Over 20–30 min — watch BP, arrhythmia', perKgLow: 15, perKgHigh: 20, cap: 1500, unit: 'mg PE' });
-    drug({ name: 'Phenobarbital', dose: '10–20 mg/kg IV load', sub: 'Apnea risk — goes deep', perKgLow: 10, perKgHigh: 20, cap: 1000 });
-    drug({ name: 'Valproic acid', dose: '20–40 mg/kg IV', sub: 'Avoid in suspected mitochondrial disease', perKgLow: 20, perKgHigh: 40, cap: 3000 });
+    titleWithFav('Status epilepticus','Convulsive seizure ≥5 min or recurrent without recovery: urgent treatment; check glucose and reversible causes.','em-status');
+    note('Call for help; protect airway, oxygenate/ventilate, monitor ECG/BP/SpO2 and obtain IV/IO access. Check POC glucose promptly and treat hypoglycemia; evaluate electrolytes and cause. Use age-specific seizure pathway; neonates need a separate neonatal protocol.','danger');
+    sectionHead('First-line — benzodiazepine');
+    note('Prompt benzodiazepine using the institutional route-specific dosing protocol. Account for any prehospital or prior doses and prepare airway support. Do not give multiple excess doses while delaying second-line therapy; escalate promptly if adequate first-line therapy fails. No automated benzodiazepine dose/volume while the route, product and pediatric pathway are under review.','warn');
+    sectionHead('Second-line — established convulsive status');
+    note('Research evidence — ESETT randomized patients aged ≥2 yr with benzodiazepine-refractory convulsive status to IV levetiracetam, fosphenytoin or valproate. No statistically demonstrated efficacy superiority among the three; roughly half attained seizure cessation and improved consciousness by 60 min. Selection depends on age, contraindications and prior therapy, not an automatic drug ranking.','info');
+    drug({name:'ESETT levetiracetam (study regimen)',dose:'60 mg/kg IV (max 4500 mg)',sub:'Research protocol; 10-min infusion',custom:'Verify order'});
+    drug({name:'ESETT fosphenytoin (study regimen)',dose:'20 mg PE/kg IV (max 1500 mg PE)',sub:'Research protocol; 10-min infusion, verify product rate limits',custom:'Verify order'});
+    drug({name:'ESETT valproate (study regimen)',dose:'40 mg/kg IV (max 3000 mg)',sub:'Research protocol; 10-min infusion, verify product rate limits',custom:'Verify order'});
+    note('Use the pediatric seizure order set for loading, dose cap and infusion rate. Fosphenytoin is prescribed in phenytoin equivalents with ECG/BP monitoring; valproate is contraindicated in hepatic disease/significant dysfunction, known POLG-related disease, suspected POLG-related disease in children under 2, and urea-cycle disorders; avoid in suspected mitochondrial disease in older children unless specialist-directed after alternatives fail. Review prior medication and age-specific restrictions. Persistent seizures require urgent neurology/PICU, airway support and EEG-directed escalation; no automated loading dose pending local verification.','warn');
+    note('Sources: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/" target="_blank" rel="noopener">AES guideline</a>; <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8d5fc1c1-d3c0-497e-971b-6c4dba9a3fad" target="_blank" rel="noopener">US valproate label</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/32203691/" target="_blank" rel="noopener">ESETT age-group randomized trial (2020)</a>; <a href="https://www.nejm.org/doi/10.1056/NEJMoa1905795" target="_blank" rel="noopener">ESETT primary trial (2019)</a>.','info');
   }
   registerStep('em-status', 'Status epilepticus', renderStatus, ['Home', 'Scenarios']);
 
@@ -2146,318 +2036,128 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // ETT: Cole (uncuffed) and Motoyama (cuffed). Need age.
   // ANZCOR PALS 12.2 age landmarks; do not extrapolate the neonatal weight formula.
-  function ettDepthEstimate(m) {
-    if (m == null || m < 12 && m !== 6) return {oral:null, nasal:null};
-    if (m === 6) return {oral:11.5, nasal:13};
-    if (m === 12) return {oral:12, nasal:14};
-    return {oral:Math.round((12 + m/24)*10)/10, nasal:Math.round((15 + m/24)*10)/10};
+  // Shared equipment references: no automatic age-derived ETT or unverified brand-size selection.
+  function equipmentRow(label, value, detail) {
+    const r = el('div','drug'), left = el('div','d-left'), right = el('div','d-right');
+    left.appendChild(el('div','d-name',label));
+    if(detail) left.appendChild(el('div','d-sub',detail));
+    right.appendChild(el('div','d-ml',value));
+    r.appendChild(left); r.appendChild(right); stage.appendChild(r);
   }
-  function ettDepthFallback(m) {
-    return m == null ? 'Enter age' : m < 1 ? 'Neonatal chart — see note' : 'Use age chart — see note';
+
+  function renderETTReference() {
+    sectionHead('ETT size — starting references (mm ID)');
+    equipmentRow('Newborn / preterm', 'Neonatal GA/weight chart', 'Use current neonatal airway chart and specific tube IFU; chronological infant age alone is inadequate.');
+    equipmentRow('Infants past newborn period', 'Cuffed 3.0; uncuffed 3.5 up to 6 mo / 4.0 at 7–12 mo', 'ANZCOR PALS reference; cuffed emergency guidance applies to >28 days and >3 kg.');
+    equipmentRow('Child >1–2 yr', 'Cuffed 3.5; uncuffed age in years/4 + 4', 'For older children, cuffed age in years/4 + 3.5 (>2 yr). These are estimates, not size guarantees.');
+    note('Select size for anatomy, route, actual device dimensions and pathology; prepare adjacent sizes, avoid force, check cuff pressure per tube instructions and avoid excessive pressure. No automatically selected size or separate unverified nasal diameter. Newborns, preterm and airway abnormalities require specialist guidance.', 'warn');
+    sectionHead('Insertion depth — reference only');
+    equipmentRow('6 months', 'Oral 11.5 cm / nasal 13 cm', 'At teeth/gums or nostril respectively.');
+    equipmentRow('1 year', 'Oral 12 cm / nasal 14 cm', '');
+    equipmentRow('Older than 1 year', 'Oral: age in years/2 + 12 cm; nasal: age in years/2 + 15 cm', 'ANZCOR approximate starting estimates. Other infants and neonates: use appropriate age/gestation chart.');
+    note('Confirm tracheal placement with clinical assessment and waveform capnography; assess depth separately (bilateral ventilation and visualization/imaging as indicated). Secure and reassess with head movement or transport. Capnography alone does not exclude endobronchial intubation.', 'warn');
+    note('Sources: ANZCOR 12.2 PALS (2026; external emergency reference, not neonatal/perioperative protocol); ESAIC/BJA neonatal and infant airway guideline 2024 (PMID 38018248).', 'info');
   }
-  const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, consult an external age-appropriate pediatric airway chart; neonates require your neonatal gestational-age/weight-based airway reference. A full chart is not included here. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
+
   function renderETT() {
-    titleWithFav('Endotracheal tube', 'Sizes from Cole/Motoyama. Depths are starting estimates — confirm with breath sounds, capnography, CXR.', 'eq-ett');
-    const m = ageMonths();
-    const w = calcWeight();
-    if (m == null) {
-      note('Enter age to get ETT size + depth. Without age these can\'t be computed reliably.', 'warn');
-    }
-
-    function sizeRow(label, cuffSize, uncuffSize, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (cuffSize || '—') + ' / ' + (uncuffSize || '—') + '<span class="d-mg-unit"> mm</span></div><div class="d-ml">cuf / uncuf</div>';
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-    function depthRow(label, val, unit, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      if (val == null) {
-        right.appendChild(el('div', 'd-sub', ettDepthFallback(m)));
-      } else {
-        right.innerHTML = '<div class="d-mg">' + val + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-      }
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-
-    sectionHead('Sizes (mm ID)');
-    let oCuf=null, oUn=null, nCuf=null, nUn=null;
-    if (m != null) {
-      if (m < 12) { oCuf=3.0; oUn=3.5; nCuf=2.5; nUn=3.5; }
-      else if (m < 24) { oCuf=3.5; oUn=4.0; nCuf=3.0; nUn=4.0; }
-      else {
-        const y = m / 12;
-        oCuf = Math.round((y/4 + 3.5)*2)/2;
-        oUn = Math.round((y/4 + 4)*2)/2;
-        nCuf = Math.round((y/4 + 3)*2)/2;
-        nUn = Math.round((y/4 + 4)*2)/2;
-      }
-    }
-    sizeRow('Oral ETT', oCuf, oUn, m == null ? 'Need age' : (m < 24 ? 'Infant standard sizes' : 'Cole formula: age/4 + 3.5 cuf / +4 uncuf'));
-    sizeRow('Nasal ETT', nCuf, nUn, m == null ? 'Need age' : (m < 24 ? 'Infant standard sizes' : 'Motoyama / Khine'));
-
-    sectionHead('Depth');
-    const depth = ettDepthEstimate(m);
-    depthRow('ET depth at gums / teeth', depth.oral, 'cm', 'Oral starting estimate');
-    depthRow('ET depth at nose', depth.nasal, 'cm', 'Nasal starting estimate');
-    note(ETT_DEPTH_NOTE, 'info');
+    titleWithFav('Endotracheal tube', 'Starting references; confirm size and depth clinically.', 'eq-ett');
+    renderETTReference();
   }
   registerStep('eq-ett', 'Endotracheal tube', renderETT, ['Home', 'Equipment']);
 
+  function renderAirwayReference() {
+    sectionHead('Supraglottic airway');
+    note('For the Ambu AuraOnce only, manufacturer weight bands (kg) and size: &lt;5 → 1; 5–10 → 1.5; 10–20 → 2; 20–30 → 2.5; 30–50 → 3; 50–70 → 4; 70–100 → 5; &gt;100 → 6. Check exact model, current package IFU, boundary overlap, anatomy and fit; other brands differ. Use measured weight; no estimated-weight automatic recommendation.', 'info');
+    note('Inflate only enough for effective seal; measure pressure with a manometer. AuraOnce maximum intracuff pressure 60 cm H₂O; labeled maximum inflation volume is a limit, not the desired fill volume. Recheck after positioning. SGAs do not guarantee aspiration protection.', 'warn');
+    sectionHead('Mask, OPA and laryngoscope');
+    equipmentRow('Face mask', 'Fit face; verify seal', 'Prepare adjacent sizes; brand numbering/colors differ.');
+    equipmentRow('Oral airway', 'Select by patient anatomy', 'Check appropriate fit and use only when clinically indicated; number/color differs by product.');
+    equipmentRow('Laryngoscope', 'Age/anatomy appropriate blades and backup', 'Have appropriately sized videolaryngoscope and rescue equipment where available; precise blade choice depends on patient and device.');
+    equipmentRow('Reservoir bag / circuit', 'Check compatible patient-size equipment', 'Minimize circuit dead space and compliance, test ventilation and prepare backup bag-mask equipment.');
+    note('Sources: Ambu AuraOnce IFU and manufacturer catalogue; ASA 2022 difficult airway (PMID 34762729); ESAIC/BJA neonatal/infant airway guidance 2024 (PMID 38018248); ANZCOR 12.2.', 'info');
+  }
   function renderAirway() {
-    titleWithFav('Airway adjuncts', 'OPA, mask, LMA, blade, reservoir bag — auto-picked from weight/age.', 'eq-airway');
-    const w = calcWeight();
-    const m = ageMonths();
-
-    function adj(label, val, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg" style="font-size:15px">' + (val || '—') + '</div>';
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-
-    sectionHead('Supraglottic / airway');
-    let lmaSize = null;
-    if (w != null) {
-      if (w < 5) lmaSize = '1 (≤4 mL cuff)';
-      else if (w < 10) lmaSize = '1.5 (≤7 mL)';
-      else if (w < 20) lmaSize = '2 (≤10 mL)';
-      else if (w < 30) lmaSize = '2.5 (≤14 mL)';
-      else if (w < 50) lmaSize = '3 (≤20 mL)';
-      else if (w < 70) lmaSize = '4 (≤30 mL)';
-      else lmaSize = '5 (≤40 mL)';
-    }
-    adj('LMA (Ambu Aura)', lmaSize, w == null ? 'Need weight' : 'For ' + roundMg(w) + ' kg');
-
-    let opaSize = null;
-    if (m != null) {
-      if (m < 1) opaSize = '40 mm (clear) — neonatal';
-      else if (m < 6) opaSize = '50 mm (blue) — Rusch size 0';
-      else if (m < 24) opaSize = '60 mm (black) — Guedel';
-      else if (m < 72) opaSize = '70 mm (white) — Guedel';
-      else if (m < 144) opaSize = '80 mm (green) — Guedel';
-      else if (m < 192) opaSize = '90 mm (yellow) — Guedel';
-      else opaSize = '100 mm (red) — Guedel adult';
-    }
-    adj('Oral airway (OPA)', opaSize, m == null ? 'Need age' : null);
-
-    let maskSize = null;
-    if (w != null) {
-      if (w < 5) maskSize = 'Size 0 — Ambu King / Smiths (white hook)';
-      else if (w < 10) maskSize = 'Size 1 — neonate to small infant';
-      else if (w < 20) maskSize = 'Size 2 — orange dot (Ambu King)';
-      else if (w < 40) maskSize = 'Size 3 — purple dot/hook';
-      else if (w < 60) maskSize = 'Size 4 — green dot/hook';
-      else maskSize = 'Size 5 — medium adult (ICU Medical)';
-    }
-    adj('Face mask', maskSize, w == null ? 'Need weight' : null);
-
-    let bagSize = null;
-    if (w != null) {
-      if (w < 7) bagSize = '0.5 L';
-      else if (w < 25) bagSize = '1 L';
-      else bagSize = '2 L';
-    }
-    adj('Reservoir bag', bagSize, w == null ? 'Need weight' : null);
-
-    sectionHead('Laryngoscope blade');
-    let blade = null;
-    if (m != null && w != null) {
-      if (m < 1) blade = 'Miller 0';
-      else if (m < 24) blade = 'Miller 1';
-      else if (m < 36) blade = 'Wis-Hipple 1.5 (2–5 yr) or Miller 1';
-      else if (m < 72) blade = 'Mac 2 or Miller 2';
-      else blade = w < 25 ? 'Philips 1 or Mac 2' : 'Philips 2 or Mac 3';
-    }
-    adj('Blade', blade, (m == null || w == null) ? 'Need age + weight' : null);
+    titleWithFav('Airway adjuncts', 'Model-specific references and fit checks.', 'eq-airway');
+    renderAirwayReference();
   }
   registerStep('eq-airway', 'Airway adjuncts', renderAirway, ['Home', 'Equipment']);
 
+  function renderBPCuffReference() {
+    note('Size by measured limb circumference and the cuff/monitor-specific labeled range, not patient weight or color. AAP reference: bladder length 80–100% and width at least 40% of upper-arm circumference; neonatal cuffs/monitors need neonatal validation. Ensure snug fit and reassess discordant readings.', 'info');
+    note('Prior app inventory note describes a possible 16–22 cm cuff gap between local brands/sizes; this has not been verified in this audit. Do not use an oversized loose cuff as the default. Obtain an appropriate compatible cuff, alternate validated site/measurement, or invasive monitoring when clinically indicated; flag missing sizes for procurement.', 'warn');
+  }
   function renderBPCuff() {
-    titleWithFav('BP cuff', 'Sized by upper arm circumference. Inventory has a gap between sizes 8 and 10.', 'eq-bpcuff');
-    const w = calcWeight();
-    function row(label, val, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg" style="font-size:15px">' + (val || '—') + '</div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
-    let cuff = null;
-    if (w != null) {
-      if (w < 5) cuff = 'Size 1 (Philips)';
-      else if (w < 10) cuff = 'Size 2 (Philips)';
-      else if (w < 15) cuff = 'Size 3 (Philips)';
-      else if (w < 25) cuff = 'Size 6 (Welch Allyn)';
-      else if (w < 35) cuff = 'Size 7 (Welch Allyn)';
-      else if (w < 45) cuff = 'Size 8 (Welch Allyn) — or 10 if loose';
-      else cuff = 'Size 10 (Welch Allyn)';
-    }
-    row('Cuff size', cuff, w == null ? 'Need weight' : 'Upper arm. For thigh/calf: go 1–2 sizes larger.');
-    note('<strong>⚠ Inventory gap:</strong> between size 8 (max 16 cm) and size 10 (min 22 cm) there\'s no cuff for limbs 16–22 cm — most school-age kids (~35–55 kg). Default: WA size 10, accept loose fit may read low; verify with alternate site.', 'warn');
+    titleWithFav('BP cuff', 'Measure circumference; verify cuff fit and device.', 'eq-bpcuff');
+    renderBPCuffReference();
+    note('Source: AAP 2017 pediatric blood pressure guideline (doi:10.1542/peds.2017-1904).', 'info');
   }
   registerStep('eq-bpcuff', 'BP cuff', renderBPCuff, ['Home', 'Equipment']);
 
+  function renderVentReference() {
+    note('Lung-protective starting reference: generally 6–8 mL/kg ideal/predicted body weight in children; healthy neonates often 4–6 mL/kg. Use age/size-appropriate settings and individualize PEEP, rate and inspiratory time for physiology. Monitor exhaled tidal volume, pressure, leak, SpO2 and waveform capnography; blood gas when indicated. Avoid fixed age-only RR or PEEP orders; neonatal lung disease, prematurity, pulmonary hypertension and lung isolation require specific plans.', 'info');
+    note('External expert consensus: Polish Society of Anaesthesiology and Intensive Therapy 2025: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12793997/" target="_blank" rel="noopener">under 3 years</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/41133816/" target="_blank" rel="noopener">over 3 years</a>. Not a universal setting or locally validated calculator.', 'info');
+  }
   function renderVent() {
-    titleWithFav('Ventilation', 'Tidal volumes.', 'eq-vent');
-    const w = calcWeight();
-    function row(label, val, unit, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (val == null ? '—' : Math.round(val)) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
-    row('Tidal volume — resting', w == null ? null : w * 6, 'mL', '6 mL/kg');
-    row('Tidal volume — standard ventilator', w == null ? null : w * 10, 'mL', '10 mL/kg');
-    row('Minute ventilation estimate', w == null ? null : w * 100, 'mL/min', '~100 mL/kg/min (varies with age)');
-    note('Start RR by age: neonates 30–40, infants 24–30, toddlers 20–24, school-age 16–20, adolescents 12–16.', 'info');
+    titleWithFav('Ventilation', 'Lung-protective starting reference and monitoring.', 'eq-vent');
+    renderVentReference();
   }
   registerStep('eq-vent', 'Ventilation', renderVent, ['Home', 'Equipment']);
 
   function renderFluids() {
     titleWithFav('Fluids & blood', 'Maintenance, surgical, EBV, transfusion.', 'eq-fluids');
-    const w = calcWeight();
-    const m = ageMonths();
+    sectionHead('Maintenance — reference, not a prescription');
+    note('The traditional 4-2-1 hourly approximation is 4 mL/kg/hr for the first 10 kg, 2 for the next 10 kg and 1 thereafter. Use clinician-verified weight and prescribed rate; the app does not output an individualized maintenance rate in this review version. Neither the formula nor the time fasted alone establishes actual fluid deficit.', 'info');
+    note('AAP 2018: for eligible hospitalized children aged 28 days to 18 years receiving maintenance IV fluids, isotonic fluids with appropriate dextrose and potassium reduce hyponatremia risk. This is not an intraoperative rate or universal potassium order. Assess renal function, serum potassium and urine output before adding potassium. Exclusions include neonates, significant cardiac/renal/hepatic and certain neurologic conditions. Adjust rate for clinical water balance and ongoing losses; avoid treating every patient as having a fixed fasting deficit.', 'info');
+    sectionHead('Intraoperative glucose and neonatal care');
+    note('Check and trend glucose in susceptible patients, including neonates, small infants, prolonged fasting, diabetes, metabolic disorders and interrupted parenteral glucose. Select compatible prescribed fluids and glucose concentration according to age, physiology and labs. An external German perioperative consensus describes balanced isotonic background fluid with 1–2.5% glucose; this is not a universal US or Metropolitan regimen and does not establish local premix availability. Do not improvise admixtures.', 'info');
+    note('Neonates, especially preterm and the first days of life, need a dedicated age/day-of-life and gestation-specific fluid/glucose plan with neonatology where appropriate. Do not apply 4-2-1 or older-child maintenance composition automatically. Monitor glucose, electrolytes, perfusion and fluid balance; prompt treatment of symptomatic hypoglycemia uses an age-specific protocol. No automatic neonatal fluid or glucose infusion rate.', 'warn');
+    note('Sources: AAP 2018 (Pediatrics e20183083); NICE NG29 (UK, 2020 update); German S1 pediatric perioperative fluid consensus (PMID 27747968).', 'info');
 
-    sectionHead('Maintenance (Holliday-Segar)');
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    drug({ name: 'Maintenance', dose: '4-2-1 rule', sub: '4 mL/kg/hr first 10 kg, 2 next 10, 1 thereafter', custom: maint == null ? '—' : Math.round(maint) + ' mL/hr' });
+    sectionHead('Surgical fluids and resuscitation');
+    note('Replace measured/estimated losses and reassess perfusion, urine output, glucose, electrolytes and fluid balance; avoid automatic third-space replacement. Septic, cardiogenic and hemorrhagic shock require distinct strategies. AHA/AAP PALS 2025 allows 10 or 20 mL/kg crystalloid aliquots in septic shock with reassessment after each; in cardiogenic shock, seek expert guidance and avoid volume overload. For life-threatening hemorrhage, call for blood early and use blood products rather than repeated crystalloid boluses when available. See ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
 
-    sectionHead('Surgical requirements');
-    drug({ name: 'Minor surgery', dose: '3 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 3) + ' mL/hr' });
-    drug({ name: 'Moderate surgery', dose: '5 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 5) + ' mL/hr' });
-    drug({ name: 'Major surgery', dose: '7 mL/kg/hr', custom: w == null ? '—' : Math.round(w * 7) + ' mL/hr' });
-
-    sectionHead('Resuscitation boluses');
-    drug({ name: 'Bolus — 10 mL/kg', sub: 'Cardiogenic/septic concern', dose: '10 mL/kg', custom: w == null ? '—' : capN(Math.round(w * 10), 1000) + ' mL' + capTag(Math.round(w * 10), 1000) });
-    drug({ name: 'Bolus — 20 mL/kg', sub: 'Standard resuscitation', dose: '20 mL/kg', custom: w == null ? '—' : capN(Math.round(w * 20), 1000) + ' mL' + capTag(Math.round(w * 20), 1000) });
-
-    sectionHead('Estimated blood volume');
-    let ebvPerKg = null, ebvLabel = '';
-    if (m != null) {
-      if (m < 1) { ebvPerKg = 85; ebvLabel = '85 mL/kg (neonate)'; }
-      else if (m < 12) { ebvPerKg = 80; ebvLabel = '80 mL/kg (1–12mo)'; }
-      else if (m < 24) { ebvPerKg = 75; ebvLabel = '75 mL/kg (12–24mo)'; }
-      else if (m < 72) { ebvPerKg = 70; ebvLabel = '70 mL/kg (2–6yr)'; }
-      else { ebvPerKg = 65; ebvLabel = '65 mL/kg (>6yr)'; }
-    } else if (w != null) {
-      ebvPerKg = 70; ebvLabel = '70 mL/kg (default — enter age for age-graded value)';
-    }
-    drug({ name: 'EBV', dose: ebvLabel, custom: (ebvPerKg == null || w == null) ? '—' : Math.round(w * ebvPerKg) + ' mL' });
-
-    sectionHead('Transfusion');
-    drug({ name: 'Packed RBCs', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 700, 350, 'u') });
-    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k', custom: w == null ? '—' : capRangeU(Math.round(w * 5), Math.round(w * 10), 300, 300, 'u') });
-    drug({ name: 'Fresh frozen plasma', dose: '10–15 mL/kg', sub: 'Factor levels ↑ 15–20%', custom: w == null ? '—' : capRangeU(Math.round(w * 10), Math.round(w * 15), 500, 250, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
+    renderPediatricEBVReference();
+    renderPediatricComponentReference();
+    sectionHead('Stable-patient transfusion thresholds — not active hemorrhage');
+    note('AABB 2023: consider RBC transfusion at Hb &lt;7 g/dL in hemodynamically stable critically ill children without hemoglobinopathy, cyanotic heart disease or severe hypoxemia (strong recommendation, moderate certainty). In stable congenital heart disease, suggested thresholds differ by repair stage: 7 g/dL after biventricular repair, 9 after single-ventricle palliation, 7–9 if uncorrected (conditional, low certainty). Do not extrapolate to unstable hemorrhage, ECMO, severe hypoxemia or neonates.', 'info');
+    note('Very preterm neonates (&lt;30 weeks gestation): 2024 guideline thresholds vary by postnatal week and respiratory support in anemia management. On respiratory support: 11 / 10 / 9 g/dL for weeks 1 / 2 / ≥3; no/minimal support: 10 / 8.5 / 7 g/dL. Not active hemorrhage thresholds; coordinate with neonatology. AABB/ICTMG 2025 recommends platelets at &lt;25,000/µL for neonatal consumptive thrombocytopenia without major bleeding; PlaNeT-2 found harm at the more liberal prophylactic threshold. Not a platelet rule for actively bleeding infants or surgery.', 'warn');
+    note('Sources: AABB 2023 RBC (PMID 37824153); very preterm neonatal RBC guideline (PMID 38874929); AABB/ICTMG platelets 2025 (PMID 40440268); PlaNeT-2 (PMID 30387697); 2025 AHA/AAP PALS.', 'info');
   }
   registerStep('eq-fluids', 'Fluids & blood', renderFluids, ['Home', 'Equipment']);
 
+  function renderPediatricEBVReference() {
+    sectionHead('Estimated blood volume (EBV) — planning only');
+    note('Reference ranges differ across texts and by gestation, age, body habitus and physiology. ACCP 2022 pediatric perioperative opinion: preterm neonate 90–100 mL/kg, term neonate ~80 mL/kg; after 3 months ~70 mL/kg. Other neonatal surgical references use term 80–90 mL/kg and infants &gt;3 months 70–75 mL/kg. The ranges are not measured blood volume. Use clinician-verified measured weight and age/gestation-specific EBV; no default age-derived numeric output pending validation. Sources: PMC9400189; PMC7807903.', 'info');
+  }
+
+  function renderPediatricComponentReference() {
+    sectionHead('Component reference doses — not an order');
+    note('AABB Circular 2024 Table 3 applies to pediatric patients &lt;50 kg. Actual labeled volume, hematocrit/concentration, product choice, current bleeding, tolerance and blood-bank guidance determine prescribed aliquot and rate. No automatic mL, adult caps or bag/unit equivalents pending local transfusion protocol and independent calculator validation. In life-threatening bleeding, do not wait for routine crossmatch if emergency-release blood is indicated under blood-bank protocol.', 'warn');
+    drug({ name: 'RBCs (additive solution)', dose: '10–15 mL/kg', sub: 'CPD/CPDA-1 RBCs: 5–15 mL/kg; confirm product Hct and clinical response', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3. Hemoglobin increment varies with product, patient and ongoing bleeding.' });
+    drug({ name: 'Plasma components', dose: '10–15 mL/kg', sub: 'Use for indicated factor replacement/hemorrhage; not a minimally elevated INR alone', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3 and plasma section; do not transfuse solely for INR ≤1.7.' });
+    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: 'Confirm component type, dose, compatibility and response; no fixed count increment', custom: 'Blood bank', src: 'AABB Circular of Information 2024 Table 3. Single-donor/whole-blood-derived vs apheresis product volumes differ.' });
+    drug({ name: 'Cryoprecipitate', dose: '1–2 individual units/10 kg or 2–3 mL/kg', sub: 'For indicated fibrinogen replacement; repeat fibrinogen; pool size varies', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024 Table 3. Metropolitan cryo reported requested separately; pediatric workflow and pool size unconfirmed. No automatic unit or pool conversion.' });
+  }
+
   function renderMABL() {
-    titleWithFav('MABL — maximum allowable blood loss', 'MABL = EBV × (Starting Hct − Min Hct) / Starting Hct', 'eq-mabl');
-    const w = calcWeight();
-    const m = ageMonths();
-
-    // EBV
-    let ebvPerKg = 70;
-    if (m != null) {
-      if (m < 1) ebvPerKg = 85;
-      else if (m < 12) ebvPerKg = 80;
-      else if (m < 24) ebvPerKg = 75;
-      else if (m < 72) ebvPerKg = 70;
-      else ebvPerKg = 65;
-    }
-    const ebv = (w == null || m == null) ? null : w * ebvPerKg;
-
-    // Editable Hcts via ctx
-    // Require actual starting Hct and clinician-selected minimum; no default transfusion threshold.
-
-    function input(label, key, unit) {
-      const r = el('div', 'input-row');
-      r.appendChild(el('label', null, label));
-      const inp = document.createElement('input');
-      inp.type = 'number';
-      inp.inputMode = 'decimal';
-      inp.step = 'any';
-      inp.value = ctx[key];
-      inp.style.maxWidth = '120px';
-      inp.addEventListener('input', () => {
-        ctx[key] = inp.value === '' ? null : Number(inp.value);
-        recompute();
-      });
-      r.appendChild(inp);
-      r.appendChild(el('span', 'unit', unit));
-      stage.appendChild(r);
-    }
-    sectionHead('Inputs');
-    const ebvRow = el('div', 'note info');
-    ebvRow.innerHTML = '<strong>EBV:</strong> ' + (ebv == null ? '—' : Math.round(ebv) + ' mL') + ' (' + ebvPerKg + ' mL/kg' + (w != null ? ' × ' + roundMg(w) + ' kg' : '') + ')';
-    stage.appendChild(ebvRow);
-    input('Starting Hct', 'mablStart', '% (enter patient pre-op Hct)');
-    input('Minimum accepted Hct', 'mablMin', '% (individualized by clinician)');
-
-    sectionHead('Result');
-    const resultDiv = el('div');
-    resultDiv.id = '__mabl_result';
-    stage.appendChild(resultDiv);
-    function recompute() {
-      if (ebv == null || ctx.mablStart == null || ctx.mablMin == null || !Number.isFinite(ctx.mablStart) || !Number.isFinite(ctx.mablMin) || ctx.mablStart <= 0 || ctx.mablStart > 100 || ctx.mablMin <= 0 || ctx.mablMin > ctx.mablStart) {
-        resultDiv.innerHTML = '<div class="note">Enter age, weight, measured starting Hct and a valid clinician-selected minimum Hct.</div>';
-        return;
-      }
-      const mabl = ebv * (ctx.mablStart - ctx.mablMin) / ctx.mablStart;
-      resultDiv.innerHTML = '<div class="note success"><strong>MABL: ' + Math.round(mabl) + ' mL</strong><br><span style="font-size:12px;opacity:0.8">Planning estimate only; not a transfusion trigger. Reassess measured Hct, bleeding, physiology and clinical context.</span></div>';
-    }
-    recompute();
+    titleWithFav('MABL — maximum allowable blood loss', 'Planning reference only; not a transfusion trigger.', 'eq-mabl');
+    note('Published planning approximation: MABL = EBV × (starting Hct − lowest acceptable Hct) / starting Hct. Use clinician-verified EBV and contemporaneous measured Hct; lowest acceptable Hct is individualized by age, gestation, cardiac disease, respiratory support, oxygen delivery and clinical context. Assumes isovolemic dilution and is not valid as a trigger during uncontrolled hemorrhage. Automated result paused pending independent clinical validation of EBV selection and calculation. Use a locally validated tool while this is under review.', 'warn');
+    renderPediatricEBVReference();
+    note('Reassess measured blood loss, physiology, serial Hct/Hb and adequacy of source control; do not wait for a calculated MABL before treating shock. Source: pediatric perioperative review PMC6761773; AABB 2023 (PMID 37824153).', 'info');
   }
   registerStep('eq-mabl', 'MABL', renderMABL, ['Home', 'Equipment']);
 
   function renderDefib() {
-    titleWithFav('Defibrillation / cardioversion', 'J/kg by indication.', 'eq-defib');
-    const w = calcWeight();
-    function row(label, val, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (val || '—') + '</div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
+    titleWithFav('Defibrillation / cardioversion','AHA/AAP 2025 — weight-based reference, no calculated energy.','eq-defib');
+    note('Confirm measured/resuscitation weight and device-specific adult maximum; independently verify energy. No automatic shock setting.','warn');
     sectionHead('Defibrillation (VF / pulseless VT)');
-    row('1st shock', w == null ? null : capN(Math.round(w * 2), 200) + ' J' + capTag(Math.round(w * 2), 200), '2 J/kg');
-    row('2nd shock', w == null ? null : capN(Math.round(w * 4), 200) + ' J' + capTag(Math.round(w * 4), 200), '4 J/kg');
-    row('Subsequent', w == null ? null : capN(Math.round(w * 4), 200) + ' J+' + capTag(Math.round(w * 4), 200), '≥4 J/kg, max 10 J/kg or adult 200 J biphasic');
-
-    sectionHead('Synchronized cardioversion (SVT/VT w/ pulse)');
-    row('1st shock', w == null ? null : capRange(Math.round(w * 0.5), Math.round(w * 1), 200, 'J'), '0.5–1 J/kg, sedate if possible');
-    row('2nd shock', w == null ? null : capN(Math.round(w * 2), 200) + ' J' + capTag(Math.round(w * 2), 200), '2 J/kg');
+    drug({name:'First shock',dose:'2 J/kg'});
+    drug({name:'Second shock',dose:'4 J/kg'});
+    drug({name:'Subsequent',dose:'At least 4 J/kg; maximum 10 J/kg or adult dose (whichever is lower)'});
+    sectionHead('Synchronized cardioversion (tachyarrhythmia with pulse)');
+    drug({name:'First shock',dose:'0.5–1 J/kg'});
+    drug({name:'If ineffective',dose:'2 J/kg',sub:'Sedate if needed but do not delay cardioversion'});
+    note('<a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf" target="_blank" rel="noopener">AHA/AAP 2025 arrest card</a> · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Tachyarrhythmia-250117.pdf" target="_blank" rel="noopener">tachyarrhythmia card</a>.','info');
   }
   registerStep('eq-defib', 'Defibrillation', renderDefib, ['Home', 'Equipment']);
 
@@ -2469,11 +2169,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     stage.appendChild(el('div', 'bundle-head', 'Sequence: Patient input → premed (if needed) → IV access → induction → paralytic → intubation → maintenance → reversal → antiemetic → emergence → analgesia.'));
 
     sectionHead('1 — Premedication (if needed)');
-    drug({ name: 'Midazolam', dose: '0.5 mg/kg PO', sub: 'Anxious child, separation difficulty', perKg: 0.5, cap: 15, conc: 'midazolam_po_syrup' });
-    drug({ name: 'Acetaminophen', dose: '15 mg/kg PO', sub: 'Multimodal start', perKg: 15, cap: 1000 });
+    note('For premedication options/age limits and monitoring see '+pl('cat-preop','premedication reference')+'.','info');
+    drug({ name: 'Acetaminophen PO', dose: 'Verify age-specific oral dose', sub: 'See pre-op analgesia; count prior doses', custom: 'Verify' });
 
     sectionHead('2 — Induction');
-    drug({ name: 'Propofol', dose: '2–3.5 mg/kg IV', perKgLow: 2, perKgHigh: 3.5, cap: 200, conc: 'propofol' });
+    note('See '+pl('cat-induction','induction medication references')+'; propofol induction label ≥3 years; individualize dose and monitor.','warn');
     drug({ name: 'Fentanyl', dose: '1–3 mcg/kg IV', sub: 'Blunt response', perKgLow: 1, perKgHigh: 3, cap: 100, unit: 'mcg', conc: 'fentanyl' });
     drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Pre-prop, reduces injection pain', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
 
@@ -2484,18 +2184,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Cefazolin', dose: '25 mg/kg IV', sub: 'Some sites use 30 mg/kg · re-dose q4h', perKg: 25, cap: 2000, src: 'Re-dose q4h (Metropolitan & ASHP); q2h cardiac/CPB. Within 60 min of incision; vanco within 120 min. Dose: guidelines 30 mg/kg, 25 also used.' });
 
     sectionHead('5 — PONV prophylaxis');
-    drug({ name: 'Ondansetron', dose: '0.15 mg/kg IV', sub: 'End of case', perKg: 0.15, cap: 4, conc: 'ondansetron' });
+    drug({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', sub: 'Age ≥1 month; end of case per consensus', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron' });
     drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'After induction', perKg: 0.15, cap: 4, conc: 'dexamethasone' });
 
     sectionHead('6 — Reversal (end of case)');
     drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex' });
     drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
     drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
-    drug({ name: 'Glycopyrrolate', dose: '0.01 mg/kg IV', sub: 'With neostigmine — blocks muscarinic', perKg: 0.01, conc: 'glycopyrrolate' });
+    drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with selected neostigmine dose', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('7 — Postop analgesia');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', sub: 'PRN — peri-emergence', perKgLow: 1, perKgHigh: 2, unit: 'mcg', conc: 'fentanyl' });
-    drug({ name: 'Toradol', dose: '0.5 mg/kg IV', sub: 'If no surgical bleeding concern', perKg: 0.5, cap: 15, conc: 'toradol' });
+    drug({ name: 'Toradol', dose: '0.5 mg/kg IV', sub: 'Off-label; verify age-specific protocol, renal function and bleeding risk', perKg: 0.5, cap: 15, conc: 'toradol' });
   }
   registerStep('b-routineGA', 'Routine GA setup', renderBundleRoutineGA, ['Home', 'Bundles']);
 
@@ -2510,7 +2210,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Place IV after loss of lash reflex but before noxious stimulus (paralysis/tube). Apply EMLA preoperatively when possible.', 'info');
 
     sectionHead('Once IV is in');
-    drug({ name: 'Propofol', dose: '1–2 mg/kg IV', sub: 'Smooth transition to IV plane', perKgLow: 1, perKgHigh: 2, conc: 'propofol' });
+    note('If transitioning to IV anesthesia, individualize hypnotic dose based on existing volatile depth, age and cardiorespiratory status; see '+pl('cat-induction','induction reference')+'.','warn');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', perKgLow: 1, perKgHigh: 2, cap: 100, unit: 'mcg', conc: 'fentanyl' });
     drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Intubation', perKg: 0.6, conc: 'rocuronium' });
 
@@ -2534,91 +2234,21 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Pre-treat for succ in <1yr, or with high-dose roc', perKg: 0.02, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Induction');
-    drug({ name: 'Propofol', dose: '2–3 mg/kg IV', sub: 'Stable hemodynamics', perKgLow: 2, perKgHigh: 3, cap: 200, conc: 'propofol' });
-    drug({ name: 'Etomidate', dose: '0.3 mg/kg IV', sub: 'Cardiac-stable alternative', perKg: 0.3, cap: 40 });
+    note('See '+pl('cat-induction','induction medication references')+' for propofol/etomidate age-label limits and physiologic considerations.','warn');
+    note('Etomidate indication-specific; below age 10 not recommended by US label. Assess adrenal effects and hemodynamics.','warn');
     drug({ name: 'Ketamine', dose: '1–2 mg/kg IV', sub: 'Hemodynamically unstable, asthma, sepsis', perKgLow: 1, perKgHigh: 2, cap: 200, conc: 'ketamine_iv' });
 
     sectionHead('Paralytic');
-    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'RSI dose — onset ~45 sec. Have sugammadex.', perKg: 1.2, conc: 'rocuronium' });
-    const m = ageMonths();
-    let succDose = 1;
-    if (m != null && m < 6) succDose = 3;
-    else if (m != null && m < 24) succDose = 2;
-    drug({ name: 'Succinylcholine', dose: '<6mo: 3 · <2yr: 2 · ≥2yr: 1 mg/kg', sub: 'RSI — high end of the FDA age bands for rapid, complete block', perKg: succDose, cap: 150, conc: 'succinylcholine' });
-    if (m == null) note('⚠ <strong>No age entered.</strong> The calculated succ dose above uses the ≥2 yr ratio (1 mg/kg). Infants need more — &lt;6 mo: 3 mg/kg · 6–24 mo: 2 mg/kg. Enter age for a correct calculated value.', 'warn');
+    drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI; prolonged block possible; immediate pediatric reversal not studied', src:'See '+pl('cat-nmb','muscle relaxant reference')+' for label and trial.' });
+    note('If using succinylcholine for emergency airway securing, refer to '+pl('cat-nmb','muscle relaxant reference')+' for age-specific label guidance, contraindications and boxed warning. No default dose if age is unknown.','warn');
 
     note('In a child who can\'t be preoxygenated or with severe hypoxia risk, modified RSI with gentle mask ventilation (pressure <12 cm H2O) is preferred over apnea.', 'warn');
   }
   registerStep('b-rsi', 'RSI', renderBundleRSI, ['Home', 'Bundles']);
 
   // ============ IV TUBING / DRIP STRATEGY ============
-  // Combined age + weight + rate heuristic for choosing drip set / burette.
-  // Returns { primary, alt, reason } where primary is the recommended strategy.
-  function ivTubingPlan() {
-    const w = calcWeight();
-    const m = ageMonths();
-    // Compute maintenance rate (4-2-1) — same as Fluids page
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    if (w == null) return { primary: null, alt: null, reason: 'Enter weight to get a recommendation', maint: null };
-    // Burette + microdrip: infants OR <10 kg OR any setting where free-flow is dangerous
-    if ((m != null && m < 12) || w < 10) {
-      return {
-        primary: 'Burette (Buretrol) + microdrip 60 gtt/mL',
-        alt: 'Pump always if available',
-        reason: (m != null && m < 12) ? 'Infant (<12 mo)' : '<10 kg',
-        maint: maint
-      };
-    }
-    // Macrodrip OK at ~10 yr AND ~40 kg (functionally adult sizing).
-    // Note: peds maintenance rate rarely exceeds 100 mL/hr by 4-2-1, but intraop rates
-    // (surgical replacement + maintenance) often do — so use age+weight as the trigger
-    // and let the user choose macrodrip if expected total rate is high.
-    const yr = m == null ? null : m / 12;
-    if ((yr == null || yr >= 10) && w >= 40) {
-      return {
-        primary: 'Macrodrip 10–15 gtt/mL',
-        alt: 'Microdrip OK if rate <100 mL/hr expected',
-        reason: '≥10 yr · ≥40 kg (functionally adult)',
-        maint: maint
-      };
-    }
-    // Default: microdrip alone for everyone else
-    return {
-      primary: 'Microdrip 60 gtt/mL',
-      alt: 'Add burette if free-flow harm concern (eg. cardiac, neuro)',
-      reason: 'Child not yet large/fast enough for macrodrip',
-      maint: maint
-    };
-  }
-
-  // Render the IV tubing recommendation as a drug-row-style block.
-  // Used in both Room Setup and the standalone IV setup page.
-  function renderIVTubingBlock(opts) {
-    opts = opts || {};
-    const plan = ivTubingPlan();
-    if (plan.primary == null) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', 'IV tubing'));
-      left.appendChild(el('div', 'd-sub', plan.reason));
-      r.appendChild(left);
-      stage.appendChild(r);
-      return;
-    }
-    const r = el('div', 'drug');
-    const left = el('div', 'd-left');
-    left.appendChild(el('div', 'd-name', 'IV tubing'));
-    left.appendChild(el('div', 'd-sub', plan.reason + ' · maintenance ' + Math.round(plan.maint) + ' mL/hr'));
-    const right = el('div', 'd-right');
-    right.innerHTML = '<div class="d-mg" style="font-size:14px;line-height:1.3">' + plan.primary + '</div>' +
-                      '<div class="d-ml" style="margin-top:4px">' + plan.alt + '</div>';
-    r.appendChild(left); r.appendChild(right);
-    stage.appendChild(r);
+  function renderIVTubingBlock() {
+    drug({name:'IV delivery setup',dose:'Verify prescribed rate and volume',sub:'Use compatible pump/set and volume-limiting strategy when indicated; inspect and monitor delivery',custom:'Check setup',src:'FDA infusion-pump risk reduction guidance'});
   }
 
   // ============ ROOM SETUP (combined equipment view) ============
@@ -2640,227 +2270,71 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       stage.appendChild(r);
     }
 
-    sectionHead('Anesthesia circuit');
-    let circuit = null;
-    if (w != null) {
-      if (w < 10) circuit = 'Pediatric circuit (low compliance)';
-      else if (w < 25) circuit = 'Pediatric circuit';
-      else circuit = 'Adult circuit';
-    }
-    row('Circuit', circuit, w == null ? 'Need weight' : 'For ' + roundMg(w) + ' kg');
-
-    let bagSize = null;
-    if (w != null) {
-      if (w < 7) bagSize = '0.5 L';
-      else if (w < 25) bagSize = '1 L';
-      else bagSize = '2 L';
-    }
-    row('Reservoir bag', bagSize);
-
-    sectionHead('Mask & airway adjuncts');
-    let maskSize = null;
-    if (w != null) {
-      if (w < 5) maskSize = 'Size 0 — neonate';
-      else if (w < 10) maskSize = 'Size 1 — small infant';
-      else if (w < 20) maskSize = 'Size 2 — orange';
-      else if (w < 40) maskSize = 'Size 3 — purple';
-      else if (w < 60) maskSize = 'Size 4 — green';
-      else maskSize = 'Size 5 — adult';
-    }
-    row('Face mask', maskSize);
-
-    let opaSize = null;
-    if (m != null) {
-      if (m < 1) opaSize = '40 mm (clear) — neonatal';
-      else if (m < 6) opaSize = '50 mm (blue) — Rusch 0';
-      else if (m < 24) opaSize = '60 mm (black) — Guedel';
-      else if (m < 72) opaSize = '70 mm (white)';
-      else if (m < 144) opaSize = '80 mm (green)';
-      else if (m < 192) opaSize = '90 mm (yellow)';
-      else opaSize = '100 mm (red) — adult';
-    }
-    row('Oral airway (OPA)', opaSize, m == null ? 'Need age' : null);
-
-    let lmaSize = null;
-    if (w != null) {
-      if (w < 5) lmaSize = '1 (≤4 mL cuff)';
-      else if (w < 10) lmaSize = '1.5 (≤7 mL)';
-      else if (w < 20) lmaSize = '2 (≤10 mL)';
-      else if (w < 30) lmaSize = '2.5 (≤14 mL)';
-      else if (w < 50) lmaSize = '3 (≤20 mL)';
-      else if (w < 70) lmaSize = '4 (≤30 mL)';
-      else lmaSize = '5 (≤40 mL)';
-    }
-    row('LMA', lmaSize);
-
-    sectionHead('ETT & laryngoscope');
-    let oCuf=null, oUn=null, nCuf=null, nUn=null;
-    if (m != null) {
-      if (m < 12) { oCuf=3.0; oUn=3.5; nCuf=2.5; nUn=3.5; }
-      else if (m < 24) { oCuf=3.5; oUn=4.0; nCuf=3.0; nUn=4.0; }
-      else {
-        const y = m / 12;
-        oCuf = Math.round((y/4 + 3.5)*2)/2;
-        oUn = Math.round((y/4 + 4)*2)/2;
-        nCuf = Math.round((y/4 + 3)*2)/2;
-        nUn = Math.round((y/4 + 4)*2)/2;
-      }
-    }
-    row('Oral ETT', oCuf == null ? null : oCuf + ' cuf / ' + oUn + ' uncuf (mm)', m == null ? 'Need age' : null);
-    row('Nasal ETT', nCuf == null ? null : nCuf + ' cuf / ' + nUn + ' uncuf (mm)', m == null ? 'Need age' : null);
-
-    const depth = ettDepthEstimate(m);
-    row('ET depth at gums / teeth', depth.oral == null ? ettDepthFallback(m) : depth.oral + ' cm');
-    row('ET depth at nose', depth.nasal == null ? ettDepthFallback(m) : depth.nasal + ' cm');
-    note(ETT_DEPTH_NOTE, 'info');
-
-    let blade = null;
-    if (m != null && w != null) {
-      if (m < 1) blade = 'Miller 0';
-      else if (m < 24) blade = 'Miller 1';
-      else if (m < 36) blade = 'Wis-Hipple 1.5 or Miller 1';
-      else if (m < 72) blade = 'Mac 2 or Miller 2';
-      else blade = w < 25 ? 'Philips 1 or Mac 2' : 'Philips 2 or Mac 3';
-    }
-    row('Laryngoscope blade', blade);
-
+    sectionHead('Airway equipment');
+    row('Circuit / bag / face mask', 'Verify patient-size fit', 'Check equipment, dead space/compliance, seal and backup.');
+    row('OPA / SGA / laryngoscope', 'Prepare appropriate sizes and rescue devices', 'See ' + 'Airway adjuncts for device-specific references; verify package and fit.');
+    row('Oral / nasal ETT', 'Verify size and depth', 'Use age/GA and weight references; prepare adjacent sizes; no auto output.');
+    note('See ' + pl('eq-ett','Endotracheal tube') + ' and ' + pl('eq-airway','Airway adjuncts') + ' for shared reference guidance.', 'info');
     sectionHead('Monitoring');
-    let cuff = null;
-    if (w != null) {
-      if (w < 5) cuff = 'Philips size 1';
-      else if (w < 10) cuff = 'Philips size 2';
-      else if (w < 15) cuff = 'Philips size 3';
-      else if (w < 25) cuff = 'WA size 6';
-      else if (w < 35) cuff = 'WA size 7';
-      else if (w < 45) cuff = 'WA size 8 — or 10 if loose';
-      else cuff = 'WA size 10';
-    }
-    row('BP cuff', cuff, w == null ? 'Need weight' : 'Upper arm');
-
+    renderBPCuffReference();
     sectionHead('Ventilator starting points');
-    row('Tidal volume', w == null ? null : Math.round(w*6) + '–' + Math.round(w*10) + ' mL', '6–10 mL/kg');
-    let rrStart = null;
-    if (m != null) {
-      if (m < 1) rrStart = '30–40';
-      else if (m < 12) rrStart = '24–30';
-      else if (m < 36) rrStart = '20–24';
-      else if (m < 144) rrStart = '16–20';
-      else rrStart = '12–16';
-    }
-    row('Starting RR', rrStart);
-    row('PEEP', '5 cm H₂O', 'Default; adjust for pathology');
+    renderVentReference();
 
     sectionHead('Fluids');
-    let maint = null;
-    if (w != null) {
-      if (w <= 10) maint = w * 4;
-      else if (w <= 20) maint = 40 + (w - 10) * 2;
-      else maint = w + 40;
-    }
-    row('Maintenance fluid', maint == null ? null : Math.round(maint) + ' mL/hr', '4-2-1 rule');
-    row('20 mL/kg bolus pre-drawn', w == null ? null : capN(Math.round(w*20), 1000) + ' mL' + capTag(Math.round(w*20), 1000));
+    row('Maintenance fluid', 'Verify prescribed rate', 'See Fluids; reference formula is not a universal prescription.');
+    row('Resuscitation readiness', 'Prepare appropriate access and fluids/blood', 'Select volume and strategy for indication with reassessment; no routine pre-drawn calculated bolus.');
     renderIVTubingBlock();
-    note('<strong>Tubing heuristic:</strong> burette + microdrip for infants and anyone where free-flow could harm; microdrip alone when rate <100 mL/hr; macrodrip acceptable once large enough and rate high enough to make drop-counting impractical (~10 yr / ~40 kg / >100 mL/hr). <em>Check your local P&P — published standards are the floor.</em>', 'info');
 
-    note('<strong>Tip:</strong> If you only have age, weight is APLS-estimated — equipment sizes are best guesses. Real weight when possible.', 'info');
+    note('Use measured weight, gestational history and direct fit checks before use. An age-derived weight is not a verified patient measurement.', 'info');
   }
   registerStep('b-room', 'Room setup', renderRoomSetup, ['Home', 'Routine']);
 
   // ============ HEMORRHAGE / MASSIVE TRANSFUSION ============
 
   function renderHemorrhage() {
-    titleWithFav('Hemorrhage / massive transfusion', 'Massive transfusion in peds: >40 mL/kg PRBC in 24h OR >50% of EBV in 3h. Recognize early, transfuse balanced, replace calcium.', 'em-hemorrhage');
-    note('<strong>Sequence:</strong> recognize → call for blood → large-bore access → balanced resuscitation (1:1:1 plasma:plt:RBC) → replace calcium → TXA early → warm everything → monitor labs (Hgb, ionized Ca, K+, lactate, fibrinogen).', 'danger');
-
-    const w = calcWeight();
-    const m = ageMonths();
-
-    // EBV
-    let ebvPerKg = 70;
-    if (m != null) {
-      if (m < 1) ebvPerKg = 85;
-      else if (m < 12) ebvPerKg = 80;
-      else if (m < 24) ebvPerKg = 75;
-      else if (m < 72) ebvPerKg = 70;
-      else ebvPerKg = 65;
-    }
-    const ebv = w == null ? null : w * ebvPerKg;
-
-    sectionHead('Estimated blood volume (EBV)');
-    drug({ name: 'EBV', dose: ebvPerKg + ' mL/kg', sub: 'Massive transfusion threshold: 50% EBV in 3 h, or >40 mL/kg PRBC in 24 h',
-      custom: ebv == null ? '—' : Math.round(ebv) + ' mL (50% = ' + Math.round(ebv/2) + ' mL)' });
-
-    sectionHead('Components (per dose)');
-    drug({ name: 'Packed RBC', dose: '10–15 mL/kg', sub: '↑ Hgb 2–3 g/dL', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 700, 350, 'u') });
-    drug({ name: 'FFP', dose: '10–15 mL/kg', sub: '↑ factors 15–20%; goal INR <1.5', custom: w == null ? '—' : capRangeU(Math.round(w*10), Math.round(w*15), 500, 250, 'u') });
-    drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: '↑ plt 50–100k; goal >50k (or >100k if intracranial/spinal)', custom: w == null ? '—' : capRangeU(Math.round(w*5), Math.round(w*10), 300, 300, 'u') });
-    drug({ name: 'Cryoprecipitate', dose: 'AABB: 1–2 single-donor units per 10 kg (<50 kg), or 2–3 mL/kg', sub: 'Confirm blood bank component volume and pool composition; repeat fibrinogen', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024. No automatic pool or volume calculation until local component confirmed.' });
-
-    sectionHead('Balanced ratio (MTP)');
-    note('<strong>1:1:1 PRBC : FFP : plt</strong> in volumes. Practical peds: every 10–15 mL/kg PRBC, give 10–15 mL/kg FFP + 5–10 mL/kg plt. Activate institutional Massive Transfusion Protocol (MTP) early — don\'t wait for it to be definitely needed.', 'info');
-
+    titleWithFav('Hemorrhage / massive transfusion', 'Life-threatening bleeding: activate pediatric MTP early and control source.', 'em-hemorrhage');
+    note('<strong>Act now:</strong> recognize compensated shock (hypotension may be late), summon anesthesia/surgical/trauma and blood-bank help, obtain suitable IV or temporary IO access, send urgent compatibility and coagulation labs without delaying emergency-release blood, start pediatric hemorrhage resuscitation and definitive hemorrhage control in parallel. If pediatric resources are insufficient, activate escalation/transfer support. Maintain age-appropriate perfusion, especially with suspected brain injury; avoid adult permissive hypotension.', 'danger');
+    note('Research definitions differ: MATIC included children receiving &gt;40 mL/kg total blood products over 6 h or under MTP activation. Neonatal large-volume definitions differ. These are not minimum requirements before activation. Metropolitan adult pack arrangements have been reported; no pediatric institutional MTP/pack or dosing scheme verified.', 'warn');
+    renderPediatricEBVReference();
+    renderPediatricComponentReference();
+    sectionHead('Balanced resuscitation — pediatric trauma evidence');
+    note('Prioritize early blood products over repeated crystalloid in traumatic hemorrhagic shock (AHA/AAP PALS 2025; pediatric trauma consensus 2023). TAXI-CAB suggests RBC:plasma:platelets ratios between 2:1:1 and 1:1:1 may be considered in critically injured children with hemorrhagic shock; low-certainty consensus, not a universal weight-based component shipping prescription. Pediatric LTOWB may be considered where blood-bank approved and available; evidence is predominantly observational and age/titer limits are protocol-specific. Follow local emergency issue and pediatric MTP, then individualize to bleeding, lab/VET results and response; coordinate ongoing components and deactivation with blood bank.', 'info');
     sectionHead('Adjuncts');
-    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under the trauma/MTP protocol; pediatric efficacy evidence remains limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
-    drug({ name: 'Calcium chloride', dose: '10–20 mg/kg IV', sub: 'Every 4–5 units PRBC, or per ionized Ca++', perKgLow: 10, perKgHigh: 20, cap: 1000, conc: 'CaCl',
-      src: 'Citrate binds Ca++ → ionized hypocalcemia → ↓ contractility, hypoTN, coagulopathy. Check iCa++ q30 min.' });
-    drug({ name: 'Calcium gluconate', dose: '30–60 mg/kg IV', sub: 'Peripheral OK', perKgLow: 30, perKgHigh: 60, cap: 3000, conc: 'CaGluc' });
-    drug({ name: 'Bicarbonate', dose: '1–2 mEq/kg IV', sub: 'Only if pH <7.2 with adequate ventilation', perKgLow: 1, perKgHigh: 2, cap: 50, unit: 'mEq' });
-
-    sectionHead('Targets (lab goals)');
+    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under trauma/MTP protocol; pediatric efficacy evidence is limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
+    note('Citrate-related hypocalcemia: monitor ionized calcium and ECG during rapid transfusion; replace toward normal using pediatric protocol and measured ionized calcium. Verify salt, concentration, secure access and repeat testing; calcium salts not volume-equivalent; do not co-infuse with citrated blood. No automated dose pending blood bank/pharmacy review.', 'warn');
+    note('Acidosis: correct hemorrhage, tissue perfusion and ventilation. Do not give bicarbonate automatically for a pH cutoff; severe refractory acidemia or a specific indication needs individualized critical care assessment, including ventilation/electrolytes. No automated bicarbonate dose here.', 'warn');
+    sectionHead('Serial assessment — not automatic transfusion triggers');
     const tbl = el('table', 'ref');
     const thead = el('thead'); const hr = el('tr');
-    ['Parameter', 'Target', 'Action if abnormal'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
+    ['Parameter', 'Assessment/action'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
     thead.appendChild(hr); tbl.appendChild(thead);
     const tbody = el('tbody');
     [
-      ['Hgb', '7–8 g/dL minimum', 'PRBC 10–15 mL/kg'],
-      ['INR', '<1.5', 'FFP 10–15 mL/kg'],
-      ['Platelets', '>50k (>100k if CNS/spine)', 'Plt 5–10 mL/kg'],
-      ['Fibrinogen', '>150–200 mg/dL', 'Cryo per blood bank / MTP; see component guidance above'],
-      ['Ionized Ca++', '>1.1 mmol/L', 'CaCl 10–20 mg/kg (central) or CaGluc 30–60 mg/kg'],
-      ['K+', '<5.5 mEq/L', 'Treat hyperK (Ca, insulin/D, albuterol)'],
-      ['pH', '>7.2', 'Improve ventilation + perfusion; bicarb if severe'],
-      ['Temperature', '>36 °C', 'Warmer, forced air, warmed fluids'],
-      ['Lactate', '<2 mmol/L', 'Trend — marker of perfusion'],
+      ['Hb/Hct', 'Trend with actual blood loss and perfusion; do not wait for stable-patient thresholds during shock.'],
+      ['PT/INR, aPTT, VET if available', 'Assess coagulopathy in context; avoid plasma for mildly elevated INR alone; goal-directed therapy after empiric resuscitation.'],
+      ['Platelets', 'Consider bleeding site/severity, count and function; neonatal prophylactic thresholds are distinct.'],
+      ['Fibrinogen', 'Assess deficit and serial response; replace when indicated per pediatric protocol; no universal bleeding-setting target.'],
+      ['Ionized Ca / K / glucose', 'Use age-specific ranges and ECG; repeat frequently during resuscitation; suspected significant hyperkalemia needs urgent assessment and linked hyperkalemia pathway.'],
+      ['pH, lactate, perfusion', 'Trend and treat underlying bleeding/shock; avoid automatic bicarbonate or universal lactate cutoff.'],
+      ['Temperature', 'Prevent hypothermia; warm patient and eligible products using compatible cleared device.']
     ].forEach(r => { const tr = el('tr'); r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); });
     tbl.appendChild(tbody); stage.appendChild(tbl);
-
-    sectionHead('Pitfalls');
-    note('<strong>Hyperkalemia from old PRBC</strong> — units >2 weeks old leak K+; in massive transfusion or fast infusion, ECG changes can occur. Use fresh blood when available, especially in neonates. <strong>Hypothermia, acidosis, hypoCa</strong> form the "lethal trinity + 1" of trauma coagulopathy. Warm everything. <strong>Don\'t forget the cause</strong> — surgical bleeding needs surgical control; medical bleeding (DIC, dilutional) needs components.', 'warn');
+    sectionHead('Neonatal and small-patient safety');
+    note('Blood storage and irradiation increase extracellular potassium; rapid large-volume transfusion is particularly risky in neonates and small infants. Alert blood bank early for age-specific compatibility, aliquots, irradiation/CMV requirements when indicated and potassium-reduction strategy (e.g., selected fresher or modified RBCs under blood-bank policy). ABC-PICU found no outcome advantage of routinely fresh vs standard-issue RBC in its general critically ill pediatric population; it does not negate neonatal large-volume precautions. Do not delay life-saving blood solely to obtain a particular storage age.', 'warn');
+    note('Document actual delivered volume, monitor temperature/ECG/serial labs and avoid over-transfusion or incompatible circuit use. If reaction suspected, stop affected transfusion, assess/support patient and notify blood bank immediately; continue lifesaving resuscitation with a safe alternative per blood bank.', 'warn');
+    note('Sources: PALS 2025; PTHSCC 2023 (PMID 36245074); TAXI-CAB (PMC8820267); MATIC (PMID 33990098); AABB Circular 2024; ABC-PICU (PMID 31821429); Canadian Blood Services neonatal guide 2024. Pediatric MTP, product inventory and calculation validation pending at Metropolitan.', 'info');
   }
   registerStep('em-hemorrhage', 'Hemorrhage / massive transfusion', renderHemorrhage, ['Home', 'Emergent']);
 
   // ============ IV SETUP (standalone equipment page) ============
 
   function renderIVSetup() {
-    titleWithFav('IV setup — tubing & drip strategy', 'Patient-specific tubing recommendation, with the heuristic and caveat underneath.', 'eq-ivsetup');
-
-    sectionHead('Recommended for this patient');
+    titleWithFav('IV setup — tubing & delivery', 'Match delivery equipment to the prescribed fluid plan and patient.', 'eq-ivsetup');
+    sectionHead('Setup');
     renderIVTubingBlock();
-
-    sectionHead('The heuristic');
-    note('<strong>Burette (Buretrol) + microdrip 60 gtt/mL</strong> — infants (<12 mo) and any patient where free-flow could cause harm. Limits the volume that can run in if the pump fails or the line opens up. Default for cardiac, neuro, neonatal, and <10 kg.<br><br><strong>Microdrip 60 gtt/mL alone</strong> — children running maintenance <100 mL/hr. Lets you count drops, hard to over-deliver inadvertently.<br><br><strong>Macrodrip 10–15 gtt/mL</strong> — large enough patient and high enough rate that drop-counting is impractical. Rough proxies: ~10 years or ~40 kg, rates >100 mL/hr. Or anytime you need high-flow access (resuscitation, hemorrhage).', 'info');
-
-    sectionHead('Combined triggers');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Trigger', 'Threshold', 'Choice'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Age', '<12 mo', 'Burette + microdrip'],
-      ['Weight', '<10 kg', 'Burette + microdrip'],
-      ['Free-flow harm risk', 'Cardiac, neuro, neonatal', 'Burette + microdrip'],
-      ['Maintenance rate', '<100 mL/hr', 'Microdrip alone OK'],
-      ['Age + Weight + Rate', '≥10 yr · ≥40 kg · >100 mL/hr', 'Macrodrip acceptable'],
-      ['Need for high-flow', 'Resuscitation, blood loss', 'Macrodrip / large-bore'],
-    ].forEach(r => { const tr = el('tr'); r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-
-    note('<strong>Local policy first.</strong> Your facility\'s pediatric clinical educator, pharmacy, or nursing P&P committee almost certainly has a written local policy — align to that for medico-legal cover. The published standards are the floor, not the ceiling.', 'warn');
-
-    sectionHead('Related');
-    note('See ' + pl('eq-fluids', 'Fluids & blood') + ' for maintenance rates, bolus volumes, and transfusion calculations.', 'info');
+    note('Use the device-specific instructions and local policy to select compatible infusion sets, pump, tubing and any burette. Verify programmed rate, volume to infuse, line tracing, connection and patency; independently check high-risk infusions per policy. Watch for unintended free flow, delivery delay and occlusion. A correctly set burette may limit available fluid volume; it does not guarantee the prescribed rate. Avoid age/weight-only drip-set selection. Manual gravity delivery is subject to local policy and monitoring.', 'warn');
+    note('For hemorrhage/high-flow delivery use an appropriate access and compatible blood administration system; see ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
+    note('See ' + pl('eq-fluids','Fluids & blood') + ' for maintenance references and resuscitation considerations. Source: FDA Infusion Pump Risk Reduction Strategies for Clinicians.', 'info');
   }
   registerStep('eq-ivsetup', 'IV setup', renderIVSetup, ['Home', 'Equipment']);
 
@@ -2926,7 +2400,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ['HCO3-', '17–24', '19–24', '20–28', 'mEq/L'],
       ['BUN', '3–25', '5–18', '5–18', 'mg/dL'],
       ['Cr', '0.3–1.0', '0.2–0.4', '0.3–0.7', 'mg/dL'],
-      ['Glucose', '40–100', '60–100', '70–100', 'mg/dL'],
+      ['Glucose', 'Age/time-specific', 'Clinical context', 'Clinical context', 'mg/dL'],
       ['Ca++', '8.5–10.5', '8.5–10.5', '8.5–10.5', 'mg/dL'],
       ['iCa++', '4.4–5.5', '4.4–5.5', '4.4–5.5', 'mg/dL'],
       ['Mg++', '1.5–2.2', '1.5–2.2', '1.5–2.2', 'mg/dL'],
@@ -2943,173 +2417,61 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       tbody.appendChild(tr);
     });
     tbl.appendChild(tbody); stage.appendChild(tbl);
+    note('Glucose thresholds depend on age, time after birth, symptoms and underlying disorder. A single newborn reference range is not a treatment threshold. Assess low values promptly and use the age-specific pathway; see ' + pl('eq-fluids','Fluids & blood') + '. Source: Pediatric Endocrine Society 2015 (PMID 25957977).', 'warn');
   }
   registerStep('ref-labs', 'Normal labs by age', renderLabs, ['Home', 'Reference']);
 
   function renderOpioidConv() {
-    titleWithFav('Opioid conversion', 'Morphine equivalents. Reduce by 25–50% for incomplete cross-tolerance.', 'ref-opioid-conv');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'IV (mg)', 'PO (mg)', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Morphine', '10', '30', 'Reference standard'],
-      ['Hydromorphone', '1.5', '7.5', '~6–7× morphine IV'],
-      ['Fentanyl', '0.1 (100 mcg)', '—', '~100× morphine IV'],
-      ['Oxycodone', '—', '20', 'PO only'],
-      ['Hydrocodone', '—', '30', 'PO only'],
-      ['Codeine', '—', '200', 'Avoid in peds — variable CYP2D6 metabolism'],
-      ['Tramadol', '—', '120', 'Caution in peds — FDA warning <12 yr'],
-      ['Methadone', '5–10', '10–20', 'Complex — consult palliative'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Codeine and tramadol carry FDA black-box warnings in peds (CYP2D6 ultra-rapid metabolizers → fatal respiratory depression). Avoid in <12 yr; caution 12–18 yr.', 'warn');
+    titleWithFav('Opioid conversion — safety reference', 'No generic pediatric equianalgesic conversion table.', 'ref-opioid-conv');
+    note('The previous adult-derived table and fixed cross-tolerance reduction are withheld pending pediatric pain/pharmacy validation. Opioid switching depends on age, indication, recent total exposure, route, tolerance, organ function, concurrent sedatives and monitoring. Methadone has non-linear conversion and delayed respiratory depression; use specialist-directed conversion.', 'warn');
+    note('FDA contraindicates codeine and tramadol for pain under age 12 and after tonsillectomy/adenoidectomy under age 18. Avoid in at-risk adolescents (obesity, OSA or compromised respiration); breastfeeding is not recommended during treatment. Verify exact product and indication; use a safer alternative when appropriate.', 'warn');
+    note('Source: FDA 2017 safety communication on codeine/tramadol; FDA benefit/risk assessment https://www.fda.gov/media/107354/download; US methadone product label. No patient-specific conversion output.', 'info');
   }
   registerStep('ref-opioid-conv', 'Opioid conversion', renderOpioidConv, ['Home', 'Reference']);
 
   function renderMidazRoutes() {
-    titleWithFav('Midazolam — route equivalence', 'Per Coté et al. Onset and dose vary substantially by route.', 'ref-midaz-routes');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Route', 'Dose (mg/kg)', 'Onset', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['IV', '0.05–0.1', '1–3 min', 'Cap 2 mg single bolus typical'],
-      ['IM', '0.1–0.15', '5–10 min', 'Useful when no IV'],
-      ['PO (syrup)', '0.5–0.75', '15–30 min', 'Mix in juice; cap 15–20 mg'],
-      ['Intranasal', '0.2–0.3', '5–10 min', 'Stings; use IV-form 5 mg/mL'],
-      ['PR', '0.5–1.0', '10–15 min', 'Variable absorption'],
-      ['Sublingual', '0.2', '10–15 min', 'Alternative to nasal'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
+    titleWithFav('Midazolam — route-specific reference', 'Not interchangeable routes or products.', 'ref-midaz-routes');
+    note('US oral syrup label: usual single preprocedural reference 0.25–0.5 mg/kg, maximum 20 mg; individualize for age, cooperation, cardiorespiratory risk and concomitant CNS depressants. Studied from 6 months to under 16 years; use ideal body weight in obesity per label. No automatic dose.', 'info');
+    note('IV/IM sedation differs by age, indication and product. Intranasal, buccal and rectal use require formulation- and indication-specific review; do not substitute injectable product by an alternate route based on an equivalence table. Monitor and maintain airway rescue capability. See Preop/premedication and current product labeling.', 'warn');
+    note('Source: US midazolam HCl syrup label (DailyMed, setid 0be63f63-6a93-4782-8f9c-d13ca5ae44bd); AAP/AAPD sedation guideline (2019, doi:10.1542/peds.2019-1000).', 'info');
   }
   registerStep('ref-midaz-routes', 'Midazolam routes', renderMidazRoutes, ['Home', 'Reference']);
 
   function renderKetamineRoutes() {
-    titleWithFav('Ketamine — route equivalence', 'Wide therapeutic index. Add atropine/glyco for secretions.', 'ref-ketamine-routes');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Route', 'Dose (mg/kg)', 'Onset', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['IV (induction)', '1–2', '30–60 sec', 'Hemodynamically stable'],
-      ['IV (sedation)', '0.25–0.5', '30–60 sec', 'Procedural sedation'],
-      ['IM (procedural sedation)', '4 initial', '3–5 min', 'RCH guideline; verify local protocol and actual vial concentration; not surgical induction'],
-      ['IM (surgical induction)', 'Per anesthesia plan', 'Variable', 'Different indication; FDA label and local protocol'],
-      ['PO', '5–6', '20–30 min', 'Mix in juice; uses IV vial orally'],
-      ['Intranasal', '3–6', '5–15 min', 'Use 50 or 100 mg/mL'],
-      ['PR', '5–10', '15–30 min', 'Variable; less common'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
+    titleWithFav('Ketamine — route-specific reference', 'Induction, procedural sedation and premedication are distinct.', 'ref-ketamine-routes');
+    note('Use the appropriate induction or procedural-sedation protocol for the clinical indication and exact formulation. Off-label oral/intranasal/rectal use requires institution-specific formulation and dose verification; do not use an injectable-vial preparation recipe from a generic route table. No interchangeable route-dose table or automatic dose.', 'warn');
+    note('Review patient suitability, other sedatives and airway assessment; ensure appropriately trained monitoring, rescue equipment and recovery. Antisialagogue administration is individualized rather than automatic. See Induction, Preop/premedication and current local sedation protocol.', 'info');
+    note('Source: AAP/AAPD sedation guideline (2019, doi:10.1542/peds.2019-1000); verify specific product label and indication.', 'info');
   }
   registerStep('ref-ketamine-routes', 'Ketamine routes', renderKetamineRoutes, ['Home', 'Reference']);
 
   function renderConcentrations() {
-    titleWithFav('Drug concentrations', 'The lookup table that drives all mL calculations. Edit in code (CONC object) if your pharmacy stocks different concentrations.', 'ref-conc');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'Concentration', 'Display'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    Object.keys(CONC).forEach(k => {
-      const tr = el('tr');
-      const c = CONC[k];
-      const name = k.replace(/_/g, ' ');
-      const disp = c < 1 ? c + ' mg/mL (' + (c * 1000) + ' mcg/mL)' : c + ' mg/mL';
-      [name, disp, ''].forEach((c2, i) => { const td = el('td'); td.textContent = c2; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('To change a concentration permanently, edit the <code>CONC</code> object near the top of the JavaScript. All downstream mL calculations follow. IM ketamine: verify 50 vs 100 mg/mL vial; intranasal dexmedetomidine: verify preparation and atomizer. Neither has an automated volume pending local review.', 'info');
+    titleWithFav('Drug concentrations','Verify the actual product and route; not a local stock or mixing list.','ref-conc');
+    note('The previous unverified stock/dilution table is withheld pending pharmacy confirmation. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently. No automatic medication volume.','warn');
+    drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
+    drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
+    note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
   }
   registerStep('ref-conc', 'Drug concentrations', renderConcentrations, ['Home', 'Reference']);
 
   function renderCaps() {
-    titleWithFav('Dose caps', 'Where doses cap at adult max — and why.', 'ref-caps');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'Cap', 'Rationale'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Midazolam IV', '2 mg single', 'Titration cap; adult bolus typical'],
-      ['Midazolam PO syrup', '15 mg', 'Institutional convention (some 20)'],
-      ['Atropine (PALS bradycardia)', '0.5 mg single', 'PALS treatment cap; minimum does not apply to selective preintubation use'],
-      ['Glycopyrrolate', '0.2 mg', 'Adult typical max'],
-      ['Cefazolin', '2 g', '3 g if ≥120 kg per SCIP'],
-      ['Toradol', '15 mg IV', 'Evidence-based — equianalgesic to 30 mg'],
-      ['Ondansetron', '4 mg single', 'QT prolongation at higher doses; FDA letter 2012'],
-      ['Dexamethasone (PONV)', '8 mg', 'Higher doses no added benefit'],
-      ['Vancomycin (prophylaxis)', '1.5 g (some 1 g)', 'Renal/oto; slower infusion'],
-      ['Sugammadex 2 mg/kg', 'Uncapped per kg', 'But typical adult max 200 mg per FDA'],
-      ['Sugammadex 16 mg/kg', 'Adult indication only', 'Immediate reversal not studied in pediatric patients'],
-      ['Succinylcholine IV', '150 mg single', 'FDA labeling; same as adult'],
-      ['Acetaminophen IV/PO', '1000 mg single', 'Daily max 4 g or 75 mg/kg/day, whichever is less'],
-      ['Diphenhydramine', '50 mg', 'Adult typical max'],
-      ['Hydroxyzine', '50 mg', 'Adult typical max'],
-      ['Naloxone (reversal)', '0.4 mg titrated', 'Goal RR, not full reversal'],
-      ['Calcium chloride', '1000 mg single', 'Adult max'],
-      ['Calcium gluconate', '3000 mg single', 'Adult max'],
-      ['Magnesium sulfate', '2000 mg single', 'Adult typical max'],
-      ['Defibrillation', '10 J/kg or 200 J adult', 'Whichever is lower'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Caps reflect adult maxima where applicable. In a 60-kg adolescent, weight-based dosing often equals or exceeds these caps — drug rows flag this with "capped".', 'info');
+    titleWithFav('Dose caps','Indication-specific limits; no universal adult cap.','ref-caps');
+    note('Prior generic adult-cap table withdrawn. Do not treat an adult maximum as a pediatric limit. Verify specific drug, indication, route, age, dosing weight, organ function, redosing and cumulative dose. No automated result.','warn');
+    sectionHead('Verified examples');
+    drug({name:'Epinephrine — PALS arrest',dose:'Max 1 mg IV/IO per dose; 0.1 mg/mL preparation',src:'AHA/AAP 2025 arrest algorithm'});
+    drug({name:'Amiodarone — PALS refractory VF/pVT',dose:'Max 300 mg first dose; max 150 mg subsequent doses',src:'AHA/AAP 2025 arrest algorithm'});
+    drug({name:'Atropine — PALS bradycardia',dose:'Min 0.1 mg; max 0.5 mg single dose; may repeat once',sub:'Does not establish a minimum for selective emergency intubation premedication',src:'AHA/AAP 2025'});
+    drug({name:'Succinylcholine IM',dose:'Max 150 mg total IM',src:'ANECTINE label; not a universal IV cap'});
+    drug({name:'Glycopyrrolate intraoperative',dose:'Max 0.1 mg per IV dose under pediatric label; reversal uses neostigmine pairing',src:'DailyMed product label'});
+    note('For other drug-specific limits refer to the relevant product label and institutional protocol. See '+pl('em-pals','PALS')+', '+pl('cat-reversal','reversal')+' and '+pl('cat-nmb','NMBA')+'.','info');
   }
   registerStep('ref-caps', 'Dose caps', renderCaps, ['Home', 'Reference']);
 
   function renderRedosing() {
-    titleWithFav('Surgical prophylaxis redosing', 'Default = Metropolitan (your hospital). ⚑ = Met differs from other sites.', 'ref-redose');
-    note('Give the <strong>full dose 1–59 min before incision</strong>. Exceptions: <strong>vancomycin, fluoroquinolones, and gentamicin</strong> start <strong>60–120 min</strong> before. Re-dose for long cases per the table, and re-dose <strong>any agent after ~30 mL/kg blood loss</strong> (or &gt;1500 mL if &gt;50 kg).', 'info');
-    note('Standard interval (column <strong>&gt;60</strong>) follows the <strong>Metropolitan</strong> surgical prophylaxis sheet. Renal-adjusted columns and the cardiac/CPB row come from a pediatric stewardship table — Met is adult-only and doesn\'t tier by renal function. Intervals run from the <strong>pre-op dose</strong>, not case start.', 'info');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', '>60', '30–60', '10–29', '<10 / HD'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Cefazolin', 'q4h', 'q6h', 'q8h', 'q12h'],
-      ['Cefazolin (cardiac/CPB)', 'q2h', 'q4h', 'q6h', 'q8h'],
-      ['Ampicillin', 'q2h', 'q4h', 'q6h', 'q8h'],
-      ['Amp/sulbactam', 'q2h', 'q4h', 'q6h', 'q12h'],
-      ['Cefoxitin', 'q2h', 'q4h', 'q8h', 'q12h'],
-      ['Cefotetan', 'q6h', 'q6h', 'q12h', '—'],
-      ['Clindamycin', 'q6h', 'q6h', 'q6h', 'q6h'],
-      ['Vancomycin ⚑', 'none', 'none', 'none', 'none'],
-      ['Gentamicin', '—', '—', '—', '—'],
-      ['Metronidazole', '—', '—', '—', '—'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Columns are CrCl in mL/min/1.73m². "—" = no intra-op re-dose. Gentamicin not re-dosed; metronidazole covers the case on its long half-life.', 'info');
-    note('<strong>⚑ Vancomycin:</strong> Metropolitan states re-dosing is <strong>not required</strong> (long half-life). Other peds/adult sites re-dose <strong>q6h</strong> (&gt;60), q8h (30–60), q12–24h (10–29) on long cases. Met\'s "no re-dose" is the more minimalist stance, not necessarily outdated — but if your practice differs from Met, confirm which your pharmacy currently endorses.', 'warn');
-    note('<strong>Cefazolin q4h</strong> matches both Met and adult ASHP/IDSA/SIS 2013; some peds stewardship tables use q3h. <strong>Local policy first.</strong>', 'warn');
-
-    sectionHead('Dose-adjustment factors');
-    note('<strong>Renal impairment → longer interval, not a smaller dose.</strong> The pre-op (loading) dose stays full — you need tissue concentration at incision regardless of clearance. Only re-dose frequency drops (table above). Per-dose reduction is a treatment-dosing concept, not prophylaxis.', 'info');
-    note('<strong>Obesity:</strong> aminoglycosides (gentamicin, tobramycin) and acyclovir → adjusted body weight [ABW = IBW + 0.4 × (actual − IBW)] when actual is &gt;20% over IBW. Cefazolin and vancomycin use total body weight but with the dose caps already applied. <strong>Hepatic dysfunction:</strong> clindamycin, metronidazole, nafcillin/oxacillin. <strong>Age extremes:</strong> neonates / premature infants clear renally slower — use dedicated neonatal guidelines. <strong>Augmented clearance</strong> (burns, cystic fibrosis, some critically ill) runs the other way — may need shorter intervals or higher doses.', 'info');
+    titleWithFav('Surgical prophylaxis redosing', 'Adult local reference is not a pediatric renal-dosing protocol.', 'ref-redose');
+    note('Select prophylaxis by operation, age, allergy history and current institutional antimicrobial guidance. Start in the agent-specific recommended pre-incision window; consider intraoperative redosing for prolonged operations or substantial blood loss, using agent half-life, renal function and local guidance. Do not automatically redose every agent after a fixed blood-loss threshold.', 'info');
+    note('Prior app note described an adult Metropolitan prophylaxis sheet (including cefazolin q4h and no routine vancomycin redose). The sheet version and applicability to pediatric patients are not independently confirmed. The mixed adult/pediatric renal-adjusted table and blanket full-dose/obesity instructions are withdrawn pending pediatric stewardship and pharmacy validation. Neonates and CPB cases need specific protocols.', 'warn');
+    note('Source: ASHP/IDSA/SIS/SHEA surgical prophylaxis guideline (2013), https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.pdf. Verify current local pediatric policy and agent-specific redose timing.', 'info');
   }
   registerStep('ref-redose', 'Surgical prophylaxis redosing', renderRedosing, ['Home', 'Reference']);
 
