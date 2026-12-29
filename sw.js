@@ -9,7 +9,7 @@
  *
  * Only bump CACHE below if you change THIS file's logic or the precache list.
  */
-const CACHE = 'oracle-v4';
+const CACHE = 'oracle-v5';
 
 // Precached on install so the apps work offline even before each one is opened.
 const CORE = [

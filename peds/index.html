@@ -519,14 +519,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
 /* Standalone test warning (hidden only when the ORacle shell already displays it). */
-.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:5px 12px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:600 12px/1.35 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:3px 10px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:500 12px/1.25 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
 .oracle-module-notice[hidden]{display:none!important}
 </style>
 <script>window.__ORACLE_APP="peds";</script>
 <script src="../xref.js"></script>
 </head>
 <body>
-<div id="oracle-module-notice" class="oracle-module-notice" role="note">2027 test build · Interface testing only — not approved for clinical decision-making.</div>
+<div id="oracle-module-notice" class="oracle-module-notice" role="note">Test build · Not for clinical use</div>
 <script>
 (function(){
   var notice=document.getElementById('oracle-module-notice');
@@ -1238,8 +1238,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function buildSearchIndex() {
     if (SEARCH_BUILT) return;
-    const savedStage = stage.innerHTML;
-    const savedCrumbs = crumbsEl.innerHTML;
+    // Preserve actual nodes: HTML serialization drops event handlers on restoration.
+    const savedStage = Array.from(stage.childNodes);
+    const savedCrumbs = Array.from(crumbsEl.childNodes);
     const savedPath = path.slice();
     const savedCtx = JSON.parse(JSON.stringify(ctx));
     Object.values(STEP_REGISTRY).forEach(step => {
@@ -1258,8 +1259,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       });
     });
     _indexingMode = null;
-    stage.innerHTML = savedStage;
-    crumbsEl.innerHTML = savedCrumbs;
+    stage.replaceChildren(...savedStage);
+    crumbsEl.replaceChildren(...savedCrumbs);
     path = savedPath;
     ctx = savedCtx;
     SEARCH_BUILT = true;
@@ -1605,6 +1606,23 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // ============ DRUG CATEGORY PAGES ============
 
+  // Shared source-quoted reference; no patient-specific arithmetic.
+  function renderAcetaminophenIVReference() {
+    const referenceRow = drug({name:'Acetaminophen IV',dose:'Pain indication: age 2 years and older',sub:'Review schedule, prior doses and all-route exposure; automated outputs not restored',custom:'Reference',
+      src:'Somerset Therapeutics US label, revised 10/2025; DailyMed updated September 21, 2026. Sections 2.1-2.3 and Tables 1-2.'});
+    if (referenceRow) {
+      const sourceBody = referenceRow.querySelector('.src-body');
+      const sourceLink = document.createElement('a');
+      sourceLink.href = 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8481d9f3-d2a5-457f-b92c-99445d063c8f';
+      sourceLink.target = '_blank';
+      sourceLink.rel = 'noopener noreferrer';
+      sourceLink.textContent = 'Prescribing information';
+      sourceBody.appendChild(document.createTextNode(' '));
+      sourceBody.appendChild(sourceLink);
+    }
+    note('<strong>IV acetaminophen:</strong> ages 2-12, or age 13+ weighing &lt;50 kg: 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours. Maximum single dose 15 mg/kg, capped at 750 mg; maximum 75 mg/kg in 24 hours, capped at 3750 mg. Age 13+ weighing ≥50 kg: 1000 mg every 6 hours or 650 mg every 4 hours; maximum 1000 mg per dose and 4000 mg in 24 hours. Infuse over 15 minutes; minimum interval 4 hours. Count all routes and combination products. Contraindicated in severe hepatic impairment, severe active liver disease or hypersensitivity. Review hepatic/renal disease, alcohol use, malnutrition and hypovolemia; lower limits or longer intervals may be needed. No automatic redosing. Under-2 fever regimens are separate and outside this pain pathway.','warn');
+  }
+
   function renderPreop() {
     titleWithFav('Pre-op / premedication', 'Pre-induction anxiolysis, antisialagogues, analgesia.', 'cat-preop');
     sectionHead('Sedation / anxiolysis');
@@ -1623,9 +1641,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'AHA/AAP PALS 2025: when indicated for emergency intubation, no minimum dose. The 0.1 mg minimum is for bradycardia treatment, not this indication. Verify local upper dose and vial.' });
 
     sectionHead('Pre-op analgesia');
-    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
-      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
-    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    renderAcetaminophenIVReference();
     drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
       src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', perKg: 10, cap: 400,
@@ -1730,9 +1746,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAnalgesics() {
     titleWithFav('Non-opioid analgesics', 'Multimodal pain control.', 'cat-analgesics');
-    drug({ name: 'Acetaminophen IV', dose: 'Age-specific dosing — see reference below', sub: 'No automatic dose until pediatric protocol is verified', custom: 'Verify',
-      src: 'US IV acetaminophen prescribing information, sections 1 and 2. Pain indication begins at age 2; separate fever dosing applies below age 2. Verify age, previous doses, hepatic risk and route.' });
-    note('<strong>IV acetaminophen label:</strong> age 2–12 years: 15 mg/kg q6h or 12.5 mg/kg q4h, max 75 mg/kg/day. Age ≥13 years and under 50 kg: same weight-based schedule; at ≥50 kg: 1000 mg q6h or 650 mg q4h, max 4 g/day. IV infusion over 15 min. For fever only, neonatal birth GA ≥32 weeks through day 28: 12.5 mg/kg q6h, max 50 mg/kg/day; age 29 days to under 2 years: 15 mg/kg q6h, max 60 mg/kg/day. Count all routes and combination products. Lower limits or avoidance may apply with hepatic disease or other risk factors.', 'warn');
+    renderAcetaminophenIVReference();
     drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
       src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
     drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
