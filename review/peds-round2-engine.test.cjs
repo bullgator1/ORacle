@@ -23,7 +23,8 @@ for (const id of E.ruleIds) {
   ok(() => { assert.equal(run({}).status, 'dose', id + run({}).code); });
   for (const w of [null, 0, -5, NaN, Infinity, '20', 301]) none({ weightKg: w });
   for (const a of [null, -1, NaN, '5']) none({ ageYears: a });
-  none({ weightSource: 'estimated' }, 'weight_not_measured'); none({ weightSource: undefined }, 'weight_not_measured');
+  if (r.estOk) ok(() => assert.equal(run({ weightSource: 'estimated' }).mg, run({}).mg)); else none({ weightSource: 'estimated' }, 'weight_not_measured');
+  none({ weightSource: undefined }, 'weight_not_measured');
   none({ ageYears: 18, weightKg: 60 }); none({ weightKg: 200 }, 'weight_implausible');
   if (r.from > 0) none({ ageYears: r.from * 0.98, weightKg: r.from < 1 ? 4 : 0.98 * r.from * 3 + 7, weightRechecked: true }, 'age_below');
   if (r.to) none({ ageYears: r.to, weightKg: 40 }, 'age_above');
@@ -39,6 +40,7 @@ for (const [id, kg, age, v, x] of [['atropine_bradycardia_iv', 4, 0.1, 0.1], ['a
   ok(() => assert.equal(at(id, kg, age, x).mg, v, id + kg));
 // Unreleased rules can never reach the app
 for (const id of staged) ok(() => assert.equal(E.evaluate(id, base(id)).code, 'not_released', id));
+ok(() => assert.deepEqual(E.ruleIds.filter(id => E.rule(id).estOk).sort(), ['amiodarone_arrest_first_iv', 'amiodarone_arrest_repeat_iv', 'defibrillation_first', 'defibrillation_second', 'epinephrine_arrest_iv', 'lidocaine_arrest_iv'], 'only cardiac arrest rules take an estimate'));
 // The inventory and the app agree
 ok(() => assert.deepEqual(inv.items.filter(i => i.state === 'released').map(i => i.rule).sort(), [...E.released].sort()));
 ok(() => assert.deepEqual(inv.items.filter(i => i.state === 'built_awaiting_verification').map(i => i.rule).sort(), staged.sort()));

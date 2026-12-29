@@ -26,6 +26,10 @@
   "trial": {
    "title": "PMC7913453: neostigmine 5 mg with glycopyrrolate 1 mg",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7913453/"
+  },
+  "apls": {
+   "title": "APLS age formulas, as printed in O'Leary 2016 (Arch Dis Child) and Marikar (Arch Dis Child)",
+   "url": "https://doi.org/10.1136/archdischild-2016-310917"
   }
  },
  "notUsed": [
@@ -1805,6 +1809,49 @@
    "weightKg": 25,
    "expected": 65,
    "source": "mgh"
+  }
+ ],
+ "estimateNote": "Weights worked by hand from the printed APLS formulas. Doses are then the published chart doses at that weight.",
+ "estimates": [
+  {
+   "ageMonths": 6,
+   "weightKg": 7
+  },
+  {
+   "ageMonths": 12,
+   "weightKg": 10
+  },
+  {
+   "ageMonths": 23,
+   "weightKg": 10
+  },
+  {
+   "ageMonths": 48,
+   "weightKg": 16
+  },
+  {
+   "ageMonths": 60,
+   "weightKg": 18
+  },
+  {
+   "ageMonths": 70,
+   "weightKg": 18
+  },
+  {
+   "ageMonths": 72,
+   "weightKg": 25
+  },
+  {
+   "ageMonths": 120,
+   "weightKg": 37
+  },
+  {
+   "ageMonths": 155,
+   "weightKg": 43
+  },
+  {
+   "ageMonths": 156,
+   "weightKg": null
   }
  ]
 }
