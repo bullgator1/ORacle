@@ -1604,6 +1604,33 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
 
+
+  // ============ SHARED ROUTINE MEDICATION RULES ============
+  // Structural consolidation of existing reference definitions, not clinical
+  // validation or release approval. Factories preserve render-time age checks.
+  const ROUTINE_MEDICATION_RULES = Object.freeze({
+    rocuronium_intubation_iv: () => Object.freeze({ name: 'Rocuronium', dose: '0.6 mg/kg IV', perKg: 0.6, conc: 'rocuronium' }),
+    sugammadex_t2_iv: () => Object.freeze({ name: 'Sugammadex', dose: '2 mg/kg IV', perKg: 2, conc: 'sugammadex' }),
+    sugammadex_ptc_iv: () => Object.freeze({ name: 'Sugammadex', dose: '4 mg/kg IV', perKg: 4, conc: 'sugammadex' }),
+    neostigmine_minimal_block_iv: () => Object.freeze({ name:'Neostigmine', dose:'0.015–0.04 mg/kg IV', perKgLow:0.015, perKgHigh:0.04, cap:5, conc:'neostigmine' }),
+    ondansetron_ponv_iv: () => Object.freeze({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron' }),
+    dexamethasone_ponv_iv: () => Object.freeze({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', perKg: 0.15, cap: 4, conc: 'dexamethasone' })
+  });
+  const MEDICATION_PRESENTATION_KEYS = Object.freeze(['sub', 'src', 'indications']);
+  function drugRule(id, presentation) {
+    if (!Object.prototype.hasOwnProperty.call(ROUTINE_MEDICATION_RULES, id)) {
+      throw new Error('Unknown medication rule: ' + id);
+    }
+    const view = presentation || {};
+    Object.keys(view).forEach(key => {
+      if (!MEDICATION_PRESENTATION_KEYS.includes(key)) {
+        throw new Error('Clinical override is not permitted: ' + key);
+      }
+    });
+    return drug(Object.assign({}, ROUTINE_MEDICATION_RULES[id](), view));
+  }
+  // ============ END SHARED ROUTINE MEDICATION RULES ============
+
   // ============ DRUG CATEGORY PAGES ============
 
   // Shared source-quoted reference; no patient-specific arithmetic.
@@ -1671,8 +1698,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Succinylcholine — emergency IV',dose:'US label: 2 mg/kg infants/small children; 1 mg/kg older children/adolescents',sub:'Reserve pediatric use for emergency airway securing, e.g. laryngospasm or immediate intubation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c. Pharmacology discussion of higher relative requirements in infants is not a separate mandatory age-tiered emergency dose. The 150 mg label limit applies to IM, not universally IV. Boxed warning: hyperkalemic arrest with occult myopathy.'});
     drug({name:'Succinylcholine — IM',dose:'US label: 3–4 mg/kg, max 150 mg total',sub:'If no suitable IV access; monitor and support ventilation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'});
     sectionHead('Rocuronium');
-    drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Standard intubation', perKg: 0.6, conc: 'rocuronium',
-      src: 'Onset 60–90 sec. Duration 30–45 min. Reverse with sugammadex.' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Standard intubation', src: 'Onset 60–90 sec. Duration 30–45 min. Reverse with sugammadex.' });
     drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
       src: 'Pediatric RSI is not recommended in the US product label; selected off-label use supported by a small pediatric emergency surgery trial (1.2 mg/kg under specified induction conditions). Duration can be prolonged; do not rely on immediate pediatric sugammadex reversal. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0; trial: https://pubmed.ncbi.nlm.nih.gov/9842809/' });
     drug({ name: 'Rocuronium', dose: '0.15 mg/kg IV', sub: 'Maintenance', perKg: 0.15, conc: 'rocuronium' });
@@ -1700,11 +1726,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Reversal', 'Paralytic, opioid, benzo, anticholinergic reversal.', 'cat-reversal');
 
     sectionHead('Neuromuscular blockade (non-depolarizers)');
-    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex',
-      src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
-    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
+    drugRule('sugammadex_t2_iv', { sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', src: 'For roc/vec only. Won\'t work for cis or atrac. Onset 2–3 min.' });
+    drugRule('sugammadex_ptc_iv', { sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium' });
     note('Immediate reversal with 16 mg/kg after high-dose rocuronium has not been studied in pediatric patients. Prioritize oxygenation and difficult-airway rescue. BRIDION label includes pediatric patients from birth, but some generic labels retain age ≥2 years; verify actual product. Not recommended in severe renal impairment including dialysis. Monitor for marked bradycardia and hypersensitivity. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5171d883-fe8f-482c-97ab-40b00975b64a.', 'warn');
-    drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
+    drugRule('neostigmine_minimal_block_iv', { sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic', src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.' });
     drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with actual selected neostigmine dose; verify product', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('Opioid');
@@ -1761,10 +1786,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAntiemetics() {
     titleWithFav('Antiemetics', 'PONV prophylaxis + rescue.', 'cat-antiemetics');
     note('Fifth Consensus Guidelines (2026): if no risk factors, one prophylactic agent unless contraindicated; 1–2 risk factors, two agents (often ondansetron plus dexamethasone); ≥3, at least two agents plus baseline risk mitigation. Evidence for routine third pediatric agent is insufficient. Rescue from a different class. <a href="https://doi.org/10.1213/ANE.0000000000007816" target="_blank" rel="noopener">Guideline</a>.','info');
-    drug({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', sub: 'PONV prophylaxis, age ≥1 month; end of case per consensus', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron',
-      src: 'Fifth Consensus PONV guideline, supplement 3 table 3; US label age ≥1 month. Avoid congenital long QT; assess QT drugs/electrolytes and severe hepatic impairment. Label timing differs (before induction).' });
-    drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'PONV prophylaxis, after induction', perKg: 0.15, cap: 4, conc: 'dexamethasone',
-      src: 'PONV: 0.15 mg/kg, cap 4 mg (Fifth Consensus PONV guideline, supplement 3 table 3). Onset slow — give early.' });
+    drugRule('ondansetron_ponv_iv', { sub: 'PONV prophylaxis, age ≥1 month; end of case per consensus', src: 'Fifth Consensus PONV guideline, supplement 3 table 3; US label age ≥1 month. Avoid congenital long QT; assess QT drugs/electrolytes and severe hepatic impairment. Label timing differs (before induction).' });
+    drugRule('dexamethasone_ponv_iv', { sub: 'PONV prophylaxis, after induction', src: 'PONV: 0.15 mg/kg, cap 4 mg (Fifth Consensus PONV guideline, supplement 3 table 3). Onset slow — give early.' });
     drug({ name: 'Droperidol', dose: 'Prophylaxis reference: 10–15 mcg/kg IV (max 1.25 mg)', sub: 'Not a default rescue dose; specialist protocol', custom: 'Verify',
       src: 'Fifth Consensus PONV Guidelines, supplement 3, table 3 (pediatric prophylaxis), not a rescue regimen. US boxed warning requires pretreatment ECG; avoid prolonged QT and review electrolyte/QT-drug risks; ECG monitoring for 2–3 h after administration. Reserve for patients in whom alternatives are ineffective or inappropriate. Pediatric rescue dose and age eligibility require local protocol.' });
     note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
@@ -2192,19 +2215,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Pre-prop, reduces injection pain', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
 
     sectionHead('3 — Paralytic');
-    drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Reversible with sugammadex', perKg: 0.6, conc: 'rocuronium' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Reversible with sugammadex' });
 
     sectionHead('4 — Antibiotics');
     drug({ name: 'Cefazolin', dose: '25 mg/kg IV', sub: 'Some sites use 30 mg/kg · re-dose q4h', perKg: 25, cap: 2000, src: 'Re-dose q4h (Metropolitan & ASHP); q2h cardiac/CPB. Within 60 min of incision; vanco within 120 min. Dose: guidelines 30 mg/kg, 25 also used.' });
 
     sectionHead('5 — PONV prophylaxis');
-    drug({ name: 'Ondansetron', dose: '0.1 mg/kg IV (max 4 mg)', sub: 'Age ≥1 month; end of case per consensus', perKg: ageMonths() != null && ageMonths() >= 1 ? 0.1 : null, custom: 'Verify age', cap: 4, conc: 'ondansetron' });
-    drug({ name: 'Dexamethasone', dose: '0.15 mg/kg IV', sub: 'After induction', perKg: 0.15, cap: 4, conc: 'dexamethasone' });
+    drugRule('ondansetron_ponv_iv', { sub: 'Age ≥1 month; end of case per consensus' });
+    drugRule('dexamethasone_ponv_iv', { sub: 'After induction' });
 
     sectionHead('6 — Reversal (end of case)');
-    drug({ name: 'Sugammadex', dose: '2 mg/kg IV', sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight', perKg: 2, conc: 'sugammadex' });
-    drug({ name: 'Sugammadex', dose: '4 mg/kg IV', sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium', perKg: 4, conc: 'sugammadex' });
-    drug({name:'Neostigmine',dose:'0.015–0.04 mg/kg IV',sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic',perKgLow:0.015,perKgHigh:0.04,cap:5,conc:'neostigmine',src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.'});
+    drugRule('sugammadex_t2_iv', { sub: 'Reappearance of T2; rocuronium or vecuronium; actual body weight' });
+    drugRule('sugammadex_ptc_iv', { sub: 'TOF count 0, PTC 1–2; rocuronium or vecuronium' });
+    drugRule('neostigmine_minimal_block_iv', { sub:'Only at minimal block (quantitative TOF ratio 0.4 to <0.9); individualize dose, pair with antimuscarinic', src:'ASA 2023 neuromuscular blockade guideline. Confirm TOF ratio ≥0.9 at adductor pollicis before extubation.' });
     drug({ name: 'Glycopyrrolate', dose: '0.2 mg IV per 1 mg neostigmine (label)', sub: 'Pair with selected neostigmine dose', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
 
     sectionHead('7 — Postop analgesia');
@@ -2226,7 +2249,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Once IV is in');
     note('If transitioning to IV anesthesia, individualize hypnotic dose based on existing volatile depth, age and cardiorespiratory status; see '+pl('cat-induction','induction reference')+'.','warn');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', perKgLow: 1, perKgHigh: 2, cap: 100, unit: 'mcg', conc: 'fentanyl' });
-    drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Intubation', perKg: 0.6, conc: 'rocuronium' });
+    drugRule('rocuronium_intubation_iv', { sub: 'Intubation' });
 
     sectionHead('Laryngospasm rescue (have these drawn up)');
     drug({ name: 'Propofol', dose: '0.5–1 mg/kg IV', sub: 'First-line break', perKgLow: 0.5, perKgHigh: 1, conc: 'propofol' });
