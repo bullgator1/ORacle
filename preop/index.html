@@ -525,14 +525,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   @media (max-width: 640px){ header { display: none; } }
 
 /* Standalone test warning (hidden only when the ORacle shell already displays it). */
-.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:5px 12px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:600 12px/1.35 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:3px 10px;text-align:center;background:#fff1cd;color:#392a05;border-bottom:1px solid #c79f40;font:500 12px/1.25 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
 .oracle-module-notice[hidden]{display:none!important}
 </style>
 <script>window.__ORACLE_APP='preop';</script>
 <script src="../xref.js"></script>
 </head>
 <body>
-<div id="oracle-module-notice" class="oracle-module-notice" role="note">2027 test build · Interface testing only — not approved for clinical decision-making.</div>
+<div id="oracle-module-notice" class="oracle-module-notice" role="note">Test build · Not for clinical use</div>
 <script>
 (function(){
   var notice=document.getElementById('oracle-module-notice');
