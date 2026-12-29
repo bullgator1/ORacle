@@ -1527,7 +1527,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       { title: 'Prophylaxis by surgery type', sub: 'Which antibiotic for which case + PCN-allergy alt', onClick: () => go('Prophylaxis by surgery type', 'b-abx-surgery', renderAbxBySurgery) },
       { title: 'Mask induction', sub: 'Inhalational, then IV access', onClick: () => go('Mask induction', 'b-mask', renderBundleMask) },
       { title: 'RSI', sub: 'Rapid sequence — preox, hypnotic + paralytic', onClick: () => go('RSI', 'b-rsi', renderBundleRSI) },
-      { title: 'MABL', sub: 'Blood-loss planning estimate — reference only pending validation', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
+      { title: 'MABL', sub: 'Allowable blood loss, for planning', onClick: () => go('MABL', 'eq-mabl', renderMABL) },
     ]);
 
     // 2 — DRUG CLASSES
