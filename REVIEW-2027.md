@@ -124,3 +124,7 @@ Harmonized Pre-op CBC and Procedures patient blood management/major hemorrhage c
 
 ## Evidence provenance audit — seventh verification batch
 Updated adult preoperative anemia workup and iron/ESA indication, ICCAMS vs disease-specific Hb criteria, PREVENTT interpretation, FDA 2026 ferric carboxymaltose boxed warning, POISE-3 TXA safety interpretation and selected cell salvage/conservation claims, including malignancy and obstetrics. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static JS and cross-link checks passed. No new inventory claims, dosing automation, browser validation, clinical sign-off or deployment.
+
+
+## Evidence provenance audit — eighth verification batch
+Rapid infusion/warmer and adjacent major-hemorrhage cards updated: exact-model distinctions, 2025 FDA Ranger high-flow thermal limitations, Belmont weight/battery and product restrictions, compatible filtered circuit use, removal of unsupported universal device flow/temperature claims, and physiology/weight-based monitoring rather than automatic calcium and pediatric flow directions. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Clinical use must follow current model-specific IFU; Metropolitan inventory and remediation unconfirmed. Static JS/cross-link verification passed; no browser, clinical sign-off, merge or deployment.
