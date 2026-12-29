@@ -1,0 +1,222 @@
+{
+ "status": "Worked by hand by Claude. NOT yet checked by Dr. Young; no volume is shown in the app until he does.",
+ "strengths": "From Dr. Young's vial list, 2026-12-29. Corrected from his entry: epinephrine 1 mg (not 1 g) in 10 mL; midazolam 1 mg/mL (he wrote 2 mg/mL; US vials are 1 or 5). Atropine is left out: 0.5 mg/mL not confirmed.",
+ "cases": [
+  {
+   "rule": "rocuronium_intubation_iv",
+   "dose": 12,
+   "strength": 10,
+   "mL": 1.2
+  },
+  {
+   "rule": "rocuronium_maintenance_iv",
+   "dose": 1.5,
+   "strength": 10,
+   "mL": 0.15
+  },
+  {
+   "rule": "succinylcholine_emergency_iv",
+   "dose": 20,
+   "strength": 20,
+   "mL": 1
+  },
+  {
+   "rule": "vecuronium_intubation_iv",
+   "dose": 2,
+   "strength": 1,
+   "mL": 2
+  },
+  {
+   "rule": "cisatracurium_intubation_iv",
+   "dose": 3,
+   "strength": 2,
+   "mL": 1.5
+  },
+  {
+   "rule": "atracurium_intubation_iv",
+   "dose": 10,
+   "strength": 10,
+   "mL": 1
+  },
+  {
+   "rule": "sugammadex_t2_iv",
+   "dose": 40,
+   "strength": 100,
+   "mL": 0.4
+  },
+  {
+   "rule": "neostigmine_twitch_iv",
+   "dose": 1,
+   "strength": 1,
+   "mL": 1
+  },
+  {
+   "rule": "neostigmine_twitch_iv",
+   "dose": 1,
+   "strength": 0.5,
+   "mL": 2
+  },
+  {
+   "rule": "glycopyrrolate_intraop_iv",
+   "dose": 0.08,
+   "strength": 0.2,
+   "mL": 0.4
+  },
+  {
+   "rule": "ketamine_induction_iv",
+   "dose": 20,
+   "strength": 10,
+   "mL": 2
+  },
+  {
+   "rule": "etomidate_induction_iv",
+   "dose": 9,
+   "strength": 2,
+   "mL": 4.5
+  },
+  {
+   "rule": "midazolam_premed_iv",
+   "dose": 1,
+   "strength": 1,
+   "mL": 1
+  },
+  {
+   "rule": "fentanyl_low_iv",
+   "dose": 10,
+   "strength": 50,
+   "mL": 0.2
+  },
+  {
+   "rule": "morphine_iv",
+   "dose": 2,
+   "strength": 2,
+   "mL": 1
+  },
+  {
+   "rule": "naloxone_postop_iv",
+   "dose": 20,
+   "strength": 40,
+   "mL": 0.5
+  },
+  {
+   "rule": "lidocaine_intubation_iv",
+   "dose": 10,
+   "strength": 10,
+   "mL": 1
+  },
+  {
+   "rule": "lidocaine_intubation_iv",
+   "dose": 30,
+   "strength": 20,
+   "mL": 1.5
+  },
+  {
+   "rule": "ketorolac_iv",
+   "dose": 10,
+   "strength": 30,
+   "mL": 0.33
+  },
+  {
+   "rule": "acetaminophen_q6h_iv",
+   "dose": 300,
+   "strength": 10,
+   "mL": 30
+  },
+  {
+   "rule": "ondansetron_ponv_iv",
+   "dose": 2,
+   "strength": 2,
+   "mL": 1
+  },
+  {
+   "rule": "dexamethasone_ponv_iv",
+   "dose": 3,
+   "strength": 10,
+   "mL": 0.3
+  },
+  {
+   "rule": "epinephrine_arrest_iv",
+   "dose": 0.1,
+   "strength": 0.1,
+   "mL": 1
+  },
+  {
+   "rule": "epinephrine_anaphylaxis_im",
+   "dose": 0.2,
+   "strength": 1,
+   "mL": 0.2
+  },
+  {
+   "rule": "amiodarone_arrest_first_iv",
+   "dose": 100,
+   "strength": 50,
+   "mL": 2
+  },
+  {
+   "rule": "adenosine_first_iv",
+   "dose": 2,
+   "strength": 3,
+   "mL": 0.67
+  },
+  {
+   "rule": "tranexamic_trauma_iv",
+   "dose": 240,
+   "strength": 100,
+   "mL": 2.4
+  },
+  {
+   "rule": "dantrolene_mh_iv",
+   "dose": 50,
+   "strength": 50,
+   "mL": 1
+  },
+  {
+   "rule": "levetiracetam_status_iv",
+   "dose": 1200,
+   "strength": 100,
+   "mL": 12
+  },
+  {
+   "rule": "fosphenytoin_status_iv",
+   "dose": 400,
+   "strength": 50,
+   "mL": 8
+  },
+  {
+   "rule": "valproate_status_iv",
+   "dose": 800,
+   "strength": 100,
+   "mL": 8
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "dose": 300,
+   "strength": 20,
+   "mL": 15
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "dose": 600,
+   "strength": 40,
+   "mL": 15
+  },
+  {
+   "rule": "clindamycin_prophylaxis_iv",
+   "dose": 200,
+   "strength": 150,
+   "mL": 1.33
+  },
+  {
+   "rule": "metronidazole_prophylaxis_iv",
+   "dose": 150,
+   "strength": 5,
+   "mL": 30
+  },
+  {
+   "rule": "ciprofloxacin_prophylaxis_iv",
+   "dose": 200,
+   "strength": 2,
+   "mL": 100
+  }
+ ]
+}

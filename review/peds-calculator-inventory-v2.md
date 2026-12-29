@@ -49,16 +49,16 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Naloxone 1-5 mcg/kg, postop | cat-reversal | On | — |
 | Ketorolac 0.5 mg/kg, one dose, max 15 mg | cat-analgesics b-routineGA | On | — |
 | Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | On | — |
-| Cisatracurium, maintenance | cat-nmb | Held | The card says 0.02 mg/kg. The US label gives a repeat dose (0.03 mg/kg) for adults only. Needs a chosen pediatric dose. |
+| Cisatracurium, maintenance | cat-nmb | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Fentanyl 4-10 mcg/kg | cat-opioids | Held | Settled 2026-12-29: reference text only. Dr. Young usually gives 1 mcg/kg and repeats it. |
-| Hydromorphone 10-15 mcg/kg | cat-opioids | Held | No pediatric label dose. Needs a local dose and maximum. |
-| Acetaminophen PO/PR | cat-preop cat-analgesics b-routineGA | Held | Needs a product and a 24-hour total from all routes. |
-| Dexmedetomidine IV 0.5-1 mcg/kg | cat-analgesics | Held | Off label in most ages. Needs a local protocol. |
+| Hydromorphone 10-15 mcg/kg | cat-opioids | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Acetaminophen PO/PR | cat-preop cat-analgesics b-routineGA | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Dexmedetomidine IV 0.5-1 mcg/kg | cat-analgesics | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Diphenhydramine 0.25 mg/kg | cat-analgesics cat-antiemetics | Held | Settled 2026-12-29 by Dr. Young: reference text only. |
-| Droperidol 10-15 mcg/kg | cat-antiemetics | Held | Boxed QT warning. Needs a local protocol. |
+| Droperidol 10-15 mcg/kg | cat-antiemetics | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Propofol, induction | cat-induction | Held | Dose range by age and technique; no single rule. |
-| Midazolam PO and intranasal, ketamine PO and IM, dexmedetomidine intranasal | cat-preop cat-induction ref-midaz-routes ref-ketamine-routes | Held | Needs local products and protocols. |
-| Gentamicin, ampicillin, piperacillin-tazobactam | cat-abx | Held | Needs the pharmacy pediatric regimen. |
+| Midazolam PO and intranasal, ketamine PO and IM, dexmedetomidine intranasal | cat-preop cat-induction ref-midaz-routes ref-ketamine-routes | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Gentamicin, ampicillin, piperacillin-tazobactam | cat-abx | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 
 ## Emergency drugs, dose only
 
@@ -81,26 +81,26 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Tranexamic acid 15 mg/kg, trauma | em-hemorrhage | On | — |
 | Albuterol for hyperkalemia | em-hyperk | On | — |
 | Rocuronium 1.2 mg/kg, RSI | cat-nmb b-rsi | Built, off | Decided 2026-12-29 by Dr. Young: follow the US label, keep off. |
-| Propofol 0.5-1 mg/kg, laryngospasm | em-laryngospasm b-mask | Held | No published worked dose; needs an agreed range. |
-| Epinephrine IV for anaphylaxis, titrated | em-anaphylaxis | Held | Needs a local dilution and protocol. |
-| Benzodiazepine for seizures | em-status | Held | Needs the local drug, route and seizure order set. |
-| Dextrose for hypoglycemia | em-pals cat-emergency | Held | Sources differ (0.2 or 0.5 g/kg). Needs a local protocol. |
-| Naloxone, full reversal | cat-reversal | Held | Depends on the emergency protocol; no single dose. |
-| Ephedrine, phenylephrine, labetalol, esmolol, furosemide | cat-hemodynamic | Held | No dose on the card now. Needs a local pediatric protocol. |
-| Insulin with glucose, bicarbonate, magnesium | em-hyperk em-pals em-mh | Held | Needs a local order set. |
+| Propofol 0.5-1 mg/kg, laryngospasm | em-laryngospasm b-mask | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Epinephrine IV for anaphylaxis, titrated | em-anaphylaxis | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Benzodiazepine for seizures | em-status | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Dextrose for hypoglycemia | em-pals cat-emergency | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Naloxone, full reversal | cat-reversal | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Ephedrine, phenylephrine, labetalol, esmolol, furosemide | cat-hemodynamic | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Insulin with glucose, bicarbonate, magnesium | em-hyperk em-pals em-mh | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 
 ## Volumes, mixing and infusions
 
 | Item | Screens | State | What it waits on |
 |---|---|---|---|
 | Lipid bolus 1.5 mL/kg, under 70 kg | em-last | On | — |
-| All drug volumes in mL | all | Held | Needs pharmacy to confirm each stocked vial and dilution. |
-| Calcium chloride and gluconate | em-hyperk | Held | Sources differ by dose and salt. Needs the stocked product and a chosen protocol. |
-| Lipid infusion for LAST, 0.25 mL/kg/min | em-last | Held | Depends on pump use and the 12 mL/kg total. ASRA update expected in early 2027. |
-| Vasoactive infusions | cat-vasoactive | Held | Needs the smart-pump library. |
-| Remifentanil infusion | cat-opioids | Held | Needs the smart-pump library. |
-| Epinephrine infusion | em-anaphylaxis | Held | Needs the smart-pump library. |
-| Tranexamic acid infusion | em-hemorrhage | Held | Needs the smart-pump library. |
+| All drug volumes in mL | all | Held | Built and off. Needs Dr. Young to check the Volumes tab, and to confirm the midazolam and atropine strengths. Powder antibiotics stay mg only until a mixed strength is given. |
+| Calcium chloride and gluconate | em-hyperk | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Lipid infusion for LAST, 0.25 mL/kg/min | em-last | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Vasoactive infusions | cat-vasoactive | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Remifentanil infusion | cat-opioids | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Epinephrine infusion | em-anaphylaxis | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Tranexamic acid infusion | em-hemorrhage | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
 | Local anesthetic maximum and caudal volume | cat-la | Held | Depends on drug, block and technique; no single rule. The adult version in Pre-op is held for the same reason. |
 
 ## Everything else
@@ -121,7 +121,7 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Nasal tube depth | eq-ett b-room | On | — |
 | LMA size, Ambu | eq-airway | On | — |
 | Later shocks, 4-10 J/kg | em-pals eq-defib | Held | A range, set by the device. Shown as text. |
-| Tidal volume | eq-vent b-room | Held | Needs ideal body weight, so a height. No height field yet. |
-| BP cuff size | eq-bpcuff | Held | Needs arm circumference and cuff brand. |
-| Red cells, plasma, platelets, cryo | eq-fluids em-hemorrhage | Held | Needs the blood bank pediatric protocol. |
-| Neonatal fluid and glucose rates | eq-fluids | Held | Needs a neonatal protocol. Under 1 month stays off everywhere. |
+| Tidal volume | eq-vent b-room | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| BP cuff size | eq-bpcuff | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Red cells, plasma, platelets, cryo | eq-fluids em-hemorrhage | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
+| Neonatal fluid and glucose rates | eq-fluids | Held | Settled 2026-12-29 by Dr. Young: clinical judgment at Metropolitan, no set protocol. Reference text only. |
