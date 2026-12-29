@@ -1610,14 +1610,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Sedation / anxiolysis');
     drug({ name: 'Midazolam', dose: '0.05 mg/kg IV', sub: 'Induction adjunct / anxiolysis', perKg: 0.05, cap: 2, conc: 'midazolam_iv',
       src: 'Adult cap 2 mg single dose; titrate. Coté.' });
-    drug({ name: 'Midazolam', dose: '0.5 mg/kg PO syrup', sub: 'Premed, 20–30 min onset', perKg: 0.5, cap: 15, conc: 'midazolam_po_syrup',
-      src: 'Cap 15 mg (some institutions 20). Onset 15–30 min, peak 30 min. Coté.' });
-    drug({ name: 'Midazolam', dose: '0.2 mg/kg intranasal', sub: 'No IV, 3–5 min onset', perKg: 0.2, cap: 5, conc: 'midazolam_iv',
-      src: 'Bitter, stings. Use IV-form 5 mg/mL. Cap ~5 mg/nostril. Coté.' });
+    drug({name:'Midazolam PO syrup',dose:'US label usual single 0.25–0.5 mg/kg, max 20 mg',sub:'Studied age 6 months to under 16 years; choose lower dose for higher-risk/other CNS depressants; obese children use ideal body weight per label',src:'US syrup label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0be63f63-6a93-4782-8f9c-d13ca5ae44bd. Individualize and monitor cardiorespiratory status with airway rescue available. No Metropolitan-specific cap established.'});
+    drug({name:'Midazolam intranasal premedication',dose:'Use age-/formulation-specific off-label protocol',sub:'Verify actual product, device and total dose; no generalized per-nostril ceiling',src:'No local intranasal preparation confirmed; do not extrapolate seizure rescue product to pediatric premedication.'});
     drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
       src: 'Randomized premedication comparison, ages 1–8, PMID 22950484; does not establish a universal pediatric dose. Monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
-    drug({ name: 'Ketamine', dose: '3–6 mg/kg PO', sub: 'Premed, mix in juice', perKgLow: 3, perKgHigh: 6, cap: 150,
-      src: 'Use 100 mg/mL IM conc orally mixed with sweet juice. Onset 20–30 min. Coté.' });
+    drug({name:'Ketamine oral premedication',dose:'Off-label; verify age-, route- and product-specific protocol',sub:'No unverified injectable-to-oral preparation recipe; monitor and prepare airway rescue',src:'Pharmacy/clinical verification pending.'});
 
     sectionHead('Antisialagogue / vagolysis');
     drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IM', sub: 'Pre-induction, dries secretions', perKg: 0.004, conc: 'glycopyrrolate',
@@ -1638,14 +1635,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderInduction() {
     titleWithFav('Induction', 'IV induction agents. Doses for healthy ASA 1-2.', 'cat-induction');
-    drug({ name: 'Propofol', dose: '2–3.5 mg/kg IV', sub: 'Standard induction', perKgLow: 2, perKgHigh: 3.5, cap: 200, conc: 'propofol',
-      src: 'Cap 200 mg single bolus (adult equivalent). Higher end for healthy young patients, lower end if hemodynamic concerns.' });
-    drug({ name: 'Ketamine', dose: '1–3 mg/kg IV', sub: 'Hemodynamically stable induction', perKgLow: 1, perKgHigh: 3, cap: 200, conc: 'ketamine_iv',
-      src: 'Sympathomimetic — useful in shock. Co-administer glyco/atropine for secretions.' });
+    drug({name:'Propofol',dose:'Age-, technique- and physiology-specific',sub:'US label: GA induction ≥3 years, maintenance ≥2 months; younger use is off-label; pediatric MAC not recommended and pediatric ICU sedation not indicated',src:'US propofol label (2026): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10272dc1-657d-4798-a34a-b6341b92e560. Titrate in monitored anesthesia; no generic 200 mg ceiling. Cardiorespiratory depression with opioids and other sedatives, strict asepsis/single-patient vial.'});
+    drug({ name: 'Ketamine', dose: '1–3 mg/kg IV', sub: 'Induction under monitored anesthesia; individualize to shock physiology', src: 'Legacy reference range pending age/indication-specific review. Do not assume hemodynamic stability in catecholamine-depleted shock; no automatic antisialagogue or dose cap.' });
     drug({ name: 'Ketamine', dose: 'IM: verify indication-specific protocol', sub: 'No IV access; dissociative sedation is not equivalent to surgical anesthesia', custom: 'Verify vial',
       src: 'FDA ketamine label: 50 and 100 mg/mL formulations exist; do not assume concentration. RCH pediatric procedural sedation guideline uses 4 mg/kg IM initially; not a surgical induction regimen. No automated dose or volume until local protocol verified; full monitoring and airway rescue required.' });
-    drug({ name: 'Etomidate', dose: '0.2–0.3 mg/kg IV', sub: 'Cardiac-stable induction', perKgLow: 0.2, perKgHigh: 0.3, cap: 40,
-      src: 'Adrenal suppression even with single dose — debated significance. Useful in unstable cardiac patients.' });
+    drug({name:'Etomidate',dose:'US label usual 0.3 mg/kg IV for adults and children above age 10; individualize',sub:'Below age 10 use not recommended in US label (insufficient dosing data); selected off-label practice requires clinician judgment',src:'AMIDATE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53522fae-90a1-4e72-b73e-3186aa23e95c. Consider adrenal suppression, especially in critical illness; not a universal cardiac-stable option.'});
     drug({ name: 'Lidocaine', dose: '1–1.5 mg/kg IV', sub: 'Pre-induction, blunt response', perKgLow: 1, perKgHigh: 1.5, cap: 100, conc: 'lidocaine_iv',
       src: '1–2 min before propofol. Reduces injection pain, blunts laryngoscopy response.' });
 
@@ -1828,21 +1822,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Cefoxitin (Mefoxin)', dose: '30–40 mg/kg IV', sub: 'Colorectal, GU surgery · re-dose q2h', perKgLow: 30, perKgHigh: 40, cap: 2000,
       src: 'MD Anderson 2025 & Met use 40 mg/kg (max 2 g) for prophylaxis. Intraop re-dose q2h (q4h at CrCl 30–50, q8h at 10–29). q6h × 24h post-op if continued.' });
     drug({ name: 'Ceftriaxone (Rocephin)', dose: '50 mg/kg IV', sub: 'Daily dosing · no intraop re-dose', perKg: 50, cap: 2000,
-      src: 'MD Anderson 2025 uses 50 mg/kg (max 2 g) for prophylaxis (e.g., plastics through the oral cavity). Long half-life — single intraop dose, no re-dose. Treatment 50–75 mg/kg, max 4 g/d.' });
+      src: 'MD Anderson 2025 prophylaxis reference (50 mg/kg, max 2 g; procedure-specific). Treatment separate: US label serious nonmeningeal infections 50–75 mg/kg/day max 2 g/day; meningitis 100 mg/kg/day max 4 g. Avoid in premature neonates up to 41 weeks PMA, hyperbilirubinemic neonates, and neonates ≤28 days needing or expected to need IV calcium (including PN). Never mix or co-infuse with calcium; non-neonates may receive sequentially through thoroughly flushed compatible lines per label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f3fc1e-84f4-4e9b-91ac-19a1692f227a. Verify age and indication before use.' });
     drug({ name: 'Vancomycin', dose: '15 mg/kg IV', sub: 'MRSA / severe PCN allergy · single dose, no routine re-dose', perKg: 15, cap: 1500,
       src: 'Metropolitan AND MD Anderson 2025 both state re-dosing is not routinely required (long half-life); some older peds tables re-dose q6h on long cases. Re-dose any agent after ~30 mL/kg blood loss. Slow infusion over 60 min (avoid red-man); start 60–120 min before incision. Met caps prophylaxis at 1.5 g; MD Anderson max 2 g/dose. 10–20 mg/kg range.' });
     drug({ name: 'Clindamycin (Cleocin)', dose: '10 mg/kg IV', sub: 'Anaerobic / PCN allergy (see note ⚑) · re-dose q6h', perKg: 10, cap: 900,
       src: '⚑ MD Anderson 2025 no longer recommends clindamycin as the beta-lactam-allergy alternative due to rising Staphylococcus resistance — they use vancomycin (± ciprofloxacin or metronidazole) instead. Still widely used for anaerobic coverage. Re-dose q6h. 6.25–10 mg/kg range. Max 4.8 g/d. C. diff risk.' });
     drug({ name: 'Gentamicin', dose: 'Verify pediatric surgical prophylaxis protocol', sub: 'Gram-negative coverage · no routine automatic dose', custom: 'Verify',
       src: 'ASHP/IDSA/SIS/SHEA 2013 Table 2 lists a pediatric single prophylaxis dose of 2.5 mg/kg dosing weight versus adult 5 mg/kg. Reported local adult/procedure-specific regimens are not confirmation of a pediatric protocol. Verify renal function, dosing weight, indication and pharmacy-approved pediatric regimen; treatment dosing is separate.' });
-    drug({ name: 'Ampicillin', dose: '50 mg/kg IV', sub: 'Listeria, enterococcus, GBS · re-dose q2h', perKg: 50, cap: 3000,
-      src: 'Prophylaxis intraop re-dose q2h. Treatment q4–6h. 25–50 mg/kg range. Max 2–3 g/d.' });
+    drug({name:'Ampicillin',dose:'Verify prophylaxis versus treatment regimen',sub:'Neonatal age, indication, renal function and pathogen determine treatment dose/interval; avoid generic daily cap',src:'Use procedure-specific prophylaxis or neonatal/pediatric infection pathway.'});
     drug({ name: 'Ampicillin/sulbactam (Unasyn)', dose: '50 mg/kg IV', sub: 'ENT/oral clean-contaminated, some ortho · re-dose q2h', perKg: 50, cap: 2000,
       src: 'Dose based on ampicillin component (max 2 g ampicillin). Prophylaxis agent for head & neck / plastics through the oral cavity (MD Anderson 2025) and some orthopedic cases (Metropolitan). Intraop re-dose q2h (q4h CrCl 30–50, q8h 10–29).' });
     drug({ name: 'Metronidazole (Flagyl)', dose: '15 mg/kg IV', sub: 'Anaerobic prophylaxis · no intraop re-dose', perKg: 15, cap: 500,
       src: 'Prophylaxis 15 mg/kg (max 500) per MD Anderson 2025 & peds stewardship tables. Long half-life — single intraop dose covers the case. Treatment dosing is lower per dose: 10 mg/kg q8h (appendicitis 30 mg/kg q24h).' });
-    drug({ name: 'Piperacillin/tazobactam (Zosyn)', dose: '100 mg/kg IV', sub: 'Broad-spectrum, includes pseudomonas', perKg: 100, cap: 4500,
-      src: 'Pip-component. q6–8h. Max single dose 4.5 g.' });
+    drug({name:'Piperacillin/tazobactam (Zosyn)',dose:'Verify age-, indication- and renal-specific regimen',sub:'Specify piperacillin component versus total combination mass; do not mix component and combination caps',src:'No universal pediatric dosing/interval from the previous mixed-unit entry; use pharmacy-verified order.'});
     drug({ name: 'Ciprofloxacin (Cipro)', dose: '10 mg/kg IV', sub: 'Urologic; PCN-allergy alt (MDA) · no routine re-dose', perKg: 10, cap: 400,
       src: 'Prophylaxis 10 mg/kg (max 400) per MD Anderson 2025 — part of PCN-allergy regimens (lower GI, ortho pelvic) and urologic per Metropolitan. Start 60–120 min before incision (longer infusion). Single dose for typical cases. Tendon-rupture risk noted but acceptable for single-dose prophylaxis.' });
     note('Choosing by procedure? See ' + pl('b-abx-surgery', 'Prophylaxis by surgery type') + ' (Routine scenarios) for site → drug + allergy alternative.', 'info');
@@ -2177,11 +2169,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     stage.appendChild(el('div', 'bundle-head', 'Sequence: Patient input → premed (if needed) → IV access → induction → paralytic → intubation → maintenance → reversal → antiemetic → emergence → analgesia.'));
 
     sectionHead('1 — Premedication (if needed)');
-    drug({ name: 'Midazolam', dose: '0.5 mg/kg PO', sub: 'Anxious child, separation difficulty', perKg: 0.5, cap: 15, conc: 'midazolam_po_syrup' });
+    note('For premedication options/age limits and monitoring see '+pl('cat-preop','premedication reference')+'.','info');
     drug({ name: 'Acetaminophen PO', dose: 'Verify age-specific oral dose', sub: 'See pre-op analgesia; count prior doses', custom: 'Verify' });
 
     sectionHead('2 — Induction');
-    drug({ name: 'Propofol', dose: '2–3.5 mg/kg IV', perKgLow: 2, perKgHigh: 3.5, cap: 200, conc: 'propofol' });
+    note('See '+pl('cat-induction','induction medication references')+'; propofol induction label ≥3 years; individualize dose and monitor.','warn');
     drug({ name: 'Fentanyl', dose: '1–3 mcg/kg IV', sub: 'Blunt response', perKgLow: 1, perKgHigh: 3, cap: 100, unit: 'mcg', conc: 'fentanyl' });
     drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Pre-prop, reduces injection pain', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
 
@@ -2218,7 +2210,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Place IV after loss of lash reflex but before noxious stimulus (paralysis/tube). Apply EMLA preoperatively when possible.', 'info');
 
     sectionHead('Once IV is in');
-    drug({ name: 'Propofol', dose: '1–2 mg/kg IV', sub: 'Smooth transition to IV plane', perKgLow: 1, perKgHigh: 2, conc: 'propofol' });
+    note('If transitioning to IV anesthesia, individualize hypnotic dose based on existing volatile depth, age and cardiorespiratory status; see '+pl('cat-induction','induction reference')+'.','warn');
     drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', perKgLow: 1, perKgHigh: 2, cap: 100, unit: 'mcg', conc: 'fentanyl' });
     drug({ name: 'Rocuronium', dose: '0.6 mg/kg IV', sub: 'Intubation', perKg: 0.6, conc: 'rocuronium' });
 
@@ -2242,8 +2234,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Atropine', dose: '0.02 mg/kg IV', sub: 'Pre-treat for succ in <1yr, or with high-dose roc', perKg: 0.02, cap: 0.5, conc: 'atropine' });
 
     sectionHead('Induction');
-    drug({ name: 'Propofol', dose: '2–3 mg/kg IV', sub: 'Stable hemodynamics', perKgLow: 2, perKgHigh: 3, cap: 200, conc: 'propofol' });
-    drug({ name: 'Etomidate', dose: '0.3 mg/kg IV', sub: 'Cardiac-stable alternative', perKg: 0.3, cap: 40 });
+    note('See '+pl('cat-induction','induction medication references')+' for propofol/etomidate age-label limits and physiologic considerations.','warn');
+    note('Etomidate indication-specific; below age 10 not recommended by US label. Assess adrenal effects and hemodynamics.','warn');
     drug({ name: 'Ketamine', dose: '1–2 mg/kg IV', sub: 'Hemodynamically unstable, asthma, sepsis', perKgLow: 1, perKgHigh: 2, cap: 200, conc: 'ketamine_iv' });
 
     sectionHead('Paralytic');
