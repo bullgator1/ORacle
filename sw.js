@@ -69,6 +69,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   let path = '';
   try { path = new URL(req.url).pathname; } catch (e) {}
-  const fresh = req.mode === 'navigate' || path.endsWith('.js') || path.endsWith('index.html');
+  const fresh = req.mode === 'navigate' || path.endsWith('.js') || path.endsWith('index.html') || path.endsWith('/');
   event.respondWith(fresh ? networkFirst(req) : cacheFirst(req));
 });
