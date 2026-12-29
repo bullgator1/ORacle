@@ -6,13 +6,14 @@ const pw = require('playwright'), root = path.resolve(__dirname, '..');
 const now = fs.readFileSync(path.join(root, 'peds/index.html'), 'utf8');
 const old = process.env.OLD_PEDS ? fs.readFileSync(process.env.OLD_PEDS, 'utf8') : now.replace('perKg: 0.01, cap: 1, unit', 'perKg: 0.02, cap: 1, unit');
 assert.notEqual(old, now, 'old and new builds differ');
-let version = now, mode = 'up';
+const swNow = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), swOld = process.env.OLD_SW ? fs.readFileSync(process.env.OLD_SW, 'utf8') : swNow, CACHE = swNow.match(/oracle-v\d+/)[0];
+let version = now, mode = 'up', sw = swNow;
 const make = () => { const sockets = new Set(); const s = http.createServer((q, r) => {
   if (mode === 'hang') return; if (mode === '500') return r.writeHead(500).end('error');
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
   const type = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png' }[path.extname(p)] || 'application/octet-stream';
   r.setHeader('Content-Type', type); r.setHeader('Cache-Control', 'max-age=600'); // GitHub Pages sends the same 10-minute cache header
-  if (p === '/peds/index.html') return r.end(version);
+  if (p === '/peds/index.html') return r.end(version); if (p === '/sw.js') return r.end(sw);
   fs.readFile(path.join(root, path.normalize(p)), (e, d) => e ? r.writeHead(404).end() : r.end(d)); });
   s.on('connection', c => { sockets.add(c); c.on('close', () => sockets.delete(c)); }); s.kill = () => new Promise(d => { s.close(d); sockets.forEach(c => c.destroy()); }); return s; };
 const listen = (s, port) => new Promise(d => s.listen(port, '127.0.0.1', d));
@@ -54,7 +55,7 @@ const E = new Function('//' + now.slice(now.indexOf('PEDS DOSE ENGINE (START)'),
     const epi = async p => { await go(p, 'patient'); await enter(p, 5, 20); await go(p, 'em-pals'); return p.locator('.dose-rule[data-rule=epinephrine_arrest_iv] .d-mg').innerText(); };
     const src = p => p.evaluate(() => document.documentElement.outerHTML.length);
     for (const entry of old.includes('serviceWorker') ? ['/peds/', '/'] : ['/']) { version = old; const c = await browser.newContext(); let p = await open(c, entry); await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null);
-      const cached = () => p.evaluate(async () => { const c = await caches.open('oracle-v5'); const r = await c.match(new URL(location.pathname.includes('/peds') ? './index.html' : './peds/index.html', location.href.split('?')[0]).href); return r ? await r.text() : null; });
+      const cached = () => p.evaluate(async name => { const c = await caches.open(name); const r = await c.match(new URL(location.pathname.includes('/peds') ? './index.html' : './peds/index.html', location.href.split('?')[0]).href); return r ? await r.text() : null; }, CACHE);
       assert.equal(await cached(), old, 'old build cached'); version = now; await p.goto(base + '/peds/', { waitUntil: 'load' }); await p.waitForTimeout(700);
       assert.equal(await p.evaluate(async () => (await fetch('./index.html')).text()), now, 'one online load gets the new build, past a 10-minute cache header'); assert.equal(await epi(p), '0.2 mg');
       await server.kill(); // no network at all
@@ -64,6 +65,14 @@ const E = new Function('//' + now.slice(now.indexOf('PEDS DOSE ENGINE (START)'),
       await p.goto(base + '/', { waitUntil: 'load' }); assert(await p.locator('.test-build-notice').isVisible(), 'home page and banner offline');
       server = make(); await listen(server, port); await p.goto(base + '/peds/', { waitUntil: 'load' }); await p.waitForTimeout(700); assert.equal(await epi(p), '0.2 mg', 'back online');
       console.log(name, 'opened at ' + entry + ': update reaches the user on the next online load; doses and mL work offline from the new build'); await c.close(); }
+    // 4b. Update through one address, then go offline at every other address: no old build anywhere
+    for (const via of ['/peds/', '/', '/peds/index.html']) { version = old; sw = swOld; const c = await browser.newContext(); let p = await open(c, '/'); await p.waitForFunction(() => navigator.serviceWorker.controller !== null);
+      for (const u of ['/peds/', '/peds/index.html', '/']) { await p.goto(base + u, { waitUntil: 'load' }); await p.waitForTimeout(400); }
+      version = now; sw = swNow; await p.goto(base + via, { waitUntil: 'load' }); await p.waitForTimeout(700); if (swOld !== swNow) { await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); }); await p.waitForFunction(async n => { const k = await caches.keys(); return k.length === 1 && k[0] === n; }, CACHE); await p.waitForTimeout(500); }
+      await server.kill(); for (const u of ['/peds/', '/peds/index.html', '/peds/?a=1']) { await p.goto(base + u, { waitUntil: 'load' }); await p.waitForTimeout(300); for (const f of ['./', './index.html']) assert.equal(await p.evaluate(async x => (await fetch(x)).text(), f === './' ? './index.html' : f), now, 'updated via ' + via + ', offline at ' + u); }
+      const copies = await p.evaluate(async () => { const o = []; for (const n of await caches.keys()) { const c = await caches.open(n); for (const q of await c.keys()) if (/\/peds\//.test(q.url)) o.push(q.url); } return o; }); assert.equal(copies.length, 1, 'one stored copy: ' + copies);
+      await p.goto(base + '/', { waitUntil: 'load' }); await p.waitForFunction(() => document.getElementById('if-peds').contentDocument.readyState === 'complete'); assert.equal(await p.evaluate(async () => (await fetch('peds/index.html')).text()), now);
+      server = make(); await listen(server, port); await c.close(); console.log(name, 'updated via ' + via + ': one stored copy, new build at every address offline'); }
     // 5. What poor signal does. Recorded, not hidden: the app waits for the network and has no time limit.
     { version = now; const c = await browser.newContext(), p = await open(c, '/peds/'); await p.waitForFunction(() => navigator.serviceWorker.controller !== null); mode = 'hang'; const t = Date.now(); const r = await p.goto(base + '/peds/', { waitUntil: 'load', timeout: 8000 }).then(() => 'loaded', () => 'still waiting'); console.log(name, 'connected but no data: ' + r + ' after ' + Math.round((Date.now() - t) / 1000) + ' s'); mode = 'up'; await c.close(); }
   } finally { await browser.close(); await server.kill().catch(() => {}); } } })().catch(e => { console.error(e); process.exit(1); });
