@@ -1,0 +1,449 @@
+{
+ "schemaVersion": 1,
+ "status": "Worked by hand by Claude from each stated rule, not copied from the app, then checked by Dr. Young in the worksheet on 2026-12-29 (67 of its 73 rows). Separate from his 26 original fixtures.",
+ "worksheet": "https://claude.ai/artifact/MVxUwsd5jnTEsTpJGSoNn3",
+ "notUsed": [
+  "3 fentanyl 4-10 mcg/kg rows: that dose stays reference text",
+  "3 cefazolin 25 mg/kg rows: replaced by the guideline 30 mg/kg, not yet checked"
+ ],
+ "cases": [
+  {
+   "rule": "epinephrine_anaphylaxis_im",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 0.1
+  },
+  {
+   "rule": "epinephrine_anaphylaxis_im",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 0.2
+  },
+  {
+   "rule": "epinephrine_anaphylaxis_im",
+   "ageYears": 9,
+   "weightKg": 30,
+   "expected": 0.3
+  },
+  {
+   "rule": "succinylcholine_im",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 40,
+   "pick": 4
+  },
+  {
+   "rule": "succinylcholine_im",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 60,
+   "pick": 3
+  },
+  {
+   "rule": "succinylcholine_im",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 150,
+   "pick": 4
+  },
+  {
+   "rule": "fentanyl_low_iv",
+   "ageYears": 3,
+   "weightKg": 15,
+   "expected": 7.5,
+   "pick": 0.5
+  },
+  {
+   "rule": "fentanyl_low_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 20,
+   "pick": 1
+  },
+  {
+   "rule": "fentanyl_low_iv",
+   "ageYears": 15,
+   "weightKg": 60,
+   "expected": 100,
+   "pick": 2
+  },
+  {
+   "rule": "morphine_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 0.6,
+   "pick": 0.05
+  },
+  {
+   "rule": "morphine_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 2,
+   "pick": 0.1
+  },
+  {
+   "rule": "morphine_iv",
+   "ageYears": 15,
+   "weightKg": 60,
+   "expected": 6,
+   "pick": 0.1
+  },
+  {
+   "rule": "midazolam_premed_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 0.6
+  },
+  {
+   "rule": "midazolam_premed_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 1
+  },
+  {
+   "rule": "midazolam_premed_iv",
+   "ageYears": 13,
+   "weightKg": 45,
+   "expected": 2
+  },
+  {
+   "rule": "glycopyrrolate_premed_im",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 0.048
+  },
+  {
+   "rule": "glycopyrrolate_premed_im",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 0.08
+  },
+  {
+   "rule": "glycopyrrolate_premed_im",
+   "ageYears": 10,
+   "weightKg": 35,
+   "expected": 0.14
+  },
+  {
+   "rule": "glycopyrrolate_intraop_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 0.04
+  },
+  {
+   "rule": "glycopyrrolate_intraop_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 0.08
+  },
+  {
+   "rule": "glycopyrrolate_intraop_iv",
+   "ageYears": 10,
+   "weightKg": 35,
+   "expected": 0.1
+  },
+  {
+   "rule": "acetaminophen_q6h_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 180
+  },
+  {
+   "rule": "acetaminophen_q6h_iv",
+   "ageYears": 12,
+   "weightKg": 55,
+   "expected": 750
+  },
+  {
+   "rule": "acetaminophen_q6h_iv",
+   "ageYears": 13,
+   "weightKg": 49,
+   "expected": 735
+  },
+  {
+   "rule": "acetaminophen_q6h_iv",
+   "ageYears": 13,
+   "weightKg": 50,
+   "expected": 1000
+  },
+  {
+   "rule": "acetaminophen_q4h_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 150
+  },
+  {
+   "rule": "acetaminophen_q4h_iv",
+   "ageYears": 13,
+   "weightKg": 49,
+   "expected": 612.5
+  },
+  {
+   "rule": "acetaminophen_q4h_iv",
+   "ageYears": 13,
+   "weightKg": 50,
+   "expected": 650
+  },
+  {
+   "rule": "lipid_bolus_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 15
+  },
+  {
+   "rule": "lipid_bolus_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 30
+  },
+  {
+   "rule": "lipid_bolus_iv",
+   "ageYears": 15,
+   "weightKg": 60,
+   "expected": 90
+  },
+  {
+   "rule": "ett_cuffed_mm",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 4
+  },
+  {
+   "rule": "ett_cuffed_mm",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 4.5
+  },
+  {
+   "rule": "ett_cuffed_mm",
+   "ageYears": 8,
+   "weightKg": 26,
+   "expected": 5.5
+  },
+  {
+   "rule": "ett_uncuffed_mm",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 4.5
+  },
+  {
+   "rule": "ett_uncuffed_mm",
+   "ageYears": 4,
+   "weightKg": 16,
+   "expected": 5
+  },
+  {
+   "rule": "ett_uncuffed_mm",
+   "ageYears": 8,
+   "weightKg": 26,
+   "expected": 6
+  },
+  {
+   "rule": "ett_oral_depth_cm",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 13
+  },
+  {
+   "rule": "ett_oral_depth_cm",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 14.5
+  },
+  {
+   "rule": "ett_oral_depth_cm",
+   "ageYears": 10,
+   "weightKg": 35,
+   "expected": 17
+  },
+  {
+   "rule": "ebv_ml",
+   "ageYears": 0,
+   "weightKg": 3.5,
+   "expected": 298,
+   "pick": 85
+  },
+  {
+   "rule": "ebv_ml",
+   "ageYears": 0.5,
+   "weightKg": 7,
+   "expected": 525,
+   "pick": 75
+  },
+  {
+   "rule": "ebv_ml",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 1400,
+   "pick": 70
+  },
+  {
+   "rule": "mabl_ml",
+   "ageYears": 0.5,
+   "weightKg": 7,
+   "expected": 143,
+   "ebvPerKg": 75,
+   "hctStart": 33,
+   "hctLow": 24
+  },
+  {
+   "rule": "mabl_ml",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 467,
+   "ebvPerKg": 70,
+   "hctStart": 36,
+   "hctLow": 24
+  },
+  {
+   "rule": "mabl_ml",
+   "ageYears": 10,
+   "weightKg": 35,
+   "expected": 919,
+   "ebvPerKg": 70,
+   "hctStart": 40,
+   "hctLow": 25
+  },
+  {
+   "rule": "cisatracurium_intubation_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 1.2,
+   "pick": 0.1
+  },
+  {
+   "rule": "cisatracurium_intubation_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 3,
+   "pick": 0.15
+  },
+  {
+   "rule": "cisatracurium_intubation_iv",
+   "ageYears": 12,
+   "weightKg": 40,
+   "expected": 6,
+   "pick": 0.15
+  },
+  {
+   "rule": "atracurium_intubation_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 4.8,
+   "pick": 0.4
+  },
+  {
+   "rule": "atracurium_intubation_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 10,
+   "pick": 0.5
+  },
+  {
+   "rule": "atracurium_intubation_iv",
+   "ageYears": 15,
+   "weightKg": 60,
+   "expected": 30,
+   "pick": 0.5
+  },
+  {
+   "rule": "vecuronium_maintenance_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 0.2,
+   "pick": 0.01
+  },
+  {
+   "rule": "vecuronium_maintenance_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 0.3,
+   "pick": 0.015
+  },
+  {
+   "rule": "vecuronium_maintenance_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 0.75,
+   "pick": 0.015
+  },
+  {
+   "rule": "lidocaine_intubation_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 10,
+   "pick": 1
+  },
+  {
+   "rule": "lidocaine_intubation_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 30,
+   "pick": 1.5
+  },
+  {
+   "rule": "lidocaine_intubation_iv",
+   "ageYears": 16,
+   "weightKg": 70,
+   "expected": 100,
+   "pick": 1.5
+  },
+  {
+   "rule": "naloxone_postop_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 50,
+   "pick": 5
+  },
+  {
+   "rule": "naloxone_postop_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 20,
+   "pick": 1
+  },
+  {
+   "rule": "naloxone_postop_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 100,
+   "pick": 5
+  },
+  {
+   "rule": "ketorolac_iv",
+   "ageYears": 2,
+   "weightKg": 12,
+   "expected": 6
+  },
+  {
+   "rule": "ketorolac_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 10
+  },
+  {
+   "rule": "ketorolac_iv",
+   "ageYears": 12,
+   "weightKg": 40,
+   "expected": 15
+  },
+  {
+   "rule": "ibuprofen_po",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 100
+  },
+  {
+   "rule": "ibuprofen_po",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 200
+  },
+  {
+   "rule": "ibuprofen_po",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 400
+  }
+ ]
+}

@@ -254,7 +254,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .drug .d-left { flex: 1; min-width: 0; }
   .drug .d-name { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; }
   .drug .d-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; line-height: 1.4; }
-  .drug .d-right { text-align: right; flex-shrink: 0; min-width: 80px; }
+  .drug .d-right { text-align: right; flex-shrink: 0; min-width: 80px; max-width: 55%; overflow-wrap: anywhere; }
   .drug .d-mg { font-size: 17px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.01em; }
   .drug .d-mg-unit { font-size: 11px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
   .drug .d-ml { font-size: 12px; color: var(--text-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
@@ -1621,7 +1621,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // ============ PEDS DOSE ENGINE (START) ============
   // Pure function: input in, a dose (or joules, or a fluid amount) or a reason for none out.
-  // No DOM. No drug volume is ever calculated: that needs a verified vial concentration.
+  // No DOM. No drug volume is calculated, except 20% lipid, which is ordered in mL.
   // Each rule is released separately. To roll one back, remove its id from RELEASED:
   // the card returns to reference only. Tests: review/peds-dose-engine.test.cjs,
   // review/peds-dose-browser.test.cjs. Rationale: validation/peds-dose-release-2026-12-29.md
@@ -1634,7 +1634,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       'defibrillation_first', 'defibrillation_second', 'cardioversion_first', 'cardioversion_second',
       'dantrolene_mh_iv', 'succinylcholine_emergency_iv', 'ketamine_induction_iv', 'etomidate_induction_iv',
       'fentanyl_induction_iv', 'vecuronium_intubation_iv', 'levetiracetam_status_iv', 'fosphenytoin_status_iv',
-      'valproate_status_iv', 'glycopyrrolate_reversal_iv', 'crystalloid_bolus', 'maintenance_421']);
+      'valproate_status_iv', 'glycopyrrolate_reversal_iv', 'crystalloid_bolus', 'maintenance_421',
+      // 2026-12-29, third release
+      'epinephrine_anaphylaxis_im', 'succinylcholine_im', 'tranexamic_trauma_iv', 'albuterol_hyperkalemia_neb',
+      'lipid_bolus_iv', 'fentanyl_low_iv', 'morphine_iv', 'naloxone_postop_iv',
+      'midazolam_premed_iv', 'glycopyrrolate_premed_im', 'glycopyrrolate_intraop_iv', 'lidocaine_intubation_iv',
+      'acetaminophen_q6h_iv', 'acetaminophen_q4h_iv', 'ketorolac_iv', 'ibuprofen_po',
+      'cisatracurium_intubation_iv', 'atracurium_intubation_iv', 'vecuronium_maintenance_iv', 'ett_cuffed_mm',
+      'ett_uncuffed_mm', 'ett_oral_depth_cm', 'lma_ambu_size', 'ebv_ml',
+      'mabl_ml']);
     const STEROIDAL = ['rocuronium', 'vecuronium'];
     const NONDEPOLARIZING = ['rocuronium', 'vecuronium', 'cisatracurium', 'atracurium'];
     const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -1725,6 +1733,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     // estOk: cardiac arrest only. May use the age estimate the clinician has opted into.
     // stopAbove: no result past this amount; the adult protocol takes over.
     const NMBA_ASK = 'Allergy to a relaxant, or myasthenia or another neuromuscular disease?';
+    const SUX_ASK = 'MH risk, myopathy, high potassium, or a burn, crush, denervation or long immobility more than a day or two old?';
     const SEIZE = 'Convulsive status, still seizing after a benzodiazepine';
     const RULES = Object.freeze({
       epinephrine_arrest_iv: { estOk: true, perKg: 0.01, cap: 1, unit: 'mg', dp: 3, from: 1 / 12 },
@@ -1741,7 +1750,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cardioversion_second: { perKg: 2, stopAbove: 100, unit: 'J', dp: 0, from: 1 / 12 },
       dantrolene_mh_iv: { perKg: 2.5, unit: 'mg', dp: 1, from: 1 / 12 },
       succinylcholine_emergency_iv: { pick: [1, 2], cap: 150, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'Emergency airway: laryngospasm or immediate intubation',
-        ask: 'MH risk, myopathy, high potassium, or a burn, crush, denervation or long immobility more than a day or two old?' },
+        ask: SUX_ASK },
       ketamine_induction_iv: { pick: [1, 2], cap: 200, unit: 'mg', dp: 1, from: 0.25, ask: 'Ketamine allergy, or a rise in blood pressure would be dangerous?' },
       etomidate_induction_iv: { perKg: 0.3, unit: 'mg', dp: 1, from: 11, ask: 'Etomidate allergy, adrenal insufficiency or septic shock?' },
       fentanyl_induction_iv: { pick: [2, 3], cap: 100, unit: 'mcg', dp: 1, from: 2, ask: 'Fentanyl allergy, or an MAO inhibitor in the last 14 days?' },
@@ -1753,29 +1762,48 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       maintenance_421: { formula: 'fluid421', stopAbove: 110, unit: 'mL/h', dp: 1, from: 1 / 12, ask: 'Heart, kidney, liver or neurologic disease that changes fluid needs?' },
       // Built, not released. Each waits on the named worksheet cases or decision.
       epinephrine_anaphylaxis_im: { formula: 'epiIm', unit: 'mg', dp: 2, from: 1 / 12 },
-      rocuronium_rsi_iv: { perKg: 1.2, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'RSI', ask: NMBA_ASK },
-      succinylcholine_im: { pick: [3, 4], cap: 150, unit: 'mg', dp: 1, from: 1 / 12 },
-      tranexamic_trauma_iv: { perKg: 15, cap: 1000, unit: 'mg', dp: 0, from: 1 / 12, to: 12 },
-      fentanyl_low_iv: { pick: [0.5, 1, 2], cap: 100, unit: 'mcg', dp: 1, from: 2 },
-      morphine_iv: { pick: [0.05, 0.1], unit: 'mg', dp: 2, from: 0.5 },
-      midazolam_premed_iv: { perKg: 0.05, cap: 2, unit: 'mg', dp: 2, from: 0.5 },
+      succinylcholine_im: { pick: [3, 4], cap: 150, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'Emergency airway with no IV', ask: SUX_ASK },
+      tranexamic_trauma_iv: { perKg: 15, cap: 1000, unit: 'mg', dp: 0, from: 1 / 12, to: 12, confirm: 'Serious bleeding from trauma, within 3 hours', ask: 'Kidney failure, seizures, a clot, or TXA already given?' },
+      albuterol_hyperkalemia_neb: { formula: 'albuterol', unit: 'mg', dp: 1, from: 1 / 12, confirm: 'High potassium, nebulized' },
+      lipid_bolus_iv: { perKg: 1.5, stopAbove: 104.9, unit: 'mL', dp: 0, from: 1 / 12, confirm: 'Local anesthetic toxicity' },
+      fentanyl_low_iv: { pick: [0.5, 1, 2], cap: 100, unit: 'mcg', dp: 1, from: 0.5, ask: 'Fentanyl allergy, or an MAO inhibitor in the last 14 days?' },
+      morphine_iv: { pick: [0.05, 0.1], cap: 10, unit: 'mg', dp: 2, from: 0.5, ask: 'Morphine allergy, kidney failure, severe sleep apnea, or very drowsy?' },
+      naloxone_postop_iv: { pick: [1, 2, 3, 4, 5], cap: 200, unit: 'mcg', dp: 1, from: 1 / 12, confirm: 'Too sleepy or breathing slowly from an opioid, not an arrest' },
+      midazolam_premed_iv: { perKg: 0.05, cap: 2, unit: 'mg', dp: 2, from: 0.5, ask: 'Midazolam allergy, already very drowsy, or a difficult airway?' },
+      glycopyrrolate_premed_im: { perKg: 0.004, unit: 'mg', dp: 3, from: 2, ask: 'Fast heart rate to avoid, glaucoma, or bowel or urinary obstruction?' },
+      glycopyrrolate_intraop_iv: { perKg: 0.004, cap: 0.1, unit: 'mg', dp: 3, from: 1 / 12, ask: 'Fast heart rate to avoid, glaucoma, or bowel or urinary obstruction?' },
+      lidocaine_intubation_iv: { pick: [1, 1.5], cap: 100, unit: 'mg', dp: 1, from: 1 / 12, ask: 'Heart block, seizures, or other local anesthetic given or planned?' },
+      acetaminophen_q6h_iv: { formula: 'apapQ6', unit: 'mg', dp: 1, from: 2, ask: 'Severe liver disease, allergy, or any acetaminophen in the last 6 hours?' },
+      acetaminophen_q4h_iv: { formula: 'apapQ4', unit: 'mg', dp: 1, from: 2, ask: 'Severe liver disease, allergy, or any acetaminophen in the last 4 hours?' },
+      ketorolac_iv: { perKg: 0.5, cap: 15, unit: 'mg', dp: 1, from: 2, ask: 'Bleeding risk, tonsillectomy, kidney disease, dehydration, NSAID allergy, or an NSAID today?' },
+      ibuprofen_po: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 0.5, ask: 'Bleeding risk, kidney disease, dehydration, NSAID allergy, or an NSAID in the last 6 hours?' },
       cisatracurium_intubation_iv: { pick: [0.1, 0.15], unit: 'mg', dp: 2, from: 2, to: 13, confirm: 'Routine intubation, not RSI', ask: NMBA_ASK },
       atracurium_intubation_iv: { pick: [0.4, 0.5], unit: 'mg', dp: 1, from: 2, confirm: 'Routine intubation, not RSI', ask: NMBA_ASK },
-      glycopyrrolate_premed_im: { perKg: 0.004, unit: 'mg', dp: 3, from: 2 },
-      glycopyrrolate_intraop_iv: { perKg: 0.004, cap: 0.1, unit: 'mg', dp: 3, from: 1 / 12 },
-      acetaminophen_q6h_iv: { formula: 'apapQ6', unit: 'mg', dp: 0, from: 2 },
-      acetaminophen_q4h_iv: { formula: 'apapQ4', unit: 'mg', dp: 0, from: 2 },
-      cefazolin_prophylaxis_iv: { pick: [25, 30, 40], cap: 2000, unit: 'mg', dp: 0, from: 1 / 12 },
-      lipid_bolus_iv: { perKg: 1.5, stopAbove: 104.9, unit: 'mL', dp: 0, from: 1 / 12 },
-      albuterol_hyperkalemia_neb: { formula: 'albuterol', unit: 'mg', dp: 1, from: 1 / 12 },
-      ett_cuffed_mm: { formula: 'ettCuffed', unit: 'mm ID', dp: 1, from: 2, to: 13 },
-      ett_uncuffed_mm: { formula: 'ettUncuffed', unit: 'mm ID', dp: 1, from: 2, to: 9 },
-      ett_oral_depth_cm: { formula: 'ettOral', unit: 'cm', dp: 1, from: 1, to: 13 },
+      vecuronium_maintenance_iv: { pick: [0.01, 0.015], unit: 'mg', dp: 2, from: 1, confirm: 'The monitor shows the block wearing off', ask: NMBA_ASK },
+      ett_cuffed_mm: { ageOnly: true, formula: 'ettCuffed', unit: 'mm ID', dp: 1, from: 2, to: 13 },
+      ett_uncuffed_mm: { ageOnly: true, formula: 'ettUncuffed', unit: 'mm ID', dp: 1, from: 2, to: 9 },
+      ett_oral_depth_cm: { ageOnly: true, formula: 'ettOral', unit: 'cm at the teeth', dp: 1, from: 1, to: 13 },
+      lma_ambu_size: { formula: 'lma', unit: '', dp: 1, from: 0 },
       ebv_ml: { pick: [70, 75, 80, 85, 90, 95], unit: 'mL', dp: 0, from: 0 },
-      mabl_ml: { formula: 'mabl', unit: 'mL', dp: 0, from: 1 / 12 }
+      mabl_ml: { formula: 'mabl', nums: [['ebvPerKg', 'Blood volume, mL/kg (such as 70)'], ['hctStart', 'Starting Hct, %'], ['hctLow', 'Lowest Hct you would accept, %']], unit: 'mL', dp: 0, from: 1 / 12 },
+      // Built, not released. RSI: Dr. Young chose the US label, 2026-12-29. Antibiotics: waiting for his check of the numbers.
+      rocuronium_rsi_iv: { perKg: 1.2, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'RSI', ask: NMBA_ASK },
+      cefazolin_prophylaxis_iv: { perKg: 30, formula: 'cefazolin', unit: 'mg', dp: 0, from: 1 / 12, ask: 'Severe allergy to cefazolin, kidney disease, or already on antibiotics?' },
+      cefoxitin_prophylaxis_iv: { perKg: 40, cap: 2000, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Severe penicillin or cephalosporin allergy, kidney disease, or already on antibiotics?' },
+      ceftriaxone_prophylaxis_iv: { perKg: 50, cap: 2000, unit: 'mg', dp: 0, from: 0.25, ask: 'Severe penicillin or cephalosporin allergy, high bilirubin, or already on antibiotics?' },
+      ampicillin_sulbactam_prophylaxis_iv: { perKg: 50, cap: 2000, unit: 'mg ampicillin', dp: 0, from: 1 / 12, ask: 'Penicillin allergy, kidney disease, or already on antibiotics?' },
+      clindamycin_prophylaxis_iv: { perKg: 10, cap: 900, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Clindamycin allergy, past C. diff, or already on antibiotics?' },
+      vancomycin_prophylaxis_iv: { perKg: 15, cap: 1500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Vancomycin allergy, kidney disease, or already on antibiotics?' },
+      metronidazole_prophylaxis_iv: { perKg: 15, cap: 500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Metronidazole allergy, liver disease, or already on antibiotics?' },
+      ciprofloxacin_prophylaxis_iv: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 1, ask: 'Quinolone allergy, long QT, myasthenia, or already on antibiotics?' }
     });
-    const half = x => Math.round((x + 1e-9) * 2) / 2;
+    // Tubes round DOWN to a half size: a cuffed 4.75 is a 4.5 with a 5.0 ready.
+    const half = x => Math.floor((x + 1e-9) * 2) / 2;
+    const LMA = [[2, 5, '1'], [5, 10, '1.5'], [10, 20, '2'], [20, 30, '2.5'], [30, 50, '3'], [50, 70, '4'], [70, 100, '5'], [100, 301, '6']];
     const FORMULA = {
+      // Ambu's bands share their edges from 10 to 70 kg, so those weights show both sizes. Size 1 is under 5 kg; size 6 is over 100.
+      lma: i => { const w = i.weightKg, f = LMA.filter(b => w >= b[0] && w <= b[1] && !(w === 5 && b[1] === 5) && !(w === 100 && b[0] === 100)); if (!f.length) return { refuse: 'No Ambu size listed under 2 kg' }; return { v: Number(f[0][2]), text: 'Size ' + f.map(b => b[2]).join(' or '), basis: 'Ambu weight bands' }; },
+      cefazolin: i => ({ v: Math.min(30 * i.weightKg, i.weightKg >= 120 ? 3000 : 2000), basis: '30 mg/kg, max 2 g (3 g from 120 kg)' }),
       fluid421: i => ({ v: 4 * Math.min(i.weightKg, 10) + 2 * Math.max(0, Math.min(i.weightKg, 20) - 10) + Math.max(0, i.weightKg - 20), basis: '4-2-1' }),
       epiIm: i => i.weightKg < 30 ? { v: 0.01 * i.weightKg, basis: '0.01 mg/kg' } : { v: 0.3, basis: '30 kg or more: 0.3 to 0.5 mg' },
       apapQ6: i => i.ageYears >= 13 && i.weightKg >= 50 ? { v: 1000, basis: 'every 6 h' } : { v: Math.min(15 * i.weightKg, 750), basis: '15 mg/kg every 6 h' },
@@ -1788,15 +1816,21 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         ? { v: i.weightKg * i.ebvPerKg * (i.hctStart - i.hctLow) / i.hctStart, basis: 'EBV x (start - lowest) / start' } : null
     };
     const ageText = y => y < 1 ? Math.round(y * 12) + (Math.round(y * 12) === 1 ? ' month' : ' months') : y + (y === 1 ? ' year' : ' years');
+    function ageProblem(i, from) {
+      if (i.ageYears == null) return no('age_missing', 'Enter the age');
+      if (!num(i.ageYears) || i.ageYears < 0) return no('age_invalid', 'Check the age');
+      if (i.ageYears < from - 1e-9) return no('age_below', 'Not calculated under ' + ageText(from));
+      return i.ageYears >= 18 ? no('age_above', 'Pediatric rule: under 18 only') : null;
+    }
     function tableRule(id, i) {
       const r = RULES[id];
-      const p = patientProblem(i, r.from, ageText(r.from), r.estOk); if (p) return p;
+      const p = r.ageOnly ? ageProblem(i, r.from) : patientProblem(i, r.from, ageText(r.from), r.estOk); if (p) return p;
       if (r.to && i.ageYears >= r.to) return no('age_above', 'No calculated result from age ' + r.to);
       if (r.confirm && i['confirm:' + id] !== true) return no('indication', 'Confirm the indication');
       if (r.ask) { const ex = answered(i['ask:' + id], 'exclusion', 'No calculated result: needs an individual decision'); if (ex) return ex; }
       const u = r.unit === 'J' ? 'J/kg' : r.unit === 'mL' ? 'mL/kg' : r.unit + '/kg';
       let raw, basis;
-      if (r.formula) { const f = FORMULA[r.formula](i); if (!f) return no('input_missing', 'Check the values entered'); raw = f.v; basis = f.basis; }
+      if (r.formula) { const f = FORMULA[r.formula](i); if (!f) return no('input_missing', r.nums && r.nums.some(n => i[n[0]] == null) ? 'Enter the three values' : 'Check the values entered'); if (f.refuse) return no('below_range', f.refuse); raw = f.v; basis = f.basis; if (f.text) return Object.freeze({ status: 'dose', mg: f.v, text: f.text, capped: false, basis, unit: '' }); }
       else {
         let k = r.perKg;
         if (r.pick) { k = i['pick:' + id]; if (k == null) return no('choose_dose', 'Choose the ' + u); if (!r.pick.includes(k)) return no('dose_out_of_range', 'Not an offered amount'); }
@@ -1960,6 +1994,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     succinylcholine_emergency_iv: 'Have atropine ready. Arrest soon after: treat for high potassium.',
     levetiracetam_status_iv: 'One dose.', fosphenytoin_status_iv: 'One dose. Watch ECG and blood pressure; follow the label rate limit.', valproate_status_iv: 'One dose.',
     crystalloid_bolus: 'Reassess after each bolus.',
+    epinephrine_anaphylaxis_im: 'Outer thigh. Repeat every 5–10 min if needed. From 30 kg, up to 0.5 mg.',
+    succinylcholine_im: 'Slower than IV: 2–3 min. Have atropine ready.',
+    tranexamic_trauma_iv: 'Over 10 min.', albuterol_hyperkalemia_neb: 'An add-on. Give calcium first if the ECG has changed.',
+    lipid_bolus_iv: 'Over 2–3 min, then start the infusion. Total maximum 12 mL/kg.',
+    fentanyl_low_iv: 'May repeat. Watch breathing if not ventilated.', morphine_iv: 'Give slowly and titrate.',
+    naloxone_postop_iv: 'Repeat every 2–3 min to effect. It can wear off before the opioid does.',
+    midazolam_premed_iv: 'Monitor breathing, more so with an opioid.',
+    acetaminophen_q6h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
+    acetaminophen_q4h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
+    ketorolac_iv: 'Off label in children. One dose.', ibuprofen_po: 'Every 6–8 h. Max 40 mg/kg a day.',
+    ett_cuffed_mm: 'Have a half size up and down ready.', ett_uncuffed_mm: 'Have a half size up and down ready.', ett_oral_depth_cm: 'Confirm with capnography and both sides of the chest.',
+    lma_ambu_size: 'Check the package and the fit.', ebv_ml: 'An estimate for planning.', mabl_ml: 'For planning only. Do not wait for this number if the child is unstable.',
     maintenance_421: 'An estimate for isotonic fluid. Adjust for losses, glucose and sodium.'
   };
   const YESNO = [['no', 'No'], ['yes', 'Yes']];
@@ -2008,6 +2054,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const r = PEDS_DOSE_ENGINE.rule(id); if (!r) return;
     if (r.confirm) askCheck(h, 'confirm:' + id, r.confirm);
     if (r.ask) askSelect(h, 'ask:' + id, r.ask, YESNO);
+    if (r.nums) r.nums.forEach(n => askNumber(h, n[0], n[1], 'any'));
     if (r.pick) askSelect(h, 'pick:' + id, 'Your choice', r.pick.map(v => [String(v), v + ' ' + (r.unit === 'J' ? 'J' : r.unit) + '/kg']));
   }
   // A card for a table rule. If the rule is not released it falls back to the reference row.
@@ -2039,14 +2086,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       row.classList.toggle('has-dose', r.status === 'dose');
       calc.innerHTML = '';
       if (r.status === 'dose') {
-        const mg = el('div', 'd-mg'); mg.textContent = r.text + ' ' + (r.unit || 'mg'); calc.appendChild(mg);
+        const mg = el('div', 'd-mg'); mg.textContent = (r.text + ' ' + (r.unit == null ? 'mg' : r.unit)).trim(); calc.appendChild(mg);
         const seen = /^(sugammadex|neostigmine)/.test(id) ? ', ' + i.blocker + ', ' + (i.tofCount === 0 ? 'PTC ' + i.ptc : i.tofRatio != null ? 'ratio ' + i.tofRatio : i.tofCount + (i.tofCount === 1 ? ' twitch' : ' twitches')) : '';
-        const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + (i.weightSource === 'estimated' ? 'about ' : '') + fmtKg(i.weightKg) + ' kg' + (i.weightSource === 'estimated' ? ', estimated from age' : '') + seen; calc.appendChild(echo);
+        const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + ((PEDS_DOSE_ENGINE.rule(id) || {}).ageOnly ? 'age ' + Number(i.ageYears.toFixed(1)) : (i.weightSource === 'estimated' ? 'about ' : '') + fmtKg(i.weightKg) + ' kg' + (i.weightSource === 'estimated' ? ', estimated from age' : '')) + seen; calc.appendChild(echo);
         const say = [];
         if (id === 'neostigmine_twitch_iv') { say.push('Slow from here: about 20 min from 1–2 twitches in adults.'); if (['rocuronium', 'vecuronium'].includes(i.blocker)) say.push('ASA recommends sugammadex at this depth.'); }
         if (id === 'sugammadex_ptc_iv' && (i.tofCount === 1 || i.ptc > 2)) say.push('Depth not named on the label; dose per APSF.');
         if (/^(sugammadex|neostigmine)/.test(id)) say.push('Confirm TOF ratio ≥0.9 before extubation.');
-        if (i.weightSource === 'estimated') say.push('ESTIMATED WEIGHT. Use a real weight or a length tape as soon as you can.');
+        if (i.weightSource === 'estimated' && !(PEDS_DOSE_ENGINE.rule(id) || {}).ageOnly) say.push('ESTIMATED WEIGHT. Use a real weight or a length tape as soon as you can.');
         if (WARN[id]) say.push(WARN[id]);
         if (say.length) { const w = el('div', 'd-warn'); w.textContent = say.join(' '); calc.appendChild(w); }
       } else { const st = el('div', 'd-status'); st.textContent = r.reason; calc.appendChild(st); }
@@ -2063,7 +2110,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // Shared source-quoted reference; no patient-specific arithmetic.
   function renderAcetaminophenIVReference() {
-    const referenceRow = drug({name:'Acetaminophen IV',dose:'Pain indication: age 2 years and older',sub:'Review schedule, prior doses and all-route exposure; automated outputs not restored',custom:'Reference',
+    const referenceRow = drug({name:'Acetaminophen IV',dose:'Pain indication: age 2 years and older',sub:'Review schedule, prior doses and all-route exposure',custom:'Reference',
       src:'Somerset Therapeutics US label, revised 10/2025; DailyMed updated September 21, 2026. Sections 2.1-2.3 and Tables 1-2.'});
     if (referenceRow) {
       const sourceBody = referenceRow.querySelector('.src-body');
@@ -2075,14 +2122,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       sourceBody.appendChild(document.createTextNode(' '));
       sourceBody.appendChild(sourceLink);
     }
+    doseRow('acetaminophen_q6h_iv','Acetaminophen every 6 h, IV','15 mg/kg (max 750 mg). Age 13+ and 50 kg+: 1000 mg','Age 2 and up','US label, link above.');
+    doseRow('acetaminophen_q4h_iv','Acetaminophen every 4 h, IV','12.5 mg/kg (max 750 mg). Age 13+ and 50 kg+: 650 mg','Age 2 and up','US label, link above.');
     note('<strong>IV acetaminophen:</strong> ages 2-12, or age 13+ weighing &lt;50 kg: 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours. Maximum single dose 15 mg/kg, capped at 750 mg; maximum 75 mg/kg in 24 hours, capped at 3750 mg. Age 13+ weighing ≥50 kg: 1000 mg every 6 hours or 650 mg every 4 hours; maximum 1000 mg per dose and 4000 mg in 24 hours. Infuse over 15 minutes; minimum interval 4 hours. Count all routes and combination products. Contraindicated in severe hepatic impairment, severe active liver disease or hypersensitivity. Review hepatic/renal disease, alcohol use, malnutrition and hypovolemia; lower limits or longer intervals may be needed. No automatic redosing. Under-2 fever regimens are separate and outside this pain pathway.','warn');
   }
 
   function renderPreop() {
     titleWithFav('Pre-op / premedication', 'Pre-induction anxiolysis, antisialagogues, analgesia.', 'cat-preop');
     sectionHead('Sedation / anxiolysis');
-    drug({ name: 'Midazolam', dose: '0.05 mg/kg IV', sub: 'Induction adjunct / anxiolysis', perKg: 0.05, cap: 2, conc: 'midazolam_iv',
-      src: 'Adult cap 2 mg single dose; titrate. Coté.' });
+    doseRow('midazolam_premed_iv','Midazolam','0.05 mg/kg IV (max 2 mg)','Before induction','Low end of the pediatric label range.');
     drug({name:'Midazolam PO syrup',dose:'US label usual single 0.25–0.5 mg/kg, max 20 mg',sub:'Studied age 6 months to under 16 years; choose lower dose for higher-risk/other CNS depressants; obese children use ideal body weight per label',src:'US syrup label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0be63f63-6a93-4782-8f9c-d13ca5ae44bd. Individualize and monitor cardiorespiratory status with airway rescue available. No Metropolitan-specific cap established.'});
     drug({name:'Midazolam intranasal premedication',dose:'Use age-/formulation-specific off-label protocol',sub:'Verify actual product, device and total dose; no generalized per-nostril ceiling',src:'No local intranasal preparation confirmed; do not extrapolate seizure rescue product to pediatric premedication.'});
     drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
@@ -2090,16 +2138,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Ketamine oral premedication',dose:'Off-label; verify age-, route- and product-specific protocol',sub:'No unverified injectable-to-oral preparation recipe; monitor and prepare airway rescue',src:'Pharmacy/clinical verification pending.'});
 
     sectionHead('Antisialagogue / vagolysis');
-    drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IM', sub: 'Pre-induction, dries secretions', perKg: 0.004, conc: 'glycopyrrolate',
-      src: 'Doesn\'t cross BBB. 4 mcg/kg.' });
+    doseRow('glycopyrrolate_premed_im','Glycopyrrolate IM','0.004 mg/kg IM','30–60 min before induction, to dry secretions','US label.');
     doseRow('atropine_intubation_iv','Atropine','0.02 mg/kg IV (max 0.5 mg)','Before intubation or succinylcholine in selected children; no minimum dose here','AHA/AAP PALS: no minimum dose before emergency intubation. The 0.1 mg minimum is for treating bradycardia.');
 
     sectionHead('Pre-op analgesia');
     renderAcetaminophenIVReference();
     drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
       src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
-    drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', perKg: 10, cap: 400,
-      src: 'q6h. Avoid in renal/bleeding concerns.' });
+    doseRow('ibuprofen_po','Ibuprofen by mouth','10 mg/kg (max 400 mg)','Every 6–8 h, age 6 months and up','US suspension label: 10 mg/kg for pain, max 40 mg/kg a day.');
   }
   registerStep('cat-preop', 'Pre-op / premedication', renderPreop, ['Home']);
 
@@ -2110,8 +2156,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Ketamine', dose: 'IM: verify indication-specific protocol', sub: 'No IV access; dissociative sedation is not equivalent to surgical anesthesia', custom: 'Verify vial',
       src: 'FDA ketamine label: 50 and 100 mg/mL formulations exist; do not assume concentration. RCH pediatric procedural sedation guideline uses 4 mg/kg IM initially; not a surgical induction regimen. No automated dose or volume until local protocol verified; full monitoring and airway rescue required.' });
     doseRow('etomidate_induction_iv','Etomidate','0.3 mg/kg IV, over age 10','Adrenal suppression, most important in sepsis','US label: 0.3 mg/kg over age 10; not recommended under 10 for lack of dosing data. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=53522fae-90a1-4e72-b73e-3186aa23e95c');
-    drug({ name: 'Lidocaine', dose: '1–1.5 mg/kg IV', sub: 'Pre-induction, blunt response', perKgLow: 1, perKgHigh: 1.5, cap: 100, conc: 'lidocaine_iv',
-      src: '1–2 min before propofol. Reduces injection pain, blunts laryngoscopy response.' });
+    doseRow('lidocaine_intubation_iv','Lidocaine IV','1–1.5 mg/kg IV (max 100 mg)','Before propofol or laryngoscopy','Counts toward the total local anesthetic for the case.');
 
     sectionHead('Inhalational');
     note('<strong>Sevoflurane mask induction:</strong> 8% in N₂O/O₂ or O₂. Most pediatric inductions in <6yr who refuse IV. Watch for breath-holding, laryngospasm at light planes. See ' + pl('b-mask', 'Mask induction bundle') + ' for full setup.', 'info');
@@ -2123,7 +2168,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Succinylcholine (depolarizing)');
     doseRow('succinylcholine_emergency_iv','Succinylcholine IV, emergency airway','1–2 mg/kg IV (max 150 mg)','Label: 2 mg/kg in infants and small children, 1 mg/kg in older children','US label; boxed warning for hyperkalemic arrest with hidden myopathy. The 150 mg limit is from Queensland Children\'s Hospital 2024. Smaller doses (0.1–0.5 mg/kg) can break laryngospasm but are not calculated here. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
-    drug({name:'Succinylcholine — IM',dose:'US label: 3–4 mg/kg, max 150 mg total',sub:'If no suitable IV access; monitor and support ventilation',src:'ANECTINE label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'});
+    doseRow('succinylcholine_im','Succinylcholine IM','3–4 mg/kg IM (max 150 mg)','No IV access','US label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
     sectionHead('Rocuronium');
     drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
     drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
@@ -2132,16 +2177,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Vecuronium');
     doseRow('vecuronium_intubation_iv','Vecuronium','0.1 mg/kg IV','Routine intubation, age 1 and up; onset 2–3 min','US label: 0.08–0.1 mg/kg. Infants 7 weeks to 1 year recover more slowly, so they are not calculated here.');
-    drug({ name: 'Vecuronium', dose: '0.025 mg/kg IV', sub: 'Maintenance', perKg: 0.025, conc: 'vecuronium' });
+    doseRow('vecuronium_maintenance_iv','Vecuronium, maintenance','0.01–0.015 mg/kg IV','By the monitor, not the clock','US label.');
 
     sectionHead('Cisatracurium');
-    drug({ name: 'Cisatracurium', dose: '0.1 mg/kg IV', sub: 'Intubation', perKg: 0.1, conc: 'cisatracurium',
-      src: 'Hofmann elimination — no renal/hepatic dependence. Useful in MODS, renal failure.' });
+    doseRow('cisatracurium_intubation_iv','Cisatracurium','0.1–0.15 mg/kg IV','Routine intubation, ages 2–12','US label. No kidney or liver dependence.');
     drug({ name: 'Cisatracurium', dose: '0.02 mg/kg IV', sub: 'Maintenance', perKg: 0.02, conc: 'cisatracurium' });
 
     sectionHead('Atracurium');
-    drug({ name: 'Atracurium', dose: '0.5 mg/kg IV', sub: 'Intubation', perKg: 0.5, conc: 'atracurium',
-      src: 'Histamine release at higher doses — can drop BP, cause bronchospasm.' });
+    doseRow('atracurium_intubation_iv','Atracurium','0.4–0.5 mg/kg IV','Routine intubation, age 2 and up','US label. Can release histamine.');
     drug({ name: 'Atracurium', dose: '0.1 mg/kg IV', sub: 'Maintenance', perKg: 0.1, conc: 'atracurium' });
 
     note('Avoid succinylcholine with known/suspected myopathy, MH susceptibility, or high-risk hyperkalemia (including after the acute phase of major burns/denervation injury). Reserve pediatric use for emergency airway indications; review product contraindications.', 'warn');
@@ -2161,8 +2204,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Opioid');
     drug({ name: 'Naloxone — full reversal', dose: 'Use opioid emergency protocol', sub: 'Suspected overdose with respiratory compromise: support ventilation and administer naloxone. In arrest do not interrupt CPR.', src: 'AHA 2025 special circumstances; see PALS card. No fixed universal dose across indications/products.' });
-    drug({ name: 'Naloxone — postop', dose: '0.001–0.005 mg/kg IV', sub: 'Titrate to RR, avoid pain crisis', perKgLow: 0.001, perKgHigh: 0.005, conc: 'naloxone',
-      src: '1–5 mcg/kg titrated q2min. Full doses precipitate severe pain + sympathetic surge + APO.' });
+    doseRow('naloxone_postop_iv','Naloxone, after surgery','1–5 mcg/kg IV (max 200 mcg per dose)','Small steps to bring back breathing without losing pain relief','The US label gives 10 mcg/kg as the usual starting dose for opioid depression in children. This card uses smaller steps after surgery. The 200 mcg limit matches the adult step on the label (0.1–0.2 mg).');
 
     sectionHead('Benzodiazepine');
     note('Flumazenil: consider only selected iatrogenic sedation reversal under a verified product/age-specific protocol. Avoid suspected mixed overdose, chronic benzodiazepine dependence or other seizure risks. Support airway and monitor for resedation. AHA 2025 special circumstances.','warn');
@@ -2176,12 +2218,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Opioids', 'Intraop analgesia. Doses in mcg/kg or mg/kg per agent.', 'cat-opioids');
 
     sectionHead('Fentanyl');
-    doseRow('fentanyl_induction_iv','Fentanyl, induction','2–3 mcg/kg IV (max 100 mcg)','Age 2 and up; less with other sedatives','US label: as low as 2–3 mcg/kg for ages 2–12. The 100 mcg limit is from the Queensland and Oregon pediatric charts. 1 mcg/kg is reasonable but not calculated yet.');
-    drug({ name: 'Fentanyl', dose: '4–6 mcg/kg IV', sub: 'Maintenance bolus / moderate stim', perKgLow: 4, perKgHigh: 6, unit: 'mcg', conc: 'fentanyl' });
-    drug({ name: 'Fentanyl', dose: '7–10 mcg/kg IV', sub: 'High-dose / cardiac', perKgLow: 7, perKgHigh: 10, unit: 'mcg', conc: 'fentanyl' });
+    doseRow('fentanyl_low_iv','Fentanyl, small dose','0.5–2 mcg/kg IV (max 100 mcg)','1 mcg/kg is typical at induction; repeat during a long case or for pain','Queensland Children\'s Hospital 2024 uses 0.5–1 mcg/kg for pain. The US label gives no dose under age 2.');
+    doseRow('fentanyl_induction_iv','Fentanyl, 2–3 mcg/kg','2–3 mcg/kg IV (max 100 mcg)','Induction, age 2 and up; less with other sedatives','US label: as low as 2–3 mcg/kg for ages 2–12. The 100 mcg limit is from the Queensland and Oregon pediatric charts.');
+    drug({ name: 'Fentanyl', dose: '4–6 mcg/kg IV', sub: 'Maintenance bolus / moderate stim', custom: 'Reference only' });
+    drug({ name: 'Fentanyl', dose: '7–10 mcg/kg IV', sub: 'High-dose / cardiac', custom: 'Reference only' });
 
     sectionHead('Morphine');
-    drug({ name: 'Morphine', dose: '0.05–0.1 mg/kg IV', sub: 'Standard bolus', perKgLow: 0.05, perKgHigh: 0.1, cap: 10, conc: 'morphine' });
+    doseRow('morphine_iv','Morphine','0.05–0.1 mg/kg IV (max 10 mg)','Age 6 months and up','Common pediatric range. There is no agreed maximum single dose; 10 mg is the top of the usual adult starting range.');
 
     sectionHead('Hydromorphone');
     drug({ name: 'Hydromorphone', dose: '10–15 mcg/kg IV', sub: 'Standard bolus', perKgLow: 10, perKgHigh: 15, cap: 1500, unit: 'mcg', conc: 'hydromorphone',
@@ -2200,12 +2243,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     renderAcetaminophenIVReference();
     drug({ name: 'Acetaminophen PO / PR', dose: 'Verify age-specific route and product protocol', custom: 'Verify',
       src: 'Do not apply IV label directly to rectal loading or oral dosing. No automatic dose pending pediatric protocol review.' });
-    drug({ name: 'Toradol (ketorolac)', dose: '0.5 mg/kg IV', sub: 'Cap 15 mg single', perKg: 0.5, cap: 15, conc: 'toradol',
-      src: 'Off-label pediatric use: verify age-specific institutional protocol and assess renal function, volume status, surgical hemostasis and concurrent NSAIDs. Adult ED/spine studies (PMID 27993418, 28802594) do not validate a pediatric cap or establish less bleeding; the spine trial failed its prespecified noninferiority criterion. US injection label does not indicate pediatric use. Local pediatric dosing/cap review pending.' });
-    drug({ name: 'Ibuprofen', dose: '10 mg/kg PO', sub: 'q6h', perKg: 10, cap: 400 });
+    doseRow('ketorolac_iv','Ketorolac','0.5 mg/kg IV (max 15 mg)','One dose, age 2 and up. Off label','Widely used off label after surgery. Cochrane 2018 rated the evidence very low quality. A current US injection label says it is not indicated in children.');
+    doseRow('ibuprofen_po','Ibuprofen by mouth','10 mg/kg (max 400 mg)','Every 6–8 h, age 6 months and up','US suspension label: 10 mg/kg for pain, max 40 mg/kg a day.');
     drug({ name: 'Dexmedetomidine', dose: '0.5–1 mcg/kg IV bolus', sub: 'Adjunct analgesia + sedation', perKgLow: 0.5, perKgHigh: 1, unit: 'mcg', conc: 'dexmedetomidine_iv',
       src: 'Off-label perioperative adjunct; slow administration over at least 10 min, monitor HR/BP. FDA label: dilute concentrate to 4 mcg/mL for IV administration; verify actual preparation. Pediatric procedural sedation has separate indication-specific dosing. Randomized evidence: PMID 29752853 (prevention of emergence delirium in propofol tonsillectomy) and 34918443 (treatment of established emergence delirium); results are context-specific, not validation of every analgesic use.' });
-    drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Antiemetic / antihistamine', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
+    drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Antiemetic / antihistamine', custom: 'Reference only', src: 'Not a label dose for nausea. Consensus guidelines list dimenhydrinate, 0.5 mg/kg up to 25 mg, which is about half diphenhydramine.' });
   }
   registerStep('cat-analgesics', 'Non-opioid analgesics', renderAnalgesics, ['Home']);
 
@@ -2217,7 +2259,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'Droperidol', dose: 'Prophylaxis reference: 10–15 mcg/kg IV (max 1.25 mg)', sub: 'Not a default rescue dose; specialist protocol', custom: 'Verify',
       src: 'Fifth Consensus PONV Guidelines, supplement 3, table 3 (pediatric prophylaxis), not a rescue regimen. US boxed warning requires pretreatment ECG; avoid prolonged QT and review electrolyte/QT-drug risks; ECG monitoring for 2–3 h after administration. Reserve for patients in whom alternatives are ineffective or inappropriate. Pediatric rescue dose and age eligibility require local protocol.' });
     note('Metoclopramide is not a routine pediatric PONV choice; extrapyramidal adverse effects and age-specific labeling restrictions. Prefer guideline-supported alternatives.', 'warn');
-    drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Vestibular component', perKg: 0.25, cap: 25, conc: 'diphenhydramine' });
+    drug({ name: 'Diphenhydramine', dose: '0.25 mg/kg IV', sub: 'Vestibular component', custom: 'Reference only', src: 'Not a label dose for nausea. Consensus guidelines list dimenhydrinate, 0.5 mg/kg up to 25 mg, which is about half diphenhydramine.' });
   }
   registerStep('cat-antiemetics', 'Antiemetics', renderAntiemetics, ['Home']);
 
@@ -2227,14 +2269,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Anticholinergic / vagolytic');
     doseRow('atropine_bradycardia_iv','Atropine','0.02 mg/kg IV/IO (min 0.1 mg, max 0.5 mg)','Bradycardia from vagal tone or primary AV block','AHA/AAP PALS 2025 algorithm. May repeat once.');
-    drug({ name: 'Glycopyrrolate', dose: '0.004 mg/kg IV (max 0.1 mg per dose)', sub: 'Labeled pediatric intraoperative dose, distinct from reversal pairing', src: 'DailyMed glycopyrrolate: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05' });
+    doseRow('glycopyrrolate_intraop_iv','Glycopyrrolate IV','0.004 mg/kg IV (max 0.1 mg per dose)','During surgery; may repeat every 2–3 min','US label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05');
 
     sectionHead('Vasopressors / hemodynamics');
     note('Select medication by cause and perfusion; use '+pl('cat-hemodynamic','hemodynamic medication reference')+' and local verified pediatric bolus/infusion protocol. No universal pressor bolus or ceiling.','warn');
     sectionHead('Epinephrine');
     doseRow('epinephrine_arrest_iv','Epinephrine, cardiac arrest','0.01 mg/kg IV/IO (max 1 mg)','Every 3–5 min; 0.1 mg/mL product','AHA/AAP PALS 2025 algorithm.');
     note('Established guidance — AHA/AAP PALS 2025: obtain IV or IO access rapidly; vascular administration is preferred over ETT administration because absorption during CPR is unreliable. No automatic ETT dose.','warn');
-    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    doseRow('epinephrine_anaphylaxis_im','Epinephrine IM, 1 mg/mL','Under 30 kg: 0.01 mg/kg. From 30 kg: 0.3–0.5 mg','Anaphylaxis, outer thigh','US epinephrine injection label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b');
     note('See '+pl('em-anaphylaxis','Anaphylaxis')+' for monitored OR IV management and autoinjector labeling.','info');
 
     sectionHead('Calcium — indication first');
@@ -2278,26 +2320,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAbx() {
     titleWithFav('Antibiotics', 'Surgical prophylaxis & treatment. Doses are starting doses — adjust for renal function.', 'cat-abx');
     note('Re-dose intervals follow <strong>Metropolitan</strong> (hospital pharmacy), cross-referenced against the <strong>MD Anderson 2025</strong> pediatric prophylaxis algorithm. <strong>⚑</strong> = sources differ — the card shows both. Renal-adjusted intervals on the ' + pl('ref-redose', 'Surgical prophylaxis redosing') + ' page.', 'info');
-    drug({ name: 'Cefazolin (Kefzol/Ancef)', dose: '25 mg/kg IV', sub: 'Prophylaxis (some sites use 30) · re-dose q4h, q2h cardiac', perKg: 25, cap: 2000,
-      src: 'Re-dose q4h per Metropolitan and the MD Anderson 2025 peds algorithm (also adult ASHP/IDSA/SIS 2013); some peds stewardship tables use q3h. Cardiac/CPB: q2h. Also re-dose after ~30 mL/kg blood loss. Dose: guidelines (ASHP, AAP Red Book, MD Anderson) recommend 30 mg/kg (max 2 g, 3 g if ≥120 kg); 25 mg/kg also widely used. See ' + pl('ref-redose', 'Surgical prophylaxis redosing') + ' for renal-adjusted intervals.' });
-    drug({ name: 'Cefoxitin (Mefoxin)', dose: '30–40 mg/kg IV', sub: 'Colorectal, GU surgery · re-dose q2h', perKgLow: 30, perKgHigh: 40, cap: 2000,
-      src: 'MD Anderson 2025 & Met use 40 mg/kg (max 2 g) for prophylaxis. Intraop re-dose q2h (q4h at CrCl 30–50, q8h at 10–29). q6h × 24h post-op if continued.' });
-    drug({ name: 'Ceftriaxone (Rocephin)', dose: '50 mg/kg IV', sub: 'Daily dosing · no intraop re-dose', perKg: 50, cap: 2000,
-      src: 'MD Anderson 2025 prophylaxis reference (50 mg/kg, max 2 g; procedure-specific). Treatment separate: US label serious nonmeningeal infections 50–75 mg/kg/day max 2 g/day; meningitis 100 mg/kg/day max 4 g. Avoid in premature neonates up to 41 weeks PMA, hyperbilirubinemic neonates, and neonates ≤28 days needing or expected to need IV calcium (including PN). Never mix or co-infuse with calcium; non-neonates may receive sequentially through thoroughly flushed compatible lines per label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f3fc1e-84f4-4e9b-91ac-19a1692f227a. Verify age and indication before use.' });
-    drug({ name: 'Vancomycin', dose: '15 mg/kg IV', sub: 'MRSA / severe PCN allergy · single dose, no routine re-dose', perKg: 15, cap: 1500,
-      src: 'Metropolitan AND MD Anderson 2025 both state re-dosing is not routinely required (long half-life); some older peds tables re-dose q6h on long cases. Re-dose any agent after ~30 mL/kg blood loss. Slow infusion over 60 min (avoid red-man); start 60–120 min before incision. Met caps prophylaxis at 1.5 g; MD Anderson max 2 g/dose. 10–20 mg/kg range.' });
-    drug({ name: 'Clindamycin (Cleocin)', dose: '10 mg/kg IV', sub: 'Anaerobic / PCN allergy (see note ⚑) · re-dose q6h', perKg: 10, cap: 900,
-      src: '⚑ MD Anderson 2025 no longer recommends clindamycin as the beta-lactam-allergy alternative due to rising Staphylococcus resistance — they use vancomycin (± ciprofloxacin or metronidazole) instead. Still widely used for anaerobic coverage. Re-dose q6h. 6.25–10 mg/kg range. Max 4.8 g/d. C. diff risk.' });
+    doseRow('cefazolin_prophylaxis_iv','Cefazolin','30 mg/kg IV (max 2 g; 3 g from 120 kg)','Within 60 min of incision; repeat at 4 h (2 h cardiac)','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
+    doseRow('cefoxitin_prophylaxis_iv','Cefoxitin','40 mg/kg IV (max 2 g)','Repeat at 2 h','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
+    doseRow('ceftriaxone_prophylaxis_iv','Ceftriaxone','50 mg/kg IV (max 2 g)','No repeat in the OR. Never mix with calcium','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. Guideline range 50–75 mg/kg. Avoid in newborns with high bilirubin or needing IV calcium.');
+    doseRow('vancomycin_prophylaxis_iv','Vancomycin','15 mg/kg IV (max 1.5 g)','Over 60 min or longer, starting 60–120 min before incision; no routine repeat','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. The 1.5 g maximum is from the Metropolitan adult sheet.');
+    doseRow('clindamycin_prophylaxis_iv','Clindamycin','10 mg/kg IV (max 900 mg)','Repeat at 6 h','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. MD Anderson 2025 prefers vancomycin for beta-lactam allergy because of staph resistance.');
     drug({ name: 'Gentamicin', dose: 'Verify pediatric surgical prophylaxis protocol', sub: 'Gram-negative coverage · no routine automatic dose', custom: 'Verify',
       src: 'ASHP/IDSA/SIS/SHEA 2013 Table 2 lists a pediatric single prophylaxis dose of 2.5 mg/kg dosing weight versus adult 5 mg/kg. Reported local adult/procedure-specific regimens are not confirmation of a pediatric protocol. Verify renal function, dosing weight, indication and pharmacy-approved pediatric regimen; treatment dosing is separate.' });
     drug({name:'Ampicillin',dose:'Verify prophylaxis versus treatment regimen',sub:'Neonatal age, indication, renal function and pathogen determine treatment dose/interval; avoid generic daily cap',src:'Use procedure-specific prophylaxis or neonatal/pediatric infection pathway.'});
-    drug({ name: 'Ampicillin/sulbactam (Unasyn)', dose: '50 mg/kg IV', sub: 'ENT/oral clean-contaminated, some ortho · re-dose q2h', perKg: 50, cap: 2000,
-      src: 'Dose based on ampicillin component (max 2 g ampicillin). Prophylaxis agent for head & neck / plastics through the oral cavity (MD Anderson 2025) and some orthopedic cases (Metropolitan). Intraop re-dose q2h (q4h CrCl 30–50, q8h 10–29).' });
-    drug({ name: 'Metronidazole (Flagyl)', dose: '15 mg/kg IV', sub: 'Anaerobic prophylaxis · no intraop re-dose', perKg: 15, cap: 500,
-      src: 'Prophylaxis 15 mg/kg (max 500) per MD Anderson 2025 & peds stewardship tables. Long half-life — single intraop dose covers the case. Treatment dosing is lower per dose: 10 mg/kg q8h (appendicitis 30 mg/kg q24h).' });
+    doseRow('ampicillin_sulbactam_prophylaxis_iv','Ampicillin-sulbactam','50 mg/kg of ampicillin IV (max 2 g ampicillin)','Repeat at 2 h','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
+    doseRow('metronidazole_prophylaxis_iv','Metronidazole','15 mg/kg IV (max 500 mg)','No repeat in the OR','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
     drug({name:'Piperacillin/tazobactam (Zosyn)',dose:'Verify age-, indication- and renal-specific regimen',sub:'Specify piperacillin component versus total combination mass; do not mix component and combination caps',src:'No universal pediatric dosing/interval from the previous mixed-unit entry; use pharmacy-verified order.'});
-    drug({ name: 'Ciprofloxacin (Cipro)', dose: '10 mg/kg IV', sub: 'Urologic; PCN-allergy alt (MDA) · no routine re-dose', perKg: 10, cap: 400,
-      src: 'Prophylaxis 10 mg/kg (max 400) per MD Anderson 2025 — part of PCN-allergy regimens (lower GI, ortho pelvic) and urologic per Metropolitan. Start 60–120 min before incision (longer infusion). Single dose for typical cases. Tendon-rupture risk noted but acceptable for single-dose prophylaxis.' });
+    doseRow('ciprofloxacin_prophylaxis_iv','Ciprofloxacin','10 mg/kg IV (max 400 mg)','Start 60–120 min before incision; no repeat','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
     note('Choosing by procedure? See ' + pl('b-abx-surgery', 'Prophylaxis by surgery type') + ' (Routine scenarios) for site → drug + allergy alternative.', 'info');
   }
   registerStep('cat-abx', 'Antibiotics', renderAbx, ['Home']);
@@ -2305,7 +2339,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAbxBySurgery() {
     titleWithFav('Prophylaxis by surgery type', 'Site → first-line + PCN-allergy alternative. Tap a drug on the ' + pl('cat-abx', 'Antibiotics page') + ' for mL.', 'b-abx-surgery');
     note('Base list follows <strong>Metropolitan</strong> (your hospital); sites Met doesn\'t cover are added from the <strong>MD Anderson 2025</strong> peds algorithm. <strong>⚑</strong> = sources differ — both shown. Antibiotics within 60 min of incision; <strong>vancomycin, ciprofloxacin, gentamicin</strong> 60–120 min before.', 'info');
-    note('Standard peds single pre-op doses: cefazolin 25–30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin: confirm pediatric prophylaxis protocol; adult/procedure-specific defaults are not pediatric orders.</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
+    note('Standard peds single pre-op doses: cefazolin 30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin: confirm pediatric prophylaxis protocol; adult/procedure-specific defaults are not pediatric orders.</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
     note('<strong>⚑ PCN-allergy choice differs by source.</strong> Metropolitan uses <strong>clindamycin</strong>-based alternatives (± gentamicin). MD Anderson 2025 <strong>dropped clindamycin</strong> (rising Staph resistance) and uses <strong>vancomycin</strong> (± ciprofloxacin or metronidazole). Met-sourced rows show clindamycin with ⚑; MD Anderson rows show vancomycin.', 'warn');
 
     const tbl = el('table', 'ref');
@@ -2392,7 +2426,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Anaphylaxis','Early epinephrine, remove trigger, airway/oxygen and volume; distinguish perfusing rhythm from arrest.','em-anaphylaxis');
     note('<strong>Recognize:</strong> unexplained hypotension, bronchospasm, falling EtCO2 or collapse; rash may be absent. Stop suspected trigger, call for help/crisis cart, provide 100% oxygen and support airway/ventilation. Do not await tryptase.','danger');
     sectionHead('First-line — epinephrine');
-    drug({name:'Epinephrine — IM (1 mg/mL)',dose:'US label: &lt;30 kg, 0.01 mg/kg (max 0.3 mg); ≥30 kg, 0.3–0.5 mg',sub:'Thigh; reassess and repeat every 5–10 min as needed per label',custom:'Verify product',src:'Established guidance — US epinephrine injection label. IM first-line when vascular access or hemodynamic monitoring is absent; confirm product and local protocol. No automated volume.'});
+    doseRow('epinephrine_anaphylaxis_im','Epinephrine IM, 1 mg/mL','Under 30 kg: 0.01 mg/kg. From 30 kg: 0.3–0.5 mg','Anaphylaxis, outer thigh','US epinephrine injection label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b');
     note('Established guidance — US AUVI-Q label: 7.5 to &lt;15 kg: 0.1 mg; 15 to &lt;30 kg: 0.15 mg; ≥30 kg: 0.3 mg. Other devices have their own labeled weight bands. Autoinjectors are not IV preparations.','info');
     drug({name:'Epinephrine — titrated IV (perfusing rhythm)',dose:'Use monitored perioperative crisis protocol',sub:'Experienced anesthesia clinician; continuous ECG and BP; verify dilute concentration',custom:'Verify protocol',src:'Expert consensus — ANZAAG/ANZCA 2022 pediatric card (0–12 yr) bases IV bolus on severity (moderate 2 mcg/kg, life-threatening 4–10 mcg/kg) with early infusion. Different dilution from arrest; not a Metropolitan-approved order. No automated IV dose or infusion.'});
     note('If pulseless, start CPR and use '+pl('em-pals','PALS cardiac arrest')+'; do not confuse arrest dosing/concentration with titrated IV dosing in a perfusing patient.','danger');
@@ -2413,8 +2447,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Step 5 — Paralyze');
     doseRow('succinylcholine_emergency_iv','Succinylcholine IV, emergency airway','1–2 mg/kg IV (max 150 mg)','Label: 2 mg/kg in infants and small children, 1 mg/kg in older children','US label; boxed warning for hyperkalemic arrest with hidden myopathy. The 150 mg limit is from Queensland Children\'s Hospital 2024. Smaller doses (0.1–0.5 mg/kg) can break laryngospasm but are not calculated here. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'No suitable IV access — use appropriate IM site', perKg: 4, cap: 150, conc: 'succinylcholine',
-      src: 'Onset 2–3 min. Consider atropine where indicated under pediatric protocol; prepare for bradycardia.' });
+    doseRow('succinylcholine_im','Succinylcholine IM','3–4 mg/kg IM (max 150 mg)','No IV access','US label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
     doseRow('atropine_intubation_iv','Atropine','0.02 mg/kg IV (max 0.5 mg)','Before intubation or succinylcholine in selected children; no minimum dose here','AHA/AAP PALS: no minimum dose before emergency intubation. The 0.1 mg minimum is for treating bradycardia.');
 
     note('Negative-pressure pulmonary edema (NPPE) can develop after a breath against closed cords. Watch SpO2, airway pressures, and for pink frothy sputum during emergence/recovery.', 'warn');
@@ -2451,7 +2484,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('LAST — lipid rescue','ASRA 2020 checklist: local anesthetic systemic toxicity','em-last');
     note('<strong>Stop local anesthetic. Call for help; oxygenate and ventilate. Treat seizures with benzodiazepines. Give 20% lipid emulsion early. Modified resuscitation: smaller epinephrine doses (start ≤1 mcg/kg); avoid vasopressin, calcium channel blockers, beta blockers and further local anesthetics.</strong>','danger');
     sectionHead('20% lipid emulsion — ASRA checklist');
-    drug({name:'Under 70 kg — bolus',dose:'1.5 mL/kg IV over 2–3 min'});
+    doseRow('lipid_bolus_iv','20% lipid bolus, under 70 kg','1.5 mL/kg IV over 2–3 min','May repeat if still unstable','ASRA LAST checklist, 2020.');
     drug({name:'Under 70 kg — infusion',dose:'0.25 mL/kg/min'});
     drug({name:'Over 70 kg — bolus',dose:'Approximately 100 mL over 2–3 min'});
     drug({name:'Over 70 kg — infusion',dose:'Approximately 250 mL over 15–20 min'});
@@ -2472,7 +2505,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Shift K+ into cells');
     drug({name:'IV insulin + glucose',dose:'Use pediatric hyperkalemia protocol',sub:'Check current glucose, electrolytes and renal function; IV regular insulin with glucose per severity/protocol',custom:'Verify order',src:'External protocol — RCH distinguishes severe bolus and moderate infusion pathways. Standardized preparation and independent dose/concentration check; check glucose before and every 30–60 min per RCH, continue monitoring for delayed hypoglycemia; repeat potassium. No automated dose or infusion.'});
-    drug({name:'Albuterol (salbutamol)',dose:'RCH nebulized: ≤25 kg 2.5 mg; >25 kg 5 mg',sub:'Adjunct, not sole treatment when life-threatening; monitor HR',custom:'Verify',src:'External protocol — RCH pediatric hyperkalemia; nebulized preparation, not interchangeable inhaler puff count.'});
+    doseRow('albuterol_hyperkalemia_neb','Albuterol, nebulized','2.5 mg up to 25 kg; 5 mg above','High potassium, add-on','Royal Children\'s Hospital Melbourne. Accepted for this app by Dr. Young, 2026-12-29.');
     note('Bicarbonate only when metabolic acidosis supports use (RCH); not simultaneously with calcium. Verify concentration and indication-specific regimen.','warn');
     sectionHead('Remove K+');
     note('Consult pediatric renal/ICU early for moderate or severe hyperkalemia; arrange urgent dialysis for severe/refractory cases as appropriate. Potassium-binding resins have delayed onset and are not emergency rescue; avoid in ileus or recent abdominal surgery. No automatic resin or diuretic order; select removal strategy based on renal function, volume and bowel status.','info');
@@ -2513,7 +2546,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     equipmentRow('Newborn / preterm', 'Neonatal GA/weight chart', 'Use current neonatal airway chart and specific tube IFU; chronological infant age alone is inadequate.');
     equipmentRow('Infants past newborn period', 'Cuffed 3.0; uncuffed 3.5 up to 6 mo / 4.0 at 7–12 mo', 'ANZCOR PALS reference; cuffed emergency guidance applies to >28 days and >3 kg.');
     equipmentRow('Child >1–2 yr', 'Cuffed 3.5; uncuffed age in years/4 + 4', 'For older children, cuffed age in years/4 + 3.5 (>2 yr). These are estimates, not size guarantees.');
-    note('Select size for anatomy, route, actual device dimensions and pathology; prepare adjacent sizes, avoid force, check cuff pressure per tube instructions and avoid excessive pressure. No automatically selected size or separate unverified nasal diameter. Newborns, preterm and airway abnormalities require specialist guidance.', 'warn');
+    note('Select size for anatomy, route, actual device dimensions and pathology; prepare adjacent sizes, avoid force, check cuff pressure per tube instructions and avoid excessive pressure. Nasal size is not calculated. Newborns, preterm and airway abnormalities require specialist guidance.', 'warn');
     sectionHead('Insertion depth — reference only');
     equipmentRow('6 months', 'Oral 11.5 cm / nasal 13 cm', 'At teeth/gums or nostril respectively.');
     equipmentRow('1 year', 'Oral 12 cm / nasal 14 cm', '');
@@ -2522,15 +2555,23 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Sources: ANZCOR 12.2 PALS (2026; external emergency reference, not neonatal/perioperative protocol); ESAIC/BJA neonatal and infant airway guideline 2024 (PMID 38018248).', 'info');
   }
 
+  function renderETTDoses() {
+    doseRow('ett_cuffed_mm','Cuffed tube','Age/4 + 3.5, rounded down to a half size','Ages 2–12','Standard age formula (Duracher).');
+    doseRow('ett_uncuffed_mm','Uncuffed tube','Age/4 + 4, rounded down to a half size','Ages 2–8','Standard age formula (Cole).');
+    doseRow('ett_oral_depth_cm','Oral depth','Age/2 + 12','Ages 1–12','ANZCOR 12.2 pediatric reference.');
+  }
   function renderETT() {
     titleWithFav('Endotracheal tube', 'Starting references; confirm size and depth clinically.', 'eq-ett');
+    sectionHead('For this child, by age');
+    renderETTDoses();
     renderETTReference();
   }
   registerStep('eq-ett', 'Endotracheal tube', renderETT, ['Home', 'Equipment']);
 
   function renderAirwayReference() {
     sectionHead('Supraglottic airway');
-    note('For the Ambu AuraOnce only, manufacturer weight bands (kg) and size: &lt;5 → 1; 5–10 → 1.5; 10–20 → 2; 20–30 → 2.5; 30–50 → 3; 50–70 → 4; 70–100 → 5; &gt;100 → 6. Check exact model, current package IFU, boundary overlap, anatomy and fit; other brands differ. Use measured weight; no estimated-weight automatic recommendation.', 'info');
+    doseRow('lma_ambu_size','Ambu LMA size','By weight','AuraOnce and AuraGain use the same bands','Ambu data sheets for AuraOnce and AuraGain.');
+    note('For the Ambu AuraOnce and AuraGain, manufacturer weight bands (kg) and size: &lt;5 → 1; 5–10 → 1.5; 10–20 → 2; 20–30 → 2.5; 30–50 → 3; 50–70 → 4; 70–100 → 5; &gt;100 → 6. Check exact model, current package IFU, boundary overlap, anatomy and fit; other brands differ. Use measured weight; no estimated-weight automatic recommendation.', 'info');
     note('Inflate only enough for effective seal; measure pressure with a manometer. AuraOnce maximum intracuff pressure 60 cm H₂O; labeled maximum inflation volume is a limit, not the desired fill volume. Recheck after positioning. SGAs do not guarantee aspiration protection.', 'warn');
     sectionHead('Mask, OPA and laryngoscope');
     equipmentRow('Face mask', 'Fit face; verify seal', 'Prepare adjacent sizes; brand numbering/colors differ.');
@@ -2592,7 +2633,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderPediatricEBVReference() {
     sectionHead('Estimated blood volume (EBV) — planning only');
-    note('Reference ranges differ across texts and by gestation, age, body habitus and physiology. ACCP 2022 pediatric perioperative opinion: preterm neonate 90–100 mL/kg, term neonate ~80 mL/kg; after 3 months ~70 mL/kg. Other neonatal surgical references use term 80–90 mL/kg and infants &gt;3 months 70–75 mL/kg. The ranges are not measured blood volume. Use clinician-verified measured weight and age/gestation-specific EBV; no default age-derived numeric output pending validation. Sources: PMC9400189; PMC7807903.', 'info');
+    doseRow('ebv_ml','Estimated blood volume','You choose the mL/kg','Term newborn 80–90, infant 75–80, child 70–75','Ranges below.');
+    note('Reference ranges differ across texts and by gestation, age, body habitus and physiology. ACCP 2022 pediatric perioperative opinion: preterm neonate 90–100 mL/kg, term neonate ~80 mL/kg; after 3 months ~70 mL/kg. Other neonatal surgical references use term 80–90 mL/kg and infants &gt;3 months 70–75 mL/kg. The ranges are not measured blood volume. Use clinician-verified measured weight and age/gestation-specific EBV. Sources: PMC9400189; PMC7807903.', 'info');
   }
 
   function renderPediatricComponentReference() {
@@ -2606,7 +2648,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderMABL() {
     titleWithFav('MABL — maximum allowable blood loss', 'Planning reference only; not a transfusion trigger.', 'eq-mabl');
-    note('Published planning approximation: MABL = EBV × (starting Hct − lowest acceptable Hct) / starting Hct. Use clinician-verified EBV and contemporaneous measured Hct; lowest acceptable Hct is individualized by age, gestation, cardiac disease, respiratory support, oxygen delivery and clinical context. Assumes isovolemic dilution and is not valid as a trigger during uncontrolled hemorrhage. Automated result paused pending independent clinical validation of EBV selection and calculation. Use a locally validated tool while this is under review.', 'warn');
+    doseRow('mabl_ml','Allowable blood loss','EBV × (starting Hct − lowest Hct) ÷ starting Hct','You enter all three','Standard formula.');
+    note('Published planning approximation: MABL = EBV × (starting Hct − lowest acceptable Hct) / starting Hct. Use clinician-verified EBV and contemporaneous measured Hct; lowest acceptable Hct is individualized by age, gestation, cardiac disease, respiratory support, oxygen delivery and clinical context. Assumes isovolemic dilution and is not valid as a trigger during uncontrolled hemorrhage.', 'warn');
     renderPediatricEBVReference();
     note('Reassess measured blood loss, physiology, serial Hct/Hb and adequacy of source control; do not wait for a calculated MABL before treating shock. Source: pediatric perioperative review PMC6761773; AABB 2023 (PMID 37824153).', 'info');
   }
@@ -2639,14 +2682,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('2 — Induction');
     note('See '+pl('cat-induction','induction medication references')+'; propofol induction label ≥3 years; individualize dose and monitor.','warn');
-    doseRow('fentanyl_induction_iv','Fentanyl, induction','2–3 mcg/kg IV (max 100 mcg)','Age 2 and up; less with other sedatives','US label: as low as 2–3 mcg/kg for ages 2–12. The 100 mcg limit is from the Queensland and Oregon pediatric charts. 1 mcg/kg is reasonable but not calculated yet.');
-    drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Pre-prop, reduces injection pain', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
+    doseRow('fentanyl_low_iv','Fentanyl, small dose','0.5–2 mcg/kg IV (max 100 mcg)','1 mcg/kg is typical at induction; repeat during a long case or for pain','Queensland Children\'s Hospital 2024 uses 0.5–1 mcg/kg for pain. The US label gives no dose under age 2.');
+    note('For 2–3 mcg/kg see '+pl('cat-opioids','Opioids')+'.','info');
+    doseRow('lidocaine_intubation_iv','Lidocaine IV','1–1.5 mg/kg IV (max 100 mg)','Before propofol or laryngoscopy','Counts toward the total local anesthetic for the case.');
 
     sectionHead('3 — Paralytic');
     drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
 
     sectionHead('4 — Antibiotics');
-    drug({ name: 'Cefazolin', dose: '25 mg/kg IV', sub: 'Some sites use 30 mg/kg · re-dose q4h', perKg: 25, cap: 2000, src: 'Re-dose q4h (Metropolitan & ASHP); q2h cardiac/CPB. Within 60 min of incision; vanco within 120 min. Dose: guidelines 30 mg/kg, 25 also used.' });
+    doseRow('cefazolin_prophylaxis_iv','Cefazolin','30 mg/kg IV (max 2 g; 3 g from 120 kg)','Within 60 min of incision; repeat at 4 h (2 h cardiac)','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
 
     sectionHead('5 — PONV prophylaxis');
     drugRule('ondansetron_ponv_iv', { sub: 'PONV prevention; end of case per consensus' });
@@ -2660,8 +2704,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     doseRow('glycopyrrolate_reversal_iv','Glycopyrrolate, with neostigmine','0.2 mg for each 1 mg of neostigmine','Follows the neostigmine dose you chose','US label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=516cc4f8-3583-4405-ab66-29d4fcc56d05');
 
     sectionHead('7 — Postop analgesia');
-    drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', sub: 'PRN — peri-emergence', perKgLow: 1, perKgHigh: 2, unit: 'mcg', conc: 'fentanyl' });
-    drug({ name: 'Toradol', dose: '0.5 mg/kg IV', sub: 'Off-label; verify age-specific protocol, renal function and bleeding risk', perKg: 0.5, cap: 15, conc: 'toradol' });
+    note('More fentanyl at wake-up: use the small-dose card under Induction, above.','info');
+    doseRow('ketorolac_iv','Ketorolac','0.5 mg/kg IV (max 15 mg)','One dose, age 2 and up. Off label','Widely used off label after surgery. Cochrane 2018 rated the evidence very low quality. A current US injection label says it is not indicated in children.');
   }
   registerStep('b-routineGA', 'Routine GA setup', renderBundleRoutineGA, ['Home', 'Bundles']);
 
@@ -2677,13 +2721,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Once IV is in');
     note('If transitioning to IV anesthesia, individualize hypnotic dose based on existing volatile depth, age and cardiorespiratory status; see '+pl('cat-induction','induction reference')+'.','warn');
-    drug({ name: 'Fentanyl', dose: '1–2 mcg/kg IV', perKgLow: 1, perKgHigh: 2, cap: 100, unit: 'mcg', conc: 'fentanyl' });
+    doseRow('fentanyl_low_iv','Fentanyl, small dose','0.5–2 mcg/kg IV (max 100 mcg)','1 mcg/kg is typical at induction; repeat during a long case or for pain','Queensland Children\'s Hospital 2024 uses 0.5–1 mcg/kg for pain. The US label gives no dose under age 2.');
     drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
 
     sectionHead('Laryngospasm rescue (have these drawn up)');
     drug({ name: 'Propofol', dose: '0.5–1 mg/kg IV', sub: 'First-line break', perKgLow: 0.5, perKgHigh: 1, conc: 'propofol' });
     doseRow('succinylcholine_emergency_iv','Succinylcholine IV, emergency airway','1–2 mg/kg IV (max 150 mg)','Label: 2 mg/kg in infants and small children, 1 mg/kg in older children','US label; boxed warning for hyperkalemic arrest with hidden myopathy. The 150 mg limit is from Queensland Children\'s Hospital 2024. Smaller doses (0.1–0.5 mg/kg) can break laryngospasm but are not calculated here. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
-    drug({ name: 'Succinylcholine IM', dose: '4 mg/kg', sub: 'If no IV yet (anterolateral thigh)', perKg: 4, cap: 150, conc: 'succinylcholine' });
+    doseRow('succinylcholine_im','Succinylcholine IM','3–4 mg/kg IM (max 150 mg)','No IV access','US label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c');
     doseRow('atropine_intubation_iv','Atropine','0.02 mg/kg IV (max 0.5 mg)','Before intubation or succinylcholine in selected children; no minimum dose here','AHA/AAP PALS: no minimum dose before emergency intubation. The 0.1 mg minimum is for treating bradycardia.');
   }
   registerStep('b-mask', 'Mask induction', renderBundleMask, ['Home', 'Bundles']);
@@ -2696,7 +2740,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('3 min normal tidal breathing of 100% O2, OR 8 vital-capacity breaths. Peds desat fast (lower FRC : O2 consumption ratio).', 'info');
 
     sectionHead('Pre-treatment (optional)');
-    drug({ name: 'Lidocaine', dose: '1 mg/kg IV', sub: 'Blunt laryngoscopy response', perKg: 1, cap: 100, conc: 'lidocaine_iv' });
+    doseRow('lidocaine_intubation_iv','Lidocaine IV','1–1.5 mg/kg IV (max 100 mg)','Before propofol or laryngoscopy','Counts toward the total local anesthetic for the case.');
     doseRow('atropine_intubation_iv','Atropine','0.02 mg/kg IV (max 0.5 mg)','Before intubation or succinylcholine in selected children; no minimum dose here','AHA/AAP PALS: no minimum dose before emergency intubation. The 0.1 mg minimum is for treating bradycardia.');
 
     sectionHead('Induction');
@@ -2739,7 +2783,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Airway equipment');
     row('Circuit / bag / face mask', 'Verify patient-size fit', 'Check equipment, dead space/compliance, seal and backup.');
     row('OPA / SGA / laryngoscope', 'Prepare appropriate sizes and rescue devices', 'See ' + 'Airway adjuncts for device-specific references; verify package and fit.');
-    row('Oral / nasal ETT', 'Verify size and depth', 'Use age/GA and weight references; prepare adjacent sizes; no auto output.');
+    renderETTDoses();
+    row('Nasal ETT, and any tube under age 2', 'Verify size and depth', 'Use the age and weight references; prepare adjacent sizes.');
     note('See ' + pl('eq-ett','Endotracheal tube') + ' and ' + pl('eq-airway','Airway adjuncts') + ' for shared reference guidance.', 'info');
     sectionHead('Monitoring');
     renderBPCuffReference();
@@ -2766,7 +2811,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Balanced resuscitation — pediatric trauma evidence');
     note('Prioritize early blood products over repeated crystalloid in traumatic hemorrhagic shock (AHA/AAP PALS 2025; pediatric trauma consensus 2023). TAXI-CAB suggests RBC:plasma:platelets ratios between 2:1:1 and 1:1:1 may be considered in critically injured children with hemorrhagic shock; low-certainty consensus, not a universal weight-based component shipping prescription. Pediatric LTOWB may be considered where blood-bank approved and available; evidence is predominantly observational and age/titer limits are protocol-specific. Follow local emergency issue and pediatric MTP, then individualize to bleeding, lab/VET results and response; coordinate ongoing components and deactivation with blood bank.', 'info');
     sectionHead('Adjuncts');
-    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under trauma/MTP protocol; pediatric efficacy evidence is limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA. No automated dose until local protocol approved.', 'warn');
+    doseRow('tranexamic_trauma_iv','Tranexamic acid, trauma','15 mg/kg IV over 10 min (max 1 g)','Under age 12, within 3 hours of injury','Australian National Blood Authority pediatric guideline. Accepted for this app by Dr. Young, 2026-12-29.');
+    note('<strong>Trauma TXA:</strong> consider early (within 3 hours of injury) in hemorrhagic shock under trauma/MTP protocol; pediatric efficacy evidence is limited. Australian NBA pediatric guideline example for children &lt;12 years: 15 mg/kg IV over 10 min (max 1 g), then 2 mg/kg/h (max 125 mg/h) for up to 8 h or until bleeding controlled. Not a surgical TXA regimen; adolescents per local guidance. Check renal function and prior TXA.', 'warn');
     note('Citrate-related hypocalcemia: monitor ionized calcium and ECG during rapid transfusion; replace toward normal using pediatric protocol and measured ionized calcium. Verify salt, concentration, secure access and repeat testing; calcium salts not volume-equivalent; do not co-infuse with citrated blood. No automated dose pending blood bank/pharmacy review.', 'warn');
     note('Acidosis: correct hemorrhage, tissue perfusion and ventilation. Do not give bicarbonate automatically for a pH cutoff; severe refractory acidemia or a specific indication needs individualized critical care assessment, including ventilation/electrolytes. No automated bicarbonate dose here.', 'warn');
     sectionHead('Serial assessment — not automatic transfusion triggers');

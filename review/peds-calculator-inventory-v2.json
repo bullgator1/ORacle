@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "date": "2026-12-29",
  "items": [
   {
@@ -93,7 +93,7 @@
   {
    "group": "routine",
    "item": "Fentanyl 2-3 mcg/kg, induction",
-   "pages": "cat-opioids b-routineGA",
+   "pages": "cat-opioids",
    "state": "released",
    "dependency": "",
    "rule": "fentanyl_induction_iv"
@@ -108,67 +108,123 @@
   },
   {
    "group": "routine",
-   "item": "Fentanyl 0.5-2 mcg/kg, after induction or at wake-up",
-   "pages": "b-routineGA b-mask",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "item": "Fentanyl 0.5-2 mcg/kg, age 6 months and up",
+   "pages": "cat-opioids b-routineGA b-mask",
+   "state": "released",
+   "dependency": "",
    "rule": "fentanyl_low_iv"
   },
   {
    "group": "routine",
-   "item": "Morphine 0.05-0.1 mg/kg",
+   "item": "Morphine 0.05-0.1 mg/kg, max 10 mg",
    "pages": "cat-opioids",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found. Also: what maximum? The stored 10 mg has no source.",
+   "state": "released",
+   "dependency": "",
    "rule": "morphine_iv"
   },
   {
    "group": "routine",
    "item": "Midazolam 0.05 mg/kg IV, max 2 mg",
    "pages": "cat-preop",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "midazolam_premed_iv"
   },
   {
    "group": "routine",
    "item": "Glycopyrrolate 0.004 mg/kg IM",
    "pages": "cat-preop",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "glycopyrrolate_premed_im"
   },
   {
    "group": "routine",
    "item": "Glycopyrrolate 0.004 mg/kg IV, max 0.1 mg",
    "pages": "cat-emergency",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "glycopyrrolate_intraop_iv"
   },
   {
    "group": "routine",
    "item": "Acetaminophen IV, every 6 h",
    "pages": "cat-preop cat-analgesics",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "acetaminophen_q6h_iv"
   },
   {
    "group": "routine",
    "item": "Acetaminophen IV, every 4 h",
    "pages": "cat-preop cat-analgesics",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "acetaminophen_q4h_iv"
   },
   {
    "group": "routine",
-   "item": "Cefazolin prophylaxis",
+   "item": "Cefazolin 30 mg/kg, max 2 g",
    "pages": "cat-abx b-routineGA",
    "state": "built_awaiting_verification",
-   "dependency": "Decision: 25, 30 or 40 mg/kg? The app cites all three.",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
    "rule": "cefazolin_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Cefoxitin 40 mg/kg",
+   "pages": "cat-abx",
+   "rule": "cefoxitin_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Ceftriaxone 50 mg/kg",
+   "pages": "cat-abx",
+   "rule": "ceftriaxone_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Vancomycin 15 mg/kg",
+   "pages": "cat-abx",
+   "rule": "vancomycin_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Clindamycin 10 mg/kg",
+   "pages": "cat-abx",
+   "rule": "clindamycin_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Ampicillin-sulbactam 50 mg/kg of ampicillin",
+   "pages": "cat-abx",
+   "rule": "ampicillin_sulbactam_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Metronidazole 15 mg/kg",
+   "pages": "cat-abx",
+   "rule": "metronidazole_prophylaxis_iv"
+  },
+  {
+   "group": "routine",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "item": "Ciprofloxacin 10 mg/kg",
+   "pages": "cat-abx",
+   "rule": "ciprofloxacin_prophylaxis_iv"
   },
   {
    "group": "routine",
@@ -180,26 +236,26 @@
   },
   {
    "group": "routine",
-   "item": "Vecuronium 0.025 mg/kg, maintenance",
+   "item": "Vecuronium 0.01-0.015 mg/kg, maintenance",
    "pages": "cat-nmb",
-   "state": "held",
-   "dependency": "Label says 0.01-0.015 mg/kg. Decision: change the card?",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "vecuronium_maintenance_iv"
   },
   {
    "group": "routine",
    "item": "Cisatracurium 0.1-0.15 mg/kg, intubation, ages 2-12",
    "pages": "cat-nmb",
-   "state": "built_awaiting_verification",
-   "dependency": "Label checked. Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "cisatracurium_intubation_iv"
   },
   {
    "group": "routine",
    "item": "Atracurium 0.4-0.5 mg/kg, intubation, age 2 and up",
    "pages": "cat-nmb",
-   "state": "built_awaiting_verification",
-   "dependency": "Label checked. Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "atracurium_intubation_iv"
   },
   {
@@ -214,24 +270,24 @@
    "group": "routine",
    "item": "Lidocaine 1-1.5 mg/kg IV before intubation",
    "pages": "cat-induction b-routineGA b-rsi",
-   "state": "held",
-   "dependency": "Decision: keep it? It adds to the local anesthetic total, and the benefit is small.",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "lidocaine_intubation_iv"
   },
   {
    "group": "routine",
    "item": "Naloxone 1-5 mcg/kg, postop",
    "pages": "cat-reversal",
-   "state": "held",
-   "dependency": "Decision: the card gives 1-5 mcg/kg, the US label 10 mcg/kg for children. Which one?",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "naloxone_postop_iv"
   },
   {
    "group": "routine",
    "item": "Fentanyl 4-10 mcg/kg",
    "pages": "cat-opioids",
    "state": "held",
-   "dependency": "Decision: remove? High-dose and cardiac use only.",
+   "dependency": "Settled 2026-12-29: reference text only. Dr. Young usually gives 1 mcg/kg and repeats it.",
    "rule": null
   },
   {
@@ -244,19 +300,19 @@
   },
   {
    "group": "routine",
-   "item": "Ketorolac 0.5 mg/kg",
+   "item": "Ketorolac 0.5 mg/kg, one dose, max 15 mg",
    "pages": "cat-analgesics b-routineGA",
-   "state": "held",
-   "dependency": "Decision: a current US injection label (Pfizer) says it is not indicated in children. Keep the card?",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "ketorolac_iv"
   },
   {
    "group": "routine",
    "item": "Ibuprofen 10 mg/kg PO",
    "pages": "cat-preop cat-analgesics",
-   "state": "held",
-   "dependency": "Needs the product, time of last dose, and other NSAIDs. The 10 mg/kg label dose is still to be confirmed.",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "ibuprofen_po"
   },
   {
    "group": "routine",
@@ -279,7 +335,7 @@
    "item": "Diphenhydramine 0.25 mg/kg",
    "pages": "cat-analgesics cat-antiemetics",
    "state": "held",
-   "dependency": "Decision: 0.25 mg/kg for nausea is not a label dose. Keep, change or remove?",
+   "dependency": "Settled 2026-12-29 by Dr. Young: reference text only.",
    "rule": null
   },
   {
@@ -304,14 +360,6 @@
    "pages": "cat-preop cat-induction ref-midaz-routes ref-ketamine-routes",
    "state": "held",
    "dependency": "Needs local products and protocols.",
-   "rule": null
-  },
-  {
-   "group": "routine",
-   "item": "Cefoxitin, ceftriaxone, vancomycin, clindamycin, ampicillin-sulbactam, metronidazole, ciprofloxacin",
-   "pages": "cat-abx",
-   "state": "held",
-   "dependency": "Decision: adopt one pediatric antibiotic table. Sources on the card disagree.",
    "rule": null
   },
   {
@@ -422,8 +470,8 @@
    "group": "emergency",
    "item": "Epinephrine IM, anaphylaxis",
    "pages": "em-anaphylaxis cat-emergency",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found. Published charts use fixed bands instead of the US label rule.",
+   "state": "released",
+   "dependency": "",
    "rule": "epinephrine_anaphylaxis_im"
   },
   {
@@ -438,24 +486,24 @@
    "group": "emergency",
    "item": "Succinylcholine 3-4 mg/kg IM",
    "pages": "cat-nmb em-laryngospasm b-mask",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "succinylcholine_im"
   },
   {
    "group": "emergency",
    "item": "Tranexamic acid 15 mg/kg, trauma",
    "pages": "em-hemorrhage",
-   "state": "built_awaiting_verification",
-   "dependency": "Decision: adopt the Australian dose at Met? Published expected doses exist.",
+   "state": "released",
+   "dependency": "",
    "rule": "tranexamic_trauma_iv"
   },
   {
    "group": "emergency",
    "item": "Albuterol for hyperkalemia",
    "pages": "em-hyperk",
-   "state": "built_awaiting_verification",
-   "dependency": "Decision: adopt the Melbourne weight bands?",
+   "state": "released",
+   "dependency": "",
    "rule": "albuterol_hyperkalemia_neb"
   },
   {
@@ -567,7 +615,7 @@
    "item": "Tranexamic acid infusion",
    "pages": "em-hemorrhage",
    "state": "held",
-   "dependency": "Follows the TXA decision, then the pump library.",
+   "dependency": "Needs the smart-pump library.",
    "rule": null
   },
   {
@@ -582,8 +630,8 @@
    "group": "volume",
    "item": "Lipid bolus 1.5 mL/kg, under 70 kg",
    "pages": "em-last",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "lipid_bolus_iv"
   },
   {
@@ -638,40 +686,40 @@
    "group": "nonmedication",
    "item": "Cuffed tube size",
    "pages": "eq-ett b-room",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "ett_cuffed_mm"
   },
   {
    "group": "nonmedication",
    "item": "Uncuffed tube size",
    "pages": "eq-ett b-room",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "ett_uncuffed_mm"
   },
   {
    "group": "nonmedication",
    "item": "Oral tube depth",
    "pages": "eq-ett b-room",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "ett_oral_depth_cm"
   },
   {
    "group": "nonmedication",
    "item": "Estimated blood volume",
    "pages": "eq-fluids eq-mabl em-hemorrhage",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "ebv_ml"
   },
   {
    "group": "nonmedication",
    "item": "Allowable blood loss",
    "pages": "eq-mabl",
-   "state": "built_awaiting_verification",
-   "dependency": "Needs your expected answers on the worksheet. No published worked dose found.",
+   "state": "released",
+   "dependency": "",
    "rule": "mabl_ml"
   },
   {
@@ -692,11 +740,11 @@
   },
   {
    "group": "nonmedication",
-   "item": "LMA size",
+   "item": "LMA size, Ambu",
    "pages": "eq-airway",
-   "state": "held",
-   "dependency": "Brand-specific bands that overlap. Which LMA does Met stock?",
-   "rule": null
+   "state": "released",
+   "dependency": "",
+   "rule": "lma_ambu_size"
   },
   {
    "group": "nonmedication",
