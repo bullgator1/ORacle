@@ -625,7 +625,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div id="stage"></div>
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
-    Always verify doses against the actual vial concentration and current institutional protocols. A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are never calculated.<br>
+    Always verify doses against the actual vial concentration and current institutional protocols. A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are not calculated, except the 20% lipid bolus.<br>
     Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
@@ -1495,7 +1495,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       };
       stage.appendChild(done);
       const browse = el('button','btn-primary','Browse references without patient'); browse.onclick=()=>{referenceOnly=true;goHome();};stage.appendChild(browse);
-      stage.appendChild(el('div', 'note', '<strong>Without a patient:</strong> browse references only. With a measured weight and age, some cards calculate a dose. Drug volumes (mL) are never calculated.'));
+      stage.appendChild(el('div', 'note', '<strong>Without a patient:</strong> browse references only. With a measured weight and age, some cards calculate a dose. Drug volumes (mL) are not calculated, except the 20% lipid bolus.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
@@ -1506,7 +1506,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
     // Patient is set — show home with sections in order of frequency-of-use
     title('Home');
-    note('A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are never calculated.','warn');
+    note('A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are not calculated, except the 20% lipid bolus.','warn');
 
     // Favorites first (if any) — user-customized pins
     if (favorites.length > 0) {
@@ -1642,7 +1642,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       'acetaminophen_q6h_iv', 'acetaminophen_q4h_iv', 'ketorolac_iv', 'ibuprofen_po',
       'cisatracurium_intubation_iv', 'atracurium_intubation_iv', 'vecuronium_maintenance_iv', 'ett_cuffed_mm',
       'ett_uncuffed_mm', 'ett_oral_depth_cm', 'lma_ambu_size', 'ebv_ml',
-      'mabl_ml']);
+      'mabl_ml',
+      // 2026-12-29, surgical antibiotics
+      'cefazolin_prophylaxis_iv', 'cefoxitin_prophylaxis_iv', 'ceftriaxone_prophylaxis_iv', 'vancomycin_prophylaxis_iv',
+      'clindamycin_prophylaxis_iv', 'ampicillin_sulbactam_prophylaxis_iv', 'metronidazole_prophylaxis_iv', 'ciprofloxacin_prophylaxis_iv']);
     const STEROIDAL = ['rocuronium', 'vecuronium'];
     const NONDEPOLARIZING = ['rocuronium', 'vecuronium', 'cisatracurium', 'atracurium'];
     const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -1786,8 +1789,6 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       lma_ambu_size: { formula: 'lma', unit: '', dp: 1, from: 0 },
       ebv_ml: { pick: [70, 75, 80, 85, 90, 95], unit: 'mL', dp: 0, from: 0 },
       mabl_ml: { formula: 'mabl', nums: [['ebvPerKg', 'Blood volume, mL/kg (such as 70)'], ['hctStart', 'Starting Hct, %'], ['hctLow', 'Lowest Hct you would accept, %']], unit: 'mL', dp: 0, from: 1 / 12 },
-      // Built, not released. RSI: Dr. Young chose the US label, 2026-12-29. Antibiotics: waiting for his check of the numbers.
-      rocuronium_rsi_iv: { perKg: 1.2, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'RSI', ask: NMBA_ASK },
       cefazolin_prophylaxis_iv: { perKg: 30, formula: 'cefazolin', unit: 'mg', dp: 0, from: 1 / 12, ask: 'Severe allergy to cefazolin, kidney disease, or already on antibiotics?' },
       cefoxitin_prophylaxis_iv: { perKg: 40, cap: 2000, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Severe penicillin or cephalosporin allergy, kidney disease, or already on antibiotics?' },
       ceftriaxone_prophylaxis_iv: { perKg: 50, cap: 2000, unit: 'mg', dp: 0, from: 0.25, ask: 'Severe penicillin or cephalosporin allergy, high bilirubin, or already on antibiotics?' },
@@ -1795,7 +1796,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       clindamycin_prophylaxis_iv: { perKg: 10, cap: 900, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Clindamycin allergy, past C. diff, or already on antibiotics?' },
       vancomycin_prophylaxis_iv: { perKg: 15, cap: 1500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Vancomycin allergy, kidney disease, or already on antibiotics?' },
       metronidazole_prophylaxis_iv: { perKg: 15, cap: 500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Metronidazole allergy, liver disease, or already on antibiotics?' },
-      ciprofloxacin_prophylaxis_iv: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 1, ask: 'Quinolone allergy, long QT, myasthenia, or already on antibiotics?' }
+      ciprofloxacin_prophylaxis_iv: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 1, ask: 'Quinolone allergy, long QT, myasthenia, or already on antibiotics?' },
+      // Built, not released. RSI: Dr. Young chose the US label, 2026-12-29.
+      rocuronium_rsi_iv: { perKg: 1.2, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'RSI', ask: NMBA_ASK }
     });
     // Tubes round DOWN to a half size: a cuffed 4.75 is a 4.5 with a 5.0 ready.
     const half = x => Math.floor((x + 1e-9) * 2) / 2;
@@ -2005,6 +2008,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     acetaminophen_q4h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
     ketorolac_iv: 'Off label in children. One dose.', ibuprofen_po: 'Every 6–8 h. Max 40 mg/kg a day.',
     ett_cuffed_mm: 'Have a half size up and down ready.', ett_uncuffed_mm: 'Have a half size up and down ready.', ett_oral_depth_cm: 'Confirm with capnography and both sides of the chest.',
+    cefazolin_prophylaxis_iv: 'Within 60 min of incision.', cefoxitin_prophylaxis_iv: 'Within 60 min of incision.',
+    ceftriaxone_prophylaxis_iv: 'Never mix with calcium.', vancomycin_prophylaxis_iv: 'Over at least 60 min. Start 60–120 min before incision.',
+    clindamycin_prophylaxis_iv: 'Within 60 min of incision. Infuse slowly.', ampicillin_sulbactam_prophylaxis_iv: 'This is the ampicillin part. Each 1.5 g of the combined drug has 1 g of ampicillin.',
+    metronidazole_prophylaxis_iv: 'Within 60 min of incision.', ciprofloxacin_prophylaxis_iv: 'Over 60 min. Start 60–120 min before incision.',
     lma_ambu_size: 'Check the package and the fit.', ebv_ml: 'An estimate for planning.', mabl_ml: 'For planning only. Do not wait for this number if the child is unstable.',
     maintenance_421: 'An estimate for isotonic fluid. Adjust for losses, glucose and sodium.'
   };

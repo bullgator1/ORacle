@@ -39,14 +39,14 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Naloxone 1-5 mcg/kg, postop | cat-reversal | On | — |
 | Ketorolac 0.5 mg/kg, one dose, max 15 mg | cat-analgesics b-routineGA | On | — |
 | Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | On | — |
-| Cefazolin 30 mg/kg, max 2 g | cat-abx b-routineGA | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Cefoxitin 40 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Ceftriaxone 50 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Vancomycin 15 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Clindamycin 10 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Ampicillin-sulbactam 50 mg/kg of ampicillin | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Metronidazole 15 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
-| Ciprofloxacin 10 mg/kg | cat-abx | Built, off | Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet. |
+| Cefazolin 30 mg/kg, max 2 g | cat-abx b-routineGA | On | — |
+| Cefoxitin 40 mg/kg | cat-abx | On | — |
+| Ceftriaxone 50 mg/kg | cat-abx | On | — |
+| Vancomycin 15 mg/kg | cat-abx | On | — |
+| Clindamycin 10 mg/kg | cat-abx | On | — |
+| Ampicillin-sulbactam 50 mg/kg of ampicillin | cat-abx | On | — |
+| Metronidazole 15 mg/kg | cat-abx | On | — |
+| Ciprofloxacin 10 mg/kg | cat-abx | On | — |
 | Rocuronium 0.15 mg/kg, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
 | Cisatracurium and atracurium, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
 | Fentanyl 4-10 mcg/kg | cat-opioids | Held | Settled 2026-12-29: reference text only. Dr. Young usually gives 1 mcg/kg and repeats it. |

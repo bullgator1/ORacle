@@ -1,10 +1,10 @@
 {
  "schemaVersion": 1,
- "status": "Worked by hand by Claude from each stated rule, not copied from the app, then checked by Dr. Young in the worksheet on 2026-12-29 (67 of its 73 rows). Separate from his 26 original fixtures.",
+ "status": "Worked by hand by Claude from each stated rule, not copied from the app, then checked by Dr. Young on 2026-12-29: 67 of the 73 rows on the Doses tab, and all 25 rows on the Antibiotics tab. Separate from his 26 original fixtures.",
  "worksheet": "https://claude.ai/artifact/MVxUwsd5jnTEsTpJGSoNn3",
  "notUsed": [
   "3 fentanyl 4-10 mcg/kg rows: that dose stays reference text",
-  "3 cefazolin 25 mg/kg rows: replaced by the guideline 30 mg/kg, not yet checked"
+  "3 cefazolin 25 mg/kg rows: replaced by the guideline 30 mg/kg on the Antibiotics tab"
  ],
  "cases": [
   {
@@ -441,6 +441,156 @@
   },
   {
    "rule": "ibuprofen_po",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 400
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 300
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 600
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 1500
+  },
+  {
+   "rule": "cefazolin_prophylaxis_iv",
+   "ageYears": 16,
+   "weightKg": 70,
+   "expected": 2000
+  },
+  {
+   "rule": "cefoxitin_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 400
+  },
+  {
+   "rule": "cefoxitin_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 800
+  },
+  {
+   "rule": "cefoxitin_prophylaxis_iv",
+   "ageYears": 15,
+   "weightKg": 60,
+   "expected": 2000
+  },
+  {
+   "rule": "ceftriaxone_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 500
+  },
+  {
+   "rule": "ceftriaxone_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 1000
+  },
+  {
+   "rule": "ceftriaxone_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 2000
+  },
+  {
+   "rule": "vancomycin_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 150
+  },
+  {
+   "rule": "vancomycin_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 300
+  },
+  {
+   "rule": "vancomycin_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 750
+  },
+  {
+   "rule": "clindamycin_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 100
+  },
+  {
+   "rule": "clindamycin_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 200
+  },
+  {
+   "rule": "clindamycin_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 500
+  },
+  {
+   "rule": "ampicillin_sulbactam_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 500
+  },
+  {
+   "rule": "ampicillin_sulbactam_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 1000
+  },
+  {
+   "rule": "ampicillin_sulbactam_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 2000
+  },
+  {
+   "rule": "metronidazole_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 150
+  },
+  {
+   "rule": "metronidazole_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 300
+  },
+  {
+   "rule": "metronidazole_prophylaxis_iv",
+   "ageYears": 14,
+   "weightKg": 50,
+   "expected": 500
+  },
+  {
+   "rule": "ciprofloxacin_prophylaxis_iv",
+   "ageYears": 1,
+   "weightKg": 10,
+   "expected": 100
+  },
+  {
+   "rule": "ciprofloxacin_prophylaxis_iv",
+   "ageYears": 5,
+   "weightKg": 20,
+   "expected": 200
+  },
+  {
+   "rule": "ciprofloxacin_prophylaxis_iv",
    "ageYears": 14,
    "weightKg": 50,
    "expected": 400
