@@ -2469,170 +2469,34 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // package inserts, Iowa Head & Neck protocols, StatPearls, and ASRA-aligned reviews.
   // These are SYSTEMIC-TOXICITY ceilings; doses to avoid LOCAL toxicity may be lower,
   // and true safe dose varies with injection site vascularity and patient factors.
-  const LA_AGENTS = {
-    lidocaine:      {name:'Lidocaine',      plain:4.5, epi:7,   capPlain:300, capEpi:500,  conc:[0.5,1,2], note:''},
-    mepivacaine:    {name:'Mepivacaine',    plain:4.5, epi:6.6, capPlain:400, capEpi:500,  conc:[1,1.5,2], note:'+epi cap ≈500 mg (400 mg if levonordefrin).'},
-    bupivacaine:    {name:'Bupivacaine',    plain:2,   epi:3,   capPlain:175, capEpi:225,  conc:[0.25,0.5,0.75], note:'Some texts cite 2.5 mg/kg plain. Disproportionately cardiotoxic — be conservative; 24-h cap 400 mg.'},
-    ropivacaine:    {name:'Ropivacaine',    plain:3,   epi:3.5, capPlain:225, capEpi:225,  conc:[0.2,0.5,0.75,1], note:'Cap ≈225 mg per single dose.'},
-    chloroprocaine: {name:'Chloroprocaine', plain:11,  epi:14,  capPlain:800, capEpi:1000, conc:[1,2,3], note:'Ester; very short half-life. Repeat doses still accumulate.'},
-    prilocaine:     {name:'Prilocaine',     plain:6,   epi:8,   capPlain:600, capEpi:600,  conc:[1,2,4], note:'Methemoglobinemia: hard 600 mg ceiling regardless of weight/epi. metHb can occur below max dose — avoid in anemia, G6PD deficiency, infants <6 mo, cardiopulmonary compromise.'}
-  };
-
-  function laConcLabel(c) { return (c % 1 === 0 ? c.toFixed(0) : c.toString()) + '%'; }
-
   function renderLARoot() {
     title('Local anesthetic — max dose', 'Pick a mode.');
     stage.appendChild(optGrid([
-      {title:'Standard max-dose calculator', sub:'Infiltration / peripheral nerve block — single agent, ± epi', onClick:()=>go('Calculator', 'la-calc', renderLACalc)},
+      {title:'Single-dose reference', sub:'Infiltration / peripheral nerve block — single agent, ± epi', onClick:()=>go('Single-dose reference', 'la-calc', renderLACalc)},
       {title:'Mixing two agents', sub:'Are maxima additive? Combined toxicity budget', onClick:()=>go('Mixing', 'la-mix', renderLAMixing)},
       {title:'Redosing & continuous catheters', sub:'Labor · thoracic epidural · peripheral catheter · repeat-dose guidance', onClick:()=>go('Redosing', 'la-redose', renderLARedose)},
-      {title:'Tumescent / liposuction', sub:'Why the limit is ~10× higher — dilute lidocaine only', urgent:true, onClick:()=>go('Tumescent', 'la-tumescent', renderLATumescent)}
+      {title:'Tumescent / liposuction', sub:'Technique-specific evidence — not standard infiltration', urgent:true, onClick:()=>go('Tumescent', 'la-tumescent', renderLATumescent)},
+      {title:'LAST rescue', sub:'ASRA checklist', urgent:true, onClick:()=>go('LAST', 'la-toxicity', renderLAToxicity)}
     ]));
-    note('These are conservative single-dose planning recommendations for infiltration and peripheral blocks, not toxic plasma thresholds, IV safety limits or whole-case allowances. Do not use this calculator to set a continuous epidural or catheter infusion limit. Use the lowest effective dose; account for block site, patient factors, prior exposure and formulation.');
+    note('These are conservative single-dose planning recommendations for infiltration and peripheral blocks, not toxic plasma thresholds, IV safety limits or whole-case allowances. No automated dose output: use verified product and technique guidance. Use the lowest effective dose; account for block site, patient factors, prior exposure and formulation.');
   }
 
   function renderLACalc() {
-    title('LA single-dose planning calculator', 'Single agent, infiltration / PNB only — not epidural infusions.');
-    note('Conservative single-dose guide only. Not a guaranteed safe dose and not a toxicity threshold. Do not enter cumulative labor epidural volume here; use technique-specific labeling, pump limits and clinical reassessment.');
-    if (_indexingMode) {
-      // Searchable surrogate content for the index build (no live DOM during indexing).
-      rec({tone:'info', label:'Weight-based maximum',
-        main:'Enter weight, agent, concentration, ± epinephrine → max mg and max mL',
-        detail:'Lidocaine 4.5 mg/kg plain (300 mg cap) / 7 mg/kg with epinephrine (500 mg). Mepivacaine 4.5 / 6.6 mg/kg. Bupivacaine 2 / 3 mg/kg (175 / 225 mg). Ropivacaine 3 / 3.5 mg/kg (≈225 mg). Chloroprocaine 11 / 14 mg/kg (800 / 1000 mg). Prilocaine 6 / 8 mg/kg, hard 600 mg methemoglobinemia ceiling.',
-        cite:'Package inserts; Iowa Head & Neck protocols; StatPearls.'});
-      return;
-    }
-
-    const wrap = document.createElement('div');
-    wrap.className = 'calc-wrap';
-    const agentOpts = Object.keys(LA_AGENTS).map(k => `<option value="${k}">${LA_AGENTS[k].name}</option>`).join('');
-    wrap.innerHTML = `
-      <div class="la-field">
-        <label for="la-weight">Patient weight (kg)</label>
-        <input class="la-input" id="la-weight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 70">
-      </div>
-      <div class="la-row2">
-        <div class="la-field">
-          <label for="la-agent">Agent</label>
-          <select class="la-select" id="la-agent">${agentOpts}</select>
-        </div>
-        <div class="la-field">
-          <label for="la-conc">Concentration</label>
-          <select class="la-select" id="la-conc"></select>
-        </div>
-      </div>
-      <div class="la-field">
-        <label class="la-toggle" for="la-epi">
-          <input type="checkbox" id="la-epi">
-          <span>With epinephrine</span>
-        </label>
-      </div>
-      <div class="la-field">
-        <label for="la-given">Already given in this dosing episode (mg, optional)</label>
-        <input class="la-input" id="la-given" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
-      </div>
-      <div class="la-result" id="la-result">
-        <div class="la-headline">— <span class="la-unit">enter weight</span></div>
-        <div class="la-sub"></div>
-      </div>
-    `;
-    stage.appendChild(wrap);
-
-    const $ = id => wrap.querySelector(id);
-    const weightEl = $('#la-weight'), agentEl = $('#la-agent'), concEl = $('#la-conc'),
-          epiEl = $('#la-epi'), givenEl = $('#la-given'), resultEl = $('#la-result');
-
-    function fillConc() {
-      const a = LA_AGENTS[agentEl.value];
-      concEl.innerHTML = a.conc.map(c => `<option value="${c}">${laConcLabel(c)} (${c*10} mg/mL)</option>`).join('');
-    }
-
-    function recompute() {
-      const a = LA_AGENTS[agentEl.value];
-      const wt = parseFloat(weightEl.value);
-      const conc = parseFloat(concEl.value);
-      const epi = epiEl.checked;
-      const given = parseFloat(givenEl.value) || 0;
-      const headEl = resultEl.querySelector('.la-headline');
-      const subEl = resultEl.querySelector('.la-sub');
-      resultEl.classList.remove('over');
-
-      if (!wt || wt <= 0) {
-        headEl.innerHTML = '— <span class="la-unit">enter weight</span>';
-        subEl.textContent = '';
-        return;
-      }
-      const perKg = epi ? a.epi : a.plain;
-      const cap = epi ? a.capEpi : a.capPlain;
-      const rawMg = perKg * wt;
-      const maxMg = Math.min(rawMg, cap);
-      const capped = rawMg > cap;
-      const mgPerMl = conc * 10;
-      const maxMl = maxMg / mgPerMl;
-
-      headEl.innerHTML = `${maxMl.toFixed(1)} <span class="la-unit">mL of ${laConcLabel(conc)} ${a.name.toLowerCase()}${epi ? ' + epi' : ''}</span>`;
-      let sub = `Planning limit <strong>${maxMg.toFixed(0)} mg</strong> (${perKg} mg/kg × ${wt} kg = ${rawMg.toFixed(0)} mg`;
-      sub += capped ? `, capped at ${cap} mg absolute max).` : `).`;
-      sub += `<br>${mgPerMl} mg/mL → ${maxMl.toFixed(1)} mL.`;
-      if (a.name === 'Prilocaine') sub += `<br><strong>metHb ceiling 600 mg</strong> — applies regardless of weight.`;
-      subEl.innerHTML = sub;
-
-      if (given > 0) {
-        const remainMg = maxMg - given;
-        const remainMl = remainMg / mgPerMl;
-        const pct = Math.min(100, Math.max(0, (given / maxMg) * 100));
-        let barClass = '';
-        if (given >= maxMg) barClass = 'over';
-        else if (pct >= 75) barClass = 'warn';
-        const budget = document.createElement('div');
-        budget.className = 'la-budget';
-        budget.innerHTML = `
-          Given ${given.toFixed(0)} mg of ${maxMg.toFixed(0)} mg max (${pct.toFixed(0)}%).
-          <div class="la-budget-bar"><div class="${barClass}" style="width:${pct}%"></div></div>
-          ${remainMg > 0
-            ? `<strong>${remainMg.toFixed(0)} mg</strong> (${remainMl.toFixed(1)} mL) remaining.`
-            : `<strong style="color:var(--danger-fg)">Single-dose planning limit reached/exceeded.</strong> Reassess; do not automatically redose.`}
-        `;
-        // Remove any prior budget block, then append
-        const old = resultEl.querySelector('.la-budget');
-        if (old) old.remove();
-        resultEl.appendChild(budget);
-        if (given >= maxMg) resultEl.classList.add('over');
-      } else {
-        const old = resultEl.querySelector('.la-budget');
-        if (old) old.remove();
-      }
-    }
-
-    agentEl.addEventListener('change', () => { fillConc(); recompute(); });
-    [weightEl, concEl, givenEl].forEach(el => el.addEventListener('input', recompute));
-    epiEl.addEventListener('change', recompute);
-    fillConc();
-    recompute();
-
-    rec({tone:'info', label:'Per-agent maxima (single dose)',
-      main:'Plain / with epinephrine, mg/kg (absolute cap)',
-      detail:'<ul>'
-        + '<li>Lidocaine 4.5 / 7 mg/kg (300 / 500 mg)</li>'
-        + '<li>Mepivacaine 4.5 / 6.6 mg/kg (400 / 500 mg)</li>'
-        + '<li>Bupivacaine 2 / 3 mg/kg (175 / 225 mg) — 24-h cap 400 mg</li>'
-        + '<li>Ropivacaine 3 / 3.5 mg/kg (≈225 mg)</li>'
-        + '<li>Chloroprocaine 11 / 14 mg/kg (800 / 1000 mg)</li>'
-        + '<li>Prilocaine 6 / 8 mg/kg — <strong>hard 600 mg metHb ceiling</strong></li>'
-        + '</ul>The epinephrine columns raise the LA ceiling by slowing systemic absorption. The epinephrine dose itself can independently become limiting (esp. cardiac disease, MAOIs/TCAs) — this calculator does not compute an epinephrine cap.',
-      cite:'Package inserts; Iowa Head & Neck protocols (2017); StatPearls; ASRA-aligned reviews.'});
-    note('Avoid LA-with-epinephrine in end-arterial fields (digits, penis, nose tip, ear) per traditional teaching. Reduce amide doses ~30% in infants <6 mo and in hepatic/cardiac impairment.');
+    title('Local anesthetic single-dose reference','Adult product-label examples, not universal maximum doses.');
+    note('Automated max-dose output is withdrawn pending validation. Confirm agent, formulation, route, site, concentration, patient risk, weight basis and cumulative dose. Use the lowest effective dose; label limits are not toxicity thresholds. For continuous or neuraxial dosing use technique-specific guidance.');
+    rec({tone:'warn',label:'Lidocaine injection',main:'Healthy adult: plain 4.5 mg/kg (generally ≤300 mg); with epinephrine 7 mg/kg (generally ≤500 mg).',detail:'For applicable injectable infiltration/block formulations; lower doses may be needed. Not IV, tumescent, or continuous infusion guidance.',cite:'DailyMed lidocaine label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f202319-effa-4dd8-b871-e720b75f4a83'});
+    rec({tone:'info',label:'Bupivacaine (Marcaine)',main:'Adult label: 0.25% infiltration up to 175 mg plain or 225 mg with epinephrine.',detail:'Peripheral nerve block ranges differ by concentration and technique; do not apply these as universal maxima. Label total limit 400 mg in 24 h; individualize below this.',cite:'DailyMed Marcaine: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=67578b56-7540-487e-1fba-481255620e78'});
+    rec({tone:'info',label:'Ropivacaine (Naropin)',main:'Use block-specific labeled range, not a universal mg/kg or fixed epinephrine-adjusted ceiling.',detail:'Adult 0.5% field block/infiltration 5–200 mg; 0.5% major nerve block 175–250 mg. Ranges are not targets; use a smaller effective dose when appropriate.',cite:'DailyMed Naropin (2026): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb6583ff-cde4-4280-aa5b-0bea2b844792'});
+    rec({tone:'info',label:'Mepivacaine (Polocaine-MPF)',main:'Normal-sized healthy unsedated adult: generally ≤400 mg per procedure.',detail:'Confirm formulation and route; do not extrapolate a generic epinephrine multiplier.',cite:'DailyMed Polocaine-MPF: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a27d0815-ae6b-4a21-a8f5-564c01e83814'});
+    rec({tone:'info',label:'Chloroprocaine (Nesacaine)',main:'Adult label: plain 11 mg/kg (≤800 mg); epinephrine 1:200,000 14 mg/kg (≤1,000 mg).',detail:'Verify correct product and route; preservative-containing formulations may be unsuitable for neuraxial use. Account for repeat doses.',cite:'DailyMed Nesacaine: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a844e68a-1462-40e4-be5e-f56214906eb9'});
+    rec({tone:'warn',label:'Prilocaine',main:'Formulation-specific dosing; no universal limit shown.',detail:'Dental Citanest labeling does not establish a general regional anesthesia ceiling. Methemoglobinemia can occur below labeled limits.',cite:'DailyMed Citanest: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a654df2a-68bc-43c5-bd97-ad43f8679dc0'});
+    note('Review patient and site-specific risks before using epinephrine. Evidence in healthy digits does not establish safety in compromised perfusion or other end-arterial sites. Monitor for LAST and coordinate all doses with the procedural team.');
   }
 
   function renderLAMixing() {
-    title('Mixing two local anesthetics', 'Are the maxima additive?');
-    rec({tone:'warn', label:'Toxicity is additive — there is no separate budget per drug',
-      main:'Express each agent as a fraction of its own max; keep the sum ≤ 1',
-      detail:'All local anesthetics share the same Na-channel cardiac/CNS toxicity, so systemic effects sum regardless of which drug caused them. The accepted convention: (dose A ÷ max A) + (dose B ÷ max B) ≤ 1. Give half the max lidocaine and roughly half a budget remains for bupivacaine.<br><br>This is <strong>expert consensus, not trial-validated</strong>. If anything it may understate risk, because bupivacaine cardiotoxicity is disproportionately severe and harder to resuscitate — weight the budget toward caution when bupivacaine is in the mix.'});
-    rec({tone:'info', label:'Mixing for "fast onset + long duration" is weakly supported',
-      main:'Lidocaine + bupivacaine doesn\'t reliably deliver both',
-      detail:'Onset is not dependably faster and peak block can be blunted. The toxicity-budget question (above) is separate from — and more important than — the efficacy rationale for mixing.'});
-    note('No high-quality RCT defines a combined ceiling. The ≤1 summed-fraction rule is a conservative convention for contemporaneous single injections, not a precise threshold or validated formula for prolonged epidural infusions. Track recent doses and avoid additive toxicity.');
+    title('Mixing two local anesthetics','Toxicity is additive.');
+    rec({tone:'warn',label:'No separate maximum for each drug',main:'Account for all local anesthetic exposure; use the lowest effective combined dose.',detail:'Summing fractions of agent-specific limits is a conservative convention, not a validated safety threshold or a formula for repeated dosing. A fraction remaining is not a guaranteed safe allowance. Consider block site, systemic absorption and patient susceptibility.',cite:'ASRA 2017 LAST practice advisory: https://rapm.bmj.com/content/43/2/113'});
+    note('Mixing agents does not reliably guarantee both rapid onset and long duration; avoid unnecessary exposure.');
   }
 
   function renderLARedose() {
@@ -2648,86 +2512,20 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderLATumescent() {
-    title('Tumescent / liposuction lidocaine', 'A different ceiling entirely.');
-    if (_indexingMode) {
-      rec({tone:'warn', label:'Tumescent lidocaine max ~45 mg/kg (range 35–55)',
-        main:'Applies ONLY to dilute (~0.1%) subcutaneous lidocaine with epinephrine for liposuction',
-        detail:'Standard infiltration lidocaine max is 7 mg/kg with epi. Tumescent technique permits roughly 10× that because high dilution and epinephrine vasoconstriction slow absorption. ASDS liposuction guideline ceiling 55 mg/kg; Klein PK re-analysis argues 45 mg/kg is prudent; original Klein 1990 figure 35 mg/kg. Peak plasma level occurs 12–14 h post-infiltration.',
-        cite:'Klein 1990; Ostad 1996; ASDS liposuction guideline.'});
-      return;
-    }
-
-    rec({tone:'danger', label:'This number does NOT transfer to ordinary local anesthesia',
-      main:'~45 mg/kg applies only to dilute (~0.1%) subcutaneous lidocaine + epinephrine for liposuction',
-      detail:'The standard infiltration ceiling is 7 mg/kg (with epi). Tumescent technique permits roughly ten times that because the lidocaine is highly diluted (≈0.05–0.1%) with epinephrine, which dramatically slows systemic absorption. Using a tumescent number with a standard-concentration solution would be catastrophic.'});
-
-    const wrap = document.createElement('div');
-    wrap.className = 'calc-wrap';
-    wrap.innerHTML = `
-      <div class="la-field">
-        <label for="lat-weight">Patient weight (kg)</label>
-        <input class="la-input" id="lat-weight" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 70">
-      </div>
-      <div class="la-field">
-        <label for="lat-dose">mg/kg ceiling</label>
-        <select class="la-select" id="lat-dose">
-          <option value="35">35 mg/kg — Klein 1990 (most conservative)</option>
-          <option value="45" selected>45 mg/kg — Klein PK re-analysis (prudent default)</option>
-          <option value="55">55 mg/kg — ASDS guideline upper limit</option>
-        </select>
-      </div>
-      <div class="la-result" id="lat-result">
-        <div class="la-headline">— <span class="la-unit">enter weight</span></div>
-        <div class="la-sub"></div>
-      </div>
-    `;
-    stage.appendChild(wrap);
-
-    const wtEl = wrap.querySelector('#lat-weight');
-    const doseEl = wrap.querySelector('#lat-dose');
-    const resEl = wrap.querySelector('#lat-result');
-
-    function recompute() {
-      const wt = parseFloat(wtEl.value);
-      const perKg = parseFloat(doseEl.value);
-      const headEl = resEl.querySelector('.la-headline');
-      const subEl = resEl.querySelector('.la-sub');
-      if (!wt || wt <= 0) {
-        headEl.innerHTML = '— <span class="la-unit">enter weight</span>';
-        subEl.textContent = '';
-        return;
-      }
-      const maxMg = perKg * wt;
-      // Volume at the classic Klein concentration of 0.1% (1 mg/mL).
-      const ml01 = maxMg / 1;
-      headEl.innerHTML = `${maxMg.toFixed(0)} <span class="la-unit">mg lidocaine max</span>`;
-      subEl.innerHTML = `${perKg} mg/kg × ${wt} kg.<br>At 0.1% (1 mg/mL): ${ml01.toFixed(0)} mL of tumescent solution. At 0.05%: ${(ml01*2).toFixed(0)} mL.`;
-    }
-    wtEl.addEventListener('input', recompute);
-    doseEl.addEventListener('change', recompute);
-    recompute();
-
-    rec({tone:'info', label:'Why it works — and when it doesn\'t',
-      main:'Dilution + epinephrine slow absorption; CYP inhibition speeds toxicity',
-      detail:'Peak plasma lidocaine occurs <strong>12–14 h after infiltration</strong>, so toxicity can present late, after discharge. The ceiling drops if epinephrine is omitted, or with CYP3A4/1A2 inhibitors (erythromycin, fluconazole, sertraline, ciprofloxacin), hepatic impairment, low serum protein, or if liposuction is cancelled after infiltration. General anesthesia / propofol also raise risk.',
-      cite:'Klein JA 1990; Ostad 1996 (55 mg/kg safe); Klein PK re-analysis (45 mg/kg prudent).'});
-    note('Liposuction-specific. The standard calculator does NOT use these numbers — it uses the 7 mg/kg infiltration ceiling. Keep the two modes mentally separate.');
+    title('Tumescent lidocaine / liposuction','Technique-specific pharmacokinetic evidence.');
+    rec({tone:'warn',label:'Preliminary estimates, not universal maxima',main:'Klein and Jeske (2016): estimated 28 mg/kg without liposuction and 45 mg/kg with liposuction.',detail:'These apply to the studied dilute subcutaneous tumescent lidocaine with epinephrine technique only; not an institutional dose limit or a target. Liposuction removes some drug; if the procedure changes or is cancelled, exposure changes. No automatic dose or volume output.',cite:'Klein & Jeske 2016: https://pubmed.ncbi.nlm.nih.gov/26895001/'});
+    rec({tone:'danger',label:'Delayed systemic toxicity',main:'Plan monitoring and rescue for delayed absorption; coordinate all local anesthetic exposure.',detail:'Review drug interactions and organ function, track cumulative lidocaine, avoid unnecessary additional local anesthetic, have 20% lipid readily available, and arrange appropriate recovery and instructions for urgent assessment of toxicity symptoms after discharge.'});
   }
 
   function renderLAToxicity() {
-      title('LAST — Local Anesthetic Systemic Toxicity', 'Stop injection. Call for help. Get the lipid kit.');
-          rec({tone:'danger', label:'Intralipid 20% — bolus',
-                  main:'20% lipid: ASRA checklist weight-specific bolus over 2–3 min',
-                          detail:'Over 70 kg: about 100 mL bolus then about 250 mL over 15–20 min. Under 70 kg: 1.5 mL/kg bolus then 0.25 mL/kg/min. Repeat bolus and double infusion if unstable; maximum 12 mL/kg. See ASRA checklist.',
-                                  cite:'ASRA 2020 LAST checklist.'});
-                                      rec({tone:'warn', label:'Airway + seizures',
-                                              main:'100% O₂ · ventilate to normocapnia · benzodiazepines for seizures',
-                                                      detail:'Avoid propofol as lipid substitute — it is not therapeutic lipid emulsion.'});
-                                                          rec({tone:'warn', label:'Modified ACLS if arrest',
-                                                                  main:'Epinephrine ≤1 mcg/kg only. No vasopressin, Ca-blockers, β-blockers, or other LAs.',
-                                                                          detail:'Amiodarone preferred. Prolonged CPR. Consider cardiopulmonary bypass if available. (ASRA 2020)'});
-                                                                              note('<strong>&#9873; Peds cross-reference:</strong> Full ASRA 2020 protocol with pediatric weight-based details is in the Peds ORacle → Local Anesthetics → LAST protocol.');
-                                                                              }
+    title('LAST — Local Anesthetic Systemic Toxicity','Stop injection. Call for help. Get the lipid kit.');
+    rec({tone:'danger',label:'20% lipid emulsion — give early',main:'Over 70 kg: about 100 mL over 2–3 min, then about 250 mL over 15–20 min.',detail:'Under 70 kg: 1.5 mL/kg over 2–3 min, then 0.25 mL/kg/min; consider pump under 40 kg. At the 70 kg boundary consult the checklist/team. Repeat bolus and double infusion if unstable. Continue at least 15 min after stability; max total 12 mL/kg.',cite:'ASRA 2020 checklist: https://rapm.bmj.com/content/46/1/81'});
+    rec({tone:'warn',label:'Airway + seizures',main:'Oxygenate, ventilate to normocapnia; benzodiazepines preferred for seizures.',detail:'If propofol is the only seizure-control agent, use small doses with caution for cardiovascular depression. Propofol is NOT lipid rescue.'});
+    rec({tone:'danger',label:'Modified resuscitation',main:'High-quality CPR when indicated; start epinephrine at ≤1 mcg/kg.',detail:'Avoid vasopressin, beta blockers, calcium channel blockers and additional local anesthetics. Consider cardiopulmonary bypass/ECMO early for refractory instability. Sodium bicarbonate is reasonable for life-threatening wide-complex tachycardia due to LAST (AHA 2025), not a routine fixed-dose LAST treatment.',cite:'ASRA 2020; AHA 2025 special circumstances: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation'});
+    rec({tone:'info',label:'Observation',main:'At least 2 h after seizure, 4–6 h after cardiovascular instability; individualize after arrest.'});
+    note('ASRA 2020 is the currently published checklist; ASRA anticipates an update in early 2027. Re-review then. Peds ORacle → LAST uses the same checklist.');
+  }
+
   // ============ ANTICOAGULATION ============
   function renderACUrgency() {
     title('Anticoagulation', 'How urgent is the surgery?');
@@ -2966,12 +2764,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:"UFH — IV infusion",onClick:()=>showCath("hep-iv")},
       {title:"UFH — SC low dose",onClick:()=>showCath("hep-l")},
       {title:"UFH — SC higher dose",onClick:()=>showCath("hep-h")},
-      {title:"Fondaparinux",onClick:()=>showCath("fonda")}]));
+      {title:"Fondaparinux",onClick:()=>showCath("fonda")},
+      {title:"Fibrinolytics / thrombolytics",onClick:()=>showCath("lytic")},
+      {title:"GP IIb/IIIa inhibitors",onClick:()=>showCath("gpi")}]));
   }
 
   function showCath(drug) {
     title("Neuraxial timing — ASRA fifth edition");
-    const recs={"asa":["No mandatory hold for aspirin/NSAIDs alone","No specific neuraxial placement, removal or restart interval for aspirin/NSAIDs alone. Consider combined anticoagulant therapy and surgical bleeding separately."],"clopi":["Hold 5–7 days before placement","Longer interval if higher bleeding risk. Catheter may be maintained for 1–2 days without a loading dose. Restart maintenance dose after placement/removal; if loading, wait 6 h after removal, and meet surgical requirements."],"tica":["Hold 5 days before placement","Do not maintain a neuraxial catheter during ticagrelor. Maintenance may restart after placement/removal if otherwise safe; if loading, wait 6 h after removal."],"pras":["Hold 7–10 days before placement","Do not maintain catheter during prasugrel. Maintenance may restart after placement/removal if otherwise safe; loading dose at least 6 h after removal."],"warf":["Hold 5 days; confirm INR in local lab normal range before placement","Remove catheter when INR below 1.5; if higher, consult ASRA and coordinate plan. Daily INR while on low-dose warfarin with catheter; neurologic assessment for at least 48 h after removal."],"apix":["High dose: ≥72 h; low dose: ≥36 h before placement","First dose after placement/removal: high ≥24 h, low ≥6 h. If unexpectedly administered with catheter in situ: wait corresponding pre-block interval or verify apixaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"riva":["High dose: ≥72 h; low dose: ≥24 h (30 h if CrCl below 30)","First dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dose with catheter: wait corresponding pre-block interval or verify drug level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"edox":["High dose: ≥72 h before placement","First postoperative dose ≥24 h after placement/removal. Unexpected dose with catheter: wait ≥72 h or verify edoxaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal. No FDA-approved low-dose indication per ASRA."],"dab":["High dose: ≥72 h if CrCl ≥50; ≥120 h if CrCl 30–49. Low dose: ≥48 h.","CrCl below 30: avoid neuraxial unless dabigatran level below 30 ng/mL. First postoperative dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dosing with catheter: follow full ASRA drug-specific removal guidance, considering renal function and dabigatran level below 30 ng/mL."],"lmwh-p":["Wait ≥12 h before placement","Once-daily low dose: first postop ≥12 h after placement, second ≥24 h after first; remove catheter ≥12 h after last dose, next dose ≥4 h after removal. Twice-daily low dose: first dose following day and ≥12 h after placement; remove catheter before starting, wait ≥4 h after removal. Avoid additional hemostasis-altering meds with catheter."],"lmwh-t":["Wait ≥24 h before placement","Resume high dose ≥24 h after non-high-bleeding-risk surgery or 48–72 h after high-risk surgery; catheter out ≥4 h before first dose, which must also be ≥24 h after placement. If unexpected dosing with catheter consult ASRA. Renal impairment/elderly may require longer hold or calibrated assay."],"hep-iv":["Stop IV UFH for 4–6 h; verify normal coagulation","Delay IV heparin ≥1 h after placement; remove catheter 4–6 h after stopping and assess coagulation; restart ≥1 h after removal."],"hep-l":["SC 5,000 units BID/TID: wait 4–6 h or confirm normal coagulation","May maintain catheter with low-dose SC UFH; remove 4–6 h after dose; subsequent SC UFH may be given immediately after removal if surgical hemostasis permits."],"hep-h":["7,500–10,000 units BID (or total ≤20,000/day): ≥12 h + normal coagulation","Above 10,000 units per dose or above 20,000/day: ≥24 h + normal coagulation. Safety of postoperative high-dose UFH with catheter is uncertain; individualize with close neurologic monitoring."],"fonda":["Low dose: normal kidney function 36 h young / 42 h elderly; CrCl 30–50 ≥58 h","Avoid neuraxial if CrCl below 30. High dose with normal renal function: ≥70 h young / ≥105 h elderly; consult full ASRA recommendations and calibrated testing for other scenarios and catheter/restart timing."],"xa":["Select specific agent and dose","Apixaban, rivaroxaban and edoxaban differ; do not use a single oral-Xa interval."]};
+    const recs={"asa":["No mandatory hold for aspirin/NSAIDs alone","No specific neuraxial placement, removal or restart interval for aspirin/NSAIDs alone. Consider combined anticoagulant therapy and surgical bleeding separately."],"clopi":["Hold 5–7 days before placement","Longer interval if higher bleeding risk. Catheter may be maintained for 1–2 days without a loading dose. Restart maintenance dose after placement/removal; if loading, wait 6 h after removal, and meet surgical requirements."],"tica":["Hold 5 days before placement","Do not maintain a neuraxial catheter during ticagrelor. Maintenance may restart after placement/removal if otherwise safe; if loading, wait 6 h after removal."],"pras":["Hold 7–10 days before placement","Do not maintain catheter during prasugrel. Maintenance may restart after placement/removal if otherwise safe; loading dose at least 6 h after removal."],"warf":["Hold 5 days; confirm INR in local lab normal range before placement","Remove catheter when INR below 1.5; if higher, consult ASRA and coordinate plan. Daily INR while on low-dose warfarin with catheter; neurologic assessment for at least 48 h after removal."],"apix":["High dose: ≥72 h; low dose: ≥36 h before placement","First dose after placement/removal: high ≥24 h, low ≥6 h. If unexpectedly administered with catheter in situ: wait corresponding pre-block interval or verify apixaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"riva":["High dose: ≥72 h; low dose: ≥24 h (30 h if CrCl below 30)","First dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dose with catheter: wait corresponding pre-block interval or verify drug level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal."],"edox":["High dose: ≥72 h before placement","First postoperative dose ≥24 h after placement/removal. Unexpected dose with catheter: wait ≥72 h or verify edoxaban level below 30 ng/mL or anti-Xa ≤0.1 IU/mL before removal. No FDA-approved low-dose indication per ASRA."],"dab":["High dose: ≥72 h if CrCl ≥50; ≥120 h if CrCl 30–49. Low dose: ≥48 h.","CrCl below 30: avoid neuraxial unless dabigatran level below 30 ng/mL. First postoperative dose after placement/removal: high ≥24 h, low ≥6 h. Unexpected dosing with catheter: follow full ASRA drug-specific removal guidance, considering renal function and dabigatran level below 30 ng/mL."],"lmwh-p":["Wait ≥12 h before placement","Once-daily low dose: first postop ≥12 h after placement, second ≥24 h after first; remove catheter ≥12 h after last dose, next dose ≥4 h after removal. Twice-daily low dose: first dose following day and ≥12 h after placement; remove catheter before starting, wait ≥4 h after removal. Avoid additional hemostasis-altering meds with catheter."],"lmwh-t":["Wait ≥24 h before placement","Resume high dose ≥24 h after non-high-bleeding-risk surgery or 48–72 h after high-risk surgery; catheter out ≥4 h before first dose, which must also be ≥24 h after placement. If unexpected dosing with catheter consult ASRA. Renal impairment/elderly may require longer hold or calibrated assay."],"hep-iv":["Stop IV UFH for 4–6 h; verify normal coagulation","Delay IV heparin ≥1 h after placement; remove catheter 4–6 h after stopping and assess coagulation; restart ≥1 h after removal."],"hep-l":["SC 5,000 units BID/TID: wait 4–6 h or confirm normal coagulation","May maintain catheter with low-dose SC UFH; remove 4–6 h after dose; subsequent SC UFH may be given immediately after removal if surgical hemostasis permits."],"hep-h":["7,500–10,000 units BID (or total ≤20,000/day): ≥12 h + normal coagulation","Above 10,000 units per dose or above 20,000/day: ≥24 h + normal coagulation. Safety of postoperative UFH above 5,000 units per dose or above 15,000 units/day with catheter is uncertain; individualize with close neurologic monitoring."],"fonda":["Low dose: normal kidney function 36 h young / 42 h elderly; CrCl 30–50 ≥58 h","Avoid neuraxial if CrCl below 30. High dose with normal renal function: ≥70 h young / ≥105 h elderly; consult full ASRA recommendations and calibrated testing for other scenarios and catheter/restart timing."],"lytic":["Avoid neuraxial placement until ≥48 h after fibrinolytic/thrombolytic treatment and normal coagulation including fibrinogen","If unexpectedly given near neuraxial procedure, consult urgently; frequent neurologic monitoring (e.g. every 2 h for at least 48 h after last dose). No definitive catheter removal interval; assess fibrinogen and obtain expert guidance before removal."],"gpi":["Avoid placement until platelet function recovers","Abciximab 24–48 h; eptifibatide or tirofiban 4–8 h. If emergently administered with catheter in situ, consult immediately and use close motor/sensory monitoring with dilute local anesthetic as appropriate."],"xa":["Select specific agent and dose","Apixaban, rivaroxaban and edoxaban differ; do not use a single oral-Xa interval."]};
     const r=recs[drug]; if(!r){renderACCath();return;}
     rec({tone:drug==="asa"?"success":"warn",label:"Drug-specific timing",main:r[0],detail:r[1],cite:"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
     rec({"tone":"danger","label":"Restart only when BOTH criteria met","main":"Use the longer of neuraxial interval and procedure hemostasis requirement.","detail":"Do not administer a DOAC into a patient with a neuraxial catheter in place. If inadvertently administered, stop and consult before pulling. Traumatic puncture may require longer delay (apixaban 48 h; rivaroxaban 24 h per labels). Verify appropriate drug-specific assay, not routine PT/aPTT, where indicated. Check platelets after >4 days UFH/LMWH before placement or removal. New weakness/back pain or bladder/bowel dysfunction: emergency assessment, imaging and spine/neurosurgical consultation.","cite":"ASRA fifth edition, 2025, doi:10.1136/rapm-2024-105766 (https://rapm.bmj.com/content/early/2025/10/16/rapm-2024-105766)."});
@@ -4730,7 +4530,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('ac-antiplt', 'Antiplatelet', renderAntiplateletRoot, ['Anticoagulation']);
 
   registerStep('la-root', 'Local anesthetic — max dose', renderLARoot, ['Anticoagulation / regional']);
-  registerStep('la-calc', 'LA max-dose calculator', renderLACalc, ['Anticoagulation / regional', 'Local anesthetic — max dose']);
+  registerStep('la-calc', 'LA single-dose reference', renderLACalc, ['Anticoagulation / regional', 'Local anesthetic — max dose']);
   registerStep('la-mix', 'Mixing local anesthetics', renderLAMixing, ['Anticoagulation / regional', 'Local anesthetic — max dose']);
   registerStep('la-redose', 'LA redosing & continuous catheters', renderLARedose, ['Anticoagulation / regional', 'Local anesthetic — max dose']);
   registerStep('la-tumescent', 'Tumescent / liposuction lidocaine', renderLATumescent, ['Anticoagulation / regional', 'Local anesthetic — max dose']);
