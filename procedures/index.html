@@ -6642,7 +6642,7 @@ const PROCEDURES = [
       "**Many are post-massive-weight-loss patients** — anticipate residual OSA, possible difficult airway, nutritional/vitamin deficiencies (post-bypass), and altered drug dosing; large circumferential body lifts shift fluid and lose heat over many hours.",
       "**Abdominoplasty with abdominal-wall plication can raise intraabdominal pressure** → impaired ventilation and venous return after closure; the flexed (\"beach-chair abdomen\") position adds to it.",
       "**Highly PONV-prone, often-long cases** — multimodal antiemesis and opioid-sparing analgesia; maintain normothermia and normovolemia for the long lifts.",
-      "**Tumescent liposuction infiltrates large volumes of dilute lidocaine-epinephrine-saline subcutaneously** — track the **total lidocaine dose** (delayed peak, risk of LAST hours later) and keep the room warm (~82°F/28°C) to prevent hypothermia from the volumes and exposed surface. Max tumescent lidocaine **55 mg/kg** (dilute, with 1:1,000,000 epinephrine); serum lidocaine peaks **12–14 h** after infiltration (epinephrine 5–6 h), so **LAST risk persists for hours after the case** — have lipid emulsion available, do NOT add other local anesthetic (blocks/neuraxial/infiltration), and remember CYP3A4 inhibitors slow lidocaine metabolism; a Foley helps track volume in large cases. (2023 OA.)"
+      "**Tumescent liposuction:** track total lidocaine and delayed systemic absorption. Klein and Jeske (2016) estimated 28 mg/kg without and 45 mg/kg with liposuction under studied dilute lidocaine-epinephrine conditions; these are preliminary technique-specific estimates, not general limits or targets. Coordinate all local anesthetic exposure, plan monitoring/rescue for delayed LAST, and revisit the plan if liposuction is cancelled. Maintain normothermia and track fluid balance."
     ],
     technique: {
       summary: "Aesthetic trunk/breast contouring: augmentation and reduction mammoplasty, mastopexy (breast lift), brachioplasty (arm lift), abdominoplasty (tummy tuck), and circumferential body lifts after massive weight loss. Span from short outpatient breast cases to multi-hour body lifts.",
@@ -6675,7 +6675,7 @@ const PROCEDURES = [
         "Watch for hematoma, ventilation compromise (abdominoplasty), and PE."
       ]
     },
-    source: "Jaffe 5e (2014), Plastic and Reconstructive Surgery §11.0, p. 1108–1127 (augmentation/reduction mammoplasty; mastopexy; brachioplasty; abdominoplasty; body lifts). Tumescent-lidocaine dosing / LAST timing per OpenAnesthesia 'Tumescent Liposuction' (2023)."
+    source: "Jaffe 5e (2014), Plastic and Reconstructive Surgery §11.0, p. 1108–1127 (augmentation/reduction mammoplasty; mastopexy; brachioplasty; abdominoplasty; body lifts). Tumescent PK study: Klein & Jeske (2016), https://pubmed.ncbi.nlm.nih.gov/26895001/."
   },
   {
     id: "facial-fractures-craniofacial",
@@ -8321,51 +8321,51 @@ const PROCEDURES = [
       mortality: "—"
     },
     flags: [
-      "**The anatomy is the safety case for going caudal.** The infant cord ends low (**~L3/L4** vs adult L1/2), so a lumbar approach risks the cord \u2014 the caudal (sacral hiatus) is the safe neuraxial route. But the **dural sac also ends low (~S3/4** vs adult S1/2), so **unintentional dural puncture is possible** during a caudal.",
-      "**Always test-dose \u2014 you cannot rely on neurologic signs in an anesthetized child.** Aspirate (imperfect sensitivity), then **0.1 mL/kg lidocaine 1.5% with epinephrine 1:200,000**, watch 60\u201390 s. Intravascular = **HR \u2191 > 10 bpm**, **SBP \u2191 > 10 mmHg**, or **T-wave changes (especially neonates)**. Circulatory collapse may be the first sign of **LAST**.",
-      "**Dose by volume, not concentration \u2014 Armitage formula.** **0.5 mL/kg** = lumbosacral, **1 mL/kg** = thoracolumbar, **1.25 mL/kg** = mid-thoracic (ropivacaine or bupivacaine). CSF rebound over ~15 min can raise the final level. **Limit epinephrine to the test dose** (spinal-ischemia concern with larger amounts).",
-      "**Screen the back and the coags.** Contraindications: refusal, overlying infection, raised ICP, coagulopathy/anticoagulation, and **complex sacral stigmata / tethered cord / open neural-tube defects** \u2014 a simple sacral dimple does not preclude placement, but distinguish it from complex stigmata (MRI/US) first."
+      "**Anatomy varies with age.** The dural sac extends relatively caudally in infants; accidental dural puncture is possible. A caudal approach is not inherently safer than every other neuraxial approach.",
+      "**Use an age- and technique-appropriate test dose and incremental injection.** Aspirate and monitor ECG/hemodynamics; negative aspiration or test dose does not exclude intravascular/intrathecal placement. LAST may present as cardiovascular collapse in an anesthetized child.",
+      "**Volume AND concentration matter.** Spread depends partly on volume, but total mg/kg, agent, age, anatomy and prior local anesthetic exposure determine safety. Do not use a volume formula alone to set a dose.",
+      "**Screen the back and coagulation.** Infection at puncture site, clinically important coagulopathy, relevant anticoagulation, suspected raised ICP from mass effect and complex sacral abnormalities require avoidance or appropriate specialist evaluation. Review consent and anatomy."
     ],
     technique: {
-      summary: "Reference card for pediatric caudal blockade (the workhorse peds regional technique) and its place in regional-in-children \u2014 anatomy, contraindications, the mandatory test dose, and volume-based dosing. Most often a GA adjunct for sub-umbilical surgery; can be the sole anesthetic to spare volatile/opioid (e.g., the apnea-prone ex-premie). Reference content (not a Jaffe procedure).",
+      summary: "Pediatric caudal blockade: subumbilical analgesia, often adjunct to GA; select age-specific technique and drug dose. Regional anesthesia does not remove the postoperative apnea monitoring requirement.",
       steps: [
         "Indications: sub-umbilical surgery (hernia, urologic, lower-limb/hip ortho); single-shot or catheter; lowers volatile requirement and gives postoperative analgesia.",
-        "Placement (usually after GA induction): lateral decubitus, palpate the sacral cornua/hiatus, 23-G butterfly or 22-G IV cath at 45\u00b0 through the sacrococcygeal ligament ('pop'), then flatten the angle. Depth is shallow \u2014 ~1\u20131.5 cm in children < 3 y.",
-        "Confirm: loss of anal sphincter tone is highly sensitive; an audible 'swoosh' on auscultation over the sacrum; ultrasound reduces failure (not complications) \u2014 still test-dose.",
-        "Test-dose every block (see flags); communicate total local-anesthetic dose with the surgeon to avoid additive surgical-site infiltration toxicity."
+        "Position safely and identify the sacral hiatus and relevant anatomy, with ultrasound as appropriate. Avoid fixed depth assumptions; technique depends on age and anatomy.",
+        "Confirm placement using appropriate technique and monitoring; no single bedside sign excludes malposition.",
+        "Account for test dose, planned block and surgical infiltration; confirm total mg/kg before injecting."
       ]
     },
     physiology: [
-      "Children show far less sympathectomy-related hypotension than adults from a neuraxial block \u2014 helpful, but it removes the hemodynamic cue that would warn of an intrathecal/high block.",
-      "Epidural-space capacitance varies inversely with age, which is why dosing is volume-based per Armitage; the space is non-uniform (larger lumbar than caudal/thoracic per kg)."
+      "Neuraxial hemodynamic response differs with age; stable blood pressure does not exclude a high block.",
+      "Epidural spread depends on volume, age and anatomy; concentration and total dose also determine block and systemic risk."
     ],
     comorbid: [
-      "Especially useful where volatile/opioid is best avoided: the apnea-prone preterm/ex-premie, malignant-hyperthermia-susceptible children, severe pulmonary disease.",
+      "Consider regional anesthesia when opioid or volatile sparing is useful; individualize technique and postoperative respiratory monitoring.",
       "Spinal dysraphism, prior lumbosacral hardware, severe scoliosis, sacrococcygeal abnormalities, or coagulopathy raise risk \u2014 weigh case-by-case and image first."
     ],
     phases: {
       pre: [
-        "Inspect the lower back (dimple vs complex stigmata), review coags/platelets, and obtain consent (parental). Decide single-shot vs catheter and the target dermatome (drives the Armitage volume)."
+        "Assess sacral anatomy, anticoagulation and consent; choose technique, dermatomal target, drug and total dose together."
       ],
       intra: [
-        "Place after induction with full ASA monitoring running; aspirate and test-dose before the full dose; cap epinephrine at the test dose. Watch for the intravascular triad (HR/SBP/T-wave) during the test."
+        "Use full monitoring, age-appropriate test dosing and incremental injection; have 20% lipid and resuscitation equipment ready."
       ],
       post: [
-        "Expect a denser, longer block than the sympathectomy suggests; in the ex-premie, a caudal/spinal does NOT remove the postoperative-apnea monitoring requirement (and added sedatives worsen it). Watch for urinary retention, motor block, and (rarely) PDPH in older children."
+        "Monitor block recovery, respiratory status and adverse effects; regional anesthesia does not eliminate former-preterm apnea monitoring."
       ]
     },
     recall: {
       pimps: [
-        "**\u201cWhy caudal instead of lumbar in a baby?\u201d** \u2192 The cord ends low (~L3/L4), so lumbar risks the cord; the sacral hiatus is the safe entry.",
-        "**\u201cWhat's the caudal test dose?\u201d** \u2192 0.1 mL/kg lidocaine 1.5% + epi 1:200,000; positive = HR \u2191>10, SBP \u2191>10, or T-wave change.",
-        "**\u201cArmitage volumes?\u201d** \u2192 0.5 / 1 / 1.25 mL/kg for lumbosacral / thoracolumbar / mid-thoracic."
+        "Why review infant anatomy? The relatively caudal dural sac and anatomic variability make careful placement important.",
+        "Why test dose? It may detect incorrect injection, but a negative response does not exclude it; select age-appropriate approach.",
+        "Why not volume alone? Concentration and volume determine total local anesthetic dose; assess mg/kg and cumulative exposure separately from spread."
       ],
       pearls: [
-        "**Dural sac ends ~S3/4 in infants** (vs S1/2 adult) \u2014 dural puncture is possible from below.",
-        "**Loss of anal sphincter tone** is a sensitive sign of a working block; the 'swoosh' test is a bedside adjunct."
+        "Infant anatomy varies; inadvertent dural puncture can occur.",
+        "No isolated bedside sign guarantees safe placement."
       ]
     },
-    source: "OpenAnesthesia: 'Caudal Anesthesia in Children' (Speaks & Ambardekar, updated 2023-03-14) \u2014 anatomy, contraindications, technique, test dosing (Tobias), and dosing (Armitage; Takasaki 0.056 mL/kg/dermatome). Regional-vs-apnea framing from the GAS trial. Cross-cutting reference (not a Jaffe procedure)."
+    source: "ASRA/ESRA pediatric regional dosing recommendations (2018), https://pubmed.ncbi.nlm.nih.gov/29319604/; GAS trial; pediatric caudal ultrasound trial https://pubmed.ncbi.nlm.nih.gov/30602192/."
   },
   {
     "id": "peds-essentials-pulmonary-hypertension",
@@ -9205,20 +9205,20 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2023",
     tags: ["LAST","Lipid emulsion","Regional","Bupivacaine","Crisis","Cross-cutting","Reference"],
-    snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Crisis (regional / infiltration)", mortality: "~1\u20132 / 1000 PNBs in arthroplasty; under-reported" },
+    snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Crisis (regional / infiltration)", mortality: "—" },
     flags: [
-      "20% lipid emulsion early. Under 70 kg: 1.5 mL/kg bolus over 2–3 min, then 0.25 mL/kg/min. Over 70 kg: approximately 100 mL bolus over 2–3 min then 250 mL over 15–20 min. If unstable, repeat bolus and double infusion. Continue ≥15 min after stability; max total 12 mL/kg (ASRA 2020).",
+      "20% lipid early: under 70 kg 1.5 mL/kg over 2–3 min then 0.25 mL/kg/min (consider pump under 40 kg); over 70 kg about 100 mL over 2–3 min then 250 mL over 15–20 min. At the 70 kg boundary consult checklist/team. If unstable repeat bolus and double infusion; continue ≥15 min after stability; max total 12 mL/kg (ASRA 2020).",
       "**Airway first \u2014 normocapnia is therapeutic.** Hypoxia, hypercarbia, and acidosis all potentiate LAST and block resuscitation. Secure the airway and ventilate to **normocapnia** (hyperventilation drops cardiac output; hypercarbia raises cerebral LA delivery). Control seizures with **benzodiazepines** (small-dose propofol only if hemodynamically stable \u2014 it is a cardiodepressant).",
-      "**Modify the ACLS you know.** **Reduced epinephrine \u22641 mcg/kg** (full 1 mg doses worsen arrhythmias and interfere with lipid); **avoid vasopressin, calcium-channel and beta-blockers, and any further local anesthetic** (no lidocaine/procainamide); **amiodarone** for ventricular arrhythmias. CPR may be needed **\u226560 min** \u2014 good neuro recovery occurs after long LAST arrests \u2014 and **call for ECMO early.**",
-      "**Bupivacaine is the most cardiotoxic, and presentation is often atypical or delayed.** Up to 40% are atypical \u2014 **CV signs alone (~24%) or onset >5 min** (even >30 min) after injection. Prevent: ultrasound (\u2193risk ~65%), **incremental 3\u20135 mL aliquots** with aspiration, an epinephrine marker, and the lowest effective dose (lean body weight in obesity). Monitor **\u226530 min** after the block."
+      "**Modified resuscitation:** high-quality CPR when indicated; start epinephrine ≤1 mcg/kg. Avoid vasopressin, beta blockers, calcium channel blockers and further local anesthetics. Consider CPB/ECMO early if refractory. AHA 2025: sodium bicarbonate is reasonable for life-threatening wide-complex tachycardia due to LAST.",
+      "**LAST can be atypical or delayed.** Watch for isolated cardiovascular signs; use lowest effective dose, incremental injection and aspiration, appropriate ultrasound and monitoring; account for all recent local anesthetic exposure."
     ],
     technique: {
       summary: "Reference card for the regional-anesthesia crisis. LAST = toxic plasma local-anesthetic levels blocking Na/K/Ca/NMDA channels and mitochondrial energy production in brain and heart; treatment diverges from standard ACLS. Reference content (not a Jaffe procedure).",
       steps: [
         "Stop injecting; call for help and the lipid kit.",
         "Airway + ventilate to normocapnia; benzodiazepines for seizures.",
-        "Lipid emulsion 1.5 mL/kg bolus \u2192 0.25 mL/kg/min (cap ~12 mL/kg).",
-        "Modified ACLS: epi \u22641 mcg/kg, no vasopressin/CCB/LA; amiodarone; prolonged CPR; early ECMO."
+        "Use weight-specific 20% lipid regimen in the first flag; repeat bolus and double infusion if unstable.",
+        "Start epinephrine ≤1 mcg/kg; avoid vasopressin/CCB/beta blockers/additional local anesthetics; consider early CPB/ECMO."
       ]
     },
     physiology: [
@@ -9231,8 +9231,8 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Lowest effective dose by lean body weight; include the maximum LA dose in the time-out; keep 20% lipid emulsion immediately available wherever blocks are done.",
-        "Ultrasound guidance; aspirate before each 3\u20135 mL aliquot; epinephrine marker 10\u201315 mcg/mL (0.5 mcg/kg in children)."
+        "Use lowest effective dose and track all agents and sources. For truncal blocks ASRA advises lean-body-weight dosing and 30–45 min observation.",
+        "Use appropriate ultrasound, incremental injection and aspiration; consider an epinephrine marker when appropriate. A negative test does not exclude intravascular injection."
       ],
       intra: [
         "Recognize atypical/delayed presentations; treat immediately \u2014 airway, normocapnia, lipid, modified ACLS.",
@@ -9245,17 +9245,17 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "**\u201cLipid emulsion dose?\u201d** \u2192 20% 1.5 mL/kg bolus, 0.25 mL/kg/min infusion, cap ~12 mL/kg.",
-        "**\u201cEpi dose in a LAST arrest?\u201d** \u2192 reduced, \u22641 mcg/kg; avoid vasopressin, CCBs, and more local anesthetic.",
+        "Lipid dose? See the two weight-band regimens in the first flag; maximum total 12 mL/kg.",
+        "Epi in LAST arrest? Start ≤1 mcg/kg; avoid vasopressin, beta blockers, calcium channel blockers and more local anesthetic.",
         "**\u201cMost cardiotoxic LA?\u201d** \u2192 bupivacaine (narrow CNS:CV toxicity ratio)."
       ],
       pearls: [
         "**Airway/normocapnia before chasing the heart** \u2014 acidosis/hypoxia potentiate LAST.",
         "**Amiodarone for VT; never lidocaine/procainamide.**",
-        "**CPR \u226560 min + early ECMO** \u2014 recovery occurs after prolonged arrest."
+        "High-quality CPR as indicated; consider early extracorporeal support for refractory instability."
       ]
     },
-    source: "OpenAnesthesia: 'Local Anesthetic Systemic Toxicity' (Wong & Machi, updated 2023-03-22), per the ASRA 2017/2020 LAST practice advisory & checklist. Cross-cutting reference (not a Jaffe procedure)."
+    source: "ASRA LAST checklist (2020), https://rapm.bmj.com/content/46/1/81; ASRA 2017 advisory https://rapm.bmj.com/content/43/2/113; AHA 2025 Special Circumstances of Resuscitation. ASRA checklist update anticipated early 2027; re-review."
   },
   {
     id: "anesthesia-essentials-malignant-hyperthermia",
@@ -9815,7 +9815,7 @@ const PROCEDURES = [
     flags: [
       "**A sudden EtCO₂ drop is the earliest sign of arrest in the OR** — the patient can't tell you. Loss of the arterial waveform, an unexplained arrhythmia, or inability to ventilate should trigger the call. **EtCO₂ rise >10 mmHg suggests ROSC**; an a-line diastolic **>20 mmHg** is the coronary-perfusion goal.",
       "**Hunt the perioperative reversible causes immediately** — they differ from a ward arrest: **hemorrhage/hypovolemia, tension pneumothorax, mainstem intubation, PE or CO₂ embolism, tamponade, anaphylaxis (NMBA/antibiotic/latex), local-anesthetic toxicity, hyperkalemia/transfusion reaction, drug overdose.** Stop the volatile, switch to 100% O₂, hand-bag to confirm chest rise.",
-      "**Drugs:** epinephrine **1 mg IV q3–5 min** (the only universally indicated drug); amiodarone **300 mg → 150 mg** for refractory VF/pVT; calcium for **hyperkalemia / CCB toxicity / hypocalcemia**; bicarbonate **50–100 mEq** only for pre-existing acidosis, hyperK, or **LAST** (give **lipid emulsion** for LAST); magnesium **2 g** for **torsades**. Routine bicarbonate does not help.",
+      "**Drugs:** epinephrine **1 mg IV q3–5 min** (the only universally indicated drug); amiodarone **300 mg → 150 mg** for refractory VF/pVT; calcium for **hyperkalemia / CCB toxicity / hypocalcemia**; bicarbonate is not routine; use cause-specific guidance (AHA 2025: reasonable for life-threatening wide-complex tachycardia from LAST). For suspected LAST use the dedicated modified resuscitation checklist instead of standard ACLS medication doses; magnesium **2 g** for **torsades**. Routine bicarbonate does not help.",
       "Special situations: pregnancy with fundus at or above umbilicus — manual left uterine displacement, upper-body access, immediate preparation for resuscitative delivery; if no ROSC, goal delivery by 5 min at site of arrest. Use dedicated maternal arrest, PALS, LAST and hyperkalemia algorithms as applicable."
     ],
     technique: {
@@ -12023,19 +12023,19 @@ const PROCEDURES = [
       mortality: "Spinal-epidural hematoma is rare but can cause permanent paralysis — the timing intervals are the safeguard"
     },
     flags: [
-      "**Fibrinolytics/thrombolytics are a hard stop — ASRA recommends AGAINST neuraxial** (grade 1A); if unavoidable, wait ≥48 h with documented normal coagulation and fibrinogen, and run neuro checks q2h on any in-situ catheter. **Any patient on UFH or LMWH >4 days needs a platelet count** before block or catheter removal (HIT).",
-      "**Heparin timing: IV UFH stop 4–6 h with a normal aPTT;** redose ≥1 h after placement; remove catheter 4–6 h after the last dose and restart IV UFH ≥1 h after removal. **SC UFH:** low-dose (5,000 U BID/TID) 4–6 h or assess normal coagulation status; higher (7,500–10,000 BID) 12 h; therapeutic (>10,000/dose) 24 h. **LMWH: prophylactic wait 12 h, therapeutic wait 24 h** before the needle.",
+      "Fibrinolytics: avoid placement until ≥48 h after exposure plus normal coagulation including fibrinogen. If unexpectedly administered near neuraxial procedures, consult immediately; frequent neurologic checks (e.g. every 2 h for at least 48 h after last dose). No definitive catheter removal interval; assess fibrinogen and consult before removal. Check platelets after >4 days UFH/LMWH.",
+      "UFH and LMWH: select exact agent, dose and schedule in the Pre-op ASRA fifth-edition pathway. Placement, catheter removal and restart differ; normal coagulation or drug-specific assessment may be needed.",
       "DOAC timing is agent-, dose- and renal-function-specific. Use the linked Pre-op ASRA fifth-edition pathway and original guideline; distinguish high/low dose, placement, removal and restart.",
-      "**Antiplatelets — know the hold intervals.** NSAIDs add no significant risk and don't need holding; **clopidogrel 5–7 d, prasugrel 7–10 d, ticagrelor 5 d, ticlopidine 10 d;** GP IIb/IIIa inhibitors → avoid (contraindicated within 4 weeks postop); **aspirin may be continued.** Herbal supplements (garlic/ginkgo/ginseng) do not mandate holding or avoiding neuraxial."
+      "Aspirin/NSAIDs alone do not require a neuraxial hold; combined therapy changes risk. For P2Y12 inhibitors or GP IIb/IIIa inhibitors use drug-specific placement, catheter and restart guidance."
     ],
     technique: {
       summary: "ASRA fifth edition (2025): placement, catheter removal and restart are separate decisions. Use linked Pre-op anticoagulation pathway for drug-specific details; pregnancy-specific considerations in OB.",
       steps: [
-        "Fibrinolytics/thrombolytics: avoid neuraxial (1A); if exposed, ≥48 h + normal coags/fibrinogen; q2h neuro checks on any catheter; fibrinogen is among the last factors to recover.",
-        "Unfractionated heparin: IV stop 4–6 h + normal aPTT, redose ≥1 h post-placement, remove catheter 4–6 h after last dose then reheparinize ≥1 h later; SC by dose (4–6 h low / 12 h intermediate / 24 h therapeutic); platelet count if >4 days (HIT).",
-        "LMWH: prophylactic 12 h / therapeutic 24 h before needle; postop BID-prophylactic first dose ≥12 h after placement and catheter out before initiation (redose ≥4 h after removal); therapeutic resume 24 h (non-high-bleeding) or 48–72 h (high-bleeding), catheter out 4 h before the first dose.",
+        "If fibrinolytic exposure occurs with a catheter, do not reflexively remove; consult, assess fibrinogen and monitor neurologic status.",
+        "UFH: consult Pre-op pathway for IV, low-dose SC and higher-dose SC timing; check platelet count after >4 days.",
+        "LMWH: low/high dose and once-/twice-daily schedules differ; use Pre-op pathway including renal function, catheter and surgical bleeding considerations.",
         "DOACs: verify exact drug, dose, renal function, last dose and intended restart in linked Pre-op pathway. Warfarin: stop 5 days and verify normalized INR before placement; remove at INR <1.5, with neurologic monitoring for at least 48 h.",
-        "Antiplatelets/herbals: NSAIDs no added risk; thienopyridines clopidogrel 5–7 d / prasugrel 7–10 d / ticlopidine 10 d; ticagrelor 5 d; GP IIb/IIIa avoid (don't maintain catheters with rapid-onset agents); aspirin continue; garlic/ginkgo/ginseng no mandatory hold."
+        "Antiplatelets: use agent-specific pathway; avoid maintaining catheters with rapid-onset agents. Consult if exposure is unexpected."
       ]
     },
     physiology: [
@@ -12043,8 +12043,8 @@ const PROCEDURES = [
       "Coadministering antiplatelet or oral anticoagulants with LMWH multiplies hematoma risk — ASRA recommends against that combination with an indwelling catheter — and routine anti-Xa monitoring is not recommended to gauge LMWH safety."
     ],
     comorbid: [
-      "These intervals assume normal organ function; renal or hepatic impairment prolongs many agents (especially DOACs and LMWH) — lengthen the wait or check an agent-calibrated assay.",
-      "In obstetrics the SOAP statement adapts these (e.g., SC UFH ~1 h resumption); see the Obstetric Neuraxial Safety card for the pregnancy-specific timing."
+      "Renal dysfunction prolongs clearance of several agents; review exact agent and validated drug-specific assay when indicated.",
+      "In pregnancy, consult obstetric-specific guidance and individualize competing risks."
     ],
     phases: {
       pre: [
@@ -12059,14 +12059,14 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "“LMWH hold before neuraxial — prophylactic vs therapeutic?” → 12 h vs 24 h.",
+        "LMWH timing? Low/high dose and postoperative schedule determine timing; verify exact regimen in Pre-op.",
         "DOAC hold? Depends on agent, dose and renal function; see linked Pre-op timing pathway.",
         "“Aspirin and NSAIDs before neuraxial?” → continue; they add no significant hematoma risk on their own."
       ],
       pearls: [
         "Placement and catheter removal are the two danger points — time both to the interval, not just the needle.",
         "Combining LMWH with an antiplatelet/oral anticoagulant on an indwelling catheter is the setup ASRA says to avoid.",
-        "Fibrinolytics are essentially a no-go; warfarin needs the INR back to <1.5 before the catheter comes out."
+        "Fibrinolytic exposure requires urgent specialist coordination; catheter removal is not a fixed time rule."
       ]
     },
     source: "ASRA Pain Medicine fifth edition, Regional anesthesia in the patient receiving antithrombotic or thrombolytic therapy (2025), https://doi.org/10.1136/rapm-2024-105766."
