@@ -46,6 +46,19 @@ const server=http.createServer((req,res)=>{
   assert(await card.locator('.src-body').isVisible());
   assert((await card.locator('.src-body a').getAttribute('href')).includes('8481d9f3'));
  }
+
+ // Visit every screen changed by the shared-rule refactor.
+ for(const key of ['cat-nmb','cat-reversal','cat-antiemetics','b-routineGA','b-mask']){
+  await page.evaluate(k=>window.ORACLE_GOTO(k),key);
+  const cards=page.locator('.drug');
+  assert((await cards.count())>0,key+' medication cards');
+  for(const card of await cards.all()){
+   assert.equal(await card.locator('.d-range').innerText(),'Reference',key+' remains reference only');
+   assert.equal(await card.locator('.d-ml').count(),0,key+' no calculated volume');
+   assert.equal(await card.locator('.d-mg').count(),0,key+' no calculated mass');
+  }
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),key+' horizontal overflow');
+ }
  await page.goto(base+'/',{waitUntil:'load'});
  await page.waitForFunction(()=>['if-preop','if-proc','if-peds','if-ob'].every(id=>document.getElementById(id).contentDocument.readyState==='complete'));
  assert(await page.locator('.test-build-notice').isVisible());
