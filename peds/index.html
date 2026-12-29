@@ -2119,189 +2119,70 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // ETT: Cole (uncuffed) and Motoyama (cuffed). Need age.
   // ANZCOR PALS 12.2 age landmarks; do not extrapolate the neonatal weight formula.
-  function ettDepthEstimate(m) {
-    if (m == null || m < 12 && m !== 6) return {oral:null, nasal:null};
-    if (m === 6) return {oral:11.5, nasal:13};
-    if (m === 12) return {oral:12, nasal:14};
-    return {oral:Math.round((12 + m/24)*10)/10, nasal:Math.round((15 + m/24)*10)/10};
+  // Shared equipment references: no automatic age-derived ETT or unverified brand-size selection.
+  function equipmentRow(label, value, detail) {
+    const r = el('div','drug'), left = el('div','d-left'), right = el('div','d-right');
+    left.appendChild(el('div','d-name',label));
+    if(detail) left.appendChild(el('div','d-sub',detail));
+    right.appendChild(el('div','d-ml',value));
+    r.appendChild(left); r.appendChild(right); stage.appendChild(r);
   }
-  function ettDepthFallback(m) {
-    return m == null ? 'Enter age' : m < 1 ? 'Neonatal chart — see note' : 'Use age chart — see note';
+
+  function renderETTReference() {
+    sectionHead('ETT size — starting references (mm ID)');
+    equipmentRow('Newborn / preterm', 'Neonatal GA/weight chart', 'Use current neonatal airway chart and specific tube IFU; chronological infant age alone is inadequate.');
+    equipmentRow('Infants past newborn period', 'Cuffed 3.0; uncuffed 3.5 up to 6 mo / 4.0 at 7–12 mo', 'ANZCOR PALS reference; cuffed emergency guidance applies to >28 days and >3 kg.');
+    equipmentRow('Child >1–2 yr', 'Cuffed 3.5; uncuffed age in years/4 + 4', 'For older children, cuffed age in years/4 + 3.5 (>2 yr). These are estimates, not size guarantees.');
+    note('Select size for anatomy, route, actual device dimensions and pathology; prepare adjacent sizes, avoid force, check cuff pressure per tube instructions and avoid excessive pressure. No automatically selected size or separate unverified nasal diameter. Newborns, preterm and airway abnormalities require specialist guidance.', 'warn');
+    sectionHead('Insertion depth — reference only');
+    equipmentRow('6 months', 'Oral 11.5 cm / nasal 13 cm', 'At teeth/gums or nostril respectively.');
+    equipmentRow('1 year', 'Oral 12 cm / nasal 14 cm', '');
+    equipmentRow('Older than 1 year', 'Oral: age in years/2 + 12 cm; nasal: age in years/2 + 15 cm', 'ANZCOR approximate starting estimates. Other infants and neonates: use appropriate age/gestation chart.');
+    note('Confirm tracheal placement with clinical assessment and waveform capnography; assess depth separately (bilateral ventilation and visualization/imaging as indicated). Secure and reassess with head movement or transport. Capnography alone does not exclude endobronchial intubation.', 'warn');
+    note('Sources: ANZCOR 12.2 PALS (2026; external emergency reference, not neonatal/perioperative protocol); ESAIC/BJA neonatal and infant airway guideline 2024 (PMID 38018248).', 'info');
   }
-  const ETT_DEPTH_NOTE = 'ANZCOR PALS 12.2: 6 months 11.5 cm oral / 13 nasal; 12 months 12 / 14. For other younger infants, consult an external age-appropriate pediatric airway chart; neonates require your neonatal gestational-age/weight-based airway reference. A full chart is not included here. Confirm tracheal placement with waveform capnography, bilateral ventilation and depth by imaging as appropriate; reassess after movement.';
+
   function renderETT() {
-    titleWithFav('Endotracheal tube', 'Sizes from Cole/Motoyama. Depths are starting estimates — confirm with breath sounds, capnography, CXR.', 'eq-ett');
-    const m = ageMonths();
-    const w = calcWeight();
-    if (m == null) {
-      note('Enter age to get ETT size + depth. Without age these can\'t be computed reliably.', 'warn');
-    }
-
-    function sizeRow(label, cuffSize, uncuffSize, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (cuffSize || '—') + ' / ' + (uncuffSize || '—') + '<span class="d-mg-unit"> mm</span></div><div class="d-ml">cuf / uncuf</div>';
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-    function depthRow(label, val, unit, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      if (val == null) {
-        right.appendChild(el('div', 'd-sub', ettDepthFallback(m)));
-      } else {
-        right.innerHTML = '<div class="d-mg">' + val + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-      }
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-
-    sectionHead('Sizes (mm ID)');
-    let oCuf=null, oUn=null, nCuf=null, nUn=null;
-    if (m != null) {
-      if (m < 12) { oCuf=3.0; oUn=3.5; nCuf=2.5; nUn=3.5; }
-      else if (m < 24) { oCuf=3.5; oUn=4.0; nCuf=3.0; nUn=4.0; }
-      else {
-        const y = m / 12;
-        oCuf = Math.round((y/4 + 3.5)*2)/2;
-        oUn = Math.round((y/4 + 4)*2)/2;
-        nCuf = Math.round((y/4 + 3)*2)/2;
-        nUn = Math.round((y/4 + 4)*2)/2;
-      }
-    }
-    sizeRow('Oral ETT', oCuf, oUn, m == null ? 'Need age' : (m < 24 ? 'Infant standard sizes' : 'Cole formula: age/4 + 3.5 cuf / +4 uncuf'));
-    sizeRow('Nasal ETT', nCuf, nUn, m == null ? 'Need age' : (m < 24 ? 'Infant standard sizes' : 'Motoyama / Khine'));
-
-    sectionHead('Depth');
-    const depth = ettDepthEstimate(m);
-    depthRow('ET depth at gums / teeth', depth.oral, 'cm', 'Oral starting estimate');
-    depthRow('ET depth at nose', depth.nasal, 'cm', 'Nasal starting estimate');
-    note(ETT_DEPTH_NOTE, 'info');
+    titleWithFav('Endotracheal tube', 'Starting references; confirm size and depth clinically.', 'eq-ett');
+    renderETTReference();
   }
   registerStep('eq-ett', 'Endotracheal tube', renderETT, ['Home', 'Equipment']);
 
+  function renderAirwayReference() {
+    sectionHead('Supraglottic airway');
+    note('For the Ambu AuraOnce only, manufacturer weight bands (kg) and size: &lt;5 → 1; 5–10 → 1.5; 10–20 → 2; 20–30 → 2.5; 30–50 → 3; 50–70 → 4; 70–100 → 5; &gt;100 → 6. Check exact model, current package IFU, boundary overlap, anatomy and fit; other brands differ. Use measured weight; no estimated-weight automatic recommendation.', 'info');
+    note('Inflate only enough for effective seal; measure pressure with a manometer. AuraOnce maximum intracuff pressure 60 cm H₂O; labeled maximum inflation volume is a limit, not the desired fill volume. Recheck after positioning. SGAs do not guarantee aspiration protection.', 'warn');
+    sectionHead('Mask, OPA and laryngoscope');
+    equipmentRow('Face mask', 'Fit face; verify seal', 'Prepare adjacent sizes; brand numbering/colors differ.');
+    equipmentRow('Oral airway', 'Select by patient anatomy', 'Check appropriate fit and use only when clinically indicated; number/color differs by product.');
+    equipmentRow('Laryngoscope', 'Age/anatomy appropriate blades and backup', 'Have appropriately sized videolaryngoscope and rescue equipment where available; precise blade choice depends on patient and device.');
+    equipmentRow('Reservoir bag / circuit', 'Check compatible patient-size equipment', 'Minimize circuit dead space and compliance, test ventilation and prepare backup bag-mask equipment.');
+    note('Sources: Ambu AuraOnce IFU and manufacturer catalogue; ASA 2022 difficult airway (PMID 34762729); ESAIC/BJA neonatal/infant airway guidance 2024 (PMID 38018248); ANZCOR 12.2.', 'info');
+  }
   function renderAirway() {
-    titleWithFav('Airway adjuncts', 'OPA, mask, LMA, blade, reservoir bag — auto-picked from weight/age.', 'eq-airway');
-    const w = calcWeight();
-    const m = ageMonths();
-
-    function adj(label, val, sub) {
-      const row = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg" style="font-size:15px">' + (val || '—') + '</div>';
-      row.appendChild(left); row.appendChild(right);
-      stage.appendChild(row);
-    }
-
-    sectionHead('Supraglottic / airway');
-    let lmaSize = null;
-    if (w != null) {
-      if (w < 5) lmaSize = '1 (≤4 mL cuff)';
-      else if (w < 10) lmaSize = '1.5 (≤7 mL)';
-      else if (w < 20) lmaSize = '2 (≤10 mL)';
-      else if (w < 30) lmaSize = '2.5 (≤14 mL)';
-      else if (w < 50) lmaSize = '3 (≤20 mL)';
-      else if (w < 70) lmaSize = '4 (≤30 mL)';
-      else lmaSize = '5 (≤40 mL)';
-    }
-    adj('LMA (Ambu Aura)', lmaSize, w == null ? 'Need weight' : 'For ' + roundMg(w) + ' kg');
-
-    let opaSize = null;
-    if (m != null) {
-      if (m < 1) opaSize = '40 mm (clear) — neonatal';
-      else if (m < 6) opaSize = '50 mm (blue) — Rusch size 0';
-      else if (m < 24) opaSize = '60 mm (black) — Guedel';
-      else if (m < 72) opaSize = '70 mm (white) — Guedel';
-      else if (m < 144) opaSize = '80 mm (green) — Guedel';
-      else if (m < 192) opaSize = '90 mm (yellow) — Guedel';
-      else opaSize = '100 mm (red) — Guedel adult';
-    }
-    adj('Oral airway (OPA)', opaSize, m == null ? 'Need age' : null);
-
-    let maskSize = null;
-    if (w != null) {
-      if (w < 5) maskSize = 'Size 0 — Ambu King / Smiths (white hook)';
-      else if (w < 10) maskSize = 'Size 1 — neonate to small infant';
-      else if (w < 20) maskSize = 'Size 2 — orange dot (Ambu King)';
-      else if (w < 40) maskSize = 'Size 3 — purple dot/hook';
-      else if (w < 60) maskSize = 'Size 4 — green dot/hook';
-      else maskSize = 'Size 5 — medium adult (ICU Medical)';
-    }
-    adj('Face mask', maskSize, w == null ? 'Need weight' : null);
-
-    let bagSize = null;
-    if (w != null) {
-      if (w < 7) bagSize = '0.5 L';
-      else if (w < 25) bagSize = '1 L';
-      else bagSize = '2 L';
-    }
-    adj('Reservoir bag', bagSize, w == null ? 'Need weight' : null);
-
-    sectionHead('Laryngoscope blade');
-    let blade = null;
-    if (m != null && w != null) {
-      if (m < 1) blade = 'Miller 0';
-      else if (m < 24) blade = 'Miller 1';
-      else if (m < 36) blade = 'Wis-Hipple 1.5 (2–5 yr) or Miller 1';
-      else if (m < 72) blade = 'Mac 2 or Miller 2';
-      else blade = w < 25 ? 'Philips 1 or Mac 2' : 'Philips 2 or Mac 3';
-    }
-    adj('Blade', blade, (m == null || w == null) ? 'Need age + weight' : null);
+    titleWithFav('Airway adjuncts', 'Model-specific references and fit checks.', 'eq-airway');
+    renderAirwayReference();
   }
   registerStep('eq-airway', 'Airway adjuncts', renderAirway, ['Home', 'Equipment']);
 
+  function renderBPCuffReference() {
+    note('Size by measured limb circumference and the cuff/monitor-specific labeled range, not patient weight or color. AAP reference: bladder length 80–100% and width at least 40% of upper-arm circumference; neonatal cuffs/monitors need neonatal validation. Ensure snug fit and reassess discordant readings.', 'info');
+    note('Prior app inventory note describes a possible 16–22 cm cuff gap between local brands/sizes; this has not been verified in this audit. Do not use an oversized loose cuff as the default. Obtain an appropriate compatible cuff, alternate validated site/measurement, or invasive monitoring when clinically indicated; flag missing sizes for procurement.', 'warn');
+  }
   function renderBPCuff() {
-    titleWithFav('BP cuff', 'Sized by upper arm circumference. Inventory has a gap between sizes 8 and 10.', 'eq-bpcuff');
-    const w = calcWeight();
-    function row(label, val, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg" style="font-size:15px">' + (val || '—') + '</div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
-    let cuff = null;
-    if (w != null) {
-      if (w < 5) cuff = 'Size 1 (Philips)';
-      else if (w < 10) cuff = 'Size 2 (Philips)';
-      else if (w < 15) cuff = 'Size 3 (Philips)';
-      else if (w < 25) cuff = 'Size 6 (Welch Allyn)';
-      else if (w < 35) cuff = 'Size 7 (Welch Allyn)';
-      else if (w < 45) cuff = 'Size 8 (Welch Allyn) — or 10 if loose';
-      else cuff = 'Size 10 (Welch Allyn)';
-    }
-    row('Cuff size', cuff, w == null ? 'Need weight' : 'Upper arm. For thigh/calf: go 1–2 sizes larger.');
-    note('<strong>⚠ Inventory gap:</strong> between size 8 (max 16 cm) and size 10 (min 22 cm) there\'s no cuff for limbs 16–22 cm — most school-age kids (~35–55 kg). Default: WA size 10, accept loose fit may read low; verify with alternate site.', 'warn');
+    titleWithFav('BP cuff', 'Measure circumference; verify cuff fit and device.', 'eq-bpcuff');
+    renderBPCuffReference();
+    note('Source: AAP 2017 pediatric blood pressure guideline (doi:10.1542/peds.2017-1904).', 'info');
   }
   registerStep('eq-bpcuff', 'BP cuff', renderBPCuff, ['Home', 'Equipment']);
 
+  function renderVentReference() {
+    note('Lung-protective starting reference: generally 6–8 mL/kg ideal/predicted body weight in children; healthy neonates often 4–6 mL/kg. Use age/size-appropriate settings and individualize PEEP, rate and inspiratory time for physiology. Monitor exhaled tidal volume, pressure, leak, SpO2 and waveform capnography; blood gas when indicated. Avoid fixed age-only RR or PEEP orders; neonatal lung disease, prematurity, pulmonary hypertension and lung isolation require specific plans.', 'info');
+    note('External expert consensus: Polish Society of Anaesthesiology and Intensive Therapy 2025: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12793997/" target="_blank" rel="noopener">under 3 years</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/41133816/" target="_blank" rel="noopener">over 3 years</a>. Not a universal setting or locally validated calculator.', 'info');
+  }
   function renderVent() {
-    titleWithFav('Ventilation', 'Tidal volumes.', 'eq-vent');
-    const w = calcWeight();
-    function row(label, val, unit, sub) {
-      const r = el('div', 'drug');
-      const left = el('div', 'd-left');
-      left.appendChild(el('div', 'd-name', label));
-      if (sub) left.appendChild(el('div', 'd-sub', sub));
-      const right = el('div', 'd-right');
-      right.innerHTML = '<div class="d-mg">' + (val == null ? '—' : Math.round(val)) + '<span class="d-mg-unit"> ' + unit + '</span></div>';
-      r.appendChild(left); r.appendChild(right);
-      stage.appendChild(r);
-    }
-    note('<strong>Lung-protective starting reference:</strong> generally 6–8 mL/kg ideal/predicted body weight in children; healthy neonates often 4–6 mL/kg. Use age/size-appropriate settings, PEEP and adjust for oxygenation, exhaled tidal volume, pressures, capnography and pathology. Dosing weight is not necessarily predicted body weight; no automatic tidal/minute volume based on this input. Expert consensus, Polish Society of Anaesthesiology and Intensive Therapy (2025): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12793997/" target="_blank" rel="noopener">under 3 years</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/41133816/" target="_blank" rel="noopener">over 3 years</a>.','info');
-    note('Start RR by age: neonates 30–40, infants 24–30, toddlers 20–24, school-age 16–20, adolescents 12–16.', 'info');
+    titleWithFav('Ventilation', 'Lung-protective starting reference and monitoring.', 'eq-vent');
+    renderVentReference();
   }
   registerStep('eq-vent', 'Ventilation', renderVent, ['Home', 'Equipment']);
 
@@ -2488,122 +2369,22 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       stage.appendChild(r);
     }
 
-    sectionHead('Anesthesia circuit');
-    let circuit = null;
-    if (w != null) {
-      if (w < 10) circuit = 'Pediatric circuit (low compliance)';
-      else if (w < 25) circuit = 'Pediatric circuit';
-      else circuit = 'Adult circuit';
-    }
-    row('Circuit', circuit, w == null ? 'Need weight' : 'For ' + roundMg(w) + ' kg');
-
-    let bagSize = null;
-    if (w != null) {
-      if (w < 7) bagSize = '0.5 L';
-      else if (w < 25) bagSize = '1 L';
-      else bagSize = '2 L';
-    }
-    row('Reservoir bag', bagSize);
-
-    sectionHead('Mask & airway adjuncts');
-    let maskSize = null;
-    if (w != null) {
-      if (w < 5) maskSize = 'Size 0 — neonate';
-      else if (w < 10) maskSize = 'Size 1 — small infant';
-      else if (w < 20) maskSize = 'Size 2 — orange';
-      else if (w < 40) maskSize = 'Size 3 — purple';
-      else if (w < 60) maskSize = 'Size 4 — green';
-      else maskSize = 'Size 5 — adult';
-    }
-    row('Face mask', maskSize);
-
-    let opaSize = null;
-    if (m != null) {
-      if (m < 1) opaSize = '40 mm (clear) — neonatal';
-      else if (m < 6) opaSize = '50 mm (blue) — Rusch 0';
-      else if (m < 24) opaSize = '60 mm (black) — Guedel';
-      else if (m < 72) opaSize = '70 mm (white)';
-      else if (m < 144) opaSize = '80 mm (green)';
-      else if (m < 192) opaSize = '90 mm (yellow)';
-      else opaSize = '100 mm (red) — adult';
-    }
-    row('Oral airway (OPA)', opaSize, m == null ? 'Need age' : null);
-
-    let lmaSize = null;
-    if (w != null) {
-      if (w < 5) lmaSize = '1 (≤4 mL cuff)';
-      else if (w < 10) lmaSize = '1.5 (≤7 mL)';
-      else if (w < 20) lmaSize = '2 (≤10 mL)';
-      else if (w < 30) lmaSize = '2.5 (≤14 mL)';
-      else if (w < 50) lmaSize = '3 (≤20 mL)';
-      else if (w < 70) lmaSize = '4 (≤30 mL)';
-      else lmaSize = '5 (≤40 mL)';
-    }
-    row('LMA', lmaSize);
-
-    sectionHead('ETT & laryngoscope');
-    let oCuf=null, oUn=null, nCuf=null, nUn=null;
-    if (m != null) {
-      if (m < 12) { oCuf=3.0; oUn=3.5; nCuf=2.5; nUn=3.5; }
-      else if (m < 24) { oCuf=3.5; oUn=4.0; nCuf=3.0; nUn=4.0; }
-      else {
-        const y = m / 12;
-        oCuf = Math.round((y/4 + 3.5)*2)/2;
-        oUn = Math.round((y/4 + 4)*2)/2;
-        nCuf = Math.round((y/4 + 3)*2)/2;
-        nUn = Math.round((y/4 + 4)*2)/2;
-      }
-    }
-    row('Oral ETT', oCuf == null ? null : oCuf + ' cuf / ' + oUn + ' uncuf (mm)', m == null ? 'Need age' : null);
-    row('Nasal ETT', nCuf == null ? null : nCuf + ' cuf / ' + nUn + ' uncuf (mm)', m == null ? 'Need age' : null);
-
-    const depth = ettDepthEstimate(m);
-    row('ET depth at gums / teeth', depth.oral == null ? ettDepthFallback(m) : depth.oral + ' cm');
-    row('ET depth at nose', depth.nasal == null ? ettDepthFallback(m) : depth.nasal + ' cm');
-    note(ETT_DEPTH_NOTE, 'info');
-
-    let blade = null;
-    if (m != null && w != null) {
-      if (m < 1) blade = 'Miller 0';
-      else if (m < 24) blade = 'Miller 1';
-      else if (m < 36) blade = 'Wis-Hipple 1.5 or Miller 1';
-      else if (m < 72) blade = 'Mac 2 or Miller 2';
-      else blade = w < 25 ? 'Philips 1 or Mac 2' : 'Philips 2 or Mac 3';
-    }
-    row('Laryngoscope blade', blade);
-
+    sectionHead('Airway equipment');
+    row('Circuit / bag / face mask', 'Verify patient-size fit', 'Check equipment, dead space/compliance, seal and backup.');
+    row('OPA / SGA / laryngoscope', 'Prepare appropriate sizes and rescue devices', 'See ' + 'Airway adjuncts for device-specific references; verify package and fit.');
+    row('Oral / nasal ETT', 'Verify size and depth', 'Use age/GA and weight references; prepare adjacent sizes; no auto output.');
+    note('See ' + pl('eq-ett','Endotracheal tube') + ' and ' + pl('eq-airway','Airway adjuncts') + ' for shared reference guidance.', 'info');
     sectionHead('Monitoring');
-    let cuff = null;
-    if (w != null) {
-      if (w < 5) cuff = 'Philips size 1';
-      else if (w < 10) cuff = 'Philips size 2';
-      else if (w < 15) cuff = 'Philips size 3';
-      else if (w < 25) cuff = 'WA size 6';
-      else if (w < 35) cuff = 'WA size 7';
-      else if (w < 45) cuff = 'WA size 8 — or 10 if loose';
-      else cuff = 'WA size 10';
-    }
-    row('BP cuff', cuff, w == null ? 'Need weight' : 'Upper arm');
-
+    renderBPCuffReference();
     sectionHead('Ventilator starting points');
-    row('Tidal volume', 'Use predicted weight', 'Initial 6–8 mL/kg IBW/PBW; healthy neonates often 4–6; titrate. See Ventilation.');
-    let rrStart = null;
-    if (m != null) {
-      if (m < 1) rrStart = '30–40';
-      else if (m < 12) rrStart = '24–30';
-      else if (m < 36) rrStart = '20–24';
-      else if (m < 144) rrStart = '16–20';
-      else rrStart = '12–16';
-    }
-    row('Starting RR', rrStart);
-    row('PEEP', '5 cm H₂O', 'Default; adjust for pathology');
+    renderVentReference();
 
     sectionHead('Fluids');
     row('Maintenance fluid', 'Verify prescribed rate', 'See Fluids; reference formula is not a universal prescription.');
     row('Resuscitation readiness', 'Prepare appropriate access and fluids/blood', 'Select volume and strategy for indication with reassessment; no routine pre-drawn calculated bolus.');
     renderIVTubingBlock();
 
-    note('<strong>Tip:</strong> If you only have age, weight is APLS-estimated — equipment sizes are best guesses. Real weight when possible.', 'info');
+    note('Use measured weight, gestational history and direct fit checks before use. An age-derived weight is not a verified patient measurement.', 'info');
   }
   registerStep('b-room', 'Room setup', renderRoomSetup, ['Home', 'Routine']);
 
