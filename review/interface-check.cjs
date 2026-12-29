@@ -53,8 +53,11 @@ const server=http.createServer((req,res)=>{
   const cards=page.locator('.drug');
   assert((await cards.count())>0,key+' medication cards');
   for(const card of await cards.all()){
-   assert.equal(await card.locator('.d-range').innerText(),'Reference',key+' remains reference only');
-   assert.equal(await card.locator('.d-ml').count(),0,key+' no calculated volume');
+   // Legacy reference cards may have no right-side label or static custom text.
+   // Weight-based cards explicitly show a nonnumeric suppression message.
+   for(const output of await card.locator('.d-ml').all()){
+    assert.equal(await output.innerText(),'No automatic dose or volume',key+' no calculated output');
+   }
    assert.equal(await card.locator('.d-mg').count(),0,key+' no calculated mass');
   }
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),key+' horizontal overflow');
