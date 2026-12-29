@@ -257,6 +257,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .drug .d-right { text-align: right; flex-shrink: 0; min-width: 80px; max-width: 55%; overflow-wrap: anywhere; }
   .drug .d-mg { font-size: 17px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -0.01em; }
   .drug .d-mg-unit { font-size: 11px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+  .dose-qs { min-width: 0; max-width: 100%; }
+  .dose-q { min-width: 0; }
   .drug .d-vol { font-size: 14px; font-weight: 600; margin-top: 4px; }
   .drug .d-ml { font-size: 12px; color: var(--text-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
   .drug .d-cap { font-size: 10px; color: var(--warn-fg); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -626,7 +628,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div id="stage"></div>
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
-    Always verify doses against the actual vial concentration and current institutional protocols. A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are not calculated, except the 20% lipid bolus.<br>
+    Always verify doses against the actual vial concentration and current institutional protocols. A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. For most drugs, mL appears only after you match the strength on your label.<br>
     Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
@@ -1496,7 +1498,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       };
       stage.appendChild(done);
       const browse = el('button','btn-primary','Browse references without patient'); browse.onclick=()=>{referenceOnly=true;goHome();};stage.appendChild(browse);
-      stage.appendChild(el('div', 'note', '<strong>Without a patient:</strong> browse references only. With a measured weight and age, some cards calculate a dose. Drug volumes (mL) are not calculated, except the 20% lipid bolus.'));
+      stage.appendChild(el('div', 'note', '<strong>Without a patient:</strong> browse references only. With a measured weight and age, some cards calculate a dose. For most drugs, mL appears only after you match the strength on your label.'));
       stage.appendChild(el('div', 'divider', 'Reference (no patient needed)'));
       optGrid([
         { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
@@ -1507,7 +1509,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
     // Patient is set — show home with sections in order of frequency-of-use
     title('Home');
-    note('A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. Drug volumes (mL) are not calculated, except the 20% lipid bolus.','warn');
+    note('A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. For most drugs, mL appears only after you match the strength on your label.','warn');
 
     // Favorites first (if any) — user-customized pins
     if (favorites.length > 0) {
@@ -1622,7 +1624,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   // ============ PEDS DOSE ENGINE (START) ============
   // Pure function: input in, a dose (or joules, or a fluid amount) or a reason for none out.
-  // No DOM. No drug volume is calculated, except 20% lipid, which is ordered in mL.
+  // No DOM. A drug volume needs a label strength chosen by the clinician; see VIAL below.
   // Each rule is released separately. To roll one back, remove its id from RELEASED:
   // the card returns to reference only. Tests: review/peds-dose-engine.test.cjs,
   // review/peds-dose-browser.test.cjs. Rationale: validation/peds-dose-release-2026-12-29.md
@@ -1881,11 +1883,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     // Drug volumes. Strengths come from Dr. Young's vial list (worksheet, 2026-12-29). The clinician must match the
     // label every time: nothing is preselected, and an unlisted strength gives no mL.
     const VIAL = {
-      roc: [[10, '10 mg/mL']], sux: [[20, '20 mg/mL']], vec: [[1, '1 mg/mL (10 mg vial mixed with 10 mL)']], cis: [[2, '2 mg/mL']], atr: [[10, '10 mg/mL']],
+      roc: [[10, '10 mg/mL']], sux: [[20, '20 mg/mL']], vec: [[1, '1 mg/mL (10 mg in 10 mL)']], cis: [[2, '2 mg/mL']], atr: [[10, '10 mg/mL']],
       sug: [[100, '100 mg/mL']], neo: [[0.5, '0.5 mg/mL'], [1, '1 mg/mL']], gly: [[0.2, '0.2 mg/mL']], ket: [[10, '10 mg/mL']], eto: [[2, '2 mg/mL']],
-      mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (0.4 mg made up to 10 mL)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
+      mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (0.4 mg in 10 mL)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
       tor: [[30, '30 mg/mL']], apap: [[10, '10 mg/mL']], ond: [[2, '2 mg/mL']], dex: [[10, '10 mg/mL']], epi: [[0.1, '0.1 mg/mL (1 mg in 10 mL)']], epiIm: [[1, '1 mg/mL']],
-      amio: [[50, '50 mg/mL']], ade: [[3, '3 mg/mL']], txa: [[100, '100 mg/mL']], dan: [[50, 'Ryanodex 50 mg/mL (250 mg mixed with 5 mL)']], lev: [[100, '100 mg/mL']],
+      amio: [[50, '50 mg/mL']], ade: [[3, '3 mg/mL']], txa: [[100, '100 mg/mL']], dan: [[50, 'Ryanodex 50 mg/mL (mixed)']], lev: [[100, '100 mg/mL']],
       fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']]
     };
     const VIAL_FOR = {
@@ -1897,7 +1899,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       tranexamic_trauma_iv: 'txa', dantrolene_mh_iv: 'dan', levetiracetam_status_iv: 'lev', fosphenytoin_status_iv: 'fos', valproate_status_iv: 'val', cefazolin_prophylaxis_iv: 'cef', clindamycin_prophylaxis_iv: 'cli', metronidazole_prophylaxis_iv: 'met', ciprofloxacin_prophylaxis_iv: 'cip'
     };
     // Rollback for volumes: remove a key here and its mL disappears. The dose stays.
-    const VOLUMES_ON = Object.freeze([]);
+    const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip']);
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
@@ -2135,7 +2137,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         const mg = el('div', 'd-mg'); mg.textContent = (r.text + ' ' + (r.unit == null ? 'mg' : r.unit)).trim(); calc.appendChild(mg);
         if (vials.length && i['vial:' + id] != null) {
           const v = PEDS_DOSE_ENGINE.volume(id, r.mg, i['vial:' + id]);
-          const line = el('div', 'd-vol'); line.textContent = v ? (v.mL == null ? v.text : v.text + ' of ' + v.strength) : 'No mL: work it out from your label'; calc.appendChild(line);
+          const line = el('div', 'd-vol'); line.textContent = v ? (v.mL == null ? v.text : v.text + ' of ' + v.strength.split(' (')[0].replace(/^1%$|^2%$/, x => x + ' lidocaine')) : 'No mL: work it out from your label'; calc.appendChild(line);
         }
         const seen = /^(sugammadex|neostigmine)/.test(id) ? ', ' + i.blocker + ', ' + (i.tofCount === 0 ? 'PTC ' + i.ptc : i.tofRatio != null ? 'ratio ' + i.tofRatio : i.tofCount + (i.tofCount === 1 ? ' twitch' : ' twitches')) : '';
         const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + ((PEDS_DOSE_ENGINE.rule(id) || {}).ageOnly ? 'age ' + Number(i.ageYears.toFixed(1)) : (i.weightSource === 'estimated' ? 'about ' : '') + fmtKg(i.weightKg) + ' kg' + (i.weightSource === 'estimated' ? ', estimated from age' : '')) + seen; calc.appendChild(echo);
@@ -3010,7 +3012,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderConcentrations() {
     titleWithFav('Drug concentrations','Verify the actual product and route; not a local stock or mixing list.','ref-conc');
-    note('The previous unverified stock/dilution table is withheld pending pharmacy confirmation. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently. No automatic medication volume.','warn');
+    note('Dose cards list the strengths Dr. Young reported at Metropolitan on 12/29/2026. Pharmacy has not confirmed them, and other sites may differ. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently.','warn');
     drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
     drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
     note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
