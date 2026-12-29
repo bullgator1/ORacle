@@ -1562,9 +1562,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     optGrid([
       { title: 'Normal vitals by age', sub: 'HR, BP, RR — Coté', onClick: () => go('Normal vitals', 'ref-vitals', renderVitals) },
       { title: 'Normal labs by age', sub: 'Hgb, Hct, K+, glucose, BUN', onClick: () => go('Normal labs', 'ref-labs', renderLabs) },
-      { title: 'Opioid conversion', sub: 'Morphine equivalents', onClick: () => go('Opioid conversion', 'ref-opioid-conv', renderOpioidConv) },
-      { title: 'Midazolam route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Midazolam routes', 'ref-midaz-routes', renderMidazRoutes) },
-      { title: 'Ketamine route equivalence', sub: 'IV / IM / PO / nasal / PR', onClick: () => go('Ketamine routes', 'ref-ketamine-routes', renderKetamineRoutes) },
+      { title: 'Opioid conversion', sub: 'Conversion safety; specialist review', onClick: () => go('Opioid conversion', 'ref-opioid-conv', renderOpioidConv) },
+      { title: 'Midazolam routes', sub: 'Product-specific safety reference', onClick: () => go('Midazolam routes', 'ref-midaz-routes', renderMidazRoutes) },
+      { title: 'Ketamine routes', sub: 'Indication-specific safety reference', onClick: () => go('Ketamine routes', 'ref-ketamine-routes', renderKetamineRoutes) },
       { title: 'Drug concentrations', sub: 'Verified product/route distinctions', onClick: () => go('Drug concentrations', 'ref-conc', renderConcentrations) },
       { title: 'Dose caps', sub: 'Indication-specific limits and verification', onClick: () => go('Dose caps', 'ref-caps', renderCaps) },
       { title: 'Surgical prophylaxis redosing', sub: 'Intra-op re-dose intervals', onClick: () => go('Surgical prophylaxis redosing', 'ref-redose', renderRedosing) },
@@ -2422,75 +2422,26 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('ref-labs', 'Normal labs by age', renderLabs, ['Home', 'Reference']);
 
   function renderOpioidConv() {
-    titleWithFav('Opioid conversion', 'Morphine equivalents. Reduce by 25–50% for incomplete cross-tolerance.', 'ref-opioid-conv');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', 'IV (mg)', 'PO (mg)', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Morphine', '10', '30', 'Reference standard'],
-      ['Hydromorphone', '1.5', '7.5', '~6–7× morphine IV'],
-      ['Fentanyl', '0.1 (100 mcg)', '—', '~100× morphine IV'],
-      ['Oxycodone', '—', '20', 'PO only'],
-      ['Hydrocodone', '—', '30', 'PO only'],
-      ['Codeine', '—', '200', 'Avoid in peds — variable CYP2D6 metabolism'],
-      ['Tramadol', '—', '120', 'Caution in peds — FDA warning <12 yr'],
-      ['Methadone', '5–10', '10–20', 'Complex — consult palliative'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Codeine and tramadol carry FDA black-box warnings in peds (CYP2D6 ultra-rapid metabolizers → fatal respiratory depression). Avoid in <12 yr; caution 12–18 yr.', 'warn');
+    titleWithFav('Opioid conversion — safety reference', 'No generic pediatric equianalgesic conversion table.', 'ref-opioid-conv');
+    note('The previous adult-derived table and fixed cross-tolerance reduction are withheld pending pediatric pain/pharmacy validation. Opioid switching depends on age, indication, recent total exposure, route, tolerance, organ function, concurrent sedatives and monitoring. Methadone has non-linear conversion and delayed respiratory depression; use specialist-directed conversion.', 'warn');
+    note('FDA contraindicates codeine and tramadol for pain under age 12 and after tonsillectomy/adenoidectomy under age 18. Avoid in at-risk adolescents (obesity, OSA or compromised respiration); breastfeeding is not recommended during treatment. Verify exact product and indication; use a safer alternative when appropriate.', 'warn');
+    note('Source: FDA 2017 safety communication on codeine/tramadol; FDA benefit/risk assessment https://www.fda.gov/media/107354/download; US methadone product label. No patient-specific conversion output.', 'info');
   }
   registerStep('ref-opioid-conv', 'Opioid conversion', renderOpioidConv, ['Home', 'Reference']);
 
   function renderMidazRoutes() {
-    titleWithFav('Midazolam — route equivalence', 'Per Coté et al. Onset and dose vary substantially by route.', 'ref-midaz-routes');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Route', 'Dose (mg/kg)', 'Onset', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['IV', '0.05–0.1', '1–3 min', 'Cap 2 mg single bolus typical'],
-      ['IM', '0.1–0.15', '5–10 min', 'Useful when no IV'],
-      ['PO (syrup)', '0.5–0.75', '15–30 min', 'Mix in juice; cap 15–20 mg'],
-      ['Intranasal', '0.2–0.3', '5–10 min', 'Stings; use IV-form 5 mg/mL'],
-      ['PR', '0.5–1.0', '10–15 min', 'Variable absorption'],
-      ['Sublingual', '0.2', '10–15 min', 'Alternative to nasal'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
+    titleWithFav('Midazolam — route-specific reference', 'Not interchangeable routes or products.', 'ref-midaz-routes');
+    note('US oral syrup label: usual single preprocedural reference 0.25–0.5 mg/kg, maximum 20 mg; individualize for age, cooperation, cardiorespiratory risk and concomitant CNS depressants. Studied from 6 months to under 16 years; use ideal body weight in obesity per label. No automatic dose.', 'info');
+    note('IV/IM sedation differs by age, indication and product. Intranasal, buccal and rectal use require formulation- and indication-specific review; do not substitute injectable product by an alternate route based on an equivalence table. Monitor and maintain airway rescue capability. See Preop/premedication and current product labeling.', 'warn');
+    note('Source: US midazolam HCl syrup label (DailyMed, setid 0be63f63-6a93-4782-8f9c-d13ca5ae44bd); AAP/AAPD sedation guideline (2019, doi:10.1542/peds.2019-1000).', 'info');
   }
   registerStep('ref-midaz-routes', 'Midazolam routes', renderMidazRoutes, ['Home', 'Reference']);
 
   function renderKetamineRoutes() {
-    titleWithFav('Ketamine — route equivalence', 'Wide therapeutic index. Add atropine/glyco for secretions.', 'ref-ketamine-routes');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Route', 'Dose (mg/kg)', 'Onset', 'Notes'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['IV (induction)', '1–2', '30–60 sec', 'Hemodynamically stable'],
-      ['IV (sedation)', '0.25–0.5', '30–60 sec', 'Procedural sedation'],
-      ['IM (procedural sedation)', '4 initial', '3–5 min', 'RCH guideline; verify local protocol and actual vial concentration; not surgical induction'],
-      ['IM (surgical induction)', 'Per anesthesia plan', 'Variable', 'Different indication; FDA label and local protocol'],
-      ['PO', '5–6', '20–30 min', 'Mix in juice; uses IV vial orally'],
-      ['Intranasal', '3–6', '5–15 min', 'Use 50 or 100 mg/mL'],
-      ['PR', '5–10', '15–30 min', 'Variable; less common'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
+    titleWithFav('Ketamine — route-specific reference', 'Induction, procedural sedation and premedication are distinct.', 'ref-ketamine-routes');
+    note('Use the appropriate induction or procedural-sedation protocol for the clinical indication and exact formulation. Off-label oral/intranasal/rectal use requires institution-specific formulation and dose verification; do not use an injectable-vial preparation recipe from a generic route table. No interchangeable route-dose table or automatic dose.', 'warn');
+    note('Review patient suitability, other sedatives and airway assessment; ensure appropriately trained monitoring, rescue equipment and recovery. Antisialagogue administration is individualized rather than automatic. See Induction, Preop/premedication and current local sedation protocol.', 'info');
+    note('Source: AAP/AAPD sedation guideline (2019, doi:10.1542/peds.2019-1000); verify specific product label and indication.', 'info');
   }
   registerStep('ref-ketamine-routes', 'Ketamine routes', renderKetamineRoutes, ['Home', 'Reference']);
 
@@ -2517,38 +2468,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('ref-caps', 'Dose caps', renderCaps, ['Home', 'Reference']);
 
   function renderRedosing() {
-    titleWithFav('Surgical prophylaxis redosing', 'Default = Metropolitan (your hospital). ⚑ = Met differs from other sites.', 'ref-redose');
-    note('Give the <strong>full dose 1–59 min before incision</strong>. Exceptions: <strong>vancomycin, fluoroquinolones, and gentamicin</strong> start <strong>60–120 min</strong> before. Re-dose for long cases per the table, and re-dose <strong>any agent after ~30 mL/kg blood loss</strong> (or &gt;1500 mL if &gt;50 kg).', 'info');
-    note('Standard interval (column <strong>&gt;60</strong>) follows the <strong>Metropolitan</strong> surgical prophylaxis sheet. Renal-adjusted columns and the cardiac/CPB row come from a pediatric stewardship table — Met is adult-only and doesn\'t tier by renal function. Intervals run from the <strong>pre-op dose</strong>, not case start.', 'info');
-    const tbl = el('table', 'ref');
-    const thead = el('thead'); const hr = el('tr');
-    ['Drug', '>60', '30–60', '10–29', '<10 / HD'].forEach(h => { const th = el('th'); th.textContent = h; hr.appendChild(th); });
-    thead.appendChild(hr); tbl.appendChild(thead);
-    const tbody = el('tbody');
-    [
-      ['Cefazolin', 'q4h', 'q6h', 'q8h', 'q12h'],
-      ['Cefazolin (cardiac/CPB)', 'q2h', 'q4h', 'q6h', 'q8h'],
-      ['Ampicillin', 'q2h', 'q4h', 'q6h', 'q8h'],
-      ['Amp/sulbactam', 'q2h', 'q4h', 'q6h', 'q12h'],
-      ['Cefoxitin', 'q2h', 'q4h', 'q8h', 'q12h'],
-      ['Cefotetan', 'q6h', 'q6h', 'q12h', '—'],
-      ['Clindamycin', 'q6h', 'q6h', 'q6h', 'q6h'],
-      ['Vancomycin ⚑', 'none', 'none', 'none', 'none'],
-      ['Gentamicin', '—', '—', '—', '—'],
-      ['Metronidazole', '—', '—', '—', '—'],
-    ].forEach(r => {
-      const tr = el('tr');
-      r.forEach(c => { const td = el('td'); td.textContent = c; tr.appendChild(td); });
-      tbody.appendChild(tr);
-    });
-    tbl.appendChild(tbody); stage.appendChild(tbl);
-    note('Columns are CrCl in mL/min/1.73m². "—" = no intra-op re-dose. Gentamicin not re-dosed; metronidazole covers the case on its long half-life.', 'info');
-    note('<strong>⚑ Vancomycin:</strong> Metropolitan states re-dosing is <strong>not required</strong> (long half-life). Other peds/adult sites re-dose <strong>q6h</strong> (&gt;60), q8h (30–60), q12–24h (10–29) on long cases. Met\'s "no re-dose" is the more minimalist stance, not necessarily outdated — but if your practice differs from Met, confirm which your pharmacy currently endorses.', 'warn');
-    note('<strong>Cefazolin q4h</strong> matches both Met and adult ASHP/IDSA/SIS 2013; some peds stewardship tables use q3h. <strong>Local policy first.</strong>', 'warn');
-
-    sectionHead('Dose-adjustment factors');
-    note('<strong>Renal impairment → longer interval, not a smaller dose.</strong> The pre-op (loading) dose stays full — you need tissue concentration at incision regardless of clearance. Only re-dose frequency drops (table above). Per-dose reduction is a treatment-dosing concept, not prophylaxis.', 'info');
-    note('<strong>Obesity:</strong> aminoglycosides (gentamicin, tobramycin) and acyclovir → adjusted body weight [ABW = IBW + 0.4 × (actual − IBW)] when actual is &gt;20% over IBW. Cefazolin and vancomycin use total body weight but with the dose caps already applied. <strong>Hepatic dysfunction:</strong> clindamycin, metronidazole, nafcillin/oxacillin. <strong>Age extremes:</strong> neonates / premature infants clear renally slower — use dedicated neonatal guidelines. <strong>Augmented clearance</strong> (burns, cystic fibrosis, some critically ill) runs the other way — may need shorter intervals or higher doses.', 'info');
+    titleWithFav('Surgical prophylaxis redosing', 'Adult local reference is not a pediatric renal-dosing protocol.', 'ref-redose');
+    note('Select prophylaxis by operation, age, allergy history and current institutional antimicrobial guidance. Start in the agent-specific recommended pre-incision window; consider intraoperative redosing for prolonged operations or substantial blood loss, using agent half-life, renal function and local guidance. Do not automatically redose every agent after a fixed blood-loss threshold.', 'info');
+    note('Prior app note described an adult Metropolitan prophylaxis sheet (including cefazolin q4h and no routine vancomycin redose). The sheet version and applicability to pediatric patients are not independently confirmed. The mixed adult/pediatric renal-adjusted table and blanket full-dose/obesity instructions are withdrawn pending pediatric stewardship and pharmacy validation. Neonates and CPB cases need specific protocols.', 'warn');
+    note('Source: ASHP/IDSA/SIS/SHEA surgical prophylaxis guideline (2013), https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.pdf. Verify current local pediatric policy and agent-specific redose timing.', 'info');
   }
   registerStep('ref-redose', 'Surgical prophylaxis redosing', renderRedosing, ['Home', 'Reference']);
 
