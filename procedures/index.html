@@ -8770,7 +8770,7 @@ const PROCEDURES = [
         "High-capacity access, arterial line and point-of-care testing as appropriate; warm patient and blood, restore perfusion, monitor/correct ionized calcium and minimize crystalloid; avoid permissive hypotension with suspected significant TBI.",
         "Early local MTP activation and balanced initial components → lab/VET-guided therapy; TXA per indication; damage-control strategy for selected unstable trauma patients without significant TBI.",
         "Vasopressors may support perfusion temporarily but do not replace hemorrhage control and blood resuscitation. Historical massive-transfusion volume definitions are retrospective descriptors, not activation prerequisites; activate before those volumes are reached when life-threatening bleeding is anticipated.",
-        "Calcium: 1 g calcium chloride after the first ~4 units (keep iCa²⁺ >1.1); **minimize crystalloid** — a crystalloid:RBC ratio >1.5:1 (or >1.5 L) independently worsens outcomes (multi-organ failure, ARDS); **permissive hypotension SBP 80–90 (no TBI)** until hemorrhage control; warm all products (≥36°C)."
+        "Monitor iCa and replace calcium toward normal per protocol; verify preparation and route. Limit crystalloid dilution; use trauma-specific restricted-volume/permissive hypotension only in appropriate patients without significant TBI; warm eligible components using compatible equipment and monitor temperature."
       ],
       post: [
         "Hemorrhage surveillance: hourly drains (re-explore for sustained >~3 mL/kg/h bright-red output), watch tachycardia/hypotension/rising O2 need before Hgb falls; POC Hgb within 1–2 h for high-risk; repeat coags/TEG q4–6 h after massive transfusion.",
@@ -9079,39 +9079,39 @@ const PROCEDURES = [
       ebl: "—",
       painScore: "—",
       anesthesia: "Reference (massive transfusion / high-blood-loss cases)",
-      mortality: "Hemorrhage = >80% of intraoperative trauma deaths"
+      mortality: "—"
     },
     flags: [
-      "**Vascular access — not the pump — is the single biggest determinant of flow.** A **9-Fr introducer carries >7× the conductance of an 18-g IV**; a **7-Fr-or-larger catheter reaches ~1000 mL/min**, and severe hemorrhage often needs >300 (up to 500) mL/min. **IO is a temporizing bridge** (humeral/sternal > lower-limb), not equivalent to large-bore IV. **Connect the circuit DIRECTLY to the catheter hub** — extension tubing, stopcocks, connectors, and inline filters add resistance and crush both flow and warming.",
-      "**Rapid infusers (Belmont FMS, Level 1, ThermaCor) integrate high-flow pumping + active warming + air elimination (500–1200 mL/min); warming-only devices cannot do massive transfusion.** **Warming efficiency falls above ~500 mL/min** — at 500 mL/min the Belmont FMS held ≥37°C while the Level 1 dropped to ~32°C. Inline warmers (**Hotline** = countercurrent water bath; **3M Ranger** = dry-heat plate) maintain temperature at routine rates only. **Human factors — not device failure — cause most adverse events** (priming errors, alarm overrides, missed infiltration); **never override an air-in-line alarm.**",
+      "**Actual flow depends on the complete circuit:** catheter internal diameter and length, fluid viscosity, pressure limits, tubing, valves and other restrictions. Prefer short, wide-bore IVs or appropriate high-flow introducers when needed; actual measured RBC flow can be much lower than saline bench tests. Even an introducer can be restricted by an inserted catheter or needleless connector. Minimize unnecessary resistance only when manufacturer/institutional aseptic and connection requirements permit; never bypass required blood filters or air safety systems. IO is a temporary option when IV access cannot be obtained promptly; use device-approved pressures, watch for extravasation and establish definitive access.",
+      "**Device-specific examples (not confirmed Metropolitan inventory):** Belmont RI-2 is a pump with warming and air/pressure monitoring; FDA 2024 clearance (K242735) lists 2.5–1000 mL/min settings for patients ≥10 kg, not a guaranteed delivered flow or approval for earlier versions. On battery power, warming is disabled and flow limited to 50 mL/min. Level 1 H-1200 uses pressure chambers (300 mmHg) and an air detector/clamp, not the same pump design. ThermaCor 1200 has its own fluid/product/disposable restrictions (FDA K202461 includes specific RBC storage conditions); historical aluminum-leaching field correction (2021, recall terminated 2024) reinforces the need to verify updated IFU. HOTLINE and Ranger are warmers, not independent pumps. Follow the exact device, disposable and current IFU for allowable rates, products, pressure and warming performance.",
       "**Cell salvage returns washed autologous RBCs, not platelets or clotting factors.** Use trained staff, device-specific collection/processing and assess hemostatic replacement when losses are large. Respect refusal; avoid unsuitable contamination or non-IV substances in the collection circuit, and follow local policies for infection, malignancy and obstetric blood. Malignancy is not an automatic exclusion; available recurrence data are mainly observational. Discuss risks, consent and filtration with the team. Obstetric salvage is an option for major bleeding; follow the obstetric protocol for filtration and RhD/fetomaternal hemorrhage assessment. Individual blood-product acceptance varies and requires specific consent.",
-      "**Rapid/massive transfusion drives ionized hypocalcemia and hyperkalemia — give calcium and monitor.** Stored-product citrate (plus citrate/heparin spillover from salvage) chelates calcium: **1 g calcium chloride after the first ~4 units**, keep **iCa²⁺ >1.1 mmol/L**, and watch K⁺. **Children <20 kg are at risk of over-transfusion, volume overload, and thermal instability** — use warmed syringe pumps for small volumes, start a RID low (50–100 mL/min) with continuous visual monitoring, and bolus 10–20 mL/kg with reassessment between boluses."
+      "**Rapid/massive transfusion:** monitor patient temperature, ECG, serial ionized calcium, potassium and blood gases; correct citrate-related hypocalcemia towards the normal range according to local protocol and measured response. Verify calcium formulation, dose and route (chloride and gluconate are not gram-for-gram substitutes); prevent extravasation and keep calcium out of the blood administration circuit. Do not use an automatic adult calcium-per-unit schedule for children. For small children, use an age/weight-appropriate approved device/disposable, weight-based prescribed volumes and controlled delivery with continuous volume accounting and reassessment; do not extrapolate adult rapid-infusion rates or device minimum weight."
     ],
     technique: {
-      summary: "Reference card for the hardware of hemorrhage resuscitation — rapid infusion devices, fluid warmers, and cell salvage. The clinical performance of any infuser is governed by vascular access and circuit resistance far more than by the pump, and the commonest failures are human, not mechanical. Reference content (not a Jaffe procedure).",
+      summary: "Reference card for hemorrhage resuscitation equipment. Actual flow, heating and safe product compatibility depend on the entire circuit and labeled equipment; these notes do not replace hands-on competency, current manufacturer instructions or blood-bank policy. Local device inventory and configurations not verified.",
       steps: [
-        "Secure large-bore, low-resistance access first (7-Fr+ for ~1000 mL/min; IO only as a bridge); connect the circuit directly to the hub.",
-        "Use a true RID (Belmont/Level 1) for massive transfusion — warming-only devices can't keep up; expect warming to fade above ~500 mL/min.",
+        "Secure appropriately sized, low-resistance and pressure-rated vascular access; minimize unnecessary flow restriction while retaining required safety components. Use IO as a bridge when needed.",
+        "Match device to hemorrhage, product, disposable, inlet temperature and pressure limits. Verify actual delivered flow and patient temperature; select an alternative approved warming strategy if the device cannot meet the clinical need.",
         "Run cell salvage for predictably high-loss cases (low suction, anticoagulate, wash); remember it lacks platelets/factors.",
-        "Give calcium (1 g CaCl per ~4 units), monitor iCa/K, and scale flow/volume down for small children."
+        "Trend iCa, K and temperature; replace calcium per measured deficit/local protocol. Select pediatric-approved delivery equipment and prescribed weight-based volume; monitor actual delivered volume."
       ]
     },
     physiology: [
-      "Cold, large-volume transfusion drives the lethal triad — warming products to body temperature is independently protective; warming capacity is the limiting factor at the highest flows.",
+      "Large-volume cold fluid/blood delivery can worsen hypothermia and coagulopathy. Warming performance varies with inlet temperature, flow and tubing; monitor patient temperature and use additional active warming as needed.",
       "Cell-salvaged blood avoids exposure to donor RBCs but retains procedure-specific risks (contamination, hemolysis, reinfusion problems); washed product lacks platelets and coagulation factors."
     ],
     comorbid: [
       "For major obstetric hemorrhage or high anticipated loss, consider cell salvage with the obstetric team and local protocol; absence of reported AFE in available trials does not establish zero risk. Avoid aspirating inappropriate substances (including cement before it sets) and follow device instructions; cell salvage does not prevent bone cement implantation syndrome.",
-      "Jehovah's Witnesses: cell salvage acceptance is individual and usually contingent on a continuous closed circuit. Pediatric and small patients: high over-transfusion/volume-overload risk — favor warmed syringe pumps and low-flow initiation."
+      "Jehovah's Witnesses: establish individual acceptance, including circuit continuity if required. Pediatric patients are especially vulnerable to over-transfusion, overload and hypothermia; verify weight eligibility, priming volume and delivery accuracy of equipment and use controlled volume administration."
     ],
     phases: {
       pre: [
-        "Plan access and devices for anticipated loss: large-bore/introducer, the RID, and cell salvage set up before incision in high-loss cases; obtain Jehovah's-Witness consent specifics.",
-        "Prime and purge the circuit fully; verify air-detection/occlusion/temperature alarms are active."
+        "Plan access and warmed delivery, identify the exact model and approved disposables/products, check current IFU and any outstanding biomedical engineering corrections, verify backup plan and individual blood-product consent.",
+        "Before connection, prime and purge according to IFU, verify intact/leak-free tubing and functional air/pressure/temperature safety systems. Check approved product and compatible blood administration filter; do not use affected or defective equipment contrary to correction instructions."
       ],
       intra: [
-        "Connect directly to the hub; minimize tubing/stopcocks; reassess circuit integrity when changing products. Inspect high-pressure access sites frequently for infiltration.",
-        "Warm all products; monitor iCa²⁺ and K⁺ and give calcium; for cell salvage, watch coagulation (no platelets/factors) and reinfusion hypotension."
+        "Inspect connection integrity, line patency and infusion site throughout high-pressure delivery. If air, leak, infiltration, occlusion or malfunction is suspected, stop affected circuit, protect patient from air/extravasation, follow IFU, and use a safe alternate access/device for urgent resuscitation. Never override a safety alarm or remove a required filter.",
+        "**Product compatibility matters:** Belmont RI-2 manufacturer manual/quick reference excludes platelets, cryoprecipitate and granulocytes; use a separate blood-bank-approved administration route for these components. Do not assume all products are warmable or device-compatible. Use 0.9% saline or other explicitly approved compatible solutions; never co-infuse calcium-containing solutions with citrated blood in the same tubing. Trend iCa, K, coagulation and temperature; replace calcium by separate compatible access per protocol."
       ],
       post: [
         "Discard blood-primed circuits per manufacturer limits; continue calcium/electrolyte and hemostatic monitoring after large-volume salvage or rapid transfusion.",
@@ -9120,17 +9120,17 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "**\u201cWhat limits rapid-transfusion flow most?\u201d** \u2192 vascular access caliber \u2014 a 9-Fr introducer >7\u00d7 an 18-g IV; 7-Fr+ \u2248 1000 mL/min; the pump can't overcome a small/long line.",
+        "**“What limits rapid-transfusion flow?”** → internal diameter/length, viscosity, pressure limit, and restrictions anywhere in the circuit. Bench saline maximums are not guaranteed clinical RBC rates; retain required filters and safety systems.",
         "**\u201cWhat does cell salvage NOT give back?\u201d** \u2192 platelets and clotting factors (washed out) \u2014 supplement in large-volume autotransfusion.",
-        "**\u201cCell salvage in a Jehovah's Witness?\u201d** \u2192 often acceptable only as a continuous closed circuit \u2014 ask and consent specifically."
+        "**\u201cCell salvage in a Jehovah's Witness?\u201d** \u2192 acceptance is individual; a continuous circuit may be required \u2014 ask and consent specifically."
       ],
       pearls: [
-        "**Warming fades >500 mL/min** \u2014 Belmont FMS held \u226537°C at 500; Level 1 fell to ~32°C.",
-        "**Human factors cause most infuser adverse events** \u2014 priming errors, alarm overrides, missed infiltration; never silence an air-in-line alarm.",
-        "**Calcium after ~4 units** (1 g CaCl), keep iCa >1.1; small children (<20 kg) \u2192 syringe pumps + low-flow start to avoid over-transfusion."
+        "**Ranger Model 245 high-flow sets 24355/24370: FDA Class I correction (2025).** Revised warming performance to output 33–41°C: inlet 20°C up to 333 mL/min, inlet 4°C up to 167 mL/min. Not 500 mL/min for cold blood. Corrected limits concern warming performance, not a mandate to slow life-saving resuscitation; use an appropriate alternate warming strategy, monitor temperature, and follow correction/IFU. Verify affected disposable lots with biomedical engineering.",
+        "**Device safety:** do not override air detection, omit filters or continue with leaking/defective disposables. FDA 2025 Belmont straight line kit correction concerned cracking/leaks in specified lots; confirm model/lot status and corrected instructions with biomedical engineering. No assumption that Met has affected lots.",
+        "**Calcium and small-patient safety:** serial iCa and local dosing protocol, verify chloride vs gluconate and route; select device-approved weight range and accurately account for volume rather than using fixed adult rates."
       ]
     },
-    source: "OpenAnesthesia: 'Rapid Infusion Devices and Cell Salvage in Trauma Resuscitation' (Gallagher & Nathwani, updated 2026-03-23), with AAST/ACS damage-control resuscitation guidance and cell-salvage review (Carroll & Young, BJA Educ 2021). Cell salvage update: Association of Anaesthetists guidelines 2018 (PMID 29989144) and 2025 (doi:10.1111/anae.16542); cancer recurrence evidence (PMC9210012, observational); obstetric RCT meta-analysis (PMID 38109996). Cross-cutting reference (not a Jaffe procedure). Complements the coagulopathy/massive-transfusion card."
+    source: "OpenAnesthesia: 'Rapid Infusion Devices and Cell Salvage in Trauma Resuscitation' (Gallagher & Nathwani, updated 2026-03-23), with AAST/ACS damage-control resuscitation guidance and cell-salvage review (Carroll & Young, BJA Educ 2021). Cell salvage update: Association of Anaesthetists guidelines 2018 (PMID 29989144) and 2025 (doi:10.1111/anae.16542); cancer recurrence evidence (PMC9210012, observational); obstetric RCT meta-analysis (PMID 38109996). Device audit: FDA RI-2 K242735; Belmont RI-2 operator manual and quick-reference guide (https://belmontmedtech.com/user-manual-belmontr-rapid-infuser-ri-2-english?language=en); ICU Medical H-1200 and HOTLINE manufacturer descriptions; FDA ThermaCor K202461 and 2021 aluminum field correction (recall terminated 2024); FDA Ranger Class I correction Z-2483-2025; Belmont 2025 line kit correction (FDA recall 213261). Flow laboratory studies PMIDs 38649298, 32643172, 25695674, 33880314; European trauma guideline 2023 (PMC9977110), pediatric TAXI-CAB (PMC8820267); AABB Circular of Information (2024, administration and blood compatibility); DailyMed calcium gluconate label (2025, setid 3cbf6bf7-2415-4435-b3df-41855514a05d). Verify specific installed software/model/IFU with biomed. Cross-cutting reference (not a Jaffe procedure). Complements the coagulopathy/massive-transfusion card."
   },
   {
     id: "anesthesia-essentials-blood-management",
