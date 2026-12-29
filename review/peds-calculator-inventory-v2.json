@@ -166,62 +166,62 @@
    "group": "routine",
    "item": "Cefazolin 30 mg/kg, max 2 g",
    "pages": "cat-abx b-routineGA",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "rule": "cefazolin_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Cefoxitin 40 mg/kg",
    "pages": "cat-abx",
    "rule": "cefoxitin_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Ceftriaxone 50 mg/kg",
    "pages": "cat-abx",
    "rule": "ceftriaxone_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Vancomycin 15 mg/kg",
    "pages": "cat-abx",
    "rule": "vancomycin_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Clindamycin 10 mg/kg",
    "pages": "cat-abx",
    "rule": "clindamycin_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Ampicillin-sulbactam 50 mg/kg of ampicillin",
    "pages": "cat-abx",
    "rule": "ampicillin_sulbactam_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Metronidazole 15 mg/kg",
    "pages": "cat-abx",
    "rule": "metronidazole_prophylaxis_iv"
   },
   {
    "group": "routine",
-   "state": "built_awaiting_verification",
-   "dependency": "Rule settled (national guideline). Needs Dr. Young to check the worked doses on the worksheet.",
+   "state": "released",
+   "dependency": "",
    "item": "Ciprofloxacin 10 mg/kg",
    "pages": "cat-abx",
    "rule": "ciprofloxacin_prophylaxis_iv"
