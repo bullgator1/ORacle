@@ -25,3 +25,39 @@ check({...base,patientContextId:null},false);
 for(const value of [undefined,null,[],{},'bad'])check(value,false);
 assert.equal(assess(base).status,'pending_clinical_and_numerical_validation');
 console.log(`${checks} non-arithmetic scope tests passed. No clinical/numerical dose validation performed.`);
+
+ 
+// Structural registry regression only: never execute medication arithmetic.
+{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const html=fs.readFileSync('peds/index.html','utf8');
+ const start=html.indexOf('  // ============ SHARED ROUTINE MEDICATION RULES');
+ const end=html.indexOf('  // ============ END SHARED ROUTINE MEDICATION RULES');
+ assert(start>=0&&end>start,'shared registry markers');
+ const context={currentAge:null,drug:d=>d};
+ context.ageMonths=()=>context.currentAge;
+ vm.createContext(context);
+ vm.runInContext(html.slice(start,end)+';globalThis.registry=ROUTINE_MEDICATION_RULES;globalThis.renderRule=drugRule;',context);
+ assert(Object.isFrozen(context.registry));
+ assert.equal(Object.keys(context.registry).length,6);
+ for(const id of Object.keys(context.registry)){
+  assert(Object.isFrozen(context.registry[id]()));
+  const rule=context.renderRule(id,{sub:'presentation only'});
+  assert.equal(rule.sub,'presentation only');
+  for(const key of ['perKg','perKgLow','perKgHigh','cap','conc','dose','name','route','unit','custom','__proto__']){
+   const override=Object.create(null);override[key]='blocked';
+   assert.throws(()=>context.renderRule(id,override),/Clinical override is not permitted/);
+  }
+ }
+ assert.throws(()=>context.renderRule('not-a-rule'),/Unknown medication rule/);
+ assert.throws(()=>context.renderRule('toString'),/Unknown medication rule/);
+ const ondansetron=context.registry.ondansetron_ponv_iv;
+ assert.equal(ondansetron().perKg,null);
+ context.currentAge=0;assert.equal(ondansetron().perKg,null);
+ context.currentAge=1;assert.notEqual(ondansetron().perKg,null);
+ context.currentAge=null;assert.equal(ondansetron().perKg,null);
+ const calls=Array.from(html.matchAll(/drugRule\('([^']+)'/g),m=>m[1]);
+ assert.equal(calls.length,13);
+ for(const id of calls)assert(Object.hasOwn(context.registry,id),id);
+ console.log('Shared medication registry: frozen definitions, 13 call sites, age refresh, unknown IDs and clinical override rejection passed. No dose arithmetic evaluated.');
+}
