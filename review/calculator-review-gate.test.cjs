@@ -34,10 +34,28 @@ console.log(`${checks} non-arithmetic scope tests passed. No clinical/numerical 
  const start=html.indexOf('  // ============ SHARED ROUTINE MEDICATION RULES');
  const end=html.indexOf('  // ============ END SHARED ROUTINE MEDICATION RULES');
  assert(start>=0&&end>start,'shared registry markers');
+ const concStart=html.indexOf('  const CONC = {');
+ const concEnd=html.indexOf('  // Local pediatric emergency concentrations',concStart);
+ assert(concStart>=0&&concEnd>concStart,'concentration registry markers');
  const context={currentAge:null,drug:d=>d};
  context.ageMonths=()=>context.currentAge;
  vm.createContext(context);
- vm.runInContext(html.slice(start,end)+';globalThis.registry=ROUTINE_MEDICATION_RULES;globalThis.renderRule=drugRule;',context);
+ vm.runInContext(html.slice(concStart,concEnd)+html.slice(start,end)+';globalThis.registry=ROUTINE_MEDICATION_RULES;globalThis.renderRule=drugRule;globalThis.validateDefinition=validateRoutineMedicationDefinition;',context);
+
+ // Schema fixtures contain synthetic numbers only; no medication arithmetic.
+ const fixture={name:'Schema fixture',dose:'Not a medication recommendation',perKg:1};
+ assert.equal(context.validateDefinition(fixture),fixture);
+ for(const invalid of [null,[],{}, {...fixture,name:''},{...fixture,dose:''},
+  {...fixture,perKg:0},{...fixture,perKg:-1},{...fixture,perKg:NaN},
+  {...fixture,perKg:Infinity},{...fixture,perKg:'1'},
+  {...fixture,perKgLow:1,perKgHigh:2},
+  {name:'x',dose:'x',perKgLow:1},{name:'x',dose:'x',perKgHigh:2},
+  {name:'x',dose:'x',perKgLow:2,perKgHigh:1},
+  {...fixture,min:2,cap:1},{...fixture,unit:'mL'},
+  {...fixture,conc:'__proto__'},{name:'x',dose:'x'}]){
+  assert.throws(()=>context.validateDefinition(invalid));
+ }
+ assert.doesNotThrow(()=>context.validateDefinition({name:'x',dose:'x',custom:'Reference'}));
  assert(Object.isFrozen(context.registry));
  assert.equal(Object.keys(context.registry).length,6);
  for(const id of Object.keys(context.registry)){
