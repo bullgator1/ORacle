@@ -1,6 +1,6 @@
 # Pediatric calculators, third release
 
-33 more cards on (64 total), in two steps the same day: 25, then 8 antibiotics. 1 built but off. 32 held. Full list: `review/peds-calculator-inventory-v2.md`.
+33 more cards on (64 total), in two steps the same day: 25, then 8 antibiotics. 4 built but off. 30 held. Full list: `review/peds-calculator-inventory-v2.md`.
 
 ## Where the expected answers come from
 
