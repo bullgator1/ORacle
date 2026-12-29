@@ -136,3 +136,7 @@ Pediatrics Fluids & blood, MABL and Hemorrhage/MTP updated: separate stable/CHD 
 
 ## Evidence provenance audit — tenth verification batch
 Harmonized Pre-op and Procedures fasting guidance with Metropolitan's clinician-reported general adherence to ASA recommendations; shorter European pediatric fasting guidance and EUROFAST observational evidence explicitly distinguished from local practice. Corrected conflicting elective clear-liquid violation advice and blanket risk/RSI statements. Pediatric maintenance, neonatal glucose/fluid and delivery setup references updated; 4-2-1 educational reference retained, duplicate automatic maintenance/capped bolus results and unsupported drip-set heuristic withheld pending validation. Removed generic neonatal glucose range. See [REVIEW-EVIDENCE-2027.md](REVIEW-EVIDENCE-2027.md). Static JS and cross-link checks passed (162 anchors, 70 topic rows); local protocol/clinical validation, browser testing and deployment remain pending.
+
+
+## Local practice clarification — GLP-1 and ASA alignment
+Metropolitan aims to align with ASA recommendations; possible divergences have not all been identified or verified. Weekly GLP-1/GIP-GLP-1 medications are a clinician-reported intentional exception: seven-day pre-elective hold simplifies implementation. Daily-agent timing was not specified. The newer multisociety approach remains labeled external guidance; hold does not guarantee gastric emptying and does not replace risk or metabolic assessment. No formal written local policy supplied; no deployment.
