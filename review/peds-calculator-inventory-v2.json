@@ -572,10 +572,10 @@
   },
   {
    "group": "volume",
-   "item": "mL for atropine, powder antibiotics, ibuprofen and albuterol",
+   "item": "mL for powder antibiotics, ibuprofen and albuterol",
    "pages": "all",
    "state": "held",
-   "dependency": "mL is on for every other drug with a dose. Atropine: needs the pharmacy syringe label (0.5 mg/mL not confirmed). Powder antibiotics: need the strength after mixing. Ibuprofen: only tablets stocked. Albuterol: only the inhaler reported.",
+   "dependency": "mL is on for every other drug with a dose. Powder antibiotics: need the strength after mixing. Ibuprofen: only tablets stocked. Albuterol: only the inhaler reported.",
    "rule": null
   },
   {
@@ -819,6 +819,7 @@
   "cef",
   "cli",
   "met",
-  "cip"
+  "cip",
+  "atro"
  ]
 }

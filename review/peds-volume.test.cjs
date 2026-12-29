@@ -11,7 +11,8 @@ for (const k of Object.keys(E.vialList)) { ok(() => assert(fx.cases.some(c => E.
 for (const [id, k] of Object.entries(E.vialFor)) { ok(() => assert(E.isReleased(id) && E.vialList[k], id)); if (!E.volumesOn.includes(k)) ok(() => { assert.deepEqual(E.vials(id), []); assert.equal(E.volume(id, 10, E.vialList[k][0][0]), null); });
   for (const bad of [null, 'none', 0, 999, undefined]) ok(() => assert.equal(A.volume(id, 10, bad), null)); for (const d of [null, NaN, 0, -1, Infinity]) ok(() => assert.equal(A.volume(id, d, E.vialList[k][0][0]), null)); }
 ok(() => assert.equal(A.volume('rocuronium_maintenance_iv', 0.9, 10).mL, null)); ok(() => assert.equal(A.volume('rocuronium_maintenance_iv', 1, 10).mL, 0.1)); ok(() => assert.equal(A.volume('ketamine_induction_iv', 200, 10).mL, 20));
-for (const id of ['atropine_intubation_iv', 'atropine_bradycardia_iv', 'ibuprofen_po', 'albuterol_hyperkalemia_neb', 'cefoxitin_prophylaxis_iv', 'ceftriaxone_prophylaxis_iv', 'vancomycin_prophylaxis_iv', 'ampicillin_sulbactam_prophylaxis_iv']) ok(() => assert.deepEqual(A.vials(id), [], id + ' has no mL'));
+ok(() => assert(/0\.4 mL plus 9\.6 mL saline/.test(html) && Math.abs(0.4 * 1000 / (0.4 + 9.6) - 40) < 1e-9));
+for (const id of ['ibuprofen_po', 'albuterol_hyperkalemia_neb', 'cefoxitin_prophylaxis_iv', 'ceftriaxone_prophylaxis_iv', 'vancomycin_prophylaxis_iv', 'ampicillin_sulbactam_prophylaxis_iv']) ok(() => assert.deepEqual(A.vials(id), [], id + ' has no mL'));
 ok(() => assert.deepEqual([...E.volumesOn].sort(), [...require('./peds-calculator-inventory-v2.json').volumesOn].sort()));
 console.log(n + ' volume checks passed; mL on for: ' + (E.volumesOn.join(' ') || 'nothing'));
 if (!process.env.BROWSERS) process.exit(0);

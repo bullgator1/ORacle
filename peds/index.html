@@ -1885,21 +1885,22 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const VIAL = {
       roc: [[10, '10 mg/mL']], sux: [[20, '20 mg/mL']], vec: [[1, '1 mg/mL (10 mg in 10 mL)']], cis: [[2, '2 mg/mL']], atr: [[10, '10 mg/mL']],
       sug: [[100, '100 mg/mL']], neo: [[0.5, '0.5 mg/mL'], [1, '1 mg/mL']], gly: [[0.2, '0.2 mg/mL']], ket: [[10, '10 mg/mL']], eto: [[2, '2 mg/mL']],
-      mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (0.4 mg in 10 mL)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
+      mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (diluted)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
       tor: [[30, '30 mg/mL']], apap: [[10, '10 mg/mL']], ond: [[2, '2 mg/mL']], dex: [[10, '10 mg/mL']], epi: [[0.1, '0.1 mg/mL (1 mg in 10 mL)']], epiIm: [[1, '1 mg/mL']],
       amio: [[50, '50 mg/mL']], ade: [[3, '3 mg/mL']], txa: [[100, '100 mg/mL']], dan: [[50, 'Ryanodex 50 mg/mL (mixed)']], lev: [[100, '100 mg/mL']],
-      fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']]
+      fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']],
+      atro: [[0.4, '0.4 mg/mL (0.8 mg in 2 mL)']]
     };
     const VIAL_FOR = {
       rocuronium_intubation_iv: 'roc', rocuronium_maintenance_iv: 'roc', succinylcholine_emergency_iv: 'sux', succinylcholine_im: 'sux', vecuronium_intubation_iv: 'vec', vecuronium_maintenance_iv: 'vec',
       cisatracurium_intubation_iv: 'cis', atracurium_intubation_iv: 'atr', atracurium_maintenance_iv: 'atr', sugammadex_t2_iv: 'sug', sugammadex_ptc_iv: 'sug', neostigmine_minimal_block_iv: 'neo', neostigmine_twitch_iv: 'neo',
       glycopyrrolate_reversal_iv: 'gly', glycopyrrolate_premed_im: 'gly', glycopyrrolate_intraop_iv: 'gly', ketamine_induction_iv: 'ket', etomidate_induction_iv: 'eto', midazolam_premed_iv: 'mid',
-      fentanyl_low_iv: 'fen', fentanyl_induction_iv: 'fen', morphine_iv: 'mor', naloxone_postop_iv: 'nal', lidocaine_intubation_iv: 'lid', lidocaine_arrest_iv: 'lid', ketorolac_iv: 'tor', acetaminophen_q6h_iv: 'apap', acetaminophen_q4h_iv: 'apap',
+      atropine_bradycardia_iv: 'atro', atropine_intubation_iv: 'atro', fentanyl_low_iv: 'fen', fentanyl_induction_iv: 'fen', morphine_iv: 'mor', naloxone_postop_iv: 'nal', lidocaine_intubation_iv: 'lid', lidocaine_arrest_iv: 'lid', ketorolac_iv: 'tor', acetaminophen_q6h_iv: 'apap', acetaminophen_q4h_iv: 'apap',
       ondansetron_ponv_iv: 'ond', dexamethasone_ponv_iv: 'dex', epinephrine_arrest_iv: 'epi', epinephrine_anaphylaxis_im: 'epiIm', amiodarone_arrest_first_iv: 'amio', amiodarone_arrest_repeat_iv: 'amio', adenosine_first_iv: 'ade', adenosine_second_iv: 'ade',
       tranexamic_trauma_iv: 'txa', dantrolene_mh_iv: 'dan', levetiracetam_status_iv: 'lev', fosphenytoin_status_iv: 'fos', valproate_status_iv: 'val', cefazolin_prophylaxis_iv: 'cef', clindamycin_prophylaxis_iv: 'cli', metronidazole_prophylaxis_iv: 'met', ciprofloxacin_prophylaxis_iv: 'cip'
     };
     // Rollback for volumes: remove a key here and its mL disappears. The dose stays.
-    const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip']);
+    const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip', 'atro']);
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
@@ -2040,7 +2041,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     tranexamic_trauma_iv: 'Dilute, then give over 10 min.', albuterol_hyperkalemia_neb: 'An add-on. Give calcium first if the ECG has changed.',
     lipid_bolus_iv: 'Over 2–3 min, then start the infusion. Total maximum 12 mL/kg.',
     fentanyl_low_iv: 'May repeat. Watch breathing if not ventilated.', morphine_iv: 'Give slowly and titrate.',
-    naloxone_postop_iv: 'Repeat every 2–3 min to effect. It can wear off before the opioid does.',
+    naloxone_postop_iv: 'To make 40 mcg/mL from the 2 mg/2 mL syringe: 0.4 mL plus 9.6 mL saline. The whole syringe in 10 mL is five times too strong. Repeat every 2–3 min to effect. It can wear off before the opioid does.',
     midazolam_premed_iv: 'Monitor breathing, more so with an opioid.',
     acetaminophen_q6h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
     acetaminophen_q4h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
