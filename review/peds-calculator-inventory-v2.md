@@ -6,6 +6,8 @@
 - **Built, off**: coded and tested for limits, but shows no number.
 - **Held**: not coded, for the reason given.
 
+Cardiac arrest drugs and the two defibrillation cards may use an age-estimated weight if the clinician ticks it (Dr. Young, 2026-12-29). Nothing else may.
+
 ## Routine drugs, dose only
 
 | Item | Screens | State | What it waits on |
@@ -31,19 +33,20 @@
 | Acetaminophen IV, every 6 h | cat-preop cat-analgesics | Built, off | Needs your expected answers on the worksheet. No published worked dose found. |
 | Acetaminophen IV, every 4 h | cat-preop cat-analgesics | Built, off | Needs your expected answers on the worksheet. No published worked dose found. |
 | Cefazolin prophylaxis | cat-abx b-routineGA | Built, off | Decision: 25, 30 or 40 mg/kg? The app cites all three. |
+| Cisatracurium 0.1-0.15 mg/kg, intubation, ages 2-12 | cat-nmb | Built, off | Label checked. Needs your expected answers on the worksheet. No published worked dose found. |
+| Atracurium 0.4-0.5 mg/kg, intubation, age 2 and up | cat-nmb | Built, off | Label checked. Needs your expected answers on the worksheet. No published worked dose found. |
 | Rocuronium 0.15 mg/kg, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
 | Vecuronium 0.025 mg/kg, maintenance | cat-nmb | Held | Label says 0.01-0.015 mg/kg. Decision: change the card? |
-| Cisatracurium 0.1 and 0.02 mg/kg | cat-nmb | Held | Current label or guideline not yet checked, and no expected answers. |
-| Atracurium 0.5 and 0.1 mg/kg | cat-nmb | Held | Current label or guideline not yet checked, and no expected answers. |
+| Cisatracurium and atracurium, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
 | Lidocaine 1-1.5 mg/kg IV before intubation | cat-induction b-routineGA b-rsi | Held | Decision: keep it? It adds to the local anesthetic total, and the benefit is small. |
-| Naloxone 1-5 mcg/kg, postop | cat-reversal | Held | Current label or guideline not yet checked, and no expected answers. |
+| Naloxone 1-5 mcg/kg, postop | cat-reversal | Held | Decision: the card gives 1-5 mcg/kg, the US label 10 mcg/kg for children. Which one? |
 | Fentanyl 4-10 mcg/kg | cat-opioids | Held | Decision: remove? High-dose and cardiac use only. |
 | Hydromorphone 10-15 mcg/kg | cat-opioids | Held | No pediatric label dose. Needs a local dose and maximum. |
-| Ketorolac 0.5 mg/kg | cat-analgesics b-routineGA | Held | Current label or guideline not yet checked, and no expected answers. Maximum 15 or 30 mg. |
-| Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | Held | Current label or guideline not yet checked, and no expected answers. |
+| Ketorolac 0.5 mg/kg | cat-analgesics b-routineGA | Held | Decision: a current US injection label (Pfizer) says it is not indicated in children. Keep the card? |
+| Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | Held | Needs the product, time of last dose, and other NSAIDs. The 10 mg/kg label dose is still to be confirmed. |
 | Acetaminophen PO/PR | cat-preop cat-analgesics b-routineGA | Held | Needs a product and a 24-hour total from all routes. |
 | Dexmedetomidine IV 0.5-1 mcg/kg | cat-analgesics | Held | Off label in most ages. Needs a local protocol. |
-| Diphenhydramine 0.25 mg/kg | cat-analgesics cat-antiemetics | Held | Current label or guideline not yet checked, and no expected answers. |
+| Diphenhydramine 0.25 mg/kg | cat-analgesics cat-antiemetics | Held | Decision: 0.25 mg/kg for nausea is not a label dose. Keep, change or remove? |
 | Droperidol 10-15 mcg/kg | cat-antiemetics | Held | Boxed QT warning. Needs a local protocol. |
 | Propofol, induction | cat-induction | Held | Dose range by age and technique; no single rule. |
 | Midazolam PO and intranasal, ketamine PO and IM, dexmedetomidine intranasal | cat-preop cat-induction ref-midaz-routes ref-ketamine-routes | Held | Needs local products and protocols. |
@@ -67,7 +70,7 @@
 | Fosphenytoin load | em-status | On | — |
 | Valproate load | em-status | On | — |
 | Epinephrine IM, anaphylaxis | em-anaphylaxis cat-emergency | Built, off | Needs your expected answers on the worksheet. No published worked dose found. Published charts use fixed bands instead of the US label rule. |
-| Rocuronium 1.2 mg/kg, RSI | cat-nmb b-rsi | Built, off | Decision: the US label advises against it for pediatric RSI, but it is common practice. Turn it on? Published expected doses exist. |
+| Rocuronium 1.2 mg/kg, RSI | cat-nmb b-rsi | Built, off | Decided 2026-12-29 by Dr. Young: follow the US label, keep off. |
 | Succinylcholine 3-4 mg/kg IM | cat-nmb em-laryngospasm b-mask | Built, off | Needs your expected answers on the worksheet. No published worked dose found. |
 | Tranexamic acid 15 mg/kg, trauma | em-hemorrhage | Built, off | Decision: adopt the Australian dose at Met? Published expected doses exist. |
 | Albuterol for hyperkalemia | em-hyperk | Built, off | Decision: adopt the Melbourne weight bands? |

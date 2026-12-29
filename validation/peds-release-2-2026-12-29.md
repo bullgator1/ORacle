@@ -24,3 +24,7 @@ Rules without a published worked dose, or that need a local decision, stay off. 
 ## Rollback
 
 Remove an id from `RELEASED` in `peds/index.html`, or revert the commit.
+
+## Update, 2026-12-29: age-estimated weight in cardiac arrest
+
+Dr. Young approved this. Epinephrine, amiodarone, lidocaine and the two defibrillation cards accept the age estimate, only after the clinician ticks it, and say so on the card. Bradycardia, SVT, cardioversion and everything else still need a measured weight. The estimate uses the APLS formulas in completed years, 1 month through 12 years. RSI rocuronium stays off, per the US label.

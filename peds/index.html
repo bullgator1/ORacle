@@ -713,12 +713,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // <12mo: 0.5*months + 4 | 12-24mo: 2*(months/12) + 8 | 1-5yr: 2*yr + 8 | >5yr: 3*yr + 7
   function estimatedWeight() {
     const m = ageMonths();
-    if (m == null || !Number.isFinite(m) || m<0 || m>144) return null;
+    if (m == null || !Number.isFinite(m) || m < 0 || m >= 156) return null;
     if (m < 12) return 0.5 * m + 4;
-    if (m < 24) return 2 * (m / 12) + 8;
-    const y = m / 12;
-    if (y <= 5) return 2 * y + 8;
-    return 3 * y + 7;
+    const y = Math.floor(m / 12 + 1e-9);  // the published formula uses completed years
+    return y <= 5 ? 2 * y + 8 : 3 * y + 7;
   }
 
   // Final calc weight: typed kg > typed lb (÷2.2) > age estimate
@@ -928,7 +926,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const wStr = fmtKg(w) + ' kg';
     const main = ageStr ? (ageStr + ' · ' + wStr) : wStr;
     let sub = '';
-    if (estimated) sub = '⚠ Weight estimated from age · no calculated doses';
+    if (estimated) sub = '⚠ Weight estimated from age · cardiac arrest cards only';
     else if (m == null) sub = 'No age entered · no calculated doses';
     else sub = 'Calculated only where a card asks or shows a number';
     div.innerHTML = '<div class="pt-info"><div class="pt-main">' + main + '</div><div class="pt-sub">' + sub + '</div></div>';
@@ -1423,7 +1421,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       if (w != null) {
         const lb = w * 2.20462;
         const used = wTyped ? 'typed weight' : 'age estimate';
-        html += '<div class="note success"><strong>Active weight:</strong> ' + fmtKg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. ' + (wTyped ? 'Some cards can calculate from this.' : 'Nothing is calculated from an estimate.') + '</span></div>';
+        html += '<div class="note success"><strong>Active weight:</strong> ' + fmtKg(w) + ' kg (' + roundMg(lb) + ' lb)<br><span style="font-size:11px;opacity:0.8">Source: ' + used + '. ' + (wTyped ? 'Some cards can calculate from this.' : 'Used only for the cardiac arrest drugs and defibrillation.') + '</span></div>';
       }
       est.innerHTML = html;
     }
@@ -1462,7 +1460,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     input('Weight — kg', 'weightKg', 'kg (preferred)');
     input('Weight — lb', 'weightLb', 'lb');
     container.appendChild(form);
-    const estLabel=el('label', 'note warn estimate-opt-in'); estLabel.appendChild(estCheck); estLabel.appendChild(el('span', null, 'Emergency only: use age estimate if measured weight unavailable')); container.appendChild(estLabel);
+    const estLabel=el('label', 'note warn estimate-opt-in'); estLabel.appendChild(estCheck); estLabel.appendChild(el('span', null, 'Cardiac arrest only: use the age estimate if there is no measured weight')); container.appendChild(estLabel);
     container.appendChild(est);
     renderEst();
   }
@@ -1657,10 +1655,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       const exp = m < 12 ? 0.5 * m + 4 : m < 24 ? 2 * ageYears + 8 : ageYears <= 5 ? 2 * ageYears + 8 : 3 * ageYears + 7;
       return kg < 0.4 * exp || kg > 2.5 * exp;
     }
-    function patientProblem(i, minYears, minLabel) {
-      if (i.weightKg == null) return no('weight_missing', 'Enter a measured weight');
+    function patientProblem(i, minYears, minLabel, estOk) {
+      if (i.weightKg == null) return no('weight_missing', estOk ? 'Enter a weight, or tick the age estimate under Patient' : 'Enter a measured weight');
       if (!num(i.weightKg) || i.weightKg <= 0 || i.weightKg > 300) return no('weight_invalid', 'Check the weight');
-      if (i.weightSource !== 'measured') return no('weight_not_measured', 'No dose from an estimated weight');
+      if (i.weightSource !== 'measured' && !(estOk && i.weightSource === 'estimated')) return no('weight_not_measured', 'No dose from an estimated weight');
       if (i.ageYears == null) return no('age_missing', 'Enter the age');
       if (!num(i.ageYears) || i.ageYears < 0) return no('age_invalid', 'Check the age');
       if (i.ageYears < minYears - 1e-9) return no('age_below', 'No calculated dose under ' + minLabel);
@@ -1724,20 +1722,21 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     }
     // Table rules: one line of arithmetic each, released one by one through RELEASED.
     // from/to: age in years (to is exclusive). pick: clinician chooses the amount per kg.
+    // estOk: cardiac arrest only. May use the age estimate the clinician has opted into.
     // stopAbove: no result past this amount; the adult protocol takes over.
     const NMBA_ASK = 'Allergy to a relaxant, or myasthenia or another neuromuscular disease?';
     const SEIZE = 'Convulsive status, still seizing after a benzodiazepine';
     const RULES = Object.freeze({
-      epinephrine_arrest_iv: { perKg: 0.01, cap: 1, unit: 'mg', dp: 3, from: 1 / 12 },
+      epinephrine_arrest_iv: { estOk: true, perKg: 0.01, cap: 1, unit: 'mg', dp: 3, from: 1 / 12 },
       atropine_bradycardia_iv: { perKg: 0.02, min: 0.1, cap: 0.5, unit: 'mg', dp: 2, from: 1 / 12 },
       atropine_intubation_iv: { perKg: 0.02, cap: 0.5, unit: 'mg', dp: 2, from: 1 / 12, confirm: 'Before intubation or succinylcholine, not treating bradycardia' },
-      amiodarone_arrest_first_iv: { perKg: 5, cap: 300, unit: 'mg', dp: 1, from: 1 / 12 },
-      amiodarone_arrest_repeat_iv: { perKg: 5, cap: 150, unit: 'mg', dp: 1, from: 1 / 12 },
-      lidocaine_arrest_iv: { perKg: 1, stopAbove: 100, unit: 'mg', dp: 1, from: 1 / 12 },
+      amiodarone_arrest_first_iv: { estOk: true, perKg: 5, cap: 300, unit: 'mg', dp: 1, from: 1 / 12 },
+      amiodarone_arrest_repeat_iv: { estOk: true, perKg: 5, cap: 150, unit: 'mg', dp: 1, from: 1 / 12 },
+      lidocaine_arrest_iv: { estOk: true, perKg: 1, stopAbove: 100, unit: 'mg', dp: 1, from: 1 / 12 },
       adenosine_first_iv: { perKg: 0.1, cap: 6, unit: 'mg', dp: 2, from: 1 / 12 },
       adenosine_second_iv: { perKg: 0.2, cap: 12, unit: 'mg', dp: 2, from: 1 / 12 },
-      defibrillation_first: { perKg: 2, stopAbove: 200, unit: 'J', dp: 0, from: 1 / 12 },
-      defibrillation_second: { perKg: 4, stopAbove: 200, unit: 'J', dp: 0, from: 1 / 12 },
+      defibrillation_first: { estOk: true, perKg: 2, stopAbove: 200, unit: 'J', dp: 0, from: 1 / 12 },
+      defibrillation_second: { estOk: true, perKg: 4, stopAbove: 200, unit: 'J', dp: 0, from: 1 / 12 },
       cardioversion_first: { pick: [0.5, 1], stopAbove: 50, unit: 'J', dp: 1, from: 1 / 12 },
       cardioversion_second: { perKg: 2, stopAbove: 100, unit: 'J', dp: 0, from: 1 / 12 },
       dantrolene_mh_iv: { perKg: 2.5, unit: 'mg', dp: 1, from: 1 / 12 },
@@ -1760,6 +1759,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       fentanyl_low_iv: { pick: [0.5, 1, 2], cap: 100, unit: 'mcg', dp: 1, from: 2 },
       morphine_iv: { pick: [0.05, 0.1], unit: 'mg', dp: 2, from: 0.5 },
       midazolam_premed_iv: { perKg: 0.05, cap: 2, unit: 'mg', dp: 2, from: 0.5 },
+      cisatracurium_intubation_iv: { pick: [0.1, 0.15], unit: 'mg', dp: 2, from: 2, to: 13, confirm: 'Routine intubation, not RSI', ask: NMBA_ASK },
+      atracurium_intubation_iv: { pick: [0.4, 0.5], unit: 'mg', dp: 1, from: 2, confirm: 'Routine intubation, not RSI', ask: NMBA_ASK },
       glycopyrrolate_premed_im: { perKg: 0.004, unit: 'mg', dp: 3, from: 2 },
       glycopyrrolate_intraop_iv: { perKg: 0.004, cap: 0.1, unit: 'mg', dp: 3, from: 1 / 12 },
       acetaminophen_q6h_iv: { formula: 'apapQ6', unit: 'mg', dp: 0, from: 2 },
@@ -1789,7 +1790,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const ageText = y => y < 1 ? Math.round(y * 12) + (Math.round(y * 12) === 1 ? ' month' : ' months') : y + (y === 1 ? ' year' : ' years');
     function tableRule(id, i) {
       const r = RULES[id];
-      const p = patientProblem(i, r.from, ageText(r.from)); if (p) return p;
+      const p = patientProblem(i, r.from, ageText(r.from), r.estOk); if (p) return p;
       if (r.to && i.ageYears >= r.to) return no('age_above', 'No calculated result from age ' + r.to);
       if (r.confirm && i['confirm:' + id] !== true) return no('indication', 'Confirm the indication');
       if (r.ask) { const ex = answered(i['ask:' + id], 'exclusion', 'No calculated result: needs an individual decision'); if (ex) return ex; }
@@ -2040,11 +2041,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       if (r.status === 'dose') {
         const mg = el('div', 'd-mg'); mg.textContent = r.text + ' ' + (r.unit || 'mg'); calc.appendChild(mg);
         const seen = /^(sugammadex|neostigmine)/.test(id) ? ', ' + i.blocker + ', ' + (i.tofCount === 0 ? 'PTC ' + i.ptc : i.tofRatio != null ? 'ratio ' + i.tofRatio : i.tofCount + (i.tofCount === 1 ? ' twitch' : ' twitches')) : '';
-        const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + fmtKg(i.weightKg) + ' kg' + seen; calc.appendChild(echo);
+        const echo = el('div', 'd-echo'); echo.textContent = r.basis + (r.capped ? ', at the maximum' : '') + (r.raised ? ', raised to the minimum' : '') + ' · ' + (i.weightSource === 'estimated' ? 'about ' : '') + fmtKg(i.weightKg) + ' kg' + (i.weightSource === 'estimated' ? ', estimated from age' : '') + seen; calc.appendChild(echo);
         const say = [];
         if (id === 'neostigmine_twitch_iv') { say.push('Slow from here: about 20 min from 1–2 twitches in adults.'); if (['rocuronium', 'vecuronium'].includes(i.blocker)) say.push('ASA recommends sugammadex at this depth.'); }
         if (id === 'sugammadex_ptc_iv' && (i.tofCount === 1 || i.ptc > 2)) say.push('Depth not named on the label; dose per APSF.');
         if (/^(sugammadex|neostigmine)/.test(id)) say.push('Confirm TOF ratio ≥0.9 before extubation.');
+        if (i.weightSource === 'estimated') say.push('ESTIMATED WEIGHT. Use a real weight or a length tape as soon as you can.');
         if (WARN[id]) say.push(WARN[id]);
         if (say.length) { const w = el('div', 'd-warn'); w.textContent = say.join(' '); calc.appendChild(w); }
       } else { const st = el('div', 'd-status'); st.textContent = r.reason; calc.appendChild(st); }
@@ -2351,7 +2353,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ EMERGENCY SCENARIO PAGES ============
 
   function renderPALS() {
-    titleWithFav('Code blue / PALS', 'AHA/AAP 2025. Doses and joules by measured weight.', 'em-pals');
+    titleWithFav('Code blue / PALS', 'AHA/AAP 2025. Arrest drugs and defibrillation can use an age estimate if you tick it under Patient.', 'em-pals');
     note('<strong>High-quality CPR and ventilation.</strong> Shock VF/pVT promptly; epinephrine ASAP for nonshockable arrest and after the second shock in shockable arrest per AHA/AAP 2025; repeat every 3–5 min. Check rhythm every 2 min.', 'danger');
 
     note('If arrest may be due to local anesthetic systemic toxicity, use the dedicated '+pl('em-last','LAST checklist')+' (reduced initial epinephrine dose; no additional local anesthetics), not routine PALS drug doses.','danger');
