@@ -27,3 +27,15 @@ Medication-volume outputs are a separate gate: require explicit verified product
 ## Immediate next work
 
 Complete routine pediatric medication inventory and source verification, then request independent expected-result fixtures. No presumed stock-concentration confirmation is needed merely to begin reviewing mass-dose specifications. No automated numerical dose results have been generated or verified in this initial pass.
+
+## Static regression checkpoint — 2026-12-29
+
+After the compact test-build notice changes, all executable inline script blocks in the shell and four modules were compiled with JavaScript Function construction (parse only, no execution). The service worker was also compiled. Results: shell 4 blocks, Pre-op 11, Procedures 6, Peds 10, OB 3, service worker 1; no syntax errors detected. Each HTML file contains the test-build notice; the Peds reference-only renderer still contains its no-automatic-dose/volume message.
+
+This checkpoint is NOT a browser smoke test, clinical validation or release approval. It does not establish that events, iframe embedding, styles, search, offline installation, cache migration or calculators work correctly. No clinical outputs were evaluated or restored by this check.
+
+Remaining release checks:
+- Browser/device smoke test of shell and standalone module navigation, search, deep links, light/dark styles, compact notice visibility and small-screen layout.
+- Online-to-offline and service-worker update/cache migration tests, including an older cached shell.
+- Applicable independent clinical/pharmacy validation and calculator boundary tests before enabling any paused output.
+- Explicit review of the complete branch diff before merging; no production deployment is implied by this checkpoint.
