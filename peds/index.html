@@ -259,6 +259,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .drug .d-mg-unit { font-size: 11px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
   .dose-qs { min-width: 0; max-width: 100%; }
   .dose-q { min-width: 0; }
+  .vial-note { font-size: 11px; line-height: 1.35; color: var(--text-2); padding-bottom: 6px; }
   .drug .d-vol { font-size: 14px; font-weight: 600; margin-top: 4px; }
   .drug .d-ml { font-size: 12px; color: var(--text-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
   .drug .d-cap { font-size: 10px; color: var(--warn-fg); margin-top: 2px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -1901,6 +1902,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     };
     // Rollback for volumes: remove a key here and its mL disappears. The dose stays.
     const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip', 'atro']);
+    // Strengths Dr. Young was not sure of. Shown as common US strengths, never as local stock.
+    const UNSURE = Object.freeze(['vec', 'cis', 'atr', 'neo', 'amio', 'ade', 'dan']);
+    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT confirmed as Metropolitan stock. Choose it only if your label says so.' : 'Reported at Metropolitan, not confirmed by pharmacy. Choose it only if your label says so.';
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
@@ -1911,7 +1915,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       return Object.freeze({ mL: shown, text: shown + ' mL', strength: v[1] });
     }
     const volume = (id, amount, strength) => vials(id).length ? volumeAny(id, amount, strength) : null;
-    return Object.freeze({ vials, volume, volumeAny, volumesOn: VOLUMES_ON, vialFor: VIAL_FOR, vialList: VIAL, evaluate, isReleased: id => RELEASED.includes(id), released: RELEASED,
+    return Object.freeze({ vials, vialNote, unsure: UNSURE, volume, volumeAny, volumesOn: VOLUMES_ON, vialFor: VIAL_FOR, vialList: VIAL, evaluate, isReleased: id => RELEASED.includes(id), released: RELEASED,
       depthBand: i => depth(i || {}).band || null, neostigmineLimits: band => NEO[band] || null,
       rule: id => RULES[id] || null, ruleIds: Object.keys(RULES),
       // For tests of rules that are built but not released. The app never calls this.
@@ -2128,6 +2132,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (CARD_QUESTIONS[id]) CARD_QUESTIONS[id](qs); else tableQuestions(qs, id);
     const vials = PEDS_DOSE_ENGINE.vials(id);
     if (vials.length) askSelect(qs, 'vial:' + id, 'To see mL, match your label', vials.map(v => [String(v[0]), v[1]]).concat([['none', 'Mine is different']]), i => PEDS_DOSE_ENGINE.evaluate(id, i).status === 'dose');
+    if (vials.length) { const n = el('div', 'vial-note'); n.textContent = PEDS_DOSE_ENGINE.vialNote(id); qs.appendChild(n); doseQuestions.push(i => { n.hidden = PEDS_DOSE_ENGINE.evaluate(id, i).status !== 'dose'; }); }
     row.appendChild(left); row.appendChild(calc); row.appendChild(qs);
     stage.appendChild(row);
     doseCards.push(i => {
@@ -3013,7 +3018,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderConcentrations() {
     titleWithFav('Drug concentrations','Verify the actual product and route; not a local stock or mixing list.','ref-conc');
-    note('Dose cards list the strengths Dr. Young reported at Metropolitan on 12/29/2026. Pharmacy has not confirmed them, and other sites may differ. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently.','warn');
+    note('Dose cards list the strengths Dr. Young reported at Metropolitan on 12/29/2026. Pharmacy has not confirmed them, and other sites may differ. Vecuronium, cisatracurium, atracurium, neostigmine, amiodarone, adenosine and dantrolene are common US strengths only; they are not confirmed as Metropolitan stock. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently.','warn');
     drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
     drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
     note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
@@ -3070,6 +3075,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   } catch(e){}
 
 })();
+</script>
+<script>
+  // Offline support when this page is opened directly, not through the home page. Same worker and scope as the home page.
+  if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('../sw.js').catch(function () {}); });
 </script>
 </body>
 </html>
