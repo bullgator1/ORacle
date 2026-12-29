@@ -1797,6 +1797,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       vancomycin_prophylaxis_iv: { perKg: 15, cap: 1500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Vancomycin allergy, kidney disease, or already on antibiotics?' },
       metronidazole_prophylaxis_iv: { perKg: 15, cap: 500, unit: 'mg', dp: 0, from: 1 / 12, ask: 'Metronidazole allergy, liver disease, or already on antibiotics?' },
       ciprofloxacin_prophylaxis_iv: { perKg: 10, cap: 400, unit: 'mg', dp: 0, from: 1, ask: 'Quinolone allergy, long QT, myasthenia, or already on antibiotics?' },
+      // Built, not released: waiting for Dr. Young to check the worked doses.
+      rocuronium_maintenance_iv: { perKg: 0.15, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'Third twitch is back, on sevoflurane or isoflurane', ask: NMBA_ASK },
+      atracurium_maintenance_iv: { pick: [0.08, 0.1], unit: 'mg', dp: 1, from: 2, confirm: 'The monitor shows the block wearing off', ask: NMBA_ASK },
+      ett_nasal_depth_cm: { ageOnly: true, formula: 'ettNasal', unit: 'cm at the nostril', dp: 1, from: 1, to: 13 },
       // Built, not released. RSI: Dr. Young chose the US label, 2026-12-29.
       rocuronium_rsi_iv: { perKg: 1.2, unit: 'mg', dp: 1, from: 1 / 12, confirm: 'RSI', ask: NMBA_ASK }
     });
@@ -1815,6 +1819,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       ettCuffed: i => ({ v: half(Math.floor(i.ageYears) / 4 + 3.5), basis: 'age/4 + 3.5' }),
       ettUncuffed: i => ({ v: half(Math.floor(i.ageYears) / 4 + 4), basis: 'age/4 + 4' }),
       ettOral: i => ({ v: Math.floor(i.ageYears) / 2 + 12, basis: 'age/2 + 12' }),
+      ettNasal: i => ({ v: Math.floor(i.ageYears) / 2 + 15, basis: 'age/2 + 15' }),
       mabl: i => (num(i.ebvPerKg) && num(i.hctStart) && num(i.hctLow) && i.hctStart > i.hctLow && i.hctLow > 0 && i.hctStart <= 75 && i.ebvPerKg >= 65 && i.ebvPerKg <= 100)
         ? { v: i.weightKg * i.ebvPerKg * (i.hctStart - i.hctLow) / i.hctStart, basis: 'EBV x (start - lowest) / start' } : null
     };
@@ -2180,7 +2185,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drugRule('rocuronium_intubation_iv', { sub: 'Routine intubation', src: ROC_SRC });
     drug({ name: 'Rocuronium', dose: '1.2 mg/kg IV', sub: 'Selected off-label pediatric RSI, not a universal dose', perKg: 1.2, conc: 'rocuronium',
       src: 'Pediatric RSI is not recommended in the US product label; selected off-label use supported by a small pediatric emergency surgery trial (1.2 mg/kg under specified induction conditions). Duration can be prolonged; do not rely on immediate pediatric sugammadex reversal. Label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04c9812d-5aa3-4949-ad02-c618028f1bb0; trial: https://pubmed.ncbi.nlm.nih.gov/9842809/' });
-    drug({ name: 'Rocuronium', dose: '0.15 mg/kg IV', sub: 'Maintenance', perKg: 0.15, conc: 'rocuronium' });
+    doseRow('rocuronium_maintenance_iv','Rocuronium, maintenance','0.15 mg/kg IV','When the third twitch returns, with sevoflurane or isoflurane','US label, all pediatric ages.');
 
     sectionHead('Vecuronium');
     doseRow('vecuronium_intubation_iv','Vecuronium','0.1 mg/kg IV','Routine intubation, age 1 and up; onset 2–3 min','US label: 0.08–0.1 mg/kg. Infants 7 weeks to 1 year recover more slowly, so they are not calculated here.');
@@ -2192,7 +2197,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
     sectionHead('Atracurium');
     doseRow('atracurium_intubation_iv','Atracurium','0.4–0.5 mg/kg IV','Routine intubation, age 2 and up','US label. Can release histamine.');
-    drug({ name: 'Atracurium', dose: '0.1 mg/kg IV', sub: 'Maintenance', perKg: 0.1, conc: 'atracurium' });
+    doseRow('atracurium_maintenance_iv','Atracurium, maintenance','0.08–0.1 mg/kg IV','By the monitor, age 2 and up','US label.');
 
     note('Avoid succinylcholine with known/suspected myopathy, MH susceptibility, or high-risk hyperkalemia (including after the acute phase of major burns/denervation injury). Reserve pediatric use for emergency airway indications; review product contraindications.', 'warn');
   }
@@ -2566,6 +2571,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     doseRow('ett_cuffed_mm','Cuffed tube','Age/4 + 3.5, rounded down to a half size','Ages 2–12','Standard age formula (Duracher).');
     doseRow('ett_uncuffed_mm','Uncuffed tube','Age/4 + 4, rounded down to a half size','Ages 2–8','Standard age formula (Cole).');
     doseRow('ett_oral_depth_cm','Oral depth','Age/2 + 12','Ages 1–12','ANZCOR 12.2 pediatric reference.');
+    doseRow('ett_nasal_depth_cm','Nasal depth','Age/2 + 15','Ages 1–12','ANZCOR 12.2 pediatric reference.');
   }
   function renderETT() {
     titleWithFav('Endotracheal tube', 'Starting references; confirm size and depth clinically.', 'eq-ett');

@@ -32,13 +32,6 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Glycopyrrolate 0.004 mg/kg IV, max 0.1 mg | cat-emergency | On | — |
 | Acetaminophen IV, every 6 h | cat-preop cat-analgesics | On | — |
 | Acetaminophen IV, every 4 h | cat-preop cat-analgesics | On | — |
-| Vecuronium 0.01-0.015 mg/kg, maintenance | cat-nmb | On | — |
-| Cisatracurium 0.1-0.15 mg/kg, intubation, ages 2-12 | cat-nmb | On | — |
-| Atracurium 0.4-0.5 mg/kg, intubation, age 2 and up | cat-nmb | On | — |
-| Lidocaine 1-1.5 mg/kg IV before intubation | cat-induction b-routineGA b-rsi | On | — |
-| Naloxone 1-5 mcg/kg, postop | cat-reversal | On | — |
-| Ketorolac 0.5 mg/kg, one dose, max 15 mg | cat-analgesics b-routineGA | On | — |
-| Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | On | — |
 | Cefazolin 30 mg/kg, max 2 g | cat-abx b-routineGA | On | — |
 | Cefoxitin 40 mg/kg | cat-abx | On | — |
 | Ceftriaxone 50 mg/kg | cat-abx | On | — |
@@ -47,8 +40,16 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Ampicillin-sulbactam 50 mg/kg of ampicillin | cat-abx | On | — |
 | Metronidazole 15 mg/kg | cat-abx | On | — |
 | Ciprofloxacin 10 mg/kg | cat-abx | On | — |
-| Rocuronium 0.15 mg/kg, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
-| Cisatracurium and atracurium, maintenance | cat-nmb | Held | Repeat dose: needs a twitch-based rule, not weight alone. |
+| Vecuronium 0.01-0.015 mg/kg, maintenance | cat-nmb | On | — |
+| Cisatracurium 0.1-0.15 mg/kg, intubation, ages 2-12 | cat-nmb | On | — |
+| Atracurium 0.4-0.5 mg/kg, intubation, age 2 and up | cat-nmb | On | — |
+| Lidocaine 1-1.5 mg/kg IV before intubation | cat-induction b-routineGA b-rsi | On | — |
+| Naloxone 1-5 mcg/kg, postop | cat-reversal | On | — |
+| Ketorolac 0.5 mg/kg, one dose, max 15 mg | cat-analgesics b-routineGA | On | — |
+| Ibuprofen 10 mg/kg PO | cat-preop cat-analgesics | On | — |
+| Rocuronium 0.15 mg/kg, maintenance, at the third twitch | cat-nmb | Built, off | Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, "Last three" tab). |
+| Atracurium 0.08-0.1 mg/kg, maintenance, age 2 and up | cat-nmb | Built, off | Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, "Last three" tab). |
+| Cisatracurium, maintenance | cat-nmb | Held | The card says 0.02 mg/kg. The US label gives a repeat dose (0.03 mg/kg) for adults only. Needs a chosen pediatric dose. |
 | Fentanyl 4-10 mcg/kg | cat-opioids | Held | Settled 2026-12-29: reference text only. Dr. Young usually gives 1 mcg/kg and repeats it. |
 | Hydromorphone 10-15 mcg/kg | cat-opioids | Held | No pediatric label dose. Needs a local dose and maximum. |
 | Acetaminophen PO/PR | cat-preop cat-analgesics b-routineGA | Held | Needs a product and a 24-hour total from all routes. |
@@ -118,8 +119,8 @@ Cardiac arrest drugs and the two defibrillation cards may use an age-estimated w
 | Estimated blood volume | eq-fluids eq-mabl em-hemorrhage | On | — |
 | Allowable blood loss | eq-mabl | On | — |
 | LMA size, Ambu | eq-airway | On | — |
+| Nasal tube depth | eq-ett b-room | Built, off | Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, "Last three" tab). |
 | Later shocks, 4-10 J/kg | em-pals eq-defib | Held | A range, set by the device. Shown as text. |
-| Nasal tube depth | eq-ett | Held | Same source question as oral depth; follows that answer. |
 | Tidal volume | eq-vent b-room | Held | Needs ideal body weight, so a height. No height field yet. |
 | BP cuff size | eq-bpcuff | Held | Needs arm circumference and cuff brand. |
 | Red cells, plasma, platelets, cryo | eq-fluids em-hemorrhage | Held | Needs the blood bank pediatric protocol. |

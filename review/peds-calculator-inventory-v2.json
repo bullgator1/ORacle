@@ -228,11 +228,11 @@
   },
   {
    "group": "routine",
-   "item": "Rocuronium 0.15 mg/kg, maintenance",
+   "item": "Rocuronium 0.15 mg/kg, maintenance, at the third twitch",
    "pages": "cat-nmb",
-   "state": "held",
-   "dependency": "Repeat dose: needs a twitch-based rule, not weight alone.",
-   "rule": null
+   "state": "built_awaiting_verification",
+   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab).",
+   "rule": "rocuronium_maintenance_iv"
   },
   {
    "group": "routine",
@@ -260,11 +260,19 @@
   },
   {
    "group": "routine",
-   "item": "Cisatracurium and atracurium, maintenance",
+   "item": "Cisatracurium, maintenance",
    "pages": "cat-nmb",
    "state": "held",
-   "dependency": "Repeat dose: needs a twitch-based rule, not weight alone.",
+   "dependency": "The card says 0.02 mg/kg. The US label gives a repeat dose (0.03 mg/kg) for adults only. Needs a chosen pediatric dose.",
    "rule": null
+  },
+  {
+   "group": "routine",
+   "item": "Atracurium 0.08-0.1 mg/kg, maintenance, age 2 and up",
+   "pages": "cat-nmb",
+   "state": "built_awaiting_verification",
+   "rule": "atracurium_maintenance_iv",
+   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab)."
   },
   {
    "group": "routine",
@@ -733,10 +741,10 @@
   {
    "group": "nonmedication",
    "item": "Nasal tube depth",
-   "pages": "eq-ett",
-   "state": "held",
-   "dependency": "Same source question as oral depth; follows that answer.",
-   "rule": null
+   "pages": "eq-ett b-room",
+   "state": "built_awaiting_verification",
+   "dependency": "Rule checked against its source and built. Needs Dr. Young to check three worked values (worksheet, \"Last three\" tab).",
+   "rule": "ett_nasal_depth_cm"
   },
   {
    "group": "nonmedication",
