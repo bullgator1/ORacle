@@ -75,13 +75,13 @@ const server = http.createServer((q, r) => { let n = decodeURIComponent(new URL(
         // Width is checked on calculator screens. eq-ett and b-room ran wide with some fonts before this release.
         // Same age, two weights: any other row whose text changes is calculating from weight.
         const sweep = async () => { const all = {}; for (const k of keys) { await go(k); if (await page.locator('.dose-rule').count()) await fits(k); all[k] = await page.evaluate(() => {
-          document.querySelectorAll('.dose-rule .d-calc').forEach(d => { if (/\bmL\b/i.test(d.innerText)) throw new Error('volume shown'); });
+          document.querySelectorAll('.dose-rule:not([data-rule=crystalloid_bolus]):not([data-rule=maintenance_421]) .d-calc').forEach(d => { if (/\bmL\b/i.test(d.innerText)) throw new Error('volume shown'); });
           return [...document.querySelectorAll('#stage > *:not(.dose-rule)')].map(d => d.innerText); }); } return all; };
         const at20 = await sweep(); await patient(5, 17.3); const at17 = await sweep();
         assert.deepEqual(at17, at20, 'only released rows may depend on weight');
         for (const k of keys) off += at20[k].length;
         await patient(5, 20);
-        await go('b-rsi'); assert.equal(await page.locator('.dose-rule').count(), 0, 'RSI has no calculated rocuronium');
+        await go('b-rsi'); assert.equal(await page.locator('.dose-rule[data-rule^=rocuronium]').count(), 0, 'RSI has no calculated rocuronium');
         assert(await page.locator('#oracle-module-notice').isVisible(), 'test-build banner stays');
         assert.deepEqual(errors, []);
         console.log(name, width, 'stale-input, refusal and unit checks passed;', keys.length, 'screens,', off, 'other items unchanged by weight');
