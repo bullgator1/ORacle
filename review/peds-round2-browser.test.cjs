@@ -19,7 +19,7 @@ const server = http.createServer((q, r) => { let n = decodeURIComponent(new URL(
       const go = k => page.evaluate(x => window.ORACLE_GOTO(x), k);
       const patient = async (age, kg) => { await go('patient'); const b = l => page.locator('.input-row', { hasText: l }).locator('input'); await b('Age — years').fill(age == null ? '' : String(age)); await b('Weight — kg').fill(kg == null ? '' : String(kg)); };
       const card = id => page.locator('.dose-rule[data-rule="' + id + '"]');
-      const set = async (id, i) => { for (const p of ['confirm:', 'ask:', 'pick:']) { const v = i[p + id]; if (v == null) continue; const e = card(id).locator('[data-q="' + p + id + '"]'); if (p === 'confirm:') await e.check(); else await e.selectOption(v === false ? 'no' : v === true ? 'yes' : String(v)); } };
+      const set = async (id, i) => { for (const p of ['confirm:', 'ask:', 'pick:']) { const v = i[p + id]; if (v == null) continue; const e = card(id).locator('[data-q="' + p + id + '"]'); if (p === 'confirm:') { if (!(await e.isChecked())) await e.evaluate(b => b.click()); } else await e.selectOption(v === false ? 'no' : v === true ? 'yes' : String(v)); } };
       const shown = async id => { const c = card(id).locator('.d-mg'); return await c.count() ? c.innerText() : null; };
       // Pages in the inventory are exactly the pages that show each card, once each
       const where = {}; const keys = [...new Set([...html.matchAll(/registerStep\('([^']+)'/g)].map(m => m[1]))].filter(k => k !== 'patient');
@@ -40,6 +40,9 @@ const server = http.createServer((q, r) => { let n = decodeURIComponent(new URL(
           await patient(5, null); await page.locator('.estimate-opt-in input').check(); await go(k); await set(i.rule, inp); if (r.estOk) assert(await shown(i.rule)); else assert.equal(await shown(i.rule), null, i.rule + ' estimated weight');
           if (r.ask) { await patient(a, kg); await go(k); await set(i.rule, { ...inp, ['ask:' + i.rule]: true }); assert.equal(await shown(i.rule), null, i.rule + ' exclusion'); }
         } }
+      // The "Also in" links load ~70 ms after a page opens and push cards down, so the loops above press controls
+      // directly. Here each confirm box gets a real mouse click once the page has settled.
+      for (const i of table.filter(i => E.rule(i.rule).confirm)) for (const k of where[i.rule]) { await patient(5, 20); await go(k); await page.waitForTimeout(200); const e = card(i.rule).locator('[data-q="confirm:' + i.rule + '"]'); await e.click(); assert(await e.isChecked(), i.rule + ' mouse click'); }
       // Age estimate: off until ticked, right weight, published dose, clearly marked, gone when anything changes
       let est = 0; const months = page.locator('.input-row', { hasText: 'Age — months' }).locator('input'), tick = page.locator('.estimate-opt-in input');
       for (const e of pub.estimates) { await patient(null, null); await months.fill(String(e.ageMonths)); await go('em-pals'); assert.equal(await page.locator('.d-mg').count(), 0, 'nothing before the tick');
