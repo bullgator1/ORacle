@@ -1238,8 +1238,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function buildSearchIndex() {
     if (SEARCH_BUILT) return;
-    const savedStage = stage.innerHTML;
-    const savedCrumbs = crumbsEl.innerHTML;
+    // Preserve actual nodes: HTML serialization drops event handlers on restoration.
+    const savedStage = Array.from(stage.childNodes);
+    const savedCrumbs = Array.from(crumbsEl.childNodes);
     const savedPath = path.slice();
     const savedCtx = JSON.parse(JSON.stringify(ctx));
     Object.values(STEP_REGISTRY).forEach(step => {
@@ -1258,8 +1259,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       });
     });
     _indexingMode = null;
-    stage.innerHTML = savedStage;
-    crumbsEl.innerHTML = savedCrumbs;
+    stage.replaceChildren(...savedStage);
+    crumbsEl.replaceChildren(...savedCrumbs);
     path = savedPath;
     ctx = savedCtx;
     SEARCH_BUILT = true;
