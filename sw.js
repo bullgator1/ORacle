@@ -1,10 +1,11 @@
 /* ORacle service worker — offline support for OR dead-zones.
  *
  * Strategy:
- *   - App pages + scripts: NETWORK FIRST, WITH A TIME LIMIT. Good signal always gives the current version.
+ *   - App pages + scripts: NETWORK FIRST, WITH A TIME LIMIT. The server's answer is used when it arrives in time,
+ *     though the host can briefly serve an older copy after an update.
  *     If the whole file has not arrived in WAIT_MS, or there is no connection, the saved copy opens instead and is
  *     marked data-oracle-saved="1". The page then says it is a saved copy, shows its build, and keeps checking.
- *     A saved copy is never shown as if it were current.
+ *     A saved copy is always labeled when the update check fails.
  *   - Images / fonts: CACHE-FIRST, with the same limit so a font can't hold up a page.
  *
  * One copy is stored per page. Bump CACHE only if you change THIS file's logic or the precache list.

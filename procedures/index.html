@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-ffde623">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-db6fbe8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -294,9 +294,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .caseflow-head h3 { font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
   .caseflow-head .pill-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-left: auto; }
   .caseflow-body { padding: 12px 18px 8px; }
-  .caseflow-body ol { margin: 0; padding-left: 20px; }
+  .caseflow-body ol, .caseflow-body ul { margin: 0; padding-left: 20px; }
   .caseflow-body li { font-size: 13.5px; color: var(--ink); line-height: 1.55; margin-bottom: 10px; padding-left: 4px; }
   .caseflow-body li b { color: var(--teal); }
+  .caseflow-body a { color: var(--teal); }
 
   .topbar-mobile { display: none; }
 
@@ -3556,6 +3557,16 @@ const PROCEDURES = [
     section: "Dental Surgery",
     page: "272",
     tags: ["GETA or LMA","Nasotracheal","Throat pack","Shared airway","Special-needs populations","Endocarditis prophylaxis"],
+    clinicalPearls: [{
+      title: "Red rubber catheter for nasal tubes (adults)",
+      items: [
+        "I fit the tip of the nasal tube into the flared end of a lubricated red rubber catheter and let the soft end lead the way past the turbinates. Then I pull the catheter out through the mouth, take it off, and intubate. The stiff and soft types both work.",
+        "I skip the Afrin. Plenty of people spray and advance the tube slowly, and that's fine too.",
+        "I don't do this in small children: the flared end over the tube is too wide for their nares.",
+        "**Before you use it:** many red rubber catheters contain latex. The usual nasal-tube cautions still apply, including skull-base fracture and bleeding disorders.",
+        "**Evidence:** in an adult trial, 22 of 56 patients bled with the catheter and 35 of 56 without it ([NCT03779984](https://clinicaltrials.gov/study/NCT03779984)). Trials in children found milder bleeding too ([Elwood 2002](https://pubmed.ncbi.nlm.nih.gov/11753001/), [Watt 2007](https://pubmed.ncbi.nlm.nih.gov/17264716/))."
+      ]
+    }],
     snapshot: {
       position: "Supine (supine/prone for graft donor site)",
       time: "0.5 h/tooth–3 h (restorative); 2–3 h (bone graft)",
@@ -4046,9 +4057,9 @@ const PROCEDURES = [
     flags: [
       "**Every parturient is a full stomach with a potentially difficult airway.** Give nonparticulate antacid (Na citrate 30 mL) + metoclopramide 10 mg + an available H2 antagonist (e.g., famotidine) per cesarean aspiration prophylaxis protocol; airway mucosal edema → use a **smaller ETT (6.0 mm)**, no nasal airways, suction gently. ↑MV + ↓FRC (↓20%) → **rapid desaturation** on any apnea.",
       "**Maintain 15° left uterine tilt at all times** — supine aortocaval compression by the gravid uterus causes maternal hypotension and fetal compromise. Spinal hypotension is common: preload/coload (1–1.5 L crystalloid), and **phenylephrine 25–50 mcg/min is the vasopressor of choice** (ephedrine → more fetal acidosis).",
-      "**Massive obstetric hemorrhage (previa, abruption, rupture, atony) — activate MTP early.** Obtain large-bore access, quantify bleeding, warm products, and coordinate OB source control and blood bank. Use the OB module's Obstetric hemorrhage reference for Metropolitan workflow, component therapy, TXA treatment and uterotonics (including contraindications); no universal fixed ratio or duplicate dosing order. Cryoprecipitate is requested separately at Met per clinician report. Assess evolving DIC, fibrinogen and ionized calcium.",
+      "**Massive obstetric hemorrhage (previa, abruption, rupture, atony) — activate MTP early.** Obtain large-bore access, quantify bleeding, warm products, and coordinate OB source control and blood bank. Use the OB module's Obstetric hemorrhage reference for local workflow, component therapy, TXA treatment and uterotonics (including contraindications); no universal fixed ratio or duplicate dosing order. Cryoprecipitate is requested separately in local practice per clinician report. Assess evolving DIC, fibrinogen and ionized calcium.",
       "**Preeclampsia/eclampsia & HELLP:** neuraxial is preferred and safe when neuraxial safety is established (use SOAP 2021 risk assessment, trend and clinical context; avoid with DIC or other coagulopathy). If GA is needed, **blunt the laryngoscopy pressor response** (lidocaine, esmolol, remifentanil; labetalol/hydralazine). **MgSO4 potentiates nondepolarizers** (reduce doses, monitor, avoid defasciculation) and worsens hypotension. Eclamptic seizure: O2 + small midazolam/propofol, MgSO4 4–6 g load then 1–2 g/h. **MAC is ↓30% in pregnancy** — easy to overdose.",
-      "**Placenta accreta spectrum (PAS) — the planned massive-hemorrhage case:** suspect it with placenta previa + prior cesarean (risk climbs with each prior). Default is a **planned cesarean hysterectomy at 34 0/7–35 6/7 wk at a Level III/IV center** with a multidisciplinary team — **leave the placenta in situ; do NOT attempt removal** (pulling it bleeds catastrophically). Setup: **arterial line before incision**, 2–3 large-bore IVs ± central, MTP-capable blood bank, rapid transfuser/fluid warmer, cell salvage and viscoelastic testing if available and appropriate (neither routine at Metropolitan per clinician report), TXA for diagnosed/evolving PPH rather than routine prophylaxis (FIGO grade 1 creta / 2 increta / 3 percreta a–b–c). Often CSE with **planned conversion to GA after delivery**; IR balloon occlusion is mixed-evidence/not routine; ureteral stents/cystoscopy if bladder invasion. (2025 OA.)",
+      "**Placenta accreta spectrum (PAS) — the planned massive-hemorrhage case:** suspect it with placenta previa + prior cesarean (risk climbs with each prior). Default is a **planned cesarean hysterectomy at 34 0/7–35 6/7 wk at a Level III/IV center** with a multidisciplinary team — **leave the placenta in situ; do NOT attempt removal** (pulling it bleeds catastrophically). Setup: **arterial line before incision**, 2–3 large-bore IVs ± central, MTP-capable blood bank, rapid transfuser/fluid warmer, cell salvage and viscoelastic testing if available and appropriate (neither routine locally per clinician report), TXA for diagnosed/evolving PPH rather than routine prophylaxis (FIGO grade 1 creta / 2 increta / 3 percreta a–b–c). Often CSE with **planned conversion to GA after delivery**; IR balloon occlusion is mixed-evidence/not routine; ureteral stents/cystoscopy if bladder invasion. (2025 OA.)",
       "**Amniotic fluid embolism (AFE):** sudden hypoxia + hypotension/cardiovascular collapse + coagulopathy during labor/delivery or within ~30 min postpartum. Biphasic — transient pulmonary hypertension/RV failure, then LV failure/pulmonary edema, with DIC. Largely supportive: high-quality CPR with immediate preparation for resuscitative delivery when indicated, with goal of delivery by 5 min if no ROSC, RV-focused resuscitation (norepinephrine + an inotrope — milrinone/dobutamine — + a pulmonary vasodilator: inhaled NO or epoprostenol), AVOID fluid overload, early MTP/cryoprecipitate for DIC, ECMO if refractory. The SMFM 2026 AFE checklist does not recommend routine A-OK therapy; evidence is limited to case reports and ketorolac may be problematic with hemorrhage/coagulopathy. Refer to the SMFM checklist."
     ],
     technique: {
@@ -4082,7 +4093,7 @@ const PROCEDURES = [
         "Neuraxial/GA recipe: spinal hyperbaric bupivacaine 0.75% 11–12 mg (ED95 ~11.2 mg) + fentanyl 10–25 mcg + preservative-free morphine 75–200 mcg (epidural morphine 1–3 mg) for a T4 block; incremental epidural top-up with neuraxial-compatible 2% lidocaine or 3% chloroprocaine, titrated to a verified surgical block and cumulative local-anesthetic exposure. For GA: volatile until delivery, then TIVA/opioid to preserve uterine tone — and beware the real awareness risk in obstetric GA. (2023 OA.)",
         "MgSO4: therapeutic 5–9 mg/dL; toxicity ladder — loss of patellar reflex ~12, respiratory depression 15–20, cardiac arrest ≥24 mg/dL; rescue calcium gluconate 1 g IV. Mg potentiates nondepolarizers (titrate to twitches), not succinylcholine; a bolus (30 mg/kg if on Mg, 45 mg/kg if naïve) blunts the intubation pressor response. (2023 OA.)",
         "Cord prolapse: Trendelenburg or knee-chest + manual elevation of the presenting part (± bladder fill 500–750 mL) maintained until uterine incision; GA/RSI for the crash section. (2025 OA.)",
-        "Refractory atony: OB selects available uterine devices, compression sutures, vascular control, embolization or hysterectomy as appropriate; do not delay definitive source control while awaiting unavailable IR. Coordinate component therapy using serial fibrinogen/coagulation and ionized calcium assessment. See OB hemorrhage reference; specific fibrinogen concentrate and uterine-device stock not confirmed at Metropolitan."
+        "Refractory atony: OB selects available uterine devices, compression sutures, vascular control, embolization or hysterectomy as appropriate; do not delay definitive source control while awaiting unavailable IR. Coordinate component therapy using serial fibrinogen/coagulation and ionized calcium assessment. See OB hemorrhage reference; specific fibrinogen concentrate and uterine-device stock not confirmed locally."
       ],
       post: [
         "Watch for hemorrhage/atony, ↓BP, and (after rupture/massive resuscitation) pulmonary edema, DIC, and acute renal failure — ICU if severe.",
@@ -7650,7 +7661,7 @@ const PROCEDURES = [
       pre: [
         "Evaluate disease-specific urgency, neonatal gestation/weight, glucose, electrolytes, perfusion, cardiac/respiratory status and blood availability. Protect bowel/sac, warm and decompress only with appropriate disease-specific approach. Obtain neonatal/surgical consultation and arrange monitored postoperative disposition.",
         "CDH: echocardiography for pulmonary pressure and ventricular function; discuss escalation/ECMO referral if indicated and available. EA/TEF: pouch suction and localization plan, including rescue if ventilation fails.",
-        "CDH 2023 Canadian update (external guideline): readiness criteria include urine output >1 mL/kg/h, FiO2 <0.5, preductal SpO2 85–95%, MAP normal for gestation, lactate <3 mmol/L, estimated PA pressure below systemic. No benefit to a fixed extra delay after physiological stability; reconsider strategy if readiness not achieved by 2 weeks. Specialist criteria, not a universal Metropolitan checklist."
+        "CDH 2023 Canadian update (external guideline): readiness criteria include urine output >1 mL/kg/h, FiO2 <0.5, preductal SpO2 85–95%, MAP normal for gestation, lactate <3 mmol/L, estimated PA pressure below systemic. No benefit to a fixed extra delay after physiological stability; reconsider strategy if readiness not achieved by 2 weeks. Specialist criteria, not a universal local checklist."
       ],
       intra: [
         "Select airway strategy for the diagnosis and clinical status, rather than automatic RSI or awake intubation. Maintain temperature, ventilation, perfusion, glucose/electrolytes and ongoing surgical communication.",
@@ -7679,7 +7690,7 @@ const PROCEDURES = [
       "**CDH vs EA/TEF:** CDH needs optimized pulmonary/ventricular physiology before repair and gentle ventilation; TEF requires localization and mitigation of fistula insufflation. Escalate urgently if oxygenation/ventilation deteriorates. Pyloromyotomy follows correction of dehydration and biochemical derangements.",
       "**Recovery:** NICU or appropriate monitored setting for high-risk neonates. Pyloromyotomy: extubation after full recovery and assessment; monitor respiration/apnea, with extended observation for prematurity, ongoing concerns or events per institutional policy.",
     ],
-    source: "Canadian CDH Collaborative 2018 and 2023 update (PMID 37879884; readiness table 9); ERNICA EA/TEF consensus (PMID 31266084, 32668485), BJA Education 2025 (PMC12146005); ERNICA gastroschisis 2024 (PMID 38347519), gastroschisis fluid observational studies (PMID 22094919, 33714519); ERNICA NEC guideline 2025 (PMID 39925108), UW neonatal NEC protocol August 2025; pyloric stenosis Delphi 2020 (PMID 31958865), modified RSI cohort (PMID 31361669), perioperative apnea systematic review (PMID 32298502), 2026 gastric ultrasound cohort (PMID 43140293); pediatric lung isolation multicenter cohort (PMID 39269648). External guidance, not Metropolitan neonatal policy."
+    source: "Canadian CDH Collaborative 2018 and 2023 update (PMID 37879884; readiness table 9); ERNICA EA/TEF consensus (PMID 31266084, 32668485), BJA Education 2025 (PMC12146005); ERNICA gastroschisis 2024 (PMID 38347519), gastroschisis fluid observational studies (PMID 22094919, 33714519); ERNICA NEC guideline 2025 (PMID 39925108), UW neonatal NEC protocol August 2025; pyloric stenosis Delphi 2020 (PMID 31958865), modified RSI cohort (PMID 31361669), perioperative apnea systematic review (PMID 32298502), 2026 gastric ultrasound cohort (PMID 43140293); pediatric lung isolation multicenter cohort (PMID 39269648). External guidance, not local neonatal policy."
   },
   {
     id: "pediatric-airway-ent",
@@ -8195,18 +8206,18 @@ const PROCEDURES = [
       mortality: "—"
     },
     flags: [
-      "**Metropolitan generally follows ASA fasting recommendations** for healthy elective patients: 6 h formula/nonhuman milk or light meal, 4 h breast milk, 2 h clear fluids. Fried/fatty/meat meals require at least 8 h; consider amount and type.",
+      "**Local practice generally follows ASA fasting recommendations** for healthy elective patients: 6 h formula/nonhuman milk or light meal, 4 h breast milk, 2 h clear fluids. Fried/fatty/meat meals require at least 8 h; consider amount and type.",
       "**Avoid unnecessarily prolonged fasting.** Encourage eligible children to drink clear liquids until the local two-hour cutoff; assess dehydration and glucose risk individually.",
-      "**External evidence, not local policy:** ESAIC 2022 recommends a one-hour clear-fluid interval and three-hour breast-milk interval in eligible children. EUROFAST 2025, a large prospective observational cohort, found one-hour and sip-until-send clear-fluid policies noninferior to two hours for aspiration. The study is not randomized and does not establish zero risk. Metropolitan generally uses the ASA two-hour default.",
+      "**External evidence, not local policy:** ESAIC 2022 recommends a one-hour clear-fluid interval and three-hour breast-milk interval in eligible children. EUROFAST 2025, a large prospective observational cohort, found one-hour and sip-until-send clear-fluid policies noninferior to two hours for aspiration. The study is not randomized and does not establish zero risk. Local practice generally uses the ASA two-hour default.",
       "**Clear fluids:** water, pulp-free juice, clear tea and appropriate clear carbohydrate drinks. Breast milk and formula are not clear fluids."
     ],
     technique: {
-      summary: "Reference for healthy elective pediatric fasting at Metropolitan (ASA). External liberal fasting evidence is separate from the operational standard.",
+      summary: "Reference for healthy elective pediatric fasting in local practice (ASA). External liberal fasting evidence is separate from the operational standard.",
       steps: [
         "Light meal/nonhuman milk: ASA at least 6 h; fried, fatty or meat meals at least 8 h.",
         "Formula: ASA 6 h.",
         "Breast milk: ASA 4 h; confirm the composition of fortified feeds and individualize.",
-        "Clear fluids: ASA 2 h at Metropolitan; encourage intake up to this cutoff when eligible."
+        "Clear fluids: ASA 2 h in local practice; encourage intake up to this cutoff when eligible."
       ]
     },
     physiology: [
@@ -8219,7 +8230,7 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Confirm timing, amount and type of last solid, breast milk/formula, and clear fluids separately. Apply Metropolitan's ASA intervals.",
+        "Confirm timing, amount and type of last solid, breast milk/formula, and clear fluids separately. Apply the local practice (ASA) intervals.",
         "Reassess fasting and aspiration risk on surgery day. If elective fasting requirements are not met, wait unless the attending makes an individualized documented risk-benefit decision; urgent cases require a separate assessment."
       ],
       intra: [
@@ -8231,8 +8242,8 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "**Metropolitan ASA fasting:** 6 h formula/light meal, 4 h breast milk, 2 h clears; at least 8 h fatty/fried/meat meals.",
-        "**Why avoid over-fasting?** Minimize unnecessary thirst and dehydration; assess hypoglycemia risk. European one-hour guidance is not Metropolitan policy.",
+        "**Local practice, ASA fasting:** 6 h formula/light meal, 4 h breast milk, 2 h clears; at least 8 h fatty/fried/meat meals.",
+        "**Why avoid over-fasting?** Minimize unnecessary thirst and dehydration; assess hypoglycemia risk. European one-hour guidance is not local policy.",
         "**Is breast milk clear fluid?** No; ASA 4 h for breast milk. Formula 6 h; fortified feeds require composition review."
       ],
       pearls: [
@@ -8259,7 +8270,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Postmenstrual age (PMA), gestational age at birth, anesthetic technique and comorbidity matter.** Coté 1995 pooled historical inguinal hernia data showed lower apnea risk at higher gestational/postconceptional age and higher risk with anemia. Do not treat an age threshold as a guarantee of safe discharge.",
-      "**AAP 2026 policy statement:** facilities must have an admission and monitoring policy for full-term infants younger than 4 weeks and former preterm infants below 60 weeks PMA. Metropolitan policy not verified. Establish a monitored disposition before anesthesia; avoid same-day discharge when risk is elevated or required monitoring cannot be provided.",
+      "**AAP 2026 policy statement:** facilities must have an admission and monitoring policy for full-term infants younger than 4 weeks and former preterm infants below 60 weeks PMA. Local policy not verified. Establish a monitored disposition before anesthesia; avoid same-day discharge when risk is elevated or required monitoring cannot be provided.",
       "**New 2026 individual-participant meta-analysis:** Dalal et al., 12 prospective studies, 751 former preterm infants undergoing open inguinal herniorrhaphy; modeled risk after general anesthesia ~10% at 53 weeks PMA, ~5% at 57, <1% at 65; after neuraxial ~10% at 38, ~5% at 40, <1% at 45. These are procedure-specific modeled estimates, not a new universal age cutoff or local policy. December 2026 erratum restores the missing GA-with-caudal table row.",
       "**Regional does not eliminate monitoring needs.** GAS RCT (722 infants undergoing inguinal hernia repair) found no significant difference in overall 12-hour apnea, but less early apnea with awake regional anesthesia. The 2026 meta-analysis suggests technique affects risk. Risk also depends on sedation, opioid use and comorbidities. Caffeine is not routine prophylaxis or a substitute for observation."
     ],
@@ -8736,7 +8747,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Prevent hypothermia, acidosis, coagulopathy and hypocalcemia.** Warm patient and products, control bleeding, restore perfusion, follow serial blood gas and ionized calcium, and correct hypocalcemia toward the normal range. Limit crystalloid dilution. Individualize perfusion targets: do not use permissive hypotension with suspected significant TBI; vasopressors are a bridge, not a substitute for blood and source control.",
-      "**Metropolitan local practice:** Cryoprecipitate requires a separate request. November 2023 teaching reference (Met comparison labeled proposed), clinician-confirmed as reflecting current practice: Epic total 25 RBC/20 plasma/5 apheresis platelet packs (not a shipment ratio); initial request commonly 3 RBC/1 liquid plasma/1 platelet and subsequent typically 3 RBC/3 FP24 with platelets on alternate shipments, adaptable to need. Not a formally verified fixed blood-bank protocol. Verify actual shipment, pediatric applicability and cryo pool units with blood bank.",
+      "**Local practice:** Cryoprecipitate requires a separate request. November 2023 teaching reference (local comparison labeled proposed), clinician-confirmed as reflecting current practice: Epic total 25 RBC/20 plasma/5 apheresis platelet packs (not a shipment ratio); initial request commonly 3 RBC/1 liquid plasma/1 platelet and subsequent typically 3 RBC/3 FP24 with platelets on alternate shipments, adaptable to need. Not a formally verified fixed blood-bank protocol. Verify actual shipment, pediatric applicability and cryo pool units with blood bank.",
       "**Activate the local MTP early for suspected life-threatening hemorrhage or rapidly escalating transfusion need, rather than waiting for a fixed number of RBC units.** Use locally available packs with early balanced resuscitation, then tailor to bleeding, serial Hgb, fibrinogen, platelets, coagulation/VET and ionized calcium. In adult trauma, PROPPR compared plasma:platelets:RBC 1:1:1 vs 1:1:2; no significant 24 h or 30 d mortality difference, but better hemostasis and less death from exsanguination with 1:1:1. Do not equate that trial ratio with every institutional or nontrauma MTP.",
       "**Low-titer group O whole blood (LTOWB)** is a practical single-product option when approved and available through the blood bank. Two 2026 adult prehospital trauma RCTs (SWiFT and TOWAR) did not demonstrate superiority over component-based resuscitation on their respective primary outcomes. This does not prove equivalence in all settings. Follow blood-bank compatibility, selection and storage policies; do not extrapolate adult trials to children or assume local availability.",
       "**TXA timing is indication-specific.** Trauma: 1 g IV over 10 min then 1 g over 8 h, as early as possible and within 3 h of injury. PPH: 1 g IV over 10 min as soon as PPH is diagnosed and within 3 h of birth; repeat 1 g if bleeding persists after 30 min or recurs within 24 h. Use cardiac/orthopedic regimens specific to the procedure, renal function and protocol; do not wait for VET before indicated early trauma/PPH TXA. Prevent inadvertent neuraxial TXA administration.",
@@ -8780,7 +8791,7 @@ const PROCEDURES = [
     recall: {
       pimps: [
         "**“Name the lethal triad.”** → hypothermia, acidosis and coagulopathy; also check ionized calcium. Correct underlying bleeding and perfusion; individualized BP targets, especially for TBI.",
-        "**“When do you activate MTP?”** → early for actual or anticipated life-threatening hemorrhage; use local packs, then adapt to physiology and labs. PROPPR is trauma-specific, not the Metropolitan pack specification.",
+        "**“When do you activate MTP?”** → early for actual or anticipated life-threatening hemorrhage; use local packs, then adapt to physiology and labs. PROPPR is trauma-specific, not the local pack specification.",
         "**\u201cTrauma TXA dose and timing?\u201d** \u2192 1 g IV bolus + 1 g over 8 h, within 3 h of injury (ideally <60 min)."
       ],
       pearls: [
@@ -8791,7 +8802,7 @@ const PROCEDURES = [
         "**DCR / the ‘7 Ts’:** damage-control tenets — control hemorrhage, avoid hypotension, ensure oxygen delivery, limit crystalloid, warm products, and move quickly from ratio-based to goal-directed transfusion. **MT = 10 u/24 h; ultra-massive ≥20 u; CAT-1 = ≥3 u RBC in 1 h.**"
       ]
     },
-    source: "OpenAnesthesia: 'Management of Perioperative Coagulopathies' (Sammeta & Ayad, updated 2026-03-04), drawing on the 2017 ESA severe-bleeding guideline (Kozek-Langenecker), the 2022 CHEST perioperative antithrombotic guideline (Douketis), CRASH-2/WOMAN (TXA), and AABB platelet guidance. Awake-hemorrhage acid-base trajectory, ATLS classes, MTP/ultra-massive definitions, and norepinephrine-first vasopressor per OpenAnesthesia 'Awake Acute Blood Loss: Acid-Base Disorders' (Sinibaldi & Potestio, updated 2026-02-26). Whole-blood/LTOWB, MTP/MHP definitions, activation scores (shock index, ABC, CAT-1), DCR/7Ts, and pediatric MT thresholds per OpenAnesthesia 'Hemorrhagic Shock in Trauma' (Cheng & Perlman 2023-03-22), 'Massive Hemorrhage Protocol' (Sadacharam & Murto 2024-09-06), and 'Whole Blood Transfusions in Pediatric Anesthesia' (Craft, Khan & Gangadharan 2026-04-02). Cross-cutting reference (not a Jaffe procedure). Evidence update: PROPPR (PMID 25647203); SWiFT (doi:10.1056/NEJMoa2516043); TOWAR (doi:10.1056/NEJMoa2602167); CRYOSTAT-2 (PMID 37824155); FIBRES (PMID 31634905); European trauma guideline 2023 (PMC9977110); WHO consolidated PPH guideline 2025 (https://www.who.int/publications/i/item/9789240115637). Evidence is setting-specific; separate Metropolitan workflow is owner-reported."
+    source: "OpenAnesthesia: 'Management of Perioperative Coagulopathies' (Sammeta & Ayad, updated 2026-03-04), drawing on the 2017 ESA severe-bleeding guideline (Kozek-Langenecker), the 2022 CHEST perioperative antithrombotic guideline (Douketis), CRASH-2/WOMAN (TXA), and AABB platelet guidance. Awake-hemorrhage acid-base trajectory, ATLS classes, MTP/ultra-massive definitions, and norepinephrine-first vasopressor per OpenAnesthesia 'Awake Acute Blood Loss: Acid-Base Disorders' (Sinibaldi & Potestio, updated 2026-02-26). Whole-blood/LTOWB, MTP/MHP definitions, activation scores (shock index, ABC, CAT-1), DCR/7Ts, and pediatric MT thresholds per OpenAnesthesia 'Hemorrhagic Shock in Trauma' (Cheng & Perlman 2023-03-22), 'Massive Hemorrhage Protocol' (Sadacharam & Murto 2024-09-06), and 'Whole Blood Transfusions in Pediatric Anesthesia' (Craft, Khan & Gangadharan 2026-04-02). Cross-cutting reference (not a Jaffe procedure). Evidence update: PROPPR (PMID 25647203); SWiFT (doi:10.1056/NEJMoa2516043); TOWAR (doi:10.1056/NEJMoa2602167); CRYOSTAT-2 (PMID 37824155); FIBRES (PMID 31634905); European trauma guideline 2023 (PMC9977110); WHO consolidated PPH guideline 2025 (https://www.who.int/publications/i/item/9789240115637). Evidence is setting-specific; separate local workflow is owner-reported."
   },
   {
     id: "anesthesia-essentials-glp1-aspiration",
@@ -8810,7 +8821,7 @@ const PROCEDURES = [
     },
     flags: [
       "**GLP-1 receptor agonists delay gastric emptying — a patient can have a full stomach despite following fasting guidelines.** Semaglutide/tirzepatide/liraglutide/exenatide etc. (for T2DM and, since 2021, weight loss). Case reports describe **aspiration and solid food found on endoscopy after >18 h of fasting**; standard ASA fasting times do not reliably empty these stomachs.",
-      "Metropolitan generally holds weekly GLP-1/GIP-GLP-1 agents for 7 days before elective procedures. External 2024 guidance permits continuation in low-risk patients. Assess escalation, dose, symptoms and other gastric emptying risks even after a hold; coordinate metabolic needs.",
+      "Local practice generally holds weekly GLP-1/GIP-GLP-1 agents for 7 days before elective procedures. External 2024 guidance permits continuation in low-risk patients. Assess escalation, dose, symptoms and other gastric emptying risks even after a hold; coordinate metabolic needs.",
       "High-risk patients: consider liquid-only diet for at least 24 h, gastric ultrasound if available and appropriately trained, aspiration precautions or elective deferral. Not holding alone does not mandate RSI.",
       "Significant GI symptoms or dose escalation may warrant elective deferral until resolved; individualize based on urgency and aspiration risk."
     ],
@@ -8846,7 +8857,7 @@ const PROCEDURES = [
     },
     recall: {
       pimps: [
-        "GLP-1 hold? Metropolitan weekly agents: 7 days before elective surgery. External guidance permits selected low-risk continuation; optimal hold duration is unknown. See Pre-op.",
+        "GLP-1 hold? Local practice, weekly agents: 7 days before elective surgery. External guidance permits selected low-risk continuation; optimal hold duration is unknown. See Pre-op.",
         "Weekly semaglutide continued? Assess escalation, dose, symptoms and other causes of slowed gastric emptying before deciding on precautions or delay.",
         "**\u201cWhy is a fasted GLP-1 patient still at risk?\u201d** \u2192 the drug delays gastric emptying \u2014 solids can remain despite >18 h NPO."
       ],
@@ -8949,12 +8960,12 @@ const PROCEDURES = [
     "flags": [
       "**Targets depend on setting.** ADA general adult perioperative target 100–180 mg/dL; SAMBA allows 180–250 mg/dL for selected ambulatory adults with diabetes. Most ICU patients: 140–180. A target is not an automatic bolus trigger. Avoid tight normalization; reassess the trend and patient/procedural risk.",
       "**Short, uncomplicated adult ambulatory surgery:** observation with planned reassessment may be appropriate for stable glucose 180–250. Above 250, individualize treatment; above 300 requires active evaluation and management planning, not routine deferral. No universal 300 mg/dL target. For major/long surgery and persistent inpatient hyperglycemia, follow the institutional protocol and ADA targets.",
-      "**Metropolitan: IV insulin is prepared at bedside from U-100 regular stock; no pharmacy-prepared IV insulin bags or syringes reported.** High-alert: verify dose in units, use the appropriate insulin-specific syringe to measure, independently check product, concentration, amount, dilution, final concentration, route and pump rate before administration; label immediately. Use the hospital order set and pharmacy-confirmed concentration. Prefer ready-to-administer preparations if available. Do not draw insulin from a pen using a syringe.",
+      "**Local practice: IV insulin is prepared at bedside from U-100 regular stock; no pharmacy-prepared IV insulin bags or syringes reported.** High-alert: verify dose in units, use the appropriate insulin-specific syringe to measure, independently check product, concentration, amount, dilution, final concentration, route and pump rate before administration; label immediately. Use the hospital order set and pharmacy-confirmed concentration. Prefer ready-to-administer preparations if available. Do not draw insulin from a pen using a syringe.",
       "**Insulin-deficient diabetes:** maintain basal coverage. If transitioning off IV insulin, give prescribed SQ basal insulin at least 2 hours before discontinuing infusion. Suspect DKA/HHS with concerning symptoms, rising glucose, acidosis, missed basal, pump failure or recent SGLT2 inhibitor use; DKA can be euglycemic. Postpone elective surgery for suspected crisis and arrange acute management.",
       "**BG below 70 mg/dL:** treat promptly per hospital hypoglycemia protocol. If awake and safe to swallow, fast-acting oral glucose; if NPO or unable to swallow, IV dextrose (adult D50 label 10–25 g, 20–50 mL, slowly via patent central or large peripheral vein; lower concentration per protocol); glucagon per protocol if no IV access. Recheck every 15 minutes until corrected and stable, assess recurrence risk, and maintain a safe basal insulin plan for T1DM."
     ],
     "technique": {
-      "summary": "Adult reference. Use the Pre-op hyperglycemia section for the detailed setting-specific triage, Metropolitan preparation safety and handoff. This is not a standalone insulin order set.",
+      "summary": "Adult reference. Use the Pre-op hyperglycemia section for the detailed setting-specific triage, local preparation safety and handoff. This is not a standalone insulin order set.",
       "steps": [
         "Confirm point-of-care BG, diabetes type, recent insulin, trend, surgical setting, renal function and hypoglycemia risk.",
         "Choose an individualized target and treatment plan; consider SQ correction for suitable stable ambulatory adults and protocol-based IV infusion for critical illness or selected long/unstable cases.",
@@ -8973,7 +8984,7 @@ const PROCEDURES = [
     ],
     "phases": {
       "pre": [
-        "Verify last intake, last basal/bolus insulin, current point-of-care BG and home device settings. Review preoperative medication holds in the dedicated Pre-op section. Metropolitan holds weekly GLP-1 agents for 7 days before elective procedures; still assess individual risk and metabolic needs. Daily local timing not confirmed. SGLT2 inhibitors generally hold 3–4 days before elective surgery.",
+        "Verify last intake, last basal/bolus insulin, current point-of-care BG and home device settings. Review preoperative medication holds in the dedicated Pre-op section. Local practice holds weekly GLP-1 agents for 7 days before elective procedures; still assess individual risk and metabolic needs. Daily local timing not confirmed. SGLT2 inhibitors generally hold 3–4 days before elective surgery.",
         "Do not cancel eligible ambulatory cases on A1c or uncomplicated hyperglycemia alone; assess suspected DKA/HHS and other patient-specific risk."
       ],
       "intra": [
@@ -8999,7 +9010,7 @@ const PROCEDURES = [
         "**Hypoglycemia under anesthesia may be occult.** Use scheduled POC checks and prompt rescue."
       ]
     },
-    "source": "ADA 2027 Standards of Care §16, https://doi.org/10.2337/dc27-S016; SAMBA 2024 updated ambulatory consensus, https://doi.org/10.1213/ANE.0000000000006791; ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022), https://www.ismp.org/system/files/resources/2022-08/ISMP198-Periop-Guidelines-FINAL.pdf; ISMP IV insulin safety (2018), https://www.ismp.org/sites/default/files/attachments/2018-03/20180208.pdf. Local inventory as reported by Metropolitan clinician; verify formal workflow with pharmacy. Review December 2026. D50 prescribing information: DailyMed (revised 2026). UCSF Diabetes Teaching Center: Calculating Insulin Dose."
+    "source": "ADA 2027 Standards of Care §16, https://doi.org/10.2337/dc27-S016; SAMBA 2024 updated ambulatory consensus, https://doi.org/10.1213/ANE.0000000000006791; ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022), https://www.ismp.org/system/files/resources/2022-08/ISMP198-Periop-Guidelines-FINAL.pdf; ISMP IV insulin safety (2018), https://www.ismp.org/sites/default/files/attachments/2018-03/20180208.pdf. Local inventory as reported by local clinician; verify formal workflow with pharmacy. Review December 2026. D50 prescribing information: DailyMed (revised 2026). UCSF Diabetes Teaching Center: Calculating Insulin Dose."
   },
   {
     id: "anesthesia-essentials-sglt2",
@@ -9083,7 +9094,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Actual flow depends on the complete circuit:** catheter internal diameter and length, fluid viscosity, pressure limits, tubing, valves and other restrictions. Prefer short, wide-bore IVs or appropriate high-flow introducers when needed; actual measured RBC flow can be much lower than saline bench tests. Even an introducer can be restricted by an inserted catheter or needleless connector. Minimize unnecessary resistance only when manufacturer/institutional aseptic and connection requirements permit; never bypass required blood filters or air safety systems. IO is a temporary option when IV access cannot be obtained promptly; use device-approved pressures, watch for extravasation and establish definitive access.",
-      "**Device-specific examples (not confirmed Metropolitan inventory):** Belmont RI-2 is a pump with warming and air/pressure monitoring; FDA 2024 clearance (K242735) lists 2.5–1000 mL/min settings for patients ≥10 kg, not a guaranteed delivered flow or approval for earlier versions. On battery power, warming is disabled and flow limited to 50 mL/min. Level 1 H-1200 uses pressure chambers (300 mmHg) and an air detector/clamp, not the same pump design. ThermaCor 1200 has its own fluid/product/disposable restrictions (FDA K202461 includes specific RBC storage conditions); historical aluminum-leaching field correction (2021, recall terminated 2024) reinforces the need to verify updated IFU. HOTLINE and Ranger are warmers, not independent pumps. Follow the exact device, disposable and current IFU for allowable rates, products, pressure and warming performance.",
+      "**Device-specific examples (not confirmed local inventory):** Belmont RI-2 is a pump with warming and air/pressure monitoring; FDA 2024 clearance (K242735) lists 2.5–1000 mL/min settings for patients ≥10 kg, not a guaranteed delivered flow or approval for earlier versions. On battery power, warming is disabled and flow limited to 50 mL/min. Level 1 H-1200 uses pressure chambers (300 mmHg) and an air detector/clamp, not the same pump design. ThermaCor 1200 has its own fluid/product/disposable restrictions (FDA K202461 includes specific RBC storage conditions); historical aluminum-leaching field correction (2021, recall terminated 2024) reinforces the need to verify updated IFU. HOTLINE and Ranger are warmers, not independent pumps. Follow the exact device, disposable and current IFU for allowable rates, products, pressure and warming performance.",
       "**Cell salvage returns washed autologous RBCs, not platelets or clotting factors.** Use trained staff, device-specific collection/processing and assess hemostatic replacement when losses are large. Respect refusal; avoid unsuitable contamination or non-IV substances in the collection circuit, and follow local policies for infection, malignancy and obstetric blood. Malignancy is not an automatic exclusion; available recurrence data are mainly observational. Discuss risks, consent and filtration with the team. Obstetric salvage is an option for major bleeding; follow the obstetric protocol for filtration and RhD/fetomaternal hemorrhage assessment. Individual blood-product acceptance varies and requires specific consent.",
       "**Rapid/massive transfusion:** monitor patient temperature, ECG, serial ionized calcium, potassium and blood gases; correct citrate-related hypocalcemia towards the normal range according to local protocol and measured response. Verify calcium formulation, dose and route (chloride and gluconate are not gram-for-gram substitutes); prevent extravasation and keep calcium out of the blood administration circuit. Do not use an automatic adult calcium-per-unit schedule for children. For small children, use an age/weight-appropriate approved device/disposable, weight-based prescribed volumes and controlled delivery with continuous volume accounting and reassessment; do not extrapolate adult rapid-infusion rates or device minimum weight."
     ],
@@ -9126,7 +9137,7 @@ const PROCEDURES = [
       ],
       pearls: [
         "**Ranger Model 245 high-flow sets 24355/24370: FDA Class I correction (2025).** Revised warming performance to output 33–41°C: inlet 20°C up to 333 mL/min, inlet 4°C up to 167 mL/min. Not 500 mL/min for cold blood. Corrected limits concern warming performance, not a mandate to slow life-saving resuscitation; use an appropriate alternate warming strategy, monitor temperature, and follow correction/IFU. Verify affected disposable lots with biomedical engineering.",
-        "**Device safety:** do not override air detection, omit filters or continue with leaking/defective disposables. FDA 2025 Belmont straight line kit correction concerned cracking/leaks in specified lots; confirm model/lot status and corrected instructions with biomedical engineering. No assumption that Met has affected lots.",
+        "**Device safety:** do not override air detection, omit filters or continue with leaking/defective disposables. FDA 2025 Belmont straight line kit correction concerned cracking/leaks in specified lots; confirm model/lot status and corrected instructions with biomedical engineering. No assumption that local stock has affected lots.",
         "**Calcium and small-patient safety:** serial iCa and local dosing protocol, verify chloride vs gluconate and route; select device-approved weight range and accurately account for volume rather than using fixed adult rates."
       ]
     },
@@ -9264,6 +9275,15 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2024",
     tags: ["MH","Dantrolene","Succinylcholine","Volatiles","Hyperkalemia","Crisis","Cross-cutting","Reference"],
+    clinicalPearls: [{
+      title: "Mixing Ryanodex, and the mannitol question",
+      items: [
+        "**Ryanodex 250 mg: add 5 mL sterile water** (no preservative, not saline or dextrose) and shake to an even orange suspension. That makes 50 mg/mL. The water often comes in 10 mL vials, so use half. All 10 mL makes it half strength.",
+        "**Dantrium/Revonto has 3 g of mannitol per 20 mg vial,** there to make the solution isotonic. At 2.5 mg/kg that is about 0.4 g/kg: roughly 26 g in 525 mL for a 70 kg adult. Count it before giving more.",
+        "**Ryanodex has only 125 mg of mannitol per vial.** The same 70 kg dose is 3.5 mL with under 100 mg, far too little to cause diuresis. If you want a diuretic for myoglobinuria, give it separately.",
+        "Sources: [Dantrium IV product information](https://medicines.org.uk/emc/medicine/1609/spc), [dantrolene monograph](https://www.drugs.com/monograph/dantrolene.html), [Ryanodex label](https://ndclist.com/ndc/42367-540/label)."
+      ]
+    }],
     snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Crisis (triggered by volatiles / succinylcholine)", mortality: "Incidence ~1:50,000\u2013200,000 triggered anesthetics; higher in children" },
     flags: [
       "**Dantrolene is the treatment \u2014 give it fast through the largest IV.** **2.5 mg/kg initial, repeat until EtCO\u2082 and rigidity fall** (average effective dose ~5 mg/kg); if **>10 mg/kg** with no response, reconsider the diagnosis. **Ryanodex** = 250 mg/vial + 5 mL water (fast); older Dantrium/Revonto = 20 mg/vial + 60 mL water each (slow to mix). Continue **1 mg/kg q6h \u00d724 h** in ICU to prevent recrudescence.",
@@ -12376,6 +12396,15 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2025",
     tags: ["Vasopressors","Inotropes","Shock","Hemodynamics","Norepinephrine","Vasopressin","Cross-cutting","Reference"],
+    clinicalPearls: [{
+      title: "Same drug, two strengths",
+      items: [
+        "These come both ready to use and as a concentrate, often from the same machine. **Read the strength every time.**",
+        "**Phenylephrine:** syringe 100 mcg/mL, vial 10 mg/mL (100 times stronger). For an infusion we put the 10 mg vial into a 100 mL bag, which makes 100 mcg/mL, then run the bag or draw up a 20 or 35 mL syringe.",
+        "**Ephedrine:** syringe 5 mg/mL, vial 50 mg/mL (10 times stronger). When the syringes run out, we squirt 1 mL out of a 10 mL saline syringe, draw up the 1 mL vial, and label it: 5 mg/mL.",
+        "**Dexmedetomidine:** 4 mcg/mL ready to use, vial 100 mcg/mL (25 times stronger). We mostly bolus the 4 mcg/mL, 4–6 mL (16–24 mcg) over a GA, for a smoother wake-up. A loading dose and infusion is less common here. Watch for bradycardia and hypotension."
+      ]
+    }],
     snapshot: {
       position: "—",
       time: "—",
@@ -14875,6 +14904,15 @@ function drapesBlock(recall){
 /* Following the Case — renders the optional case-tempo / anesthesiologist's-seat view.
    Returns '' when p.caseFlow is absent, so existing entries are unaffected.
    caseFlow = [ "beat with the **attention cue** bolded", ... ] (ordered = chronological) */
+function pearlBlock(pearls){
+  if(!Array.isArray(pearls) || !pearls.length) return '';
+  const link = t => mdBold(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return pearls.map(p => `
+    <div class="caseflow clinical-pearl">
+      <div class="caseflow-head"><h3>${p.title}</h3><span class="pill-tag">Clinical pearl</span></div>
+      <div class="caseflow-body"><ul>${p.items.map(i => `<li>${link(i)}</li>`).join("")}</ul></div>
+    </div>`).join("");
+}
 function caseFlowBlock(caseFlow){
   if(!Array.isArray(caseFlow) || !caseFlow.length) return '';
   const items = caseFlow.map(i => `<li>${mdBold(i)}</li>`).join("");
@@ -15117,7 +15155,8 @@ function renderNav(filter="", navId="nav"){
     if(!searching) return true;
     const hay = (p.name + " " + p.section + " " + p.tags.join(" ") + " " +
       p.flags.join(" ") + " " + p.technique.summary + " " +
-      (p.recall ? Object.values(p.recall).flat().join(" ") : "")).toLowerCase();
+      (p.recall ? Object.values(p.recall).flat().join(" ") : "") + " " +
+      (p.clinicalPearls || []).map(c => c.title + " " + c.items.join(" ")).join(" ")).toLowerCase();
     return needles.some(n => hay.includes(n));
   });
 
@@ -15372,6 +15411,7 @@ function renderProcedure(p){
         </div>
       </section>
 
+      ${pearlBlock(p.clinicalPearls)}
       ${drapesBlock(p.recall)}
 
       <div class="source-note">Source: ${p.source}<br>This is a study/clinical-prep reference, not a substitute for the primary text or institutional protocol. Verify drug doses independently.</div>
@@ -15450,7 +15490,7 @@ else { renderWelcome(); }
 (function () {
   // The service worker marks a page it had to open from the saved copy. This says so, and keeps checking until it has an answer.
   var root = document.documentElement, meta = document.querySelector('meta[name="oracle-build"]'), build = meta && meta.content || 'unknown';
-  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Build ' + build; document.body.appendChild(foot);
+  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Personal reference, not affiliated with any hospital. “Local practice” means where the author works; yours may differ. Build ' + build; document.body.appendChild(foot);
   if (root.getAttribute('data-oracle-saved') !== '1') return;
   var bar = document.createElement('div'), text = document.createElement('span'), btn = document.createElement('button'), busy = false, done = false, timer;
   bar.className = 'oracle-saved'; bar.setAttribute('role', 'status'); btn.type = 'button';
@@ -15461,7 +15501,7 @@ else { renderWelcome(); }
     fetch(location.pathname, { cache: 'no-cache', headers: { 'X-Oracle-Check': '1' } }).then(function (r) { if (!r.ok || r.headers.get('X-Oracle-Saved')) throw 0; return r.text(); }).then(function (html) {
       var m = html.match(/<meta name="oracle-build" content="([^"]*)"/); if (!m) throw 0;
       done = true; clearInterval(timer);
-      if (m[1] === build) { bar.className += ' current'; say('Checked.', 'This is the current version. Build ' + build); setTimeout(function () { bar.remove(); document.body.style.paddingBottom = root.style.scrollPaddingBottom = ''; }, 5000); }
+      if (m[1] === build) { bar.className += ' current'; say('Checked.', 'The server has this same build, ' + build + '.'); setTimeout(function () { bar.remove(); document.body.style.paddingBottom = root.style.scrollPaddingBottom = ''; }, 5000); }
       else say('Old copy.', 'A newer version is ready. You are using build ' + build + '. Reloading clears the patient.', 'Reload', function () { location.reload(); });
     }).catch(function () { unchecked(); }).then(function () { busy = false; btn.disabled = false; });
   }

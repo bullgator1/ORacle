@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-ffde623">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-db6fbe8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORacle — Anesthesia Bench</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -80,6 +80,8 @@
     #back{padding:8px 11px;font-size:13px;min-height:40px}
     #back .bk-tx{display:none}
   }
+  .about i{font-style:normal}
+  @media (max-width:520px){.about{display:block}.about i{display:none}}
   @media (max-width:520px){header.shell{flex-wrap:wrap}.seg{order:3;flex:1 0 100%}.seg button{flex:1;justify-content:center;min-height:36px} #apptools{margin-left:auto}}
 </style>
 </head>
@@ -107,7 +109,7 @@
     <button id="back" title="Return to where you jumped from"><span class="bk-ar">←</span><span class="bk-tx"> Back</span></button>
     <span class="hint" id="hint">one bench · four references</span>
   </header>
-  <div class="test-build-notice" role="note">Test build · Not for clinical use</div>
+  <div class="test-build-notice" role="note">Test build · Not for clinical use<span class="about"><i> · </i>Personal reference, not affiliated with any hospital</span></div>
 
   <div class="wrap">
     <iframe id="if-preop" class="hidden" src="preop/index.html"></iframe>
@@ -141,8 +143,10 @@
   const back=document.getElementById('back'), hint=document.getElementById('hint');
   const shell=document.querySelector('header.shell'), bkTx=back.querySelector('.bk-tx');
   let cur='proc';
+  const LAST='oracle:lastSection';   // section name only; never patient details
   function show(app){
     cur=app;
+    try{ localStorage.setItem(LAST,app); }catch(e){}
     for(const k in APPS) document.getElementById(APPS[k]).classList.toggle('hidden',k!==app);
     seg.forEach(b=>b.classList.toggle('active', b.dataset.app===app));
     renderTools(app);
@@ -173,6 +177,7 @@
     apptools.appendChild(tool('Home','home',()=>callTool('home')));
   }
   renderTools(cur);
+  try{ const last=localStorage.getItem(LAST); if(last && last!==cur && Object.prototype.hasOwnProperty.call(APPS,last)) show(last); }catch(e){}
   seg.forEach(b=>b.onclick=()=>{
     const app=b.dataset.app;
     if(app===cur){ // re-tap the current tab → reset that app to its home view (fresh case)
