@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-ee282cd">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-5cf8b1f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1904,7 +1904,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip', 'atro']);
     // Strengths Dr. Young was not sure of. Shown as common US strengths, never as local stock.
     const UNSURE = Object.freeze(['vec', 'cis', 'atr', 'neo', 'amio', 'ade', 'dan']);
-    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT confirmed as Metropolitan stock. Choose it only if your label says so.' : 'Reported at Metropolitan, not confirmed by pharmacy. Choose it only if your label says so.';
+    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT confirmed as local stock. Choose it only if your label says so.' : 'Reported local strength, not confirmed by pharmacy. Choose it only if your label says so.';
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
@@ -2189,7 +2189,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Pre-op / premedication', 'Pre-induction anxiolysis, antisialagogues, analgesia.', 'cat-preop');
     sectionHead('Sedation / anxiolysis');
     doseRow('midazolam_premed_iv','Midazolam','0.05 mg/kg IV (max 2 mg)','Before induction','Low end of the pediatric label range.');
-    drug({name:'Midazolam PO syrup',dose:'US label usual single 0.25–0.5 mg/kg, max 20 mg',sub:'Studied age 6 months to under 16 years; choose lower dose for higher-risk/other CNS depressants; obese children use ideal body weight per label',src:'US syrup label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0be63f63-6a93-4782-8f9c-d13ca5ae44bd. Individualize and monitor cardiorespiratory status with airway rescue available. No Metropolitan-specific cap established.'});
+    drug({name:'Midazolam PO syrup',dose:'US label usual single 0.25–0.5 mg/kg, max 20 mg',sub:'Studied age 6 months to under 16 years; choose lower dose for higher-risk/other CNS depressants; obese children use ideal body weight per label',src:'US syrup label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0be63f63-6a93-4782-8f9c-d13ca5ae44bd. Individualize and monitor cardiorespiratory status with airway rescue available. No local cap established.'});
     drug({name:'Midazolam intranasal premedication',dose:'Use age-/formulation-specific off-label protocol',sub:'Verify actual product, device and total dose; no generalized per-nostril ceiling',src:'No local intranasal preparation confirmed; do not extrapolate seizure rescue product to pediatric premedication.'});
     drug({ name: 'Dexmedetomidine', dose: '2 mcg/kg intranasal', sub: 'Off-label premedication; studied in children 1–8 years', custom: 'Verify protocol',
       src: 'Randomized premedication comparison, ages 1–8, PMID 22950484; does not establish a universal pediatric dose. Monitor for bradycardia, hypotension and sedation. Verify local intranasal preparation/device and age-specific protocol. No automated volume or dose pending local review.' });
@@ -2323,7 +2323,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderEmergency() {
     titleWithFav('Emergency drugs', 'Code, anaphylaxis, MH, refractory hypoTN. See scenario pages for treatment algorithms.', 'cat-emergency');
-    note('Metropolitan local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check dose and intended volume. Doses are calculated by weight only; no volumes.','warn');
+    note('Local practice (clinician-reported): pediatric emergency drug concentrations are not standardized. Verify actual product, concentration and preparation with pharmacy/clinical team; independently check dose and intended volume. Doses are calculated by weight only; no volumes.','warn');
 
     sectionHead('Anticholinergic / vagolytic');
     doseRow('atropine_bradycardia_iv','Atropine','0.02 mg/kg IV/IO (min 0.1 mg, max 0.5 mg)','Bradycardia from vagal tone or primary AV block','AHA/AAP PALS 2025 algorithm. May repeat once.');
@@ -2343,7 +2343,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Other');
     note('Sodium bicarbonate: not routine in arrest; use cause-specific protocol and verify actual concentration/units. No generic dose ceiling.','warn');
     drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
-    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a local order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
     note('Hydrocortisone: separate indications (adrenal stress coverage or selected adjunct after stabilization). Not established as prevention of biphasic anaphylaxis; see '+pl('em-anaphylaxis','Anaphylaxis')+'.','info');
     note('Magnesium: indication-specific administration and monitoring (torsades, hypomagnesemia, selected severe bronchospasm). Verify formulation and protocol; no generic dose.','warn');
     note('For shock see '+pl('em-pals','PALS')+' and cause-specific resuscitation. Do not use a universal bolus or adult cap.','warn');
@@ -2377,11 +2377,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAbx() {
     titleWithFav('Antibiotics', 'Surgical prophylaxis & treatment. Doses are starting doses — adjust for renal function.', 'cat-abx');
-    note('Guide only; use clinical judgment. Re-dose intervals come from a <strong>Metropolitan</strong> antibiotic sheet, compared with the <strong>MD Anderson 2025</strong> pediatric prophylaxis algorithm. <strong>⚑</strong> = sources differ — the card shows both. Renal-adjusted intervals on the ' + pl('ref-redose', 'Surgical prophylaxis redosing') + ' page.', 'info');
+    note('Guide only; use clinical judgment. Re-dose intervals come from a <strong>local practice</strong> antibiotic sheet, compared with the <strong>MD Anderson 2025</strong> pediatric prophylaxis algorithm. <strong>⚑</strong> = sources differ — the card shows both. Renal-adjusted intervals on the ' + pl('ref-redose', 'Surgical prophylaxis redosing') + ' page.', 'info');
     doseRow('cefazolin_prophylaxis_iv','Cefazolin','30 mg/kg IV (max 2 g; 3 g from 120 kg)','Within 60 min of incision; repeat at 4 h (2 h cardiac)','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
     doseRow('cefoxitin_prophylaxis_iv','Cefoxitin','40 mg/kg IV (max 2 g)','Repeat at 2 h','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose.');
     doseRow('ceftriaxone_prophylaxis_iv','Ceftriaxone','50 mg/kg IV (max 2 g)','No repeat in the OR. Never mix with calcium','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. Guideline range 50–75 mg/kg. Avoid in newborns with high bilirubin or needing IV calcium.');
-    doseRow('vancomycin_prophylaxis_iv','Vancomycin','15 mg/kg IV (max 1.5 g)','Over 60 min or longer, starting 60–120 min before incision; no routine repeat','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. The 1.5 g maximum is from the Metropolitan adult sheet.');
+    doseRow('vancomycin_prophylaxis_iv','Vancomycin','15 mg/kg IV (max 1.5 g)','Over 60 min or longer, starting 60–120 min before incision; no routine repeat','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. The 1.5 g maximum is from the local adult sheet.');
     doseRow('clindamycin_prophylaxis_iv','Clindamycin','10 mg/kg IV (max 900 mg)','Repeat at 6 h','ASHP/IDSA/SIS/SHEA 2013 pediatric dose; maximum is the usual adult dose. MD Anderson 2025 prefers vancomycin for beta-lactam allergy because of staph resistance.');
     drug({ name: 'Gentamicin', dose: 'Verify pediatric surgical prophylaxis protocol', sub: 'Gram-negative coverage · no routine automatic dose', custom: 'Verify',
       src: 'ASHP/IDSA/SIS/SHEA 2013 Table 2 lists a pediatric single prophylaxis dose of 2.5 mg/kg dosing weight versus adult 5 mg/kg. Reported local adult/procedure-specific regimens are not confirmation of a pediatric protocol. Verify renal function, dosing weight, indication and pharmacy-approved pediatric regimen; treatment dosing is separate.' });
@@ -2396,9 +2396,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAbxBySurgery() {
     titleWithFav('Prophylaxis by surgery type', 'Site → first-line + PCN-allergy alternative. Tap a drug on the ' + pl('cat-abx', 'Antibiotics page') + ' for mL.', 'b-abx-surgery');
-    note('Guide only; use clinical judgment. The base list comes from a <strong>Metropolitan</strong> antibiotic sheet; sites it doesn\'t cover are added from the <strong>MD Anderson 2025</strong> peds algorithm. <strong>⚑</strong> = sources differ — both shown. Antibiotics within 60 min of incision; <strong>vancomycin, ciprofloxacin, gentamicin</strong> 60–120 min before.', 'info');
+    note('Guide only; use clinical judgment. The base list comes from a <strong>local practice</strong> antibiotic sheet; sites it doesn\'t cover are added from the <strong>MD Anderson 2025</strong> peds algorithm. <strong>⚑</strong> = sources differ — both shown. Antibiotics within 60 min of incision; <strong>vancomycin, ciprofloxacin, gentamicin</strong> 60–120 min before.', 'info');
     note('Standard peds single pre-op doses: cefazolin 30 · cefoxitin 40 · ampicillin-sulbactam 50 · ceftriaxone 50 · metronidazole 15 · vancomycin 15 · ciprofloxacin 10 mg/kg. <strong>Gentamicin: confirm pediatric prophylaxis protocol; adult/procedure-specific defaults are not pediatric orders.</strong> Re-dose intervals on the ' + pl('cat-abx', 'Antibiotics cards') + '.', 'info');
-    note('<strong>⚑ PCN-allergy choice differs by source.</strong> Metropolitan uses <strong>clindamycin</strong>-based alternatives (± gentamicin). MD Anderson 2025 <strong>dropped clindamycin</strong> (rising Staph resistance) and uses <strong>vancomycin</strong> (± ciprofloxacin or metronidazole). Met-sourced rows show clindamycin with ⚑; MD Anderson rows show vancomycin.', 'warn');
+    note('<strong>⚑ PCN-allergy choice differs by source.</strong> Local practice uses <strong>clindamycin</strong>-based alternatives (± gentamicin). MD Anderson 2025 <strong>dropped clindamycin</strong> (rising Staph resistance) and uses <strong>vancomycin</strong> (± ciprofloxacin or metronidazole). Local-practice rows show clindamycin with ⚑; MD Anderson rows show vancomycin.', 'warn');
 
     const tbl = el('table', 'ref');
     const thead = el('thead'); const hr = el('tr');
@@ -2406,12 +2406,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     thead.appendChild(hr); tbl.appendChild(thead);
     const tbody = el('tbody');
     [
-      ['Gastroduodenal / biliary / hernia (Met)', 'Cefazolin', 'Clindamycin ⚑ or ciprofloxacin'],
-      ['Appendectomy / small bowel / colorectal — lower GI (Met + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin (verify pediatric dose) ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
-      ['OB / GYN — C-section, hysterectomy (Met)', 'Cefazolin', 'Clindamycin + gentamicin (verify pediatric dose) ⚑'],
-      ['Urologic — lower-tract instrumentation (Met)', 'Ciprofloxacin, or cefazolin', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑'],
-      ['Urologic — implanted prosthesis / clean-contaminated (Met)', 'Cefazolin ± gentamicin (verify pediatric dose) (± metronidazole)', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
-      ['Orthopedic — clean, spinal, hip fracture, total joint (Met + MDA)', 'Cefazolin (± ampicillin-sulbactam, Met)', 'Clindamycin ⚑ (MDA: vancomycin)'],
+      ['Gastroduodenal / biliary / hernia (Local)', 'Cefazolin', 'Clindamycin ⚑ or ciprofloxacin'],
+      ['Appendectomy / small bowel / colorectal — lower GI (Local + MDA)', 'Cefoxitin (preferred), or cefazolin + metronidazole', 'Clindamycin + gentamicin (verify pediatric dose) ⚑ (MDA: vancomycin + ciprofloxacin + metronidazole)'],
+      ['OB / GYN — C-section, hysterectomy (Local)', 'Cefazolin', 'Clindamycin + gentamicin (verify pediatric dose) ⚑'],
+      ['Urologic — lower-tract instrumentation (Local)', 'Ciprofloxacin, or cefazolin', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑'],
+      ['Urologic — implanted prosthesis / clean-contaminated (Local)', 'Cefazolin ± gentamicin (verify pediatric dose) (± metronidazole)', 'Gentamicin (verify pediatric dose) ± clindamycin ⚑, or ciprofloxacin + metronidazole'],
+      ['Orthopedic — clean, spinal, hip fracture, total joint (Local + MDA)', 'Cefazolin (± ampicillin-sulbactam, local)', 'Clindamycin ⚑ (MDA: vancomycin)'],
       ['Orthopedic — implanted prosthesis (MDA)', 'Cefazolin + gentamicin (verify pediatric dose)', 'Vancomycin'],
       ['Orthopedic — pelvic (MDA)', 'Ceftriaxone, then cefazolin q4h if significant blood loss', 'Vancomycin + ciprofloxacin'],
       ['Cardiac / vascular thoracic (MDA)', 'Cefazolin (cardiac re-dose q2h)', 'Vancomycin'],
@@ -2466,7 +2466,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('Calcium is NOT routine in arrest. Consider only for specific causes (hyperkalemia, hypocalcemia, calcium-channel blocker poisoning). Use cause-specific protocol; see '+pl('em-hyperk','hyperkalemia')+'. AHA/AAP PALS 2025.','warn');
     note('Bicarbonate is not routine during arrest; consider cause-specific management such as sodium-channel blocker toxicity or hyperkalemia under the respective protocol. No generic bolus ceiling.','warn');
     drug({name:'Dextrose for hypoglycemia',dose:'Age-, condition- and protocol-specific',sub:'Check glucose now; IV dextrose if severe symptoms or unsafe oral intake',custom:'Verify protocol',src:'Expert consensus — UCSF acute new-onset hypoglycemia pathway: D10W dosing differs below and above 1 month. Reassess glucose in 15 min; ongoing infusion may be needed for severe/recurrent episodes. Neonatal transitional glucose and known diabetes/metabolic disease require separate pathways. No automatic dose or concentration substitution.'});
-    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a Metropolitan order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
+    note('<a href="https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children" target="_blank" rel="noopener">UCSF pediatric hypoglycemia pathway</a> (external institutional consensus, not a local order). Treat symptomatic hypoglycemia promptly; do not delay rescue to collect diagnostic samples.','warn');
     note('Suspected opioid toxicity: prioritize ventilation and oxygenation; administer naloxone per opioid emergency protocol. In cardiac arrest do not delay or interrupt CPR or standard resuscitation to administer naloxone. AHA 2025 special circumstances.','warn');
     note('Fluid resuscitation depends on cause. In septic shock use reassessed 10 or 20 mL/kg aliquots as appropriate; avoid automatic repeated boluses in cardiogenic shock/overload, and prioritize hemorrhage-specific resuscitation when indicated.','warn');
 
@@ -2486,7 +2486,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('First-line — epinephrine');
     doseRow('epinephrine_anaphylaxis_im','Epinephrine IM, 1 mg/mL','Under 30 kg: 0.01 mg/kg. From 30 kg: 0.3–0.5 mg','Anaphylaxis, outer thigh','US epinephrine injection label. https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b');
     note('Established guidance — US AUVI-Q label: 7.5 to &lt;15 kg: 0.1 mg; 15 to &lt;30 kg: 0.15 mg; ≥30 kg: 0.3 mg. Other devices have their own labeled weight bands. Autoinjectors are not IV preparations.','info');
-    drug({name:'Epinephrine — titrated IV (perfusing rhythm)',dose:'Use monitored perioperative crisis protocol',sub:'Experienced anesthesia clinician; continuous ECG and BP; verify dilute concentration',custom:'Verify protocol',src:'Expert consensus — ANZAAG/ANZCA 2022 pediatric card (0–12 yr) bases IV bolus on severity (moderate 2 mcg/kg, life-threatening 4–10 mcg/kg) with early infusion. Different dilution from arrest; not a Metropolitan-approved order. No automated IV dose or infusion.'});
+    drug({name:'Epinephrine — titrated IV (perfusing rhythm)',dose:'Use monitored perioperative crisis protocol',sub:'Experienced anesthesia clinician; continuous ECG and BP; verify dilute concentration',custom:'Verify protocol',src:'Expert consensus — ANZAAG/ANZCA 2022 pediatric card (0–12 yr) bases IV bolus on severity (moderate 2 mcg/kg, life-threatening 4–10 mcg/kg) with early infusion. Different dilution from arrest; not a locally approved order. No automated IV dose or infusion.'});
     note('If pulseless, start CPR and use '+pl('em-pals','PALS cardiac arrest')+'; do not confuse arrest dosing/concentration with titrated IV dosing in a perfusing patient.','danger');
     doseRow('crystalloid_bolus','Isotonic crystalloid bolus','10 or 20 mL/kg','Anaphylaxis with hypotension: 20 mL/kg first (ANZAAG/ANZCA)','ANZAAG/ANZCA 2022 pediatric card.');
     sectionHead('Refractory / after stabilization');
@@ -2556,7 +2556,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('<strong>Sequence:</strong> stop potassium sources; ECG and IV access; confirm a second sample but do not delay treatment of likely critical hyperkalemia. Stabilize membrane when indicated, shift potassium and arrange removal. Serial potassium and glucose; monitor rebound.','warn');
 
     sectionHead('Membrane stabilization');
-    note('Continuous ECG; treat life-threatening hyperkalemia with ECG changes promptly. Calcium stabilizes myocardium but does not lower potassium. A normal ECG does not exclude risk. Reference doses from Royal Children’s Hospital Melbourne (not a verified Metropolitan protocol).','warn');
+    note('Continuous ECG; treat life-threatening hyperkalemia with ECG changes promptly. Calcium stabilizes myocardium but does not lower potassium. A normal ECG does not exclude risk. Reference doses from Royal Children’s Hospital Melbourne (not a verified local protocol).','warn');
     drug({name:'Calcium chloride 10%',dose:'0.2 mL/kg (max 10 mL) IV/IO',sub:'Central access preferred; verify product, dose and access',custom:'Verify',src:'RCH hyperkalemia guideline: 0.14 mmol/kg, max 6.8 mmol. Slow over 2–5 min if unstable, 15–20 min if stable; continuous ECG, assess response and extravasation. Do not give simultaneously with bicarbonate.'});
     drug({name:'Calcium gluconate 10%',dose:'0.68 mL/kg (max 30 mL) IV/IO',sub:'Prefer when only peripheral access; verify product and dose',custom:'Verify',src:'RCH hyperkalemia guideline: 0.15 mmol/kg, max 6.6 mmol. Slow over 2–5 min if unstable, 15–20 min if stable. Reassess ECG; repeat/titrate per protocol. Consult toxicology if digoxin toxicity suspected.'});
     note('Source: <a href="https://www.rch.org.au/clinicalguide/guideline_index/hyperkalaemia/" target="_blank" rel="noopener">RCH pediatric hyperkalemia guideline</a>. Verify US formulation and local emergency protocol. No automated calcium dose pending local review.','info');
@@ -2673,7 +2673,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('The traditional 4-2-1 hourly approximation is 4 mL/kg/hr for the first 10 kg, 2 for the next 10 kg and 1 thereafter. Use clinician-verified weight and prescribed rate; Neither the formula nor the time fasted alone establishes actual fluid deficit.', 'info');
     note('AAP 2018: for eligible hospitalized children aged 28 days to 18 years receiving maintenance IV fluids, isotonic fluids with appropriate dextrose and potassium reduce hyponatremia risk. This is not an intraoperative rate or universal potassium order. Assess renal function, serum potassium and urine output before adding potassium. Exclusions include neonates, significant cardiac/renal/hepatic and certain neurologic conditions. Adjust rate for clinical water balance and ongoing losses; avoid treating every patient as having a fixed fasting deficit.', 'info');
     sectionHead('Intraoperative glucose and neonatal care');
-    note('Check and trend glucose in susceptible patients, including neonates, small infants, prolonged fasting, diabetes, metabolic disorders and interrupted parenteral glucose. Select compatible prescribed fluids and glucose concentration according to age, physiology and labs. An external German perioperative consensus describes balanced isotonic background fluid with 1–2.5% glucose; this is not a universal US or Metropolitan regimen and does not establish local premix availability. Do not improvise admixtures.', 'info');
+    note('Check and trend glucose in susceptible patients, including neonates, small infants, prolonged fasting, diabetes, metabolic disorders and interrupted parenteral glucose. Select compatible prescribed fluids and glucose concentration according to age, physiology and labs. An external German perioperative consensus describes balanced isotonic background fluid with 1–2.5% glucose; this is not a universal US or local regimen and does not establish local premix availability. Do not improvise admixtures.', 'info');
     note('Neonates, especially preterm and the first days of life, need a dedicated age/day-of-life and gestation-specific fluid/glucose plan with neonatology where appropriate. Do not apply 4-2-1 or older-child maintenance composition automatically. Monitor glucose, electrolytes, perfusion and fluid balance; prompt treatment of symptomatic hypoglycemia uses an age-specific protocol. No automatic neonatal fluid or glucose infusion rate.', 'warn');
     note('Sources: AAP 2018 (Pediatrics e20183083); NICE NG29 (UK, 2020 update); German S1 pediatric perioperative fluid consensus (PMID 27747968).', 'info');
 
@@ -2702,7 +2702,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({ name: 'RBCs (additive solution)', dose: '10–15 mL/kg', sub: 'CPD/CPDA-1 RBCs: 5–15 mL/kg; confirm product Hct and clinical response', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3. Hemoglobin increment varies with product, patient and ongoing bleeding.' });
     drug({ name: 'Plasma components', dose: '10–15 mL/kg', sub: 'Use for indicated factor replacement/hemorrhage; not a minimally elevated INR alone', custom: 'Blood bank', src: 'AABB Circular of Information 2024, Table 3 and plasma section; do not transfuse solely for INR ≤1.7.' });
     drug({ name: 'Platelets', dose: '5–10 mL/kg', sub: 'Confirm component type, dose, compatibility and response; no fixed count increment', custom: 'Blood bank', src: 'AABB Circular of Information 2024 Table 3. Single-donor/whole-blood-derived vs apheresis product volumes differ.' });
-    drug({ name: 'Cryoprecipitate', dose: '1–2 individual units/10 kg or 2–3 mL/kg', sub: 'For indicated fibrinogen replacement; repeat fibrinogen; pool size varies', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024 Table 3. Metropolitan cryo reported requested separately; pediatric workflow and pool size unconfirmed. No automatic unit or pool conversion.' });
+    drug({ name: 'Cryoprecipitate', dose: '1–2 individual units/10 kg or 2–3 mL/kg', sub: 'For indicated fibrinogen replacement; repeat fibrinogen; pool size varies', custom: 'Blood bank / MTP', src: 'AABB Circular of Information 2024 Table 3. Local cryo reported requested separately; pediatric workflow and pool size unconfirmed. No automatic unit or pool conversion.' });
   }
 
   function renderMABL() {
@@ -2864,7 +2864,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderHemorrhage() {
     titleWithFav('Hemorrhage / massive transfusion', 'Life-threatening bleeding: activate pediatric MTP early and control source.', 'em-hemorrhage');
     note('<strong>Act now:</strong> recognize compensated shock (hypotension may be late), summon anesthesia/surgical/trauma and blood-bank help, obtain suitable IV or temporary IO access, send urgent compatibility and coagulation labs without delaying emergency-release blood, start pediatric hemorrhage resuscitation and definitive hemorrhage control in parallel. If pediatric resources are insufficient, activate escalation/transfer support. Maintain age-appropriate perfusion, especially with suspected brain injury; avoid adult permissive hypotension.', 'danger');
-    note('Research definitions differ: MATIC included children receiving &gt;40 mL/kg total blood products over 6 h or under MTP activation. Neonatal large-volume definitions differ. These are not minimum requirements before activation. Metropolitan adult pack arrangements have been reported; no pediatric institutional MTP/pack or dosing scheme verified.', 'warn');
+    note('Research definitions differ: MATIC included children receiving &gt;40 mL/kg total blood products over 6 h or under MTP activation. Neonatal large-volume definitions differ. These are not minimum requirements before activation. Local adult pack arrangements have been reported; no pediatric institutional MTP/pack or dosing scheme verified.', 'warn');
     renderPediatricEBVReference();
     renderPediatricComponentReference();
     sectionHead('Balanced resuscitation — pediatric trauma evidence');
@@ -2893,7 +2893,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     sectionHead('Neonatal and small-patient safety');
     note('Blood storage and irradiation increase extracellular potassium; rapid large-volume transfusion is particularly risky in neonates and small infants. Alert blood bank early for age-specific compatibility, aliquots, irradiation/CMV requirements when indicated and potassium-reduction strategy (e.g., selected fresher or modified RBCs under blood-bank policy). ABC-PICU found no outcome advantage of routinely fresh vs standard-issue RBC in its general critically ill pediatric population; it does not negate neonatal large-volume precautions. Do not delay life-saving blood solely to obtain a particular storage age.', 'warn');
     note('Document actual delivered volume, monitor temperature/ECG/serial labs and avoid over-transfusion or incompatible circuit use. If reaction suspected, stop affected transfusion, assess/support patient and notify blood bank immediately; continue lifesaving resuscitation with a safe alternative per blood bank.', 'warn');
-    note('Sources: PALS 2025; PTHSCC 2023 (PMID 36245074); TAXI-CAB (PMC8820267); MATIC (PMID 33990098); AABB Circular 2024; ABC-PICU (PMID 31821429); Canadian Blood Services neonatal guide 2024. Pediatric MTP, product inventory and calculation validation pending at Metropolitan.', 'info');
+    note('Sources: PALS 2025; PTHSCC 2023 (PMID 36245074); TAXI-CAB (PMC8820267); MATIC (PMID 33990098); AABB Circular 2024; ABC-PICU (PMID 31821429); Canadian Blood Services neonatal guide 2024. Pediatric MTP, product inventory and calculation validation pending locally.', 'info');
   }
   registerStep('em-hemorrhage', 'Hemorrhage / massive transfusion', renderHemorrhage, ['Home', 'Emergent']);
 
@@ -3018,7 +3018,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderConcentrations() {
     titleWithFav('Drug concentrations','Verify the actual product and route; not a local stock or mixing list.','ref-conc');
-    note('Dose cards list the strengths Dr. Young reported at Metropolitan on 12/29/2026. Pharmacy has not confirmed them, and other sites may differ. Vecuronium, cisatracurium, atracurium, neostigmine, amiodarone, adenosine and dantrolene are common US strengths only; they are not confirmed as Metropolitan stock. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently.','warn');
+    note('Dose cards list the strengths Dr. Young reported from local practice on 12/29/2026. Pharmacy has not confirmed them, and other sites may differ. Vecuronium, cisatracurium, atracurium, neostigmine, amiodarone, adenosine and dantrolene are common US strengths only; they are not confirmed as local stock. Standardize preparation with pharmacy and smart-pump library where available; check actual vial, concentration, intended route, dose, units, label and final volume independently.','warn');
     drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
     drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
     note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
@@ -3041,7 +3041,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderRedosing() {
     titleWithFav('Surgical prophylaxis redosing', 'Adult local reference is not a pediatric renal-dosing protocol.', 'ref-redose');
     note('Select prophylaxis by operation, age, allergy history and current institutional antimicrobial guidance. Start in the agent-specific recommended pre-incision window; consider intraoperative redosing for prolonged operations or substantial blood loss, using agent half-life, renal function and local guidance. Do not automatically redose every agent after a fixed blood-loss threshold.', 'info');
-    note('Prior app note described an adult Metropolitan prophylaxis sheet (including cefazolin q4h and no routine vancomycin redose). The sheet version and applicability to pediatric patients are not independently confirmed. The mixed adult/pediatric renal-adjusted table and blanket full-dose/obesity instructions are withdrawn pending pediatric stewardship and pharmacy validation. Neonates and CPB cases need specific protocols.', 'warn');
+    note('Prior app note described an adult local prophylaxis sheet (including cefazolin q4h and no routine vancomycin redose). The sheet version and applicability to pediatric patients are not independently confirmed. The mixed adult/pediatric renal-adjusted table and blanket full-dose/obesity instructions are withdrawn pending pediatric stewardship and pharmacy validation. Neonates and CPB cases need specific protocols.', 'warn');
     note('Source: ASHP/IDSA/SIS/SHEA surgical prophylaxis guideline (2013), https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.pdf. Verify current local pediatric policy and agent-specific redose timing.', 'info');
   }
   registerStep('ref-redose', 'Surgical prophylaxis redosing', renderRedosing, ['Home', 'Reference']);
@@ -3093,7 +3093,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 (function () {
   // The service worker marks a page it had to open from the saved copy. This says so, and keeps checking until it has an answer.
   var root = document.documentElement, meta = document.querySelector('meta[name="oracle-build"]'), build = meta && meta.content || 'unknown';
-  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Personal reference, not a hospital tool · Build ' + build; document.body.appendChild(foot);
+  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Personal reference, not affiliated with any hospital. “Local practice” means where the author works; yours may differ. Build ' + build; document.body.appendChild(foot);
   if (root.getAttribute('data-oracle-saved') !== '1') return;
   var bar = document.createElement('div'), text = document.createElement('span'), btn = document.createElement('button'), busy = false, done = false, timer;
   bar.className = 'oracle-saved'; bar.setAttribute('role', 'status'); btn.type = 'button';

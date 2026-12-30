@@ -10,7 +10,7 @@
 (function () {
   // The service worker marks a page it had to open from the saved copy. This says so, and keeps checking until it has an answer.
   var root = document.documentElement, meta = document.querySelector('meta[name="oracle-build"]'), build = meta && meta.content || 'unknown';
-  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Personal reference, not a hospital tool · Build ' + build; document.body.appendChild(foot);
+  var foot = document.createElement('div'); foot.className = 'oracle-build'; foot.textContent = 'Personal reference, not affiliated with any hospital. “Local practice” means where the author works; yours may differ. Build ' + build; document.body.appendChild(foot);
   if (root.getAttribute('data-oracle-saved') !== '1') return;
   var bar = document.createElement('div'), text = document.createElement('span'), btn = document.createElement('button'), busy = false, done = false, timer;
   bar.className = 'oracle-saved'; bar.setAttribute('role', 'status'); btn.type = 'button';
