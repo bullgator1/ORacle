@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-c1e72df">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-078893f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2533,7 +2533,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('For refractory hyperkalemia consider inhaled beta-agonist and emergency dialysis/ECMO as appropriate; see <a href="https://www.mhaus.org/healthcare-professionals/managing-a-crisis/" target="_blank" rel="noopener">MHAUS crisis guidance</a>.','info');
 
     sectionHead('Other');
-    note('Assess urine output, renal function, volume and myoglobinuria; individualize diuresis/alkalinization with MH/critical care team. Avoid empiric duplicate mannitol from dantrolene products and additional diuretics.','warn');
+    note('Assess urine output, renal function, volume and myoglobinuria; individualize diuresis/alkalinization with MH/critical care team.','warn');
+    note('<strong>Mannitol is already in the vial, but the amount differs.</strong> Dantrium/Revonto: 3 g per 20 mg vial, about 0.4 g/kg with a 2.5 mg/kg dose. Count it before giving more. Ryanodex: 125 mg per 250 mg vial, far too little to cause diuresis. If you want a diuretic, give it separately.','info');
     note('Send labs: ABG, K+, lactate, CK, myoglobin, coags. Insert arterial line + Foley. Transfer when stable to monitored PACU/ICU for at least 24 h; follow MHAUS post-acute management for maintenance dantrolene and recrudescence surveillance.', 'info');
   }
   registerStep('em-mh', 'Malignant hyperthermia', renderMH, ['Home', 'Scenarios']);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-c1e72df">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-078893f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -9275,6 +9275,15 @@ const PROCEDURES = [
     section: "Anesthesia Essentials",
     page: "OA 2024",
     tags: ["MH","Dantrolene","Succinylcholine","Volatiles","Hyperkalemia","Crisis","Cross-cutting","Reference"],
+    clinicalPearls: [{
+      title: "Mixing Ryanodex, and the mannitol question",
+      items: [
+        "**Ryanodex 250 mg: add 5 mL sterile water** (no preservative, not saline or dextrose) and shake to an even orange suspension. That makes 50 mg/mL. The water often comes in 10 mL vials, so use half. All 10 mL makes it half strength.",
+        "**Dantrium/Revonto has 3 g of mannitol per 20 mg vial,** there to make the solution isotonic. At 2.5 mg/kg that is about 0.4 g/kg: roughly 26 g in 525 mL for a 70 kg adult. Count it before giving more.",
+        "**Ryanodex has only 125 mg of mannitol per vial.** The same 70 kg dose is 3.5 mL with under 100 mg, far too little to cause diuresis. If you want a diuretic for myoglobinuria, give it separately.",
+        "Sources: [Dantrium IV product information](https://medicines.org.uk/emc/medicine/1609/spc), [dantrolene monograph](https://www.drugs.com/monograph/dantrolene.html), [Ryanodex label](https://ndclist.com/ndc/42367-540/label)."
+      ]
+    }],
     snapshot: { position: "\u2014", time: "\u2014", ebl: "\u2014", painScore: "\u2014", anesthesia: "Crisis (triggered by volatiles / succinylcholine)", mortality: "Incidence ~1:50,000\u2013200,000 triggered anesthetics; higher in children" },
     flags: [
       "**Dantrolene is the treatment \u2014 give it fast through the largest IV.** **2.5 mg/kg initial, repeat until EtCO\u2082 and rigidity fall** (average effective dose ~5 mg/kg); if **>10 mg/kg** with no response, reconsider the diagnosis. **Ryanodex** = 250 mg/vial + 5 mL water (fast); older Dantrium/Revonto = 20 mg/vial + 60 mL water each (slow to mix). Continue **1 mg/kg q6h \u00d724 h** in ICU to prevent recrudescence.",

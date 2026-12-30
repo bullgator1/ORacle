@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-c1e72df">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-078893f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORacle — Anesthesia Bench</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -143,8 +143,10 @@
   const back=document.getElementById('back'), hint=document.getElementById('hint');
   const shell=document.querySelector('header.shell'), bkTx=back.querySelector('.bk-tx');
   let cur='proc';
+  const LAST='oracle:lastSection';   // section name only; never patient details
   function show(app){
     cur=app;
+    try{ localStorage.setItem(LAST,app); }catch(e){}
     for(const k in APPS) document.getElementById(APPS[k]).classList.toggle('hidden',k!==app);
     seg.forEach(b=>b.classList.toggle('active', b.dataset.app===app));
     renderTools(app);
@@ -175,6 +177,7 @@
     apptools.appendChild(tool('Home','home',()=>callTool('home')));
   }
   renderTools(cur);
+  try{ const last=localStorage.getItem(LAST); if(last && last!==cur && Object.prototype.hasOwnProperty.call(APPS,last)) show(last); }catch(e){}
   seg.forEach(b=>b.onclick=()=>{
     const app=b.dataset.app;
     if(app===cur){ // re-tap the current tab → reset that app to its home view (fresh case)
