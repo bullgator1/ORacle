@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-78e5f42">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-8b15d8f">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3070,14 +3070,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     for (var __xk in STEP_REGISTRY) { if (STEP_REGISTRY[__xk] && STEP_REGISTRY[__xk].render) __xrefMap.set(STEP_REGISTRY[__xk].render, __xk); }
     var __xrefStage = document.getElementById('stage');
     if (__xrefStage) {
-      var __xrefT = null;
+      // No delay: the bar must arrive with the screen, or it pushes the page down under a tap.
       new MutationObserver(function(){
-        clearTimeout(__xrefT);
-        __xrefT = setTimeout(function(){
           try { var __r = (typeof path!=='undefined' && path.length) ? path[path.length-1].render : null;
                 var __key = __r ? __xrefMap.get(__r) : null;
                 if (window.XREF) window.XREF.notify(__key, __xrefStage); } catch(e){}
-        }, 50);
       }).observe(__xrefStage, {childList:true});
     }
     // Cross-app deep-link hook: the shell calls this to navigate in place (no iframe reload)
