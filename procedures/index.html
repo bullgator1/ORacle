@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-5cf8b1f">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-7e1f3be">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -294,9 +294,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .caseflow-head h3 { font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
   .caseflow-head .pill-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-left: auto; }
   .caseflow-body { padding: 12px 18px 8px; }
-  .caseflow-body ol { margin: 0; padding-left: 20px; }
+  .caseflow-body ol, .caseflow-body ul { margin: 0; padding-left: 20px; }
   .caseflow-body li { font-size: 13.5px; color: var(--ink); line-height: 1.55; margin-bottom: 10px; padding-left: 4px; }
   .caseflow-body li b { color: var(--teal); }
+  .caseflow-body a { color: var(--teal); }
 
   .topbar-mobile { display: none; }
 
@@ -3556,6 +3557,16 @@ const PROCEDURES = [
     section: "Dental Surgery",
     page: "272",
     tags: ["GETA or LMA","Nasotracheal","Throat pack","Shared airway","Special-needs populations","Endocarditis prophylaxis"],
+    clinicalPearls: [{
+      title: "Red rubber catheter for nasal tubes (adults)",
+      items: [
+        "I fit the tip of the nasal tube into the flared end of a lubricated red rubber catheter and let the soft end lead the way past the turbinates. Then I pull the catheter out through the mouth, take it off, and intubate. The stiff and soft types both work.",
+        "I skip the Afrin. Plenty of people spray and advance the tube slowly, and that's fine too.",
+        "I don't do this in small children: the flared end over the tube is too wide for their nares.",
+        "**Before you use it:** many red rubber catheters contain latex. The usual nasal-tube cautions still apply, including skull-base fracture and bleeding disorders.",
+        "**Evidence:** in an adult trial, 22 of 56 patients bled with the catheter and 35 of 56 without it ([NCT03779984](https://clinicaltrials.gov/study/NCT03779984)). Trials in children found milder bleeding too ([Elwood 2002](https://pubmed.ncbi.nlm.nih.gov/11753001/), [Watt 2007](https://pubmed.ncbi.nlm.nih.gov/17264716/))."
+      ]
+    }],
     snapshot: {
       position: "Supine (supine/prone for graft donor site)",
       time: "0.5 h/tooth–3 h (restorative); 2–3 h (bone graft)",
@@ -14875,6 +14886,15 @@ function drapesBlock(recall){
 /* Following the Case — renders the optional case-tempo / anesthesiologist's-seat view.
    Returns '' when p.caseFlow is absent, so existing entries are unaffected.
    caseFlow = [ "beat with the **attention cue** bolded", ... ] (ordered = chronological) */
+function pearlBlock(pearls){
+  if(!Array.isArray(pearls) || !pearls.length) return '';
+  const link = t => mdBold(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return pearls.map(p => `
+    <div class="caseflow clinical-pearl">
+      <div class="caseflow-head"><h3>${p.title}</h3><span class="pill-tag">Clinical pearl</span></div>
+      <div class="caseflow-body"><ul>${p.items.map(i => `<li>${link(i)}</li>`).join("")}</ul></div>
+    </div>`).join("");
+}
 function caseFlowBlock(caseFlow){
   if(!Array.isArray(caseFlow) || !caseFlow.length) return '';
   const items = caseFlow.map(i => `<li>${mdBold(i)}</li>`).join("");
@@ -15117,7 +15137,8 @@ function renderNav(filter="", navId="nav"){
     if(!searching) return true;
     const hay = (p.name + " " + p.section + " " + p.tags.join(" ") + " " +
       p.flags.join(" ") + " " + p.technique.summary + " " +
-      (p.recall ? Object.values(p.recall).flat().join(" ") : "")).toLowerCase();
+      (p.recall ? Object.values(p.recall).flat().join(" ") : "") + " " +
+      (p.clinicalPearls || []).map(c => c.title + " " + c.items.join(" ")).join(" ")).toLowerCase();
     return needles.some(n => hay.includes(n));
   });
 
@@ -15372,6 +15393,7 @@ function renderProcedure(p){
         </div>
       </section>
 
+      ${pearlBlock(p.clinicalPearls)}
       ${drapesBlock(p.recall)}
 
       <div class="source-note">Source: ${p.source}<br>This is a study/clinical-prep reference, not a substitute for the primary text or institutional protocol. Verify drug doses independently.</div>
