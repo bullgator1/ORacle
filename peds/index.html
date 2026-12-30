@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-a0199ae">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-faf3d57">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1904,7 +1904,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip', 'atro']);
     // Not stocked locally (checked 2026-12-30). Shown as common US strengths for use at other hospitals.
     const UNSURE = Object.freeze(['vec', 'atr']);
-    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT stocked locally. Choose it only if your label says so.' : 'Reported local strength, not confirmed by pharmacy. Choose it only if your label says so.';
+    const vialNote = id => VIAL_FOR[id] === 'ket' ? 'Check the vial. The workstation syringe is 10 mg/mL. The core Omnicell vial is 50 mg/mL, five times stronger. The volume shown here is for 10 mg/mL only. Not confirmed by pharmacy.' : UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT stocked locally. Choose it only if your label says so.' : 'Reported local strength, not confirmed by pharmacy. Choose it only if your label says so.';
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
