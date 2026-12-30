@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-29-7e1f3be">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-c1e72df">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1887,10 +1887,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       roc: [[10, '10 mg/mL']], sux: [[20, '20 mg/mL']], vec: [[1, '1 mg/mL (10 mg in 10 mL)']], cis: [[2, '2 mg/mL']], atr: [[10, '10 mg/mL']],
       sug: [[100, '100 mg/mL']], neo: [[0.5, '0.5 mg/mL'], [1, '1 mg/mL']], gly: [[0.2, '0.2 mg/mL']], ket: [[10, '10 mg/mL']], eto: [[2, '2 mg/mL']],
       mid: [[1, '1 mg/mL']], fen: [[50, '50 mcg/mL']], mor: [[2, '2 mg/mL']], nal: [[40, '40 mcg/mL (diluted)']], lid: [[10, '1% (10 mg/mL), plain'], [20, '2% (20 mg/mL), plain']],
-      tor: [[30, '30 mg/mL']], apap: [[10, '10 mg/mL']], ond: [[2, '2 mg/mL']], dex: [[10, '10 mg/mL']], epi: [[0.1, '0.1 mg/mL (1 mg in 10 mL)']], epiIm: [[1, '1 mg/mL']],
+      tor: [[30, '30 mg/mL'], [15, '15 mg/mL']], apap: [[10, '10 mg/mL']], ond: [[2, '2 mg/mL']], dex: [[10, '10 mg/mL']], epi: [[0.1, '0.1 mg/mL (1 mg in 10 mL)']], epiIm: [[1, '1 mg/mL']],
       amio: [[50, '50 mg/mL']], ade: [[3, '3 mg/mL']], txa: [[100, '100 mg/mL']], dan: [[50, 'Ryanodex 50 mg/mL (mixed)']], lev: [[100, '100 mg/mL']],
-      fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']],
-      atro: [[0.4, '0.4 mg/mL (0.8 mg in 2 mL)']]
+      fos: [[50, '50 mg PE/mL']], val: [[100, '100 mg/mL']], cef: [[100, '100 mg/mL (1 g in 10 mL)'], [20, '20 mg/mL (1 g in 50 mL)'], [40, '40 mg/mL (2 g in 50 mL)']], cli: [[150, '150 mg/mL']], met: [[5, '5 mg/mL']], cip: [[2, '2 mg/mL']],
+      atro: [[0.4, '0.4 mg/mL (0.8 mg in 2 mL)'], [0.1, '0.1 mg/mL (code cart, 1 mg in 10 mL)']]
     };
     const VIAL_FOR = {
       rocuronium_intubation_iv: 'roc', rocuronium_maintenance_iv: 'roc', succinylcholine_emergency_iv: 'sux', succinylcholine_im: 'sux', vecuronium_intubation_iv: 'vec', vecuronium_maintenance_iv: 'vec',
@@ -1902,9 +1902,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     };
     // Rollback for volumes: remove a key here and its mL disappears. The dose stays.
     const VOLUMES_ON = Object.freeze(['roc', 'sux', 'vec', 'cis', 'atr', 'sug', 'neo', 'gly', 'ket', 'eto', 'mid', 'fen', 'mor', 'nal', 'lid', 'tor', 'apap', 'ond', 'dex', 'epi', 'epiIm', 'amio', 'ade', 'txa', 'dan', 'lev', 'fos', 'val', 'cef', 'cli', 'met', 'cip', 'atro']);
-    // Strengths Dr. Young was not sure of. Shown as common US strengths, never as local stock.
-    const UNSURE = Object.freeze(['vec', 'cis', 'atr', 'neo', 'amio', 'ade', 'dan']);
-    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT confirmed as local stock. Choose it only if your label says so.' : 'Reported local strength, not confirmed by pharmacy. Choose it only if your label says so.';
+    // Not stocked locally (checked 2026-12-30). Shown as common US strengths for use at other hospitals.
+    const UNSURE = Object.freeze(['vec', 'atr']);
+    const vialNote = id => UNSURE.includes(VIAL_FOR[id]) ? 'Common US strength. NOT stocked locally. Choose it only if your label says so.' : 'Reported local strength, not confirmed by pharmacy. Choose it only if your label says so.';
     const vials = id => VIAL_FOR[id] && VOLUMES_ON.includes(VIAL_FOR[id]) ? VIAL[VIAL_FOR[id]].map(v => v.slice()) : [];
     function volumeAny(id, amount, strength) {
       const v = (VIAL[VIAL_FOR[id]] || []).find(x => x[0] === strength);
@@ -2036,7 +2036,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     atropine_bradycardia_iv: 'May repeat once. Oxygenate and ventilate first.',
     defibrillation_first: DEVICE, defibrillation_second: DEVICE,
     cardioversion_first: 'Synchronized. ' + DEVICE, cardioversion_second: 'Synchronized. ' + DEVICE,
-    dantrolene_mh_iv: 'Repeat to effect. Rethink the diagnosis if there is no response by 10 mg/kg.',
+    dantrolene_mh_iv: 'Ryanodex: mix each vial with 5 mL sterile water, not a whole 10 mL vial of water. Repeat to effect. Rethink the diagnosis if there is no response by 10 mg/kg.',
     succinylcholine_emergency_iv: 'Have atropine ready. Arrest soon after: treat for high potassium.',
     levetiracetam_status_iv: 'One dose. Dilute first.', fosphenytoin_status_iv: 'One dose. Dilute first. Watch ECG and blood pressure; follow the label rate limit.', valproate_status_iv: 'One dose. Dilute first.',
     crystalloid_bolus: 'Reassess after each bolus.',
@@ -2051,7 +2051,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     acetaminophen_q4h_iv: 'Over 15 min. Count every source: max 75 mg/kg a day, up to 3750 mg (4000 mg from age 13 and 50 kg).',
     ketorolac_iv: 'Off label in children. One dose.', ibuprofen_po: 'Every 6–8 h. Max 40 mg/kg a day.',
     ett_cuffed_mm: 'Have a half size up and down ready.', ett_uncuffed_mm: 'Have a half size up and down ready.', ett_oral_depth_cm: 'Confirm with capnography and both sides of the chest.',
-    cefazolin_prophylaxis_iv: 'Within 60 min of incision.', cefoxitin_prophylaxis_iv: 'Within 60 min of incision.',
+    cefazolin_prophylaxis_iv: 'Within 60 min of incision. IV push: over 3–5 min. Some 2 g vials are infusion only; check the label.', cefoxitin_prophylaxis_iv: 'Within 60 min of incision.',
     ceftriaxone_prophylaxis_iv: 'Never mix with calcium.', vancomycin_prophylaxis_iv: 'Over at least 60 min. Start 60–120 min before incision.',
     clindamycin_prophylaxis_iv: 'Within 60 min of incision. Dilute first and infuse slowly.', ampicillin_sulbactam_prophylaxis_iv: 'This is the ampicillin part. Each 1.5 g of the combined drug has 1 g of ampicillin.',
     metronidazole_prophylaxis_iv: 'Within 60 min of incision.', ciprofloxacin_prophylaxis_iv: 'Over 60 min. Start 60–120 min before incision.',
@@ -2520,7 +2520,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     doseRow('dantrolene_mh_iv','Dantrolene, any product','2.5 mg/kg IV, fast','Repeat to effect; more than 10 mg/kg may be needed','MHAUS crisis guidance. Same dose for Ryanodex, Dantrium and Revonto; mixing differs, see below.');
     drug({ name: 'Dantrium / Revonto', dose: '20 mg vial with 60 mL sterile water', sub: 'Preparation',
       src: 'MHAUS: Dantrium/Revonto 20 mg vial with 60 mL sterile water for injection without bacteriostatic agent; shake until clear. Verify product.' });
-    drug({ name: 'Ryanodex', dose: '250 mg vial with 5 mL sterile water', sub: 'Preparation',
+    drug({ name: 'Ryanodex', dose: '250 mg vial with 5 mL sterile water', sub: 'Preparation. The water often comes in 10 mL vials: use half. All 10 mL makes it half strength.',
       src: 'MHAUS: Ryanodex 250 mg vial; use 5 mL sterile water for injection without bacteriostatic agent; shake to uniform opaque orange suspension. Use stocked product promptly.' });
 
     sectionHead('Cooling');

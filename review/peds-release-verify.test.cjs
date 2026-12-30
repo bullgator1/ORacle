@@ -52,7 +52,7 @@ const E = new Function('//' + now.slice(now.indexOf('PEDS DOSE ENGINE (START)'),
     { const c = await browser.newContext(), p = await open(c, '/peds/'); await go(p, 'patient'); await enter(p, 5, 20); let seen = new Set();
       for (const k of keys) { await go(p, k); for (const r of await p.evaluate(() => [...document.querySelectorAll('.dose-rule')].map(c => { const s = c.querySelector('[data-q^="vial:"]'); return s && { id: c.dataset.rule, value: s.value, first: s.options[0].textContent, last: s.options[s.options.length - 1].value, note: c.querySelector('.vial-note').textContent, noteHidden: c.querySelector('.vial-note').hidden, selHidden: s.closest('.dose-q').hidden, vol: !!c.querySelector('.d-vol') }; }).filter(Boolean))) {
         assert.equal(r.value, '', r.id); assert.equal(r.first, 'Choose'); assert.equal(r.last, 'none'); assert.equal(r.vol, false); assert.equal(r.noteHidden, r.selHidden, r.id + ' note follows the choice');
-        assert.match(r.note, E.unsure.includes(E.vialFor[r.id]) ? /NOT confirmed as local stock/ : /not confirmed by pharmacy/, r.id); seen.add(E.vialFor[r.id]); } }
+        assert.match(r.note, E.unsure.includes(E.vialFor[r.id]) ? /NOT stocked locally/ : /not confirmed by pharmacy/, r.id); seen.add(E.vialFor[r.id]); } }
       assert.deepEqual([...seen].sort(), [...E.volumesOn].sort()); for (const u of E.unsure) assert(seen.has(u)); console.log(name, seen.size + ' strengths: none preselected; ' + E.unsure.length + ' marked not confirmed as local stock'); await c.close(); }
     // 4. Update and offline, opening /peds/ directly
     const epi = async p => { await go(p, 'patient'); await enter(p, 5, 20); await go(p, 'em-pals'); return p.locator('.dose-rule[data-rule=epinephrine_arrest_iv] .d-mg').innerText(); };
