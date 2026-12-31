@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-84c58d3">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-068cc45">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1959,52 +1959,61 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderDoSResp() {
     title('Respiratory — day-of changes');
-    rec({tone:'warn', label:'Adult with active URI symptoms',
-      main:'Decision depends on severity, surgery type, and airway plan',
-      detail:'<strong>Mild URI</strong> (clear rhinorrhea, no fever, no cough, no wheeze): proceed for most cases. Risk slightly elevated for laryngospasm/bronchospasm but manageable.<br><br><strong>Moderate URI</strong> (productive cough, low-grade fever, congestion): consider delaying 2 weeks for elective. Proceed for urgent/emergent. Use LMA over ETT if possible, deep extubation, avoid desflurane.<br><br><strong>Severe URI / lower respiratory symptoms</strong> (high fever, productive purulent sputum, wheeze, dyspnea, hypoxia): <strong>DELAY 4-6 weeks</strong> for elective. Bronchial hyperreactivity persists for weeks after URI.<br><br>Higher-risk contexts (asthma history, smokers, planned ETT, abdominal surgery, planned regional): lower threshold to delay.',
-      cite:'Tait Anesthesiology 2001; ASA practice patterns.'});
-    rec({tone:'danger', label:'Pediatric URI — more nuanced threshold',
-      main:'COLDS score helps: cough, low O2, age <5, secretions, smoke exposure',
-      detail:'Children have 2-7× higher perioperative respiratory adverse events with URI. Strong predictors: nocturnal cough, copious secretions, parental concern. <strong>Delay</strong> if: lower respiratory symptoms, fever &gt;38°C, lethargy, &lt;1 year old with significant symptoms. <strong>Proceed cautiously</strong> if: clear rhinorrhea only, well-appearing, planned LMA. Pulse ox baseline ≤95% = delay.',
-      cite:'von Ungern-Sternberg Lancet 2010; COLDS score.'});
-    rec({tone:'warn', label:'Active wheezing on auscultation',
-      main:'DELAY elective if not at patient\'s baseline. Treat before proceeding.',
-      detail:'<strong>If new wheeze in a non-asthmatic</strong>: cancel and work up — could be CHF, allergic reaction, pneumonia, aspiration, PE. Don\'t anesthetize until you know why.<br><br><strong>If known asthmatic, worse than baseline</strong>: nebulizer + assess response. If responds → proceed with caution (deep extubation, avoid histamine releasers, IV lidocaine pre-extubation). If doesn\'t respond → DELAY.<br><br><strong>If at baseline</strong>: proceed with usual asthma plan.'});
+    rec({tone:'warn', label:'Adult with a cold',
+      main:'Mild and clear: usually proceed. Lower airway signs: postpone',
+      detail:'<ul><li><strong>Mild</strong> (clear runny nose, no fever, clear chest): usually proceed</li><li><strong>Moderate</strong> (productive cough, low fever, congestion): consider waiting about 2 weeks if elective</li><li><strong>Lower airway signs</strong> (wheeze, dyspnea, purulent sputum, low SpO2) or high fever: postpone and treat. Many wait 4 weeks or more</li><li>Lower your threshold with asthma, COPD, smoking, an ETT, or upper abdominal or chest surgery</li><li>If you proceed: avoid the ETT when an SGA or regional will do. Skip desflurane</li></ul>Adult studies are few. These intervals come mostly from children.',
+      cite:'Common practice; Review, 2025 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12567271/); Tait Anesthesiology 2001.'});
+    rec({tone:'danger', label:'Child with a cold',
+      main:'Respiratory events about double with symptoms now or in the last 2 weeks',
+      detail:'<ul><li><strong>COLDS</strong> stands for Current symptoms, Onset, Lung disease, airway Device, Surgery. Each scores 1, 2 or 5 (total 5–25)</li><li>Higher is riskier. Studies flagged scores above about 10–12, but it predicts only moderately well. No score means cancel</li><li><strong>Postpone about 2 weeks:</strong> fever 38.5°C or higher, wheeze, wet or productive cough, or looks ill</li><li><strong>Usually proceed:</strong> clear runny nose, clear chest, well child</li><li>Extra caution: under 1 year, ex-premature, asthma, smoke at home, airway surgery, or a parent who says the child is sick</li></ul>Prefer a face mask or SGA to an ETT when the surgery allows.',
+      cite:'von Ungern-Sternberg Lancet 2010; Lee, COLDS score, Paediatr Anaesth 2014 (doi:10.1111/pan.12337); COLDS validation, 2022 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9611335/).'});
+    rec({tone:'warn', label:'Wheezing on exam',
+      main:'New or worse than baseline: treat, and postpone if it does not clear',
+      detail:'<ul><li><strong>No history of asthma or COPD:</strong> postpone and find out why. Think heart failure, pneumonia, aspiration, anaphylaxis, PE, foreign body</li><li><strong>Known asthma, worse than usual:</strong> give albuterol and listen again. Clears: may proceed with care. Does not clear: postpone</li><li><strong>At baseline:</strong> usual asthma plan</li></ul>',
+      cite:'Common practice, not from a guideline.'});
     rec({tone:'danger', label:'🛑 HARD STOP — new dyspnea',
-      main:'CANCEL elective. Workup for CHF, PE, pneumonia, MI, anemia, pneumothorax.',
-      detail:'Acute new dyspnea is rarely benign. ECG, CXR, BNP, troponin, D-dimer as indicated by clinical picture. Cardiology/medicine consult. Reschedule once cause known and treated.'});
-    rec({tone:'warn', label:'Suspected new pneumonia',
-      main:'DELAY elective until treated. Antibiotics + clinical resolution before re-booking.',
-      detail:'Fever, productive cough, focal lung exam, leukocytosis, CXR infiltrate. Even "walking pneumonia" patients have airway hyperreactivity and impaired gas exchange. Treat fully before elective surgery.'});
+      main:'Postpone elective surgery and find the cause',
+      detail:'<ul><li>Heart failure, PE, pneumonia, MI, anemia, pneumothorax</li><li>SpO2, ECG and chest X-ray first. Then troponin, BNP or PE testing as the picture suggests</li><li>Dyspnea with no explanation: echo before surgery (Class 1)</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 4.2; the workup order is common practice.'});
+    rec({tone:'warn', label:'Suspected pneumonia',
+      main:'Postpone elective surgery until treated and clinically better',
+      detail:'<ul><li>Fever, productive cough, focal chest findings. Confirm with a chest X-ray</li><li>No fixed interval. Rebook when the fever, cough and oxygen need have resolved</li></ul>',
+      cite:'CDC 1999 advises treating infection elsewhere before elective surgery (doi:10.1086/501620); the rest is common practice.'});
   }
 
   function renderDoSCV() {
     title('Cardiovascular — day-of changes');
-    rec({tone:'warn', label:'Asymptomatic hypertension — how high is too high?',
-      main:'Most guidelines: proceed if SBP &lt; 180 AND DBP &lt; 110, no end-organ symptoms',
-      detail:'2024 AHA/ACC and ESC 2022 agree: <strong>SBP ≥ 180 OR DBP ≥ 110</strong> is the threshold to consider delay for elective surgery — but only if accompanied by end-organ concerns (chest pain, dyspnea, headache, neuro symptoms, AKI). Asymptomatic isolated hypertension does NOT improve with same-day cancellation and re-treatment. Proceed with anesthetic plan that controls BP intraop.<br><br><strong>If symptomatic OR with end-organ findings:</strong> CANCEL, refer for urgent workup. Don\'t anesthetize through a hypertensive emergency.',
-      cite:'2024 AHA/ACC NCS; ESC 2022.'});
+    rec({tone:'warn', label:'High blood pressure, no symptoms',
+      main:'180/110 is the point to pause and think, not an automatic cancellation',
+      detail:'<ul><li>The guideline says postponing <strong>may be considered</strong> (Class 2b) at 180 or higher systolic, or 110 or higher diastolic. It applies to elevated-risk surgery in patients with cardiovascular risk factors whose pressure was high <strong>before</strong> the day of surgery</li><li>One high reading in pre-op may be nerves or missed pills. Repeat it, and look for clinic or home readings</li><li><strong>With symptoms or organ injury</strong> (chest pain, dyspnea, neurologic signs, new kidney injury): postpone and treat as an emergency</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.2.'});
     rec({tone:'danger', label:'🛑 HARD STOP — new chest pain',
-      main:'CANCEL elective. ECG + troponin + cardiology evaluation.',
-      detail:'Even atypical chest pain in a patient with cardiac risk factors warrants workup before elective surgery. Acute MI within 30 days = very high risk; ideally postpone elective surgery for ≥ 60 days post-MI per 2024 AHA/ACC.<br><br>Exceptions: clearly musculoskeletal pain reproducible on palpation with normal ECG and risk factors absent — even then, document and have a low threshold.'});
-    rec({tone:'warn', label:'Suspected new arrhythmia on monitor',
-      main:'Identify the rhythm first — then decide',
-      detail:'<strong>New AF with RVR</strong>: rate control first; if hemodynamically tolerated and not symptomatic, may proceed for urgent/emergent. Elective: DELAY for rate control + anticoagulation decision + cardioversion consideration.<br><br><strong>New AF, rate-controlled</strong>: proceed for urgent. For elective, evaluate cause (electrolytes, ischemia, hyperthyroid) and anticoagulation status.<br><br><strong>New SVT, VT, bradycardia &lt; 40, advanced AV block</strong>: CANCEL elective; cardiology workup.'});
-    rec({tone:'danger', label:'🛑 HARD STOP — new or worsening CHF',
-      main:'CANCEL elective. Decompensated HF in the periop period = very high mortality.',
-      detail:'New orthopnea, leg edema, weight gain, dyspnea on exertion, JVD, S3, rales = decompensated HF until proven otherwise. CXR, BNP, echo, diuresis, then reassess. Periop mortality with decompensated HF is several-fold higher than compensated HF.<br><br>Compensated HF at baseline + asymptomatic = proceed with usual periop plan.'});
-    rec({tone:'warn', label:'Hypotension on arrival',
-      main:'Why? Identify and treat before induction.',
-      detail:'Volume depletion (NPO + diuretics + ACEi held too late), sepsis, occult bleeding, adrenal insufficiency, anaphylaxis, vasovagal. Volume resuscitate, treat cause, reassess. <strong>Don\'t induce a hypotensive patient without understanding why they\'re hypotensive.</strong>'});
+      main:'Postpone elective surgery. ECG and troponin now',
+      detail:'<ul><li>Call cardiology if either is abnormal or the story worries you</li><li>If it is an MI, elective surgery waits at least 60 days</li><li>Pain you can reproduce by pressing, normal ECG, low risk: may proceed. Write down your reasoning</li></ul>',
+      cite:'2024 AHA/ACC guideline; the low-risk exception is common practice.',
+      related:[{label:'Recent MI', render:renderRFRecentMI}]});
+    rec({tone:'warn', label:'New arrhythmia on the monitor',
+      main:'Get a 12-lead and name the rhythm first',
+      detail:'<ul><li><strong>New AF, fast:</strong> postpone elective surgery. Look for triggers (infection, volume, electrolytes, ischemia, thyroid) and control the rate</li><li><strong>New AF, rate controlled, stable:</strong> many still postpone elective surgery to find the cause and decide on anticoagulation</li><li><strong>Unstable:</strong> cardiovert</li><li><strong>VT, high-grade AV block, or symptomatic bradycardia:</strong> postpone and call cardiology</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.5; deciding when to postpone is common practice.'});
+    rec({tone:'danger', label:'🛑 HARD STOP — new or worse heart failure',
+      main:'Postpone elective surgery until compensated',
+      detail:'<ul><li>Orthopnea, weight gain, edema, JVD, S3, rales</li><li>Echo before surgery for new signs or worse symptoms</li><li>Compensated and at baseline: proceed, and continue heart failure medicines except the SGLT2 inhibitor</li></ul>',
+      cite:'2024 AHA/ACC guideline, sections 4.2 and 6.3.'});
+    rec({tone:'warn', label:'Low blood pressure on arrival',
+      main:'Find out why before you induce',
+      detail:'<ul><li>Dehydration, ACE inhibitor or diuretic taken today, bleeding, sepsis, adrenal insufficiency, anaphylaxis, arrhythmia</li><li>Recheck it, treat the cause, and reassess</li><li>During surgery, keep MAP at least 60–65 or systolic at least 90 (Class 1)</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.2; the differential is common practice.'});
   }
 
   function renderDoSMetab() {
     title('Metabolic — day-of changes');
     rec({tone:"warn",label:"Local HD memo",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Local practice memo on dialysis patients having surgery (in effect; reported by the author 12/30/2026), unpublished.",related:[{label:"Local HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Local HD: timing",render:renderESRDTiming}]});
     rec({tone:"warn", label:"Hyperglycemia on arrival", main:"Assess the patient and procedure rather than treating an isolated number.", detail:"General perioperative target 100–180 mg/dL; for selected adult ambulatory patients SAMBA permits 180–250 mg/dL. A higher value requires individualized assessment, monitoring and a plan, not a universal 300 mg/dL target. Assess for DKA/HHS when indicated, preserve basal coverage and use an individualized, independently checked and monitored correction plan if needed; no dedicated local perioperative correction scale reported.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)", related:[{label:"Full hyperglycemia management",render:renderHyperG},{label:"SGLT2 ketones",render:renderSGLT2Ketones}]});
-    rec({tone:'danger', label:'Hypoglycemia (&lt;70 mg/dL)',
-      main:'Treat immediately. Identify cause. Delay induction until stable AND cause known.',
-      detail:'Most common cause: insulin given the night before or morning despite being NPO. Less common but dangerous: insulinoma, adrenal insufficiency, sepsis, liver failure. Treat promptly using the adult hypoglycemia protocol and a route appropriate to consciousness/NPO status; recheck and repeat per protocol. Assess recurrence risk, cause and urgency before proceeding.'});
+    rec({tone:'danger', label:'Low glucose (&lt;70 mg/dL)',
+      main:'Treat now. Do not induce until it is stable and you know why',
+      detail:'<ul><li>Usual cause: insulin or a sulfonylurea taken while fasting. Sulfonylureas can cause repeat lows for a day or more</li><li>Less common: adrenal insufficiency, sepsis, liver failure</li><li>Treat by the hypoglycemia protocol. Recheck in 15 minutes and repeat as needed</li><li>Check during the case. Anesthesia hides the symptoms</li></ul>',
+      cite:'ADA Standards 2027 §16; when to proceed is common practice.'});
     rec({tone:'danger', label:'Missed dialysis — assess urgently before anesthesia',
       main:'Defer elective surgery when inadequate dialysis or significant electrolyte/volume abnormalities require correction.',
       detail:'Assess actual dialysis timing, potassium trend, ECG, acid-base and volume status; arrange nephrology assessment and dialysis where indicated. Do not treat a normal ECG as clearance. Urgent surgery requires a coordinated risk-benefit decision, treatment and monitoring rather than automatic proceed by potassium band.',
@@ -2022,81 +2031,105 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'warn', label:'Day-of hyperkalemia — assess cause and urgency',
       main:'Investigate elevated potassium and its trajectory; do not just treat the number',
       detail:'Consider hemolysis, AKI, medications, tissue injury, acidosis and baseline potassium. Chronic dialysis status may inform interpretation but does not establish a safe cutoff. Obtain ECG and treat significant hyperkalemia per emergency protocol; defer elective surgery until clinically significant unresolved abnormalities are addressed. Avoid succinylcholine when hyperkalemia or exaggerated potassium release is a concern.',
+      cite:'Common practice; emergency treatment per AHA 2025 special circumstances of Resuscitation.',
       related:[
         {label:'⚡ Full hyperkalemia management — doses, routes, timing', render:renderHyperK},
         {label:'Local HD potassium criteria and general guidance', render:renderESRDLabs}
       ]});
-    rec({tone:'warn', label:'Day-of labs showing other new electrolyte derangement',
-      main:'Na, Mg, Ca, glucose — assess clinical significance',
-      detail:'<strong>K+ &lt; 3.0</strong>: replete before elective; for urgent, replete during case.<br><strong>Na &lt; 125 or &gt; 150</strong>: cancel elective, correct slowly (avoid rapid correction).<br><strong>Mg &lt; 1.2</strong>: replete (potentiates arrhythmias, especially if on QT-prolonging meds).<br><strong>iCa abnormalities</strong>: consider underlying cause (parathyroid, sepsis, transfusion).'});
+    rec({tone:'warn', label:'Other abnormal electrolytes',
+      main:'Usual points to stop and correct before elective surgery',
+      detail:'<ul><li><strong>K below 3.0:</strong> replace first. Sooner with digoxin, arrhythmia or a long QT</li><li><strong>Na below 125 or above 150:</strong> postpone and correct slowly</li><li><strong>Na 125–129:</strong> find the cause and weigh the surgery. Low sodium goes with worse outcomes</li><li><strong>Mg low:</strong> replace, especially with low K or a long QT</li><li><strong>Ionized calcium abnormal:</strong> find the cause</li></ul>These cutoffs are common practice. No trial sets them.',
+      cite:'Common practice; Preoperative hyponatremia, meta-analysis 2023 (https://academic.oup.com/jcem/article/108/5/1254/6874960).'});
   }
 
   function renderDoSVol() {
     title('Volume / GI — day-of changes');
     rec({tone:'warn', label:'NPO violation',
       main:'How recent, how much, what is it — and is the case urgent?',
-      detail:'<strong>Clear liquids &lt; 2 hours ago</strong>: standard ASA elective guidance for healthy adults requires at least 2 h after clear liquids. Delay elective until appropriate fasting interval; urgent cases require individualized aspiration-risk assessment and mitigation.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Full meal &lt; 6 hours OR gastroparesis/diabetic with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
+      detail:'<strong>Clear liquids &lt; 2 hours ago</strong>: standard ASA elective guidance for healthy adults requires at least 2 h after clear liquids. Delay elective until appropriate fasting interval; urgent cases require individualized aspiration-risk assessment and mitigation.<br><br><strong>Light meal &lt; 6 hours ago, or unclear contents</strong>: DELAY elective. For urgent: treat as full stomach, RSI.<br><br><strong>Fatty or full meal &lt; 8 hours ago, OR gastroparesis with recent intake</strong>: DELAY elective; for emergent → RSI, consider awake intubation if difficult airway.<br><br><strong>Gum chewing</strong>: minimal aspiration risk (small volume saliva); 2023 guidance permits proceeding.<br><br>For ALL cases: assess aspiration risk holistically — GLP-1, GERD, gastroparesis, obstruction, pregnancy all modify the threshold.',
       cite:'2023 ASA Joshi modular update; 2017 ASA fasting guidelines.'});
     rec({tone:'warn', label:'New vomiting today',
-      main:'Why? Bowel obstruction, GI bleed, raised ICP, gastroparesis, infection',
-      detail:'New vomiting on the day of surgery is rarely incidental. Assess for surgical disease (obstruction, perforation — relevant if elective non-GI surgery), CNS process (headache + vomiting = workup), infection, drug toxicity.<br><br><strong>If cause is benign and self-limited (e.g., morning sickness, anxiety)</strong>: proceed with full-stomach precautions.<br><br><strong>If cause unclear or concerning</strong>: CANCEL elective; workup first.'});
-    rec({tone:'warn', label:'Dehydration / volume depletion',
-      main:'Common with NPO + diuretics + ACEi continued. Replete before induction.',
-      detail:'Orthostatic vitals if able. 500-1000 mL crystalloid bolus pre-induction. If severely depleted: full resuscitation, identify cause (vomiting, diarrhea, poor PO intake, diuretic overuse, occult bleeding). Don\'t induce a hypovolemic patient — propofol + positive pressure ventilation = profound hypotension.'});
-    rec({tone:'warn', label:'New abdominal pain in non-surgical patient',
-      main:'Workup before elective non-GI surgery. Acute abdomen disqualifies.',
-      detail:'New abdominal pain on day of surgery in a patient scheduled for, say, knee arthroscopy → workup. Surgical abdomen vs gastroenteritis vs nephrolithiasis. Don\'t anesthetize through an unrecognized acute abdomen — it gets dramatically worse intraop.'});
+      main:'Find the cause. Treat as a full stomach',
+      detail:'<ul><li>Think bowel obstruction, infection, DKA, raised intracranial pressure, drugs, GLP-1 drugs, pregnancy</li><li><strong>Unclear or worrying cause:</strong> postpone elective surgery and work it up</li><li><strong>Must proceed:</strong> RSI. Gastric ultrasound can help. Consider a gastric tube first if obstructed</li></ul>',
+      cite:'Common practice, not from a guideline.',
+      related:[{label:'Gastric ultrasound', render:renderGastricUS}]});
+    rec({tone:'warn', label:'Dehydration',
+      main:'Fill before induction',
+      detail:'<ul><li>Fasting, diuretics, bowel prep, vomiting or diarrhea. Rule out bleeding</li><li>Give fluid in boluses and reassess after each. Use smaller ones in heart failure or dialysis</li><li>Induction drugs and positive pressure both drop preload. Reduce the dose and have a vasopressor ready</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'New abdominal pain, unrelated surgery',
+      main:'Postpone elective surgery until it is explained',
+      detail:'<ul><li>Rule out an acute abdomen, and pregnancy where possible</li><li>Anesthesia and opioids can hide a worsening exam</li></ul>',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderDoSNeuro() {
     title('Neurologic — day-of changes');
-    rec({tone:'danger', label:'🛑 HARD STOP — new focal neurologic deficit',
-      main:'CANCEL elective. CT/MRI + neurology consult before any anesthesia.',
-      detail:'New weakness, facial droop, dysarthria, ataxia, hemiparesthesias = stroke / TIA / mass / hemorrhage until proven otherwise. Elective surgery within 9 months of stroke = elevated risk; new stroke pre-op = absolute contraindication for elective surgery until evaluated.<br><br>Urgent/emergent: proceed with neuro on the team, document baseline carefully, manage BP carefully (avoid hypotension that worsens watershed injury), monitor for new deficit post-op.'});
+    rec({tone:'danger', label:'🛑 HARD STOP — new focal deficit',
+      main:'Activate the stroke team. Do not give sedation first',
+      detail:'<ul><li>Weakness, facial droop, speech trouble, ataxia, vision loss. Note the <strong>last known well</strong> time and check glucose</li><li>CT now. It may be treatable</li><li>After a stroke or TIA, wait at least 3 months for elective surgery</li><li>Emergency surgery that cannot wait: involve neurology, write down the baseline exam, and avoid hypotension</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.7; the immediate steps are common practice.',
+      related:[{label:'Recent stroke or TIA', render:renderRFRecentStroke}]});
     rec({tone:'warn', label:'New severe headache',
-      main:'Workup before elective. SAH, mass, meningitis, hypertensive crisis on differential.',
-      detail:'"Worst headache of life" = subarachnoid hemorrhage until proven otherwise. New HA + fever = meningitis workup. New HA + focal deficit = stroke/mass workup. New HA + severe HTN = hypertensive encephalopathy. DELAY elective until cause known.<br><br>Mild HA, no red flags, similar to patient\'s usual migraine pattern: proceed with usual plan, treat with non-NSAID analgesics if regional planned.'});
-    rec({tone:'warn', label:'Recent fall (within days)',
-      main:'Assess for head injury, occult fracture, anticoagulation interaction',
-      detail:'Patient on anticoagulants + recent fall + planned surgery: low threshold to image head pre-op (CT head). Even without symptoms, occult subdural hematoma is common in elderly anticoagulated fallers.<br><br>Document baseline neuro exam carefully. If any concerning findings → CT first.<br><br>Recent fall also suggests baseline frailty / deconditioning — affects postop disposition planning (delirium risk, rehab planning).'});
-    rec({tone:'warn', label:'New altered mental status',
-      main:'CANCEL elective. Identify cause before any sedation.',
-      detail:'Drug effects (recent benzo, opioid, anticholinergic), electrolytes (Na, glucose, Ca), infection (UTI is classic in elderly), hypoxia, stroke, intoxication, withdrawal. Anesthetizing a patient with unrecognized altered mentation can produce catastrophic post-op delirium or mask a worsening underlying process.'});
+      main:'Postpone elective surgery until it is explained',
+      detail:'<ul><li><strong>Sudden and worst ever:</strong> subarachnoid hemorrhage until proven otherwise</li><li><strong>With fever or stiff neck:</strong> meningitis</li><li><strong>With a deficit, or worse lying down:</strong> mass, bleed or raised pressure. No neuraxial block until imaged</li><li><strong>Usual migraine, no red flags:</strong> may proceed</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'Recent fall',
+      main:'Ask about head injury and blood thinners',
+      detail:'<ul><li><strong>On an anticoagulant and hit the head, or any new symptom:</strong> CT before anesthesia</li><li>Ask why they fell. Syncope needs its own workup</li><li>Write down the baseline neurologic exam</li><li>A fall also suggests frailty. Plan for delirium and rehab</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'New confusion',
+      main:'Postpone elective surgery and find the cause before any sedation',
+      detail:'<ul><li>Check glucose, SpO2, sodium and medicines first</li><li>Then infection, stroke, intoxication, withdrawal, hypercarbia</li><li>The patient may not be able to consent</li></ul>',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderDoSSubstance() {
     title('Substance — day-of changes');
-    rec({tone:'danger', label:'Acute alcohol intoxication',
-      main:'CANCEL elective. Sedative-sparing required if urgent.',
-      detail:'Drunk patient in pre-op: full stomach (aspiration risk), unreliable history, potentiates anesthetic effects, may go into withdrawal mid-case. CANCEL elective.<br><br>Urgent/emergent (e.g., trauma): RSI for full stomach, reduce induction agent doses, anticipate hypotension. Plan for withdrawal in 24-72 h post-op — CIWA monitoring, benzo or dexmedetomidine ladder.'});
-    rec({tone:'danger', label:'🛑 HARD STOP — acute cocaine/meth/stimulant intoxication',
-      main:'CANCEL elective. Avoid sympathetic stimulation in urgent cases.',
-      detail:'Tachycardia, hypertension, hyperthermia, myocardial ischemia, coronary spasm. Recent cocaine use → at least 24 h delay for elective; ideally check ECG for ischemia.<br><br>Urgent: avoid ketamine, ephedrine, epinephrine (catecholamine excess); use direct vasoconstrictors (phenylephrine) cautiously, alpha-blockade if HTN crisis, benzos for sedation, avoid beta-blockers alone (unopposed alpha = vasospasm).<br><br>Hyperthermia + rigidity + cocaine = consider MH mimicker; check CK, treat aggressively.'});
-    rec({tone:'warn', label:'Acute opioid use / suspected new use',
-      main:'Risk of respiratory depression + tolerance assessment',
-      detail:'Patient who appears sedated/intoxicated with opioids: CANCEL elective. Risk of respiratory depression on induction, unpredictable tolerance.<br><br>Patient who uses opioids regularly (chronic pain, OUD): proceed with usual plan; expect higher intraop opioid requirement. See substance use section for bupe/methadone specific guidance.'});
-    rec({tone:'warn', label:'Suspected withdrawal',
-      main:'Identify substance, severity, time since last use. Treat before proceeding electively.',
-      detail:'<strong>Alcohol withdrawal</strong> (24-72 h post-cessation): tremor, tachycardia, HTN, anxiety, hallucinations, seizures (12-48 h), DTs (48-72 h). CIWA score. Benzodiazepine or dexmedetomidine. DELAY elective until treated.<br><br><strong>Opioid withdrawal</strong>: not life-threatening but extremely uncomfortable; rhinorrhea, sweating, pupillary dilation, GI symptoms, restlessness. Treat with clonidine, dexmedetomidine, or buprenorphine; proceed with adequate analgesia plan.<br><br><strong>Benzo withdrawal</strong>: similar to alcohol withdrawal, can cause seizures. Treat with cross-tolerant benzo.'});
-    rec({tone:'warn', label:'Cannabis use within hours',
-      main:'Most patients can proceed; consider increased anesthetic requirement',
-      detail:'Acute cannabis use within hours: tachycardia, sedation, potentially airway hyperreactivity (smoke inhalation). Heavy chronic use: increased anesthetic requirement (propofol, opioids), risk of cannabinoid hyperemesis syndrome.<br><br>If cannabis hyperemesis suspected (cyclic vomiting in chronic user): treat as full stomach, consider RSI.<br><br>Generally not a reason to cancel elective unless patient is acutely impaired or has hyperemesis symptoms.'});
+    rec({tone:'danger', label:'Alcohol intoxication',
+      main:'Postpone elective surgery',
+      detail:'<ul><li>Cannot consent. Treat as a full stomach</li><li><strong>Emergency:</strong> RSI, lower drug doses, check glucose, and look for head injury</li><li><strong>Plan for withdrawal.</strong> It usually starts 6–24 hours after the last drink</li></ul>',
+      cite:'ASAM alcohol withdrawal guideline 2020 (https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf); anesthetic steps are common practice.'});
+    rec({tone:'danger', label:'🛑 HARD STOP — intoxicated with cocaine or methamphetamine',
+      main:'Postpone for intoxication, not for a positive urine test alone',
+      detail:'<ul><li><strong>Intoxicated</strong> (agitated, tachycardic, hypertensive, hot, chest pain): postpone. ECG</li><li><strong>Positive cocaine test, no symptoms, normal vitals:</strong> elective surgery can often proceed. Urine stays positive for days</li><li><strong>Methamphetamine is less reassuring.</strong> In one study, 31% positive within 24 hours were unstable in the first hour of GA, against 6% of controls, and some had no signs of intoxication</li></ul>',
+      cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); Methamphetamine and general anesthesia, 2022 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8872671/).'});
+    rec({tone:'warn', label:'Stimulants — must proceed',
+      main:'Benzodiazepine first. Expect swings in both directions',
+      detail:'<ul><li>Treat agitation, tachycardia and hypertension with a benzodiazepine</li><li><strong>Chest pain:</strong> add nitroglycerin</li><li><strong>Beta blockers:</strong> AHA 2008 advised against them early on. Newer reviews question the unopposed-alpha risk. Avoid a pure beta blocker while intoxicated</li><li><strong>Hypotension:</strong> phenylephrine or norepinephrine. Ephedrine may not work in long-term users because stores are depleted</li><li>Avoid ketamine if possible while intoxicated</li><li><strong>Hot and rigid:</strong> cool now, check CK, and keep malignant hyperthermia and serotonin toxicity on the list</li></ul>',
+      cite:'AHA cocaine chest pain statement 2008, summary (https://clinician.nejm.org/EM200805230000003); Beta blockers and cocaine, review 2026 (https://www.degruyterbrill.com/document/doi/10.1515/jom-2025-0117/html); vasopressor and ketamine advice is common practice.'});
+    rec({tone:'warn', label:'Opioids',
+      main:'Sleepy from opioids: postpone. Steady daily use: proceed and plan for tolerance',
+      detail:'<ul><li><strong>Sedated or breathing slowly:</strong> postpone elective surgery, monitor, have naloxone ready</li><li><strong>Daily use:</strong> continue the baseline opioid, including methadone or buprenorphine</li><li>Street supply varies. Ask what, how much and when</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'Withdrawal',
+      main:'Name the drug and the last use. Treat before elective surgery',
+      detail:'<ul><li><strong>Alcohol:</strong> tremor and sweating at 6–24 hours, seizures at about 8–48 hours, delirium tremens usually at 48–96 hours. Benzodiazepines first. Dexmedetomidine is an add-on only: it does not prevent seizures</li><li><strong>Benzodiazepine:</strong> can also cause seizures. Restart a benzodiazepine</li><li><strong>Opioid:</strong> miserable, rarely dangerous. Give an opioid, methadone or buprenorphine, with clonidine for symptoms</li></ul>',
+      cite:'ASAM alcohol withdrawal guideline 2020 (https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf); opioid and benzodiazepine advice is common practice.'});
+    rec({tone:'warn', label:'Cannabis today',
+      main:'Wait at least 2 hours after smoking. Postpone if impaired',
+      detail:'<ul><li>Ask everyone: product, route, amount, last use. No routine drug test</li><li><strong>Impaired:</strong> postpone elective surgery</li><li><strong>Smoked:</strong> wait at least 2 hours, because of heart attack risk</li><li><strong>Edibles:</strong> no set interval. Effects start later and last longer</li><li>Expect possible higher anesthetic needs, more pain and more nausea. Vomiting from cannabis: full stomach</li></ul>',
+      cite:'ASRA Pain Medicine cannabis guideline 2023 (doi:10.1136/rapm-2022-104013); the full-stomach advice is common practice.'});
   }
 
   function renderDoSInfection() {
     title('Infection — day-of changes');
-    rec({tone:'danger', label:'Fever in adult (≥ 38.0°C / 100.4°F)',
-      main:'CANCEL elective. Identify source before proceeding.',
-      detail:'Fever pre-op is rarely benign in adults. Differential: respiratory infection, UTI, viremia, cellulitis, occult abscess, drug fever, sepsis, malignancy.<br><br>Even mild fever + planned implant/prosthesis = absolute cancellation (high SSI consequence).<br><br>Mild post-vaccination fever &lt; 24 h: discuss with surgeon; some proceed, some delay 48 h.<br><br>Workup: CBC, BMP, UA, blood cultures if appearing toxic, CXR if respiratory symptoms.'});
-    rec({tone:'warn', label:'Pediatric fever — slightly different threshold',
-      main:'Fever + URI: delay elective per pediatric standards',
-      detail:'Children commonly have low-grade fevers with viral illness. Threshold to cancel elective: fever ≥ 38.5°C OR fever + lower respiratory symptoms OR fever + ill appearance. Asymptomatic child with low-grade fever (38.0-38.4°C) without URI symptoms: discuss with surgical team.'});
+    rec({tone:'danger', label:'Adult with fever (38.0°C / 100.4°F or higher)',
+      main:'Postpone elective surgery and look for the source',
+      detail:'<ul><li>Chest, urine, skin, lines, teeth, abdomen, recent travel or contacts</li><li><strong>Implant or prosthesis planned:</strong> postpone, even for a low fever</li><li><strong>Recent vaccine and otherwise well:</strong> discuss with the surgeon. Many wait a day or two</li><li><strong>Looks ill:</strong> check for sepsis now</li></ul>No trial sets a temperature cutoff.',
+      cite:'CDC surgical site infection guideline 1999 (doi:10.1086/501620); the cutoff is common practice.'});
+    rec({tone:'warn', label:'Child with fever',
+      main:'38.5°C or higher, chest signs, or looks ill: postpone',
+      detail:'<ul><li><strong>38.0–38.4°C and well:</strong> discuss with the surgeon and parents. Recheck the temperature</li><li>Any fever plus a wet cough or wheeze: postpone</li></ul>',
+      cite:'Common practice; COLDS validation, 2022 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9611335/).'});
     rec({tone:'danger', label:'🛑 HARD STOP — suspected sepsis',
-      main:'CANCEL elective. RESUSCITATE and treat before any non-life-saving surgery.',
-      detail:'qSOFA ≥ 2 (RR ≥ 22, altered mentation, SBP ≤ 100), or SIRS + suspected infection. Lactate, blood cultures, antibiotics within 1 hour, IV fluids, ICU admission. Source-control surgery (e.g., abscess drainage) proceeds urgently after initial resuscitation — but that\'s NOT "elective surgery on a septic patient," that\'s sepsis source control.<br><br>"Elective hernia repair in a patient who happens to be septic" = absolute cancellation.'});
-    rec({tone:'warn', label:'Surgical site concerns',
-      main:'Skin breakdown, cellulitis, drainage near operative site = CANCEL elective for clean procedures',
-      detail:'Especially for implant surgery (joint replacement, hardware, vascular grafts, pacemaker) — proceeding with active infection nearby risks catastrophic device infection. Even subtle findings (small abrasion over knee planned for TKA) warrant ID/surgeon discussion before proceeding.'});
+      main:'Postpone elective surgery. Resuscitate and treat',
+      detail:'<ul><li><strong>Do not rely on qSOFA alone to screen.</strong> The 2026 guideline prefers NEWS, NEWS2, MEWS or SIRS</li><li>Lactate, and cultures before antibiotics if that causes no real delay</li><li><strong>Antibiotics within 1 hour</strong> for shock or likely sepsis. If sepsis is only possible and there is no shock, take up to 3 hours to work it out</li><li><strong>Low pressure or high lactate:</strong> crystalloid, at least 30 mL/kg in the first 3 hours, reassessing as you go. Norepinephrine first, MAP goal about 65</li><li>Surgery to control the source is urgent. Do not wait for normal numbers</li></ul>',
+      cite:'Surviving Sepsis Campaign 2026 (doi:10.1097/CCM.0000000000007075).'});
+    rec({tone:'warn', label:'Skin infection or breakdown',
+      main:'Infection near the site: postpone clean elective surgery',
+      detail:'<ul><li>CDC advises treating infection <strong>anywhere</strong> in the body before elective surgery</li><li>Matters most for joints, hardware, grafts and pacemakers</li><li>Small abrasion: show the surgeon before the patient leaves pre-op</li><li>Also stops a neuraxial or peripheral block through that skin</li></ul>',
+      cite:'CDC surgical site infection guideline 1999 (doi:10.1086/501620); the block advice is common practice.'});
     rec({tone:'warn', label:'Established guidance · recent COVID-19 infection',
       main:'Elective surgery: no surgery within 2 weeks; risk assessment at 2–7 weeks.',
       detail:'<ul><li>Determine infectiousness separately using a time- and symptom-based approach with infection prevention.</li><li>Within 2 weeks of infection: defer elective surgery.</li><li>At 2–7 weeks: assess age, comorbidity, frailty, severity, ongoing symptoms, vaccination, surgical complexity and consequences of delay. Only low-risk patients having low-risk procedures should be scheduled in this interval after shared decision-making.</li><li>Beyond 7 weeks: consider further delay for ongoing symptoms or other risk factors.</li></ul>Urgent/time-sensitive cases require a separate multidisciplinary risk-benefit decision. Other respiratory infections require their own assessment.',
@@ -2105,21 +2138,27 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderDoSOther() {
     title('Other — day-of changes');
-    rec({tone:'warn', label:'Positive pregnancy test on screening',
-      main:'CANCEL elective. Discuss with patient + surgeon + OB.',
-      detail:'Even early pregnancy: avoid teratogenic medications, NSAIDs, ionizing radiation, certain antibiotics. First-trimester surgery has higher miscarriage risk. Most elective surgery can wait.<br><br>Urgent/emergent: proceed with informed consent, minimize teratogenic exposures, fetal monitoring if &gt; 24 weeks, lateral tilt for &gt; 20 weeks, anticipate physiologic changes (FRC, MAC, increased aspiration risk).<br><br>See pregnancy testing section for handling declined tests and counseling.'});
-    rec({tone:'warn', label:'New bruising / petechiae / suspected bleeding disorder',
-      main:'CBC with platelet count, coags, before any neuraxial or major surgery',
-      detail:'New bruising of unclear cause: differential includes thrombocytopenia (ITP, drug-induced, sepsis, TTP), platelet dysfunction (drug, uremia), coagulopathy (liver disease, vitamin K deficiency, DIC), vascular (Cushings, NAI). Workup before proceeding — platelet count is fast and definitive for the most common causes.'});
-    rec({tone:'warn', label:'Patient missed home medications',
-      main:'Depends on the medication — some are critical, some don\'t matter',
-      detail:'<strong>Critical to take or replace</strong>: insulin (long-acting), antiseizure meds (give IV if missed), steroids (continue or replace chronic therapy; assess adrenal insufficiency risk and stress coverage separately), Parkinson\'s meds (significant rigidity/aspiration risk if missed; consider transdermal rotigotine), thyroid hormone (one missed dose typically OK; chronic missed = delay if symptomatic), anti-rejection meds (transplant — call transplant team).<br><br><strong>Should have held</strong>: ACEi/ARB (per Stop-or-Not, both strategies defensible), SGLT2 (problem only if not held — check β-OHB).<br><br><strong>Doesn\'t matter for one dose</strong>: statins, aspirin (if for primary prevention), most antihypertensives other than the above.'});
-    rec({tone:'warn', label:'Family member with same-day acute illness',
-      main:'Pediatric patient: low threshold to delay (occult URI/exposure)',
-      detail:'Child whose sibling/parent has active viral illness today: consider proxy for unrecognized exposure. If the child has any symptoms (even subtle), lean toward delay. For asymptomatic children: discuss with parents and surgeon; many proceed with caution. Watch carefully intraop for new respiratory symptoms.'});
-    rec({tone:'info', label:'When the gestalt is "off" but you can\'t articulate why',
-      main:'Trust it. Discuss with the attending. Consider delay.',
-      detail:'Experienced anesthesiologists develop pattern recognition that precedes conscious analysis. If something feels wrong about a case — patient looks sicker than they should, story doesn\'t add up, vital signs not quite right — that signal is real and worth honoring. Better to delay a case you ultimately could have done than to proceed with one you should have delayed.'});
+    rec({tone:'warn', label:'Positive pregnancy test',
+      main:'Tell the patient privately. Postpone elective surgery',
+      detail:'<ul><li><strong>Elective:</strong> wait until after delivery</li><li><strong>Needed surgery:</strong> never deny or delay it because of pregnancy, in any trimester</li><li>Call obstetrics. No anesthetic in current use has been shown to cause birth defects in humans at usual doses</li><li><strong>Fetal heart:</strong> before viability, check by Doppler before and after. Once viable, monitor heart rate and contractions before and after at minimum. Monitoring during surgery is case by case</li><li>From about 20 weeks: tilt left. Avoid NSAIDs from 20 weeks. Expect faster desaturation and higher aspiration risk</li></ul>',
+      cite:'ACOG Committee Opinion 775 (https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/04/nonobstetric-surgery-during-pregnancy); NSAID limit per FDA 2020.'});
+    rec({tone:'warn', label:'New bruising or petechiae',
+      main:'CBC and coagulation tests before a neuraxial block or major surgery',
+      detail:'<ul><li>Low platelets, antiplatelet or anticoagulant drugs, liver disease, sepsis, DIC, inherited disorder</li><li>Ask about nosebleeds, gums, dental work, past surgery and family</li><li>A normal platelet count and PT/PTT do not rule out platelet dysfunction or von Willebrand disease</li><li>Unexplained bruising in a child or vulnerable adult: consider abuse</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'Missed home medicines',
+      main:'Some must be given today',
+      detail:'<ul><li><strong>Give or replace now:</strong> beta blocker, clonidine, seizure medicine, Parkinson medicine, long-term steroid, transplant medicine, methadone or buprenorphine, basal insulin (type 1 diabetes above all), aspirin after a stent unless held on purpose</li><li><strong>Give if you can:</strong> statin, inhalers</li><li><strong>One missed dose rarely matters:</strong> thyroid, most other blood pressure pills</li><li><strong>Do not start a new beta blocker today.</strong> It raised mortality</li><li><strong>Took an SGLT2 inhibitor:</strong> check ketones</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 7 (beta blockers, statins, aspirin); the rest is common practice.',
+      related:[{label:'Steroids', render:renderSteroids}]});
+    rec({tone:'warn', label:'Sick family member',
+      main:'The patient may be next. Look for symptoms',
+      detail:'<ul><li>Any symptoms, even mild: treat as a cold on the way, and lean toward postponing elective surgery</li><li>No symptoms: most proceed. Tell the family what to watch for</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'info', label:'Something feels off',
+      main:'Stop and say so',
+      detail:'<ul><li>Repeat the vitals and exam. Reread the chart. Ask a colleague to look</li><li>A short delay costs little</li></ul>',
+      cite:'Clinical judgment.'});
   }
 
   // ============ BY QUESTION ============
@@ -2404,54 +2443,64 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'PFTs', sub:'Rarely change management', onClick:()=>go('PFTs','f',renderTestPFTs)},
       {title:'BNP / hs-troponin', sub:'Risk stratification in selected patients', onClick:()=>go('Biomarkers','n',renderBiomarkers)}
     ]));
-    note('Adapted from 2024 AHA/ACC NCS, 2012 ASA Practice Advisory for Preanesthesia Evaluation, NICE 2016.');
+    note('Sources: 2024 AHA/ACC NCS, 2027 ASA preoperative advisory (glucose and hemoglobin), 2012 ASA Practice Advisory, NICE 2016.');
     rec({tone:'warn', label:'⚠ Commonly missed — labs & testing',
       main:'Patterns easy to walk past — and the "what would change?" gate',
-      detail:'<ul><li><strong>Severe anemia (Hgb 7-9) framed as "chronic" in EHR</strong> — even if truly chronic, it still affects periop tolerance. Type & screen, transfusion threshold discussion, evaluate the etiology; consider iron only when deficiency is established and treatment can help.</li><li><strong>Unexplained iron-deficiency anemia</strong> — assess the cause, including GI bleeding/malignancy. AGA recommends bidirectional endoscopy for men and postmenopausal women with IDA, and suggests it conditionally in premenopausal women. Coordinate workup and elective timing with the surgeon; do not automatically delay time-sensitive surgery (AGA 2020, PMID 32810434).</li><li><strong>Sickle trait vs disease confusion</strong> — patient says "I have sickle cell" → could be trait (largely irrelevant) or disease (major implications). Confirm with hemoglobin electrophoresis if uncertain. SS disease: avoid hypoxia, dehydration, acidosis, hypothermia.</li><li><strong>Thrombocytopenia from new alcohol use or new drug</strong> — Plt 80-120 in a previously normal patient warrants quick workup before high-bleed surgery. Cause changes management (ITP vs drug vs liver).</li><li><strong>Pre-op INR drawn while still on warfarin</strong> — INR 2.5 on warfarin tells you the warfarin\'s working, not whether the patient can be operated on. Hold warfarin and recheck before assuming coagulopathy.</li><li><strong>Hyperkalemia on day-of labs not connected to ACEi + recent NSAIDs + AKI</strong> — common combination, common cause. K+ 5.8 day-of: review meds, check creatinine trend, identify the cause before treating.</li></ul><hr style="margin:12px 0;border:0;border-top:1px solid #ccc"><strong>The "what would change?" gate:</strong> Before ordering any test, ask: <em>if this result comes back abnormal, will I do anything differently?</em> Reflexive pre-op echo, stress test, PFTs, CXR for patients where the result wouldn\'t change anesthetic plan or surgical decision wastes time and money and often produces incidental findings that delay care. Test only when the result drives a decision.'});
+      detail:'<ul><li><strong>Severe anemia (Hgb 7-9) framed as "chronic" in EHR</strong> — even if truly chronic, it still affects periop tolerance. Type & screen, transfusion threshold discussion, evaluate the etiology; consider iron only when deficiency is established and treatment can help.</li><li><strong>Unexplained iron-deficiency anemia</strong> — assess the cause, including GI bleeding/malignancy. AGA recommends bidirectional endoscopy for men and postmenopausal women with IDA, and suggests it conditionally in premenopausal women. Coordinate workup and elective timing with the surgeon; do not automatically delay time-sensitive surgery (AGA 2020, PMID 32810434).</li><li><strong>Sickle trait vs disease confusion</strong> — patient says "I have sickle cell" → could be trait (largely irrelevant) or disease (major implications). Confirm with hemoglobin electrophoresis if uncertain. SS disease: avoid hypoxia, dehydration, acidosis, hypothermia.</li><li><strong>Thrombocytopenia from new alcohol use or new drug</strong> — Plt 80-120 in a previously normal patient warrants quick workup before high-bleed surgery. Cause changes management (ITP vs drug vs liver).</li><li><strong>Pre-op INR drawn while still on warfarin</strong> — INR 2.5 on warfarin tells you the warfarin\'s working, not whether the patient can be operated on. Hold warfarin and recheck before assuming coagulopathy.</li><li><strong>Hyperkalemia on day-of labs not connected to ACEi + recent NSAIDs + AKI</strong> — common combination, common cause. K+ 5.8 day-of: review meds, check creatinine trend, identify the cause before treating.</li></ul><hr style="margin:12px 0;border:0;border-top:1px solid #ccc"><strong>The "what would change?" gate:</strong> Before ordering any test, ask: <em>if this result comes back abnormal, will I do anything differently?</em> Reflexive pre-op echo, stress test, PFTs, CXR for patients where the result wouldn\'t change anesthetic plan or surgical decision wastes time and money and often produces incidental findings that delay care. Test only when the result drives a decision.',
+      cite:'AGA 2020 (PMID 32810434) for iron deficiency; 2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); the rest is common practice.'});
   }
 
   function renderTestECG() {
     title('Pre-op ECG — when?');
-    rec({tone:'success', label:'2024 AHA/ACC — REASONABLE to obtain',
-      main:'Known CVD, significant arrhythmia, PAD, cerebrovascular disease, or other significant structural heart disease undergoing elevated-risk surgery',
-      detail:'Class 2a. Useful as a baseline to compare postop if MINS is suspected.',
-      cite:'2024 AHA/ACC NCS Recommendation.'});
+    rec({tone:'success', label:'Reasonable',
+      main:'Known heart disease or symptoms, before elevated-risk surgery',
+      detail:'<ul><li>Coronary disease, significant arrhythmia, PAD, cerebrovascular disease, structural heart disease, or symptoms of any of these</li><li>Class 2a. New abnormalities deserve follow-up (also Class 2a)</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 4.1.'});
     rec({tone:'warn', label:'May be considered',
-      main:'Asymptomatic patient without known CVD undergoing elevated-risk surgery, especially age ≥65',
-      detail:'Class 2b. Yield is low in truly asymptomatic patients but a baseline can be helpful in older patients with cardiovascular risk factors.'});
-    rec({tone:'danger', label:'Routine ECG NOT recommended',
-      main:'Asymptomatic patients undergoing LOW-risk surgery (cataract, endoscopy, minor superficial)',
-      detail:'Class 3 (No Benefit). Unnecessary preop ECGs lead to false-positive findings, delays, and downstream testing without improving outcomes.',
-      cite:'2024 AHA/ACC; NICE 2016.'});
-    rec({tone:'info', label:'How recent is recent enough?',
-      main:'Within 1 year if stable; within 1-3 months if known active CVD',
-      detail:'A stable patient with a normal ECG within the past year usually doesn\'t need a repeat. Active CVD, new symptoms, or recent intervention warrant a fresh tracing.'});
+      main:'No symptoms, no known heart disease, elevated-risk surgery',
+      detail:'Class 2b. The guideline gives no age cutoff for this group.',
+      cite:'2024 AHA/ACC guideline, section 4.1.'});
+    rec({tone:'danger', label:'Not recommended',
+      main:'No symptoms, low-risk surgery',
+      detail:'Class 3, no benefit. Cataract, endoscopy, minor skin surgery. False positives cause delay.',
+      cite:'2024 AHA/ACC guideline, section 4.1; NICE 2016.'});
+    rec({tone:'info', label:'How old can it be?',
+      main:'Stable: many accept 12 months. New symptoms or a cardiac event since: repeat it',
+      detail:'Follow your local rule.',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderTestEcho() {
     title('Pre-op echo — when?');
-    rec({tone:'success', label:'Reasonable',
-      main:'Dyspnea of unknown origin · suspected new or worsening HF · suspected significant valvular disease · prior echo &gt;1 year ago in known significant disease',
-      detail:'2024 AHA/ACC Class 2a. The classic case: undiagnosed murmur or dyspnea before major surgery.'});
-    rec({tone:'warn', label:'May be considered',
-      main:'Severe asymptomatic AS or AR if no echo in the past year',
-      detail:'Even asymptomatic severe AS warrants knowing the current severity before major NCS.'});
-    rec({tone:'danger', label:'Routine echo NOT recommended',
-      main:'Asymptomatic stable patient with stable known disease + recent prior echo',
-      detail:'Class 3. If the patient\'s clinical status hasn\'t changed and they have a recent echo, repeat is not indicated. Don\'t order to "check the box" — order to answer a clinical question.'});
-    rec({tone:'info', label:'Stress echo or other functional testing',
-      main:'See the Cardiac work-up → Stress test page',
-      detail:'Functional testing has different indications — generally reserved for elevated-risk patients with poor functional capacity where results would change management.'});
+    rec({tone:'success', label:'Recommended',
+      main:'New dyspnea, signs of heart failure, or suspected worse heart function',
+      detail:'Class 1.',
+      cite:'2024 AHA/ACC guideline, section 4.2.'});
+    rec({tone:'success', label:'Recommended — valve disease',
+      main:'Suspected moderate or severe stenosis or regurgitation, before elevated-risk surgery',
+      detail:'<ul><li>Class 1. The classic case is a new systolic murmur</li><li>Known disease: an echo within 12 months may do if symptoms have not changed</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.4.',
+      related:[{label:'Severe AS', render:renderRFSevereAS}]});
+    rec({tone:'warn', label:'Reasonable',
+      main:'Known heart failure with worse symptoms',
+      detail:'Class 2a.',
+      cite:'2024 AHA/ACC guideline, section 4.2.'});
+    rec({tone:'danger', label:'Not recommended',
+      main:'Stable, no symptoms',
+      detail:'Class 3, no benefit. Do not order one just to have a recent ejection fraction.',
+      cite:'2024 AHA/ACC guideline, section 4.2.'});
   }
 
   function renderTestCBC() {
     title('CBC — when?');
     rec({tone:'success', label:'Reasonable',
-      main:'Anticipated significant blood loss · known/suspected anemia · symptoms suggesting anemia · chronic disease',
-      detail:'Preoperative anemia is associated with worse outcomes. For major surgery, obtain CBC early enough to assess and treat the underlying cause rather than waiting for the day of surgery.'});
+      main:'Surgery with real blood-loss risk, known or suspected anemia, or bleeding history',
+      detail:'<ul><li>Low: under 12 g/dL in women, under 13 in men (2027 ASA). Consider iron and tranexamic acid</li><li>Order it weeks ahead, not on the day. That leaves time to treat</li></ul>',
+      cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371).'});
     rec({tone:'warn', label:'Not routinely needed',
-      main:'Asymptomatic healthy patient undergoing low-blood-loss surgery',
-      detail:'For ASA I-II patients having minor surgery (cataract, hand, hernia, endoscopy), routine CBC has low yield.'});
+      main:'Healthy patient, little blood loss expected',
+      detail:'Cataract, hand, simple hernia, endoscopy.',
+      cite:'2012 ASA Practice Advisory; NICE 2016.'});
     rec({tone:'info', label:'Hb transfusion thresholds (general)',
       main:'Use setting-specific RBC thresholds, not a universal postoperative target',
       detail:'<ul><li>Hemodynamically stable adults: consider RBC transfusion at Hb &lt;7 g/dL; AABB 2023 allows 7.5 for cardiac surgery and 8 for orthopedic surgery or preexisting cardiovascular disease. Assess symptoms and clinical context.</li><li>Acute MI: AABB 2025 conditionally suggests a liberal strategy when Hb &lt;10 g/dL (low-certainty evidence); MINT did not establish statistically significant superiority but harm from restriction could not be excluded. This is not a stable-CAD rule.</li><li>Active hemorrhage or hemodynamic compromise: transfuse according to bleeding and physiologic assessment rather than waiting for a numeric Hb trigger.</li></ul>',
@@ -2466,55 +2515,66 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('BMP / chem — when?');
     rec({tone:"warn",label:"Local HD memo",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Local practice memo on dialysis patients having surgery (in effect; reported by the author 12/30/2026), unpublished.",related:[{label:"Local HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Local HD: timing",render:renderESRDTiming}]});
     rec({tone:'success', label:'Reasonable',
-      main:'CKD · DM · HTN on diuretics or RAS inhibitors · age &gt;65 · anticipated significant fluid shifts · diuretic use',
-      detail:'Higher pre-test probability of abnormality + result actionable = order it.'});
+      main:'Kidney disease, diabetes, diuretic, ACE inhibitor or ARB, digoxin, or large fluid shifts',
+      detail:'<ul><li>Age alone is a weak reason</li><li><strong>Glucose or HbA1c:</strong> consider with diabetes, prediabetes or risk factors before moderate or major surgery. Glucose above 180 or HbA1c 8% or higher: consider optimizing</li></ul>',
+      cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); NICE 2016.'});
     rec({tone:'warn', label:'Not routinely needed',
-      main:'Young healthy patient on no relevant medications undergoing minor surgery',
-      detail:'Yield is very low (&lt;1% clinically meaningful findings) in healthy asymptomatic patients.'});
+      main:'Healthy patient, no relevant medicines, minor surgery',
+      detail:'Results rarely change care.',
+      cite:'2012 ASA Practice Advisory; NICE 2016.'});
     rec({tone:'info',label:'Local practice — non-HD',
       main:'Potassium above 5.0 mEq/L prompts review, not automatic cancellation.',
       detail:'Reported practice; the elective HD-specific memo is separate. No formal non-HD cutoff supplied.',
+      cite:'Local practice, clinician-reported.',
       related:[{label:'Day-of metabolic assessment',render:renderDoSMetab},{label:'Local HD memo',render:renderESRDLabs}]});
     rec({tone:'info', label:'Potassium — general clinical guidance',
       main:'Baseline, trajectory, ECG, renal function and operative urgency matter; no universal ESRD clearance threshold.',
       detail:'Investigate elevated potassium and address clinically significant abnormalities before elective surgery. Review medication and sampling factors, renal function and acid-base status. Urgent surgery requires an individualized monitored plan and appropriate nephrology support. See acute hyperkalemia guidance.',
+      cite:'Common practice; Fielding-Singh Anesthesiology 2025 for dialysis patients.',
       related:[
         {label:'ESRD K+ management (full detail with caveats)', render:renderESRDLabs},
         {label:'Day-of acute hyperkalemia (non-ESRD vs ESRD)', render:renderDoSMetab}
       ]});
-    rec({tone:'info', label:'Na+ thresholds',
-      main:'Severe hyponatremia (&lt;125) or hypernatremia (&gt;155) → address before elective',
-      detail:'Mild abnormalities (Na 130-135 or 145-150) generally don\'t require delay. Severe abnormalities raise concern for confusion/seizures, fluid imbalance, or underlying disease.'});
+    rec({tone:'info', label:'Sodium',
+      main:'Below 125 or above 150: postpone elective surgery and correct slowly',
+      detail:'<ul><li><strong>125–129:</strong> find the cause and weigh the surgery</li><li><strong>130–134 or 146–150, stable, no symptoms:</strong> usually proceed</li><li>Low sodium goes with worse outcomes after surgery. It is not clear that correcting it helps</li></ul>These cutoffs are common practice. No trial sets them.',
+      cite:'Common practice; Preoperative hyponatremia, meta-analysis 2023 (https://academic.oup.com/jcem/article/108/5/1254/6874960).'});
   }
 
   function renderTestCoags() {
     title('Coags (PT/PTT/INR) — when?');
-    rec({tone:'success', label:'Indicated',
-      main:'Known bleeding disorder · liver disease · anticoagulants · history suggesting bleeding diathesis',
-      detail:'Specific situations where the result is needed for decision-making. INR for warfarin patients before bridging or proceeding. PT/PTT for known coagulopathy.'});
+    rec({tone:'success', label:'Useful',
+      main:'Bleeding history, liver disease, warfarin, or a known bleeding disorder',
+      detail:'<ul><li>INR for warfarin</li><li>A normal PT and PTT do not rule out von Willebrand disease or a platelet problem</li></ul>',
+      cite:'2012 ASA Practice Advisory; NICE 2016; the von Willebrand point is general knowledge.'});
     rec({tone:'danger', label:'Routine coags NOT recommended',
       main:'Asymptomatic patient without bleeding history or specific risk factor',
       detail:'Routine PT/PTT have very low yield in asymptomatic patients and the false-positive rate is meaningful (delays, unnecessary work-up). Bleeding history (gums, easy bruising, prolonged bleeding after dental work or prior surgery, family history) is more sensitive than routine labs.',
       cite:'2012 ASA Practice Advisory; NICE 2016.'});
-    rec({tone:'info', label:'DOACs do NOT meaningfully change PT/PTT',
-      main:'PT/PTT can be falsely normal in DOAC users at therapeutic levels',
-      detail:'Specific anti-Xa assays or dilute thrombin time for dabigatran are needed for quantitative assessment. See AC section for timing-based approach instead.'});
+    rec({tone:'info', label:'DOACs — a normal PT and PTT do not clear the patient',
+      main:'Go by the drug, last dose and kidney function',
+      detail:'<ul><li>PT and PTT can be normal with a real drug level, especially with apixaban</li><li><strong>Dabigatran:</strong> a normal thrombin time rules out a meaningful level</li><li><strong>Apixaban, rivaroxaban, edoxaban:</strong> ask for an anti-Xa level calibrated to that drug</li></ul>',
+      cite:'DOAC laboratory review 2014 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4167772); ASRA 2025.'});
   }
 
   function renderTestTS() {
     title('Type & screen / crossmatch');
-    rec({tone:'info', label:'Type & screen',
-      main:'When expected blood loss is moderate or transfusion is plausible',
-      detail:'Crossmatched units can be released in ~10 min from a T&S in most labs. Cheaper and faster than full crossmatch for most cases.'});
-    rec({tone:'warn', label:'Crossmatch in advance',
-      main:'When expected transfusion is likely (vascular, cardiac, major spine, major GYN, major hepatobiliary)',
-      detail:'Number of units depends on procedure. Major spine fusion: 2-4 units. AAA repair: 2-6. Major liver: 4+. Discuss with surgical team.'});
-    rec({tone:'info', label:'Maximum surgical blood ordering schedule (MSBOS)',
-      main:'Many institutions have procedure-specific T&S vs crossmatch protocols',
-      detail:'Follow your institutional MSBOS. Reduces over-ordering and improves blood bank efficiency.'});
-    rec({tone:'success', label:'No T&S needed',
-      main:'Minor surgery with negligible blood loss expected',
-      detail:'Cataract, minor superficial surgery, most endoscopy, MAC cases — no T&S.'});
+    rec({tone:'info', label:'Type and screen',
+      main:'Transfusion is possible but not likely',
+      detail:'<ul><li>With a negative screen, matched blood is usually ready within minutes. Ask your blood bank</li><li><strong>Positive screen:</strong> finding blood can take hours or longer. Do not start elective surgery until it is available</li><li>Lasts 3 days if transfused or pregnant in the last 3 months</li></ul>',
+      cite:'AABB rule quoted by UC Davis (https://health.ucdavis.edu/blog/lab-best-practice/the-pre-operative-type-and-screen-why-timing-is-everything/2018/09); the rest is common practice.'});
+    rec({tone:'warn', label:'Crossmatch ahead',
+      main:'Transfusion is likely, or the antibody screen is positive',
+      detail:'<ul><li>Use your hospital’s surgical blood order list for the number of units</li><li>Base it on the patient too: starting hemoglobin, blood thinners, redo surgery</li></ul>',
+      cite:'Blood order schedule study, Anesthesiology 2014 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4165815).'});
+    rec({tone:'info', label:'Surgical blood order list (MSBOS)',
+      main:'Tells you by procedure: nothing, screen, or crossmatch',
+      detail:'A list built from one hospital’s own data cut unnecessary orders. Lists do not transfer well between hospitals.',
+      cite:'Blood order schedule study, Anesthesiology 2014 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4165815).'});
+    rec({tone:'success', label:'Not needed',
+      main:'Little blood loss expected',
+      detail:'Cataract, minor skin surgery, most endoscopy.',
+      cite:'Blood order schedule study, Anesthesiology 2014 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4165815); examples are common practice.'});
   }
 
   function renderTestCXR() {
@@ -2523,25 +2583,32 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Asymptomatic patients regardless of age',
       detail:'Multiple guidelines: routine pre-op CXR has very low yield in asymptomatic patients. Findings that change management are rare; false-positives generate unnecessary work-up.',
       cite:'NICE 2016; ASA 2012 Practice Advisory; Choosing Wisely.'});
-    rec({tone:'warn', label:'Consider CXR',
-      main:'New respiratory symptoms · suspected pneumonia · known disease with recent change · age &gt;70 with relevant comorbidity',
-      detail:'Specific clinical indication, not age alone. Acute cough/fever/dyspnea is the most common appropriate indication.'});
-    rec({tone:'info', label:'Special situations',
-      main:'Suspected mediastinal mass, central line placement planning, suspected aspiration',
-      detail:'CT chest is often more useful than CXR for mediastinal pathology if the index of suspicion is high.'});
+    rec({tone:'warn', label:'Consider',
+      main:'New chest symptoms or signs, or known disease that has changed',
+      detail:'Order it for a clinical reason, not for age alone.',
+      cite:'2012 ASA Practice Advisory; ACP 2006 (PMID 16618955).'});
+    rec({tone:'info', label:'Mediastinal mass',
+      main:'Get a CT. A chest X-ray is not enough',
+      detail:'CT shows airway and vessel compression.',
+      cite:'Common practice, not from a guideline.',
+      related:[{label:'Mediastinal mass', render:renderRFMediastinal}]});
   }
 
   function renderTestPFTs() {
     title('PFTs — when?');
-    rec({tone:'warn', label:'Rarely change management',
-      main:'PFTs don\'t reliably predict pulmonary complications and rarely alter the anesthetic plan',
-      detail:'ACP guidelines and 2024 AHA/ACC: routine PFTs not recommended for risk stratification.'});
-    rec({tone:'success', label:'Useful in selected situations',
-      main:'Lung resection candidates · severe COPD requiring optimization · suspected severe restrictive disease · pre-existing dyspnea of unclear etiology',
-      detail:'Thoracic surgery patients almost always need PFTs (and often DLCO + exercise testing). Severe COPD where optimization could change risk. Unexplained dyspnea where the diagnosis would change management.'});
-    rec({tone:'info', label:'Better alternatives for general pulmonary risk',
-      main:'ARISCAT score, functional capacity (METs), smoking history, recent exacerbation, SpO2 on room air',
-      detail:'These bedside tools predict postop pulmonary complications better than PFTs in non-thoracic surgery. ARISCAT &gt;26 = elevated risk → consider lung-protective ventilation, regional anesthesia, postop incentive spirometry.'});
+    rec({tone:'danger', label:'Not routine',
+      main:'Do not order spirometry just to predict lung complications',
+      detail:'History and exam tell you as much for non-chest surgery.',
+      cite:'ACP 2006 (PMID 16618955).'});
+    rec({tone:'success', label:'Useful',
+      main:'Lung resection, or dyspnea or wheeze you cannot explain',
+      detail:'<ul><li>Lung resection: spirometry and DLCO</li><li>COPD or asthma: only if you cannot tell whether the patient is at their best</li></ul>',
+      cite:'ACP 2006 (PMID 16618955); lung resection testing is standard thoracic practice.'});
+    rec({tone:'info', label:'Better predictors',
+      main:'ARISCAT, SpO2 on room air, recent chest infection, functional status',
+      detail:'<ul><li><strong>ARISCAT:</strong> under 26 low (1.6%), 26–44 intermediate (13%), 45 or more high (42%)</li><li>Higher risk: lung-protective ventilation, full reversal, regional when it fits, early walking, deep breathing or incentive spirometry</li></ul>',
+      cite:'ARISCAT table (https://pmc.ncbi.nlm.nih.gov/articles/PMC9999721/table/t0001); ACP 2006 (PMID 16618955); ventilation and reversal advice is common practice.',
+      related:[{label:'ARISCAT', render:renderARISCAT}]});
   }
   // ============ REGIONAL (landing) ============
   function renderRegionalRoot() {
@@ -3350,71 +3417,82 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderMETs() {
-    title('Functional capacity — METs', 'Quick-reference table of activities.');
-    rec({tone:'info', label:'<1 MET',
-      main:'Patient cannot perform basic ADLs without assistance — bedbound or near-bedbound',
-      detail:''});
-    rec({tone:'warn', label:'1-4 METs',
-      main:'Activities of daily living, slow walking on level ground (2-3 mph), light housework',
-      detail:'<4 METs in 2024 AHA/ACC = elevated risk for major NCS; consider further testing if results would change management.'});
-    rec({tone:'success', label:'4-10 METs',
-      main:'Climbing one flight of stairs without stopping · walking briskly · golf · doubles tennis · light yard work',
-      detail:'≥4 METs = generally adequate functional reserve for most NCS without further cardiac testing.'});
-    rec({tone:'success', label:'&gt;10 METs',
-      main:'Strenuous activity — running, singles tennis, swimming laps, skiing',
-      detail:'Excellent functional reserve — no cardiac testing needed for most NCS in this population.'});
-    rec({tone:'info', label:'Source',
-      main:'2024 AHA/ACC NCS Guideline',
-      detail:'METs by patient self-report has limitations (subjective, prone to under- or over-estimation). For ambiguous cases, mDASI or full DASI is more reproducible.'});
+    title('Functional capacity — METs');
+    rec({tone:'warn', label:'Use a questionnaire, not a guess',
+      main:'DASI is preferred over asking about METs',
+      detail:'<ul><li>Class 2a: use a structured tool such as DASI before elevated-risk surgery</li><li>Poor capacity: under 4 METs, or DASI 34 or less</li><li>In the METS study, clinicians’ guesses missed most patients with poor fitness</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 3.2; Wijeysundera Lancet 2018.',
+      related:[{label:'Full DASI', render:renderDASI}, {label:'M-DASI, 4 questions', render:renderMDASI4Q}]});
+    rec({tone:'warn', label:'Under 4 METs',
+      main:'Self-care, slow walking on the flat, light housework',
+      detail:'Counts as poor capacity. Matters most with other risk factors and elevated-risk surgery.',
+      cite:'2024 AHA/ACC guideline.'});
+    rec({tone:'success', label:'4–10 METs',
+      main:'One flight of stairs or a hill without stopping, brisk walking, yard work',
+      detail:'Usually no further cardiac testing if symptoms are stable. Stairs are a rough guide: some studies used two flights for 4 METs.',
+      cite:'2024 AHA/ACC guideline; review 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9214434).'});
+    rec({tone:'success', label:'Over 10 METs',
+      main:'Running, singles tennis, lap swimming',
+      detail:'No further cardiac testing for capacity.',
+      cite:'2024 AHA/ACC guideline.'});
   }
 
   function renderMDASI4Q() {
-    title('mDASI — 4-question quick screen');
+    title('M-DASI — 4 questions');
     rec({tone:'info', label:'The 4 questions',
-      main:'Each "yes" = adequate functional capacity for that level',
-      detail:'<ol><li>"Can you walk indoors, like around the house?"</li><li>"Can you walk a block or two on level ground?"</li><li>"Can you climb a flight of stairs or walk up a hill?"</li><li>"Can you run a short distance?"</li></ol>'});
-    rec({tone:'success', label:'Interpretation',
-      main:'Affirmative answer to #3 (climb a flight or walk up a hill) = ≥4 METs',
-      detail:'This is the practical threshold for most adult NCS. If patient cannot answer yes to #3, consider further evaluation.'});
-    rec({tone:'info', label:'Validation',
-      main:'METS Study (Wijeysundera Lancet 2018)',
-      detail:'Showed that subjective METs by patient report poorly predicts cardiac outcomes — but the mDASI 4-item screen is a reasonable middle ground between full DASI and unstructured questioning.',
-      cite:'Wijeysundera Lancet 2018; 2024 AHA/ACC.'});
+      main:'Can you do these?',
+      detail:'<ol><li>Climb a flight of stairs or walk up a hill?</li><li>Do heavy work around the house, such as scrubbing floors or moving heavy furniture?</li><li>Do yard work, such as raking leaves, weeding or pushing a mower?</li><li>Do strenuous sports, such as swimming, singles tennis or basketball?</li></ol>',
+      cite:'Riedel, M-DASI, BJA 2021 (doi:10.1016/j.bja.2020.06.016); question list from ESAIC ENCORE (https://esaic.org/wp-content/uploads/2023/12/encore-appendix-12-m-dasi-4-q-v1-0-21dec20.pdf).'});
+    rec({tone:'success', label:'How to read it',
+      main:'More yes answers, better fitness',
+      detail:'<ul><li>In the METS study these four did as well as all 12 questions for spotting adequate fitness</li><li>Mostly no: do the full DASI. The 2024 guideline cutoff (34 or less) is for the full DASI, not this version</li></ul>',
+      cite:'Riedel, M-DASI, BJA 2021 (doi:10.1016/j.bja.2020.06.016); 2024 AHA/ACC guideline; the next step is a suggestion, not from the study.',
+      related:[{label:'Full DASI', render:renderDASI}]});
+    rec({tone:'info', label:'What was left out',
+      main:'A fifth useful question, about sexual relations, was dropped as sensitive',
+      detail:'It did no worse without it.',
+      cite:'Riedel, M-DASI, BJA 2021 (doi:10.1016/j.bja.2020.06.016).'});
   }
 
   function renderDASI() {
     title('Duke Activity Status Index (DASI) — 12 items');
     rec({tone:'info', label:'Calculator format',
       main:'12 weighted items; total score → estimated VO2 / METs',
-      detail:'<strong>Each "yes" earns the weighted points</strong>:<ul><li>1. Take care of yourself (eating, dressing, toilet) — 2.75</li><li>2. Walk indoors around the house — 1.75</li><li>3. Walk a block or two on level ground — 2.75</li><li>4. Climb a flight of stairs or walk up a hill — 5.5</li><li>5. Run a short distance — 8.0</li><li>6. Light work around the house (dusting, washing dishes) — 2.7</li><li>7. Moderate housework (vacuuming, sweeping floors) — 3.5</li><li>8. Heavy housework (scrubbing floors, moving furniture) — 8.0</li><li>9. Yard work (raking leaves, mowing) — 4.5</li><li>10. Sexual relations — 5.25</li><li>11. Moderate recreational activities (golf, bowling, dancing) — 6.0</li><li>12. Strenuous sports (swimming, singles tennis, football, basketball, skiing) — 7.5</li></ul><br><strong>Estimated VO2 = (0.43 × DASI) + 9.6 mL/kg/min</strong><br>To convert to METs: divide VO2 by 3.5'});
-    rec({tone:'info', label:'Interpretation',
-      main:'DASI &lt;34 = elevated risk of MACE/MINS',
-      detail:'In the METS Study cohort, DASI &lt;34 was associated with higher 30-day MACE/MINS rates. This corresponds roughly to inability to do moderate recreational activity or stair climbing.'});
+      detail:'<strong>Each "yes" earns the weighted points</strong>:<ul><li>1. Take care of yourself (eating, dressing, toilet) — 2.75</li><li>2. Walk indoors around the house — 1.75</li><li>3. Walk a block or two on level ground — 2.75</li><li>4. Climb a flight of stairs or walk up a hill — 5.5</li><li>5. Run a short distance — 8.0</li><li>6. Light work around the house (dusting, washing dishes) — 2.7</li><li>7. Moderate housework (vacuuming, sweeping floors) — 3.5</li><li>8. Heavy housework (scrubbing floors, moving furniture) — 8.0</li><li>9. Yard work (raking leaves, mowing) — 4.5</li><li>10. Sexual relations — 5.25</li><li>11. Moderate recreational activities (golf, bowling, dancing) — 6.0</li><li>12. Strenuous sports (swimming, singles tennis, football, basketball, skiing) — 7.5</li></ul><br><strong>Estimated VO2 = (0.43 × DASI) + 9.6 mL/kg/min</strong><br>To convert to METs: divide VO2 by 3.5<br><strong>This formula reads high.</strong> At a DASI of 34 it gives about 7 METs, but patients reached about 5 on exercise testing. Use the score, not the METs.',
+      cite:'DASI questionnaire (https://www.bjanaesthesia.org.uk/cms/10.1093/bja/aen310/attachment/d41f7af6-d7f6-4e6a-b0c9-9f632a355037/mmc1.pdf); accuracy: review 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9214434).'});
+    rec({tone:'info', label:'How to read it',
+      main:'34 or less = poor capacity',
+      detail:'<ul><li>Linked to more death or MI at 30 days in the METS study</li><li>A low score does not mean cancel. It means look at overall risk, then BNP or further testing if that would change the plan</li></ul>',
+      cite:'2024 AHA/ACC guideline, sections 3.2 and 4.3.'});
   }
 
   function renderRCRI() {
     title('Revised Cardiac Risk Index (RCRI)');
     rec({tone:'info', label:'Lee 1999 — six points',
       main:'1 point each for: high-risk surgery, history of IHD, HF, CVD, insulin-dependent DM, Cr &gt;2.0',
-      detail:'<ul><li>High-risk surgery: intrathoracic, intraperitoneal, suprainguinal vascular</li><li>History of IHD: prior MI, angina, positive stress test, ECG with Q waves</li><li>History of HF: pulm edema, paroxysmal nocturnal dyspnea, S3, bilateral rales, CXR with vascular redistribution</li><li>History of CVD: stroke or TIA</li><li>Pre-op insulin therapy for DM</li><li>Pre-op Cr &gt;2.0 mg/dL</li></ul>'});
-    rec({tone:'info', label:'Risk by score',
-      main:'30-day cardiac complication rate',
-      detail:'<ul><li>0 points: 0.4% (low risk)</li><li>1 point: 1.0%</li><li>2 points: 2.4%</li><li>≥3 points: ≥5.4% (elevated risk)</li></ul>RCRI is moderately discriminative but the absolute risks are dated — modern medication and care have improved outcomes since 1999.',
+      detail:'<ul><li>High-risk surgery: intrathoracic, intraperitoneal, suprainguinal vascular</li><li>History of IHD: prior MI, angina, positive stress test, ECG with Q waves</li><li>History of HF: pulm edema, paroxysmal nocturnal dyspnea, S3, bilateral rales, CXR with vascular redistribution</li><li>History of CVD: stroke or TIA</li><li>Pre-op insulin therapy for DM</li><li>Pre-op Cr &gt;2.0 mg/dL</li></ul>',
       cite:'Lee Circulation 1999.'});
-    rec({tone:'info', label:'2024 AHA/ACC integration',
-      main:'RCRI is one of several risk tools; combine with functional capacity + biomarkers',
-      detail:'Use RCRI ≥1 + poor functional capacity (&lt;4 METs) as a trigger for biomarker testing (BNP, hs-troponin) and possibly further cardiac evaluation.'});
+    rec({tone:'info', label:'Risk by score',
+      main:'The number depends on which study you quote',
+      detail:'<ul><li><strong>0 points:</strong> 0.4% (Lee 1999) · 3.9% (pooled, 2017)</li><li><strong>1 point:</strong> 0.9% · 6.0%</li><li><strong>2 points:</strong> 7% · 10.1%</li><li><strong>3 or more:</strong> 11% · 15%</li></ul>Lee counted major cardiac complications in the hospital. The pooled figures are MI, cardiac arrest or death at 30 days, and troponin testing finds more events.',
+      cite:'Lee Circulation 1999 (validation group); Canadian Cardiovascular Society 2017 (doi:10.1016/j.cjca.2016.09.008).'});
+    rec({tone:'info', label:'How to use it',
+      main:'2 or more points counts as elevated risk (2024 AHA/ACC)',
+      detail:'<ul><li>Combine it with the surgery, symptoms and functional capacity</li><li>It is one of several accepted tools. It tends to miss risk in vascular surgery</li></ul>',
+      cite:'2024 AHA/ACC guideline, sections 3.1 and 4.3; the vascular point is general knowledge.',
+      related:[{label:'BNP and troponin', render:renderBiomarkers}]});
   }
 
   function renderBiomarkers() {
     title('BNP / NT-proBNP / hs-troponin');
-    rec({tone:'info', label:'When to obtain',
-      main:'Patients ≥65 OR ≥45 with significant CVD undergoing elevated-risk NCS',
-      detail:'2024 AHA/ACC Class 2a: pre-op BNP/NT-proBNP improves risk prediction beyond RCRI and functional capacity.'});
-    rec({tone:'info', label:'Threshold values',
-      main:'BNP &gt;92 pg/mL · NT-proBNP &gt;300 pg/mL · hs-cTn elevated above ULN',
-      detail:'<ul><li>Elevated values associated with 2-4× higher MACE/MINS</li><li>Should trigger optimization, monitoring, and possibly cardiology consult</li><li>Doesn\'t automatically cancel surgery, but informs decision-making</li></ul>',
-      cite:'2024 AHA/ACC NCS.'});
+    rec({tone:'info', label:'When to get them',
+      main:'Before elevated-risk surgery, if the result would change the plan',
+      detail:'<ul><li><strong>Who:</strong> known cardiovascular disease, or age 65 or older, or age 45 or older with symptoms</li><li><strong>BNP or NT-proBNP:</strong> reasonable (Class 2a)</li><li><strong>Troponin:</strong> may be considered (Class 2b). Gives you a baseline for later</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 3.4.'});
+    rec({tone:'info', label:'What counts as high',
+      main:'BNP 92 or higher, or NT-proBNP 300 or higher (pg/mL)',
+      detail:'<ul><li>These are the Canadian cutoffs. The 2024 US guideline says the best cutoffs are not settled</li><li>Below them, about 5% had an MI or died within 30 days. Risk rises above them</li><li>High result: optimize, plan monitoring and troponins after surgery. It does not cancel surgery by itself</li></ul>',
+      cite:'Canadian Cardiovascular Society 2017 (doi:10.1016/j.cjca.2016.09.008); 2024 AHA/ACC guideline.'});
     rec({tone:'info', label:'Established guidance · postoperative troponin surveillance',
       main:'Consider troponin at 24 and 48 h after elevated-risk surgery in selected patients.',
       detail:'ACC/AHA 2024 (reaffirmed 2026), Class 2b: known CVD, CVD symptoms, or age ≥65 with cardiovascular risk factors. If elevated, evaluate ischemic vs nonischemic causes and arrange appropriate follow-up. Antithrombotic therapy may be considered after MINS in selected patients (Class 2b); weigh bleeding and surgical timing.',
@@ -3427,19 +3505,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderCardTesting() {
     title('Stress test or echo — when?');
-    rec({tone:'success', label:'Reasonable',
-      main:'Elevated-risk surgery + poor or unknown functional capacity + change in management likely',
-      detail:'Class 2a. The key phrase: "if the result would change management." Going through stress testing that produces no management change wastes time and may delay surgery.'});
-    rec({tone:'warn', label:'Specific scenarios',
-      main:'When stress testing genuinely helps',
-      detail:'<ul><li>Unknown/poor functional capacity + elevated-risk surgery + RCRI ≥1</li><li>Suspected significant CAD without recent evaluation</li><li>Suspected significant valvular disease without recent echo</li><li>Pre-vascular surgery in selected high-risk patients</li></ul>',
-      related:[
-        {label:'Severe AS', render: renderRFSevereAS, title:'Severe AS'}
-      ]});
-    rec({tone:'danger', label:'NOT recommended',
-      main:'Routine stress testing in asymptomatic patients · low-risk surgery · good functional capacity · within 1 year of normal study',
-      detail:'Class 3. Excessive testing increases costs, delays, and downstream interventions without improving outcomes.',
-      cite:'2024 AHA/ACC NCS.'});
+    rec({tone:'warn', label:'Stress test — may be considered',
+      main:'All three: elevated-risk surgery, poor or unknown capacity, and elevated risk on a tool',
+      detail:'<ul><li>Class 2b, down from 2a in 2014</li><li>Only if the result would change what you do</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 4.3.',
+      related:[{label:'Full DASI', render:renderDASI}, {label:'RCRI', render:renderRCRI}]});
+    rec({tone:'danger', label:'Stress test — not recommended',
+      main:'Low risk, low-risk surgery, or good capacity with stable symptoms',
+      detail:'Class 3, no benefit.',
+      cite:'2024 AHA/ACC guideline, section 4.3.'});
+    rec({tone:'danger', label:'No stress test while unstable',
+      main:'Unstable angina, decompensated heart failure, or BP 200/110 or higher',
+      detail:'Treat these first.',
+      cite:'2024 AHA/ACC guideline, section 4.3.'});
+    rec({tone:'info', label:'Echo',
+      main:'For new dyspnea, heart failure signs or a suspected valve lesion',
+      detail:'',
+      cite:'2024 AHA/ACC guideline.',
+      related:[{label:'Pre-op echo', render:renderTestEcho}, {label:'Severe AS', render:renderRFSevereAS}]});
   }
 
   function renderStents() {
