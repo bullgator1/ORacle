@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-90cb736">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-4bb104d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3380,7 +3380,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Start the decision flow', sub:'Identify device + surgery + plan', onClick:()=>go('Flow','f',renderCIEDFlowStep1)},
       {title:'Pacemaker quick reference', onClick:()=>go('Pacer','p',renderCIEDPacer)},
       {title:'ICD quick reference', onClick:()=>go('ICD','i',renderCIEDICD)},
-      {title:'Heart Rhythm Society 2020 zones', sub:'Risk classification', onClick:()=>go('HRZ','z',renderCIEDHRZ)},
+      {title:'High-risk zone for cautery', sub:'HRS/ASA 2011: the umbilicus is the dividing line', onClick:()=>go('HRZ','z',renderCIEDHRZ)},
       {title:'Magnet behavior', onClick:()=>go('Magnet','m',renderCIEDMagnet)},
       {title:'Pre-op CIED info to gather', onClick:()=>go('Info','n',renderCIEDInfo)},
       {title:'Intraop management', onClick:()=>go('Intraop','x',renderCIEDIntraop)},
@@ -3406,9 +3406,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderCIEDFlowStep2() {
     title('CIED flow — Step 2: surgical site + EMI risk');
-    rec({tone:'info', label:'Where is the surgery in relation to the device?',
-      main:'EMI risk = highest within 6 inches of pulse generator',
-      detail:'<ul><li><strong>&gt;6 inches from device</strong>: low EMI risk — usually no reprogramming needed</li><li><strong>&lt;6 inches from device</strong>: higher EMI risk — reprogramming or magnet often needed</li><li><strong>Surgery above umbilicus with monopolar cautery</strong>: moderate risk; magnet readily available</li><li><strong>Surgery below umbilicus or extremities</strong>: low risk — standard precautions</li></ul>'});
+    rec({tone:'info', label:'Where will monopolar cautery be used?',
+      main:'The umbilicus is the dividing line',
+      detail:'<ul><li><strong>Above the umbilicus</strong> (upper abdomen, chest, arms, head, neck): higher EMI risk. Plan for a magnet or reprogramming</li><li><strong>Below the umbilicus or leg</strong>: low EMI risk, with the return pad on the thigh or buttock</li><li>Risk is greatest when the current path passes within 6 inches of the generator <strong>or leads</strong></li><li>Being more than 6 inches away does not by itself make an above-umbilicus case low risk</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
     stage.appendChild(optGrid([
       {title:'Next step — manufacturer-specific plan', onClick:()=>go('Step 3','3',renderCIEDFlowStep3)}
     ]));
@@ -3423,7 +3424,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Pacemaker-dependent + high EMI risk', onClick:()=>renderCIEDFlowDecision('pacer_dep_high')},
       {title:'Pacemaker-dependent + low EMI risk', onClick:()=>renderCIEDFlowDecision('pacer_dep_low')},
       {title:'Non-dependent pacemaker + high EMI', onClick:()=>renderCIEDFlowDecision('pacer_indep_high')},
-      {title:'ICD + any surgery with monopolar', onClick:()=>renderCIEDFlowDecision('icd_emi')},
+      {title:'ICD + monopolar above umbilicus', onClick:()=>renderCIEDFlowDecision('icd_emi')},
       {title:'ICD + bipolar only or below umbilicus', onClick:()=>renderCIEDFlowDecision('icd_low')}
     ]));
   }
@@ -3452,13 +3453,13 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       title('ICD + EMI');
       rec({tone:'danger', label:'Plan: disable tachy therapy pre-op',
         main:'Reprogram OFF or use magnet over generator',
-        detail:'<ul><li>EMI can trigger inappropriate ICD shock</li><li>Disable tachy therapy: reprogram OFF or magnet over generator (magnet suspends therapy in most ICDs)</li><li>External defibrillator pads ON (anterior-posterior, away from device)</li><li>Continuous monitoring</li><li>Reprogram ON before leaving OR / PACU</li></ul>'});
+        detail:'<ul><li>EMI can trigger inappropriate ICD shock</li><li>Disable tachy therapy: reprogram OFF or magnet over generator (magnet suspends therapy in most ICDs)</li><li><strong>If also pacemaker-dependent:</strong> reprogram to asynchronous pacing. A magnet will not do this in an ICD</li><li>External defibrillator pads ON (anterior-posterior, away from device)</li><li>Continuous monitoring</li><li>Reprogram ON before leaving OR / PACU</li></ul>'});
     }
     if (scenario === 'icd_low') {
       title('ICD + low EMI');
       rec({tone:'success', label:'Plan: usually no changes',
         main:'Magnet immediately available',
-        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready.'});
+        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready; placing one as a precaution is a reasonable alternative.'});
     }
   }
 
@@ -3501,14 +3502,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderCIEDHRZ() {
-    title('HRS 2020 — EMI risk zones');
-    rec({tone:'info', label:'Risk zones by surgical site',
-      main:'Surgery location relative to pulse generator',
-      detail:'<ul><li><strong>Zone 1 (low risk)</strong>: surgery &gt;15 cm (6 inches) from pulse generator</li><li><strong>Zone 2 (moderate risk)</strong>: 8-15 cm from generator</li><li><strong>Zone 3 (high risk)</strong>: &lt;8 cm from generator</li></ul>'});
-    rec({tone:'info', label:'Management implications',
-      main:'Zone 1: standard. Zone 2: precautions. Zone 3: reprogram and/or magnet.',
-      detail:'Use as rough guide; combine with patient dependence and device type.',
-      cite:'HRS Expert Consensus 2020.'});
+    title('CIED — high-risk zone for cautery');
+    rec({tone:'warn', label:'Higher risk: above the umbilicus',
+      main:'Monopolar cautery on the upper abdomen, chest, arms, head or neck',
+      detail:'<ul><li>Risk is greatest when the current path crosses the generator or leads</li><li>Keep the current path more than 6 inches from the generator <strong>and the leads</strong></li><li><strong>ICD:</strong> suspend tachyarrhythmia detection, by magnet or programmer</li><li><strong>Pacemaker-dependent:</strong> asynchronous pacing is preferred for most procedures, by magnet or programmer</li><li><strong>Pacemaker-dependent with an ICD:</strong> needs a programmer. A magnet does not make an ICD pace asynchronously</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement, sections 3.2 and 3.8, Table 3.'});
+    rec({tone:'success', label:'Lower risk: below the umbilicus',
+      main:'Interference is unlikely with an upper-chest device and the return pad on the thigh or buttock',
+      detail:'<ul><li>Pacemaker: usually no reprogramming; go asynchronous only if significant inhibition is seen</li><li>ICD: a precautionary magnet is a reasonable alternative to no intervention</li><li>Lower extremity: neither reprogramming nor a magnet is considered mandatory</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
+    rec({tone:'info', label:'Every case',
+      main:'Magnet and external defibrillator immediately available; pulse waveform monitored',
+      detail:'<ul><li>Use bipolar, or short monopolar bursts</li><li>Place the return pad so current avoids the device and leads. For device-side arm surgery, put it on the same arm</li><li>Confirm the magnet response beforehand; some ICDs are programmed to ignore a magnet</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 7.'});
   }
 
   function renderCIEDMagnet() {
@@ -4584,7 +4590,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('cv-cied', 'CIED', renderCIED, ['Cardiac']);
   registerStep('cv-cied-pacer', 'CIED — pacemaker', renderCIEDPacer, ['Cardiac', 'CIED']);
   registerStep('cv-cied-icd', 'CIED — ICD', renderCIEDICD, ['Cardiac', 'CIED']);
-  registerStep('cv-cied-hrz', 'CIED — HRS zones', renderCIEDHRZ, ['Cardiac', 'CIED']);
+  registerStep('cv-cied-hrz', 'CIED — high-risk zone for cautery', renderCIEDHRZ, ['Cardiac', 'CIED']);
   registerStep('cv-cied-magnet', 'CIED — magnet behavior', renderCIEDMagnet, ['Cardiac', 'CIED']);
   registerStep('cv-cied-info', 'CIED — info to gather', renderCIEDInfo, ['Cardiac', 'CIED']);
   registerStep('cv-cied-intraop', 'CIED — intraop', renderCIEDIntraop, ['Cardiac', 'CIED']);

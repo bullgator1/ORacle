@@ -223,6 +223,7 @@
     [/2019 SOAP neuraxial-morphine monitoring consensus statement/, 'https://www.soap.org/assets/COE/SOAP%20Consensus%20Statement%20Neuraxial%20Opioids%202019.pdf'],
     [/Uppal multisociety 2023/, DOI+'10.1136/rapm-2023-104817'],
     [/ACC\/AHA valvular guideline \(Otto et al, Circulation 2021\)/, VALVE],
+    [/HRS\/ASA 2011 consensus(?: statement)?/, 'https://www.hrsonline.org/wp-content/uploads/2025/02/2011-HRS_ASA-Perioperative-Management_FullText.pdf'],
     [/2020 ASA practice advisory on perioperative management of CIEDs/, DOI+'10.1097/ALN.0000000000002821'],
     [/2023 ACC\/AHA\/ACCP\/HRS AF guideline/, PMC+'PMC11095842/'],
     [/INVICTUS \(Connolly et al, NEJM 2022\)/, DOI+'10.1056/NEJMoa2209051'],
