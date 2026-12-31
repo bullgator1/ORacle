@@ -65,7 +65,7 @@ const E = new Function('//' + now.slice(now.indexOf('PEDS DOSE ENGINE (START)'),
       for (const u of ['/peds/', '/peds/index.html', '/peds/?from=bookmark']) { await p.goto(base + u, { waitUntil: 'load' }); await p.waitForTimeout(700); assert.equal(await epi(p), '0.2 mg', 'offline ' + u); }
       await p.locator('.dose-rule[data-rule=epinephrine_arrest_iv] [data-q^="vial:"]').selectOption('0.1'); assert.equal(await p.locator('.dose-rule[data-rule=epinephrine_arrest_iv] .d-vol').innerText(), '2 mL of 0.1 mg/mL');
       assert.equal(raw(await p.evaluate(async () => (await fetch('./')).text())), now, 'offline copy is the new build, not the old one');
-      await p.goto(base + '/', { waitUntil: 'load' }); assert(await p.locator('.test-build-notice').isVisible(), 'home page and banner offline');
+      await p.goto(base + '/', { waitUntil: 'load' }); assert(await p.locator('#seg').isVisible(), 'home page offline');
       server = make(); await listen(server, port); await p.goto(base + '/peds/', { waitUntil: 'load' }); await p.waitForTimeout(700); assert.equal(await epi(p), '0.2 mg', 'back online');
       console.log(name, 'opened at ' + entry + ': update reaches the user on the next online load; doses and mL work offline from the new build'); await c.close(); }
     // 4b. Update through one address, then go offline at every other address: no old build anywhere

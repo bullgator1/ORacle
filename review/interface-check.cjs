@@ -31,7 +31,8 @@ const server=http.createServer((req,res)=>{
  for(const module of ['preop','procedures','peds','ob']){
   await page.goto(base+'/'+module+'/',{waitUntil:'load'});
   await page.waitForTimeout(700);
-  assert(await page.locator('#oracle-module-notice').isVisible(),module+' standalone notice');
+  assert((await page.locator('.oracle-build').innerText()).includes('Personal reference, not affiliated with any hospital'),module+' footer notice');
+  assert.equal(await page.locator('#oracle-module-notice').count(),0,module+' no top banner');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),module+' horizontal overflow');
  }
  await page.goto(base+'/peds/',{waitUntil:'load'});
@@ -64,10 +65,11 @@ const server=http.createServer((req,res)=>{
  }
  await page.goto(base+'/',{waitUntil:'load'});
  await page.waitForFunction(()=>['if-preop','if-proc','if-peds','if-ob'].every(id=>document.getElementById(id).contentDocument.readyState==='complete'));
- assert(await page.locator('.test-build-notice').isVisible());
+ assert.equal(await page.locator('.test-build-notice').count(),0,'no top banner');
  for(const app of ['preop','proc','peds','ob']){
   await page.locator('#seg button[data-app="'+app+'"]').click();
   assert(await page.locator('#if-'+app).isVisible());
+  assert((await page.frameLocator('#if-'+app).locator('.oracle-build').innerText()).includes('Personal reference, not affiliated with any hospital'),app+' footer notice');
  }
  await page.locator('#themeToggle').click();
  assert(['light','dark'].includes(await page.locator('html').getAttribute('data-theme')));
@@ -77,7 +79,7 @@ const server=http.createServer((req,res)=>{
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});
-  assert(await page.locator('.test-build-notice').isVisible());
+  assert(await page.locator('#seg').isVisible(),'home page offline');
   await context.setOffline(false);
  }
  console.log(engine.name(),width,'real-origin interface checks passed');
