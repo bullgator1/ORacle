@@ -144,8 +144,148 @@
     '.oracle-xref .ox-chip:before{content:"↗ ";opacity:.7}'+
     '.oracle-xref .ox-chip:hover{border-color:#2f6f6a;color:#2f6f6a;background:#f3f7f6}'+
     '.oracle-xref .ox-proc:hover{border-color:#6b2737;color:#6b2737;background:#f8f2f2}'+
-    '.oracle-xref .ox-peds:hover{border-color:#9a7b29;color:#9a7b29;background:#f8f5ec}';
+    '.oracle-xref .ox-peds:hover{border-color:#9a7b29;color:#9a7b29;background:#f8f5ec}'+
+    '.src-link{color:#2f6f6a;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}';
   (document.head||document.documentElement).appendChild(s);
+
+  // ---- source links ----
+  // Turns addresses, DOI, PMID and PMC numbers in a source line into links, and links named
+  // guidelines, papers and OpenAnesthesia summaries whose address was checked. Wording is kept.
+  // Textbooks and anything unclear stay as plain text.
+  var DOI='https://doi.org/', PM='https://pubmed.ncbi.nlm.nih.gov/', PMC='https://pmc.ncbi.nlm.nih.gov/articles/', OA='https://www.openanesthesia.org/keywords/';
+  var A24 = DOI+'10.1161/CIR.0000000000001285', AWY = DOI+'10.1097/ALN.0000000000004002', DASU = 'https://das.uk.com/guidelines/das_intubation_guidelines/';
+  var NICE = 'https://www.nice.org.uk/guidance/ng45/resources/routine-preoperative-tests-for-elective-surgery-pdf-1837454508997';
+  var CIRC = 'https://www.aabb.org/docs/default-source/default-document-library/resources/circular-of-information-watermark.pdf';
+  var PALS = 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-CA-250123.pdf';
+  var SPC = 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation';
+  var VALVE = DOI+'10.1161/CIR.0000000000000923';
+  var NAMED = [
+    [/2024 AHA\/ACC(?:\/ACS)?(?: NCS| multisociety perioperative cardiovascular guideline| perioperative(?: cardiovascular)? guideline| Perioperative Cardiovascular Management for Noncardiac Surgery guideline)?/, A24],
+    [/Detsky JAMA 2019/, DOI+'10.1001/jama.2018.21413'],
+    [/Roth Cochrane 2018/, PMC+'PMC6404686/'],
+    [/Lewis Cochrane 2022/, PMC+'PMC8978307/'],
+    [/DAS 2025(?: Guidelines)?/, DASU],
+    [/ASA Difficult Airway(?: Algorithm)? 2022|(?:2022 ASA|ASA 2022)(?: Difficult Airway Practice Guidelines)?/, AWY],
+    [/OAA\/DAS obstetric airway guidance/, 'https://das.uk.com/guidelines/obstetric_airway_guidelines_2015/'],
+    [/Tait Anesthesiology 2001/, DOI+'10.1097/00000542-200108000-00008'],
+    [/von Ungern-Sternberg Lancet 2010/, DOI+'10.1016/S0140-6736(10)61193-2'],
+    [/ESC 2022(?: NCS)?/, DOI+'10.1093/eurheartj/ehac270'],
+    [/ESC\/ERS 2022/, DOI+'10.1093/eurheartj/ehac237'],
+    [/Fielding-Singh Anesthesiology 2025/, PMC+'PMC12908404/'],
+    [/2023 ASA Joshi modular update/, DOI+'10.1097/ALN.0000000000004381'],
+    [/2017 ASA fasting guidelines/, DOI+'10.1097/ALN.0000000000001452'],
+    [/Perlas Anesth Analg 2013/, DOI+'10.1213/ANE.0b013e318274fc19'],
+    [/van de Putte BJA 2014/, DOI+'10.1093/bja/aeu151'],
+    [/NICE 2016/, NICE],
+    [/2012 ASA Practice Advisory|ASA 2012 Practice Advisory/, DOI+'10.1097/ALN.0b013e31823c1067'],
+    [/ACCP 2022|2022 CHEST perioperative antithrombotic guideline/, DOI+'10.1016/j.chest.2022.07.025'],
+    [/FDA safety communication Dec 18, 2025/, 'https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa'],
+    [/Federal Register 2026-24603/, 'https://www.federalregister.gov/d/2026-24603'],
+    [/ACC 2020 bleeding pathway/, DOI+'10.1016/j.jacc.2020.04.053'],
+    [/RE-VERSE AD/, DOI+'10.1056/NEJMoa1707278'],
+    [/Douketis (?:&|&amp;) Spyropoulos, JAMA 2024/, DOI+'10.1001/jama.2024.12708'],
+    [/BRIDGE trial NEJM 2015/, PMC+'PMC4931686/'],
+    [/ASRA 2025/, DOI+'10.1136/rapm-2024-105766'],
+    [/ADA Standards 2027 §16/, DOI+'10.2337/dc27-S016'],
+    [/SAMBA 2024/, DOI+'10.1213/ANE.0000000000006791'],
+    [/SAMBA 2021/, 'https://samba.memberclicks.net/assets/docs/SAMBA_Statements/SAMBA_Statement_IV-Breast-Surg.pdf'],
+    [/ANZCA PG18 Appendix 1 \(2023\)/, 'https://www.anzca.edu.au/resources/professional-documents/professional-document-appendix-topics/appendix-1-pg18(a).pdf'],
+    [/Wijeysundera Lancet 2018/, DOI+'10.1016/S0140-6736(18)31131-0'],
+    [/Lee Circulation 1999/, DOI+'10.1161/01.CIR.100.10.1043'],
+    [/ACG 2025 \(Mahmud\)/, DOI+'10.14309/ajg.0000000000003616'],
+    [/ASRA \+ Pain consensus 2021/, DOI+'10.1136/rapm-2021-103007'],
+    [/ASA Physical Status Classification System/, 'https://www.asahq.org/standards-and-practice-parameters/statement-on-asa-physical-status-classification-system'],
+    [/ASHP\/IDSA\/SIS\/SHEA 2013(?: guidelines)?/, 'https://www.ashp.org/-/media/assets/policy-guidelines/docs/therapeutic-guidelines/therapeutic-guidelines-antimicrobial-prophylaxis-surgery.pdf'],
+    [/AHA 2007 \(last updated 2021\)/, DOI+'10.1161/CIR.0000000000000969'],
+    [/ESE\/Endocrine Society 2024/, PMC+'PMC11180513/'],
+    [/ACR\/AAHKS 2022(?: Guideline)?/, DOI+'10.1002/acr.24893'],
+    [/ASA Statement on Resuming Breastfeeding after Anesthesia/, 'https://www.asahq.org/standards-and-practice-parameters/statement-on-resuming-breastfeeding-after-anesthesia'],
+    [/ASH 2019/, PMC+'PMC6963238/'],
+    [/SPAQI Consensus, Mayo Clin Proc 2021|SPAQI 2021/, DOI+'10.1016/j.mayocp.2020.08.016'],
+    // peds
+    [/AHA\/AAP 2025 arrest algorithm/, PALS],
+    [/^AHA\/AAP 2025$/, 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf'],
+    [/2025 AHA CPR\/ECC Guidelines/, 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms'],
+    [/AHA 2025 special circumstances(?: of Resuscitation)?/i, SPC],
+    [/Fifth Consensus PONV(?: Guidelines?)?/i, DOI+'10.1213/ANE.0000000000007816'],
+    [/UCSF acute new-onset hypoglycemia pathway/, 'https://medconnection.ucsfbenioffchildrens.org/hypoglycemia-in-children'],
+    [/RCH hyperkalemia guideline/, 'https://www.rch.org.au/clinicalguide/guideline_index/hyperkalaemia/'],
+    [/ANZAAG\/ANZCA 2022/, 'https://www.anzca.edu.au/resources/professional-documents/endorsed-guidelines/anaphylaxis-guideline-2022.pdf'],
+    [/^MHAUS(?=:)|MHAUS treatment guidance/, 'https://www.mhaus.org/healthcare-professionals/managing-a-crisis/'],
+    [/AABB Circular of Information/, CIRC],
+    [/ANECTINE (?:US )?label/, 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c'],
+    // procedures
+    [/ASA 2023 Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade/, DOI+'10.1097/ALN.0000000000004379'],
+    [/2013 ASA Practice Advisory for the Prevention and Management of Operating Room Fires/, DOI+'10.1097/ALN.0b013e31827773d2'],
+    [/2018 ASRA\/AAPM\/ASA consensus/, PMC+'PMC6023582/'],
+    [/SOAP 2014 consensus/, DOI+'10.1213/ANE.0000000000000171'],
+    [/Leffert\/SOAP 2018/, DOI+'10.1213/ANE.0000000000002530'],
+    [/SOAP 2019 sugammadex statement/, 'https://www.soap.org/assets/docs/SOAP_Statement_Sugammadex_During_Pregnancy_Lactation_APPROVED.pdf'],
+    [/2019 SOAP neuraxial-morphine monitoring consensus statement/, 'https://www.soap.org/assets/COE/SOAP%20Consensus%20Statement%20Neuraxial%20Opioids%202019.pdf'],
+    [/Uppal multisociety 2023/, DOI+'10.1136/rapm-2023-104817'],
+    [/ACC\/AHA valvular guideline \(Otto et al, Circulation 2021\)/, VALVE],
+    [/HRS\/ASA 2011 consensus(?: statement)?/, 'https://www.hrsonline.org/wp-content/uploads/2025/02/2011-HRS_ASA-Perioperative-Management_FullText.pdf'],
+    [/2020 ASA practice advisory(?: on perioperative management of CIEDs)?/, DOI+'10.1097/ALN.0000000000002821'],
+    [/2023 ACC\/AHA\/ACCP\/HRS AF guideline/, PMC+'PMC11095842/'],
+    [/INVICTUS \(Connolly et al, NEJM 2022\)/, DOI+'10.1056/NEJMoa2209051'],
+    [/2022 AHA\/ACC\/HFSA heart-failure guideline/, DOI+'10.1161/CIR.0000000000001063'],
+    [/Fourth Universal Definition of MI/, DOI+'10.1161/CIR.0000000000000617']
+  ];
+  // OpenAnesthesia summaries: address is the title in lower case with hyphens, except these.
+  var OA_ODD = {
+    'Optimizing PEEP':'optimizing-positive-end-expiratory-pressure',
+    'Double-Lumen Endotracheal Tubes':'double-lumen-endotracheal-tubes-for-one-lung-ventilation',
+    'Hyponatremia and TURP Syndrome':'hyponatermia-and-transurethral-resection-of-prostate-syndrome',
+    'Antiphospholipid Syndrome: Management in Labor':'aba_antiphospholipid_synd_-_mgmt_in_labor',
+    'ECT Anesthetic Considerations':'electroconvulsive-therapy-anesthetic-considerations',
+    'Opioids: Lung first pass':'opioids_lung_first_pass',
+    'Airway Assessment: Coexisting Disease':'airway_assessment_coexisting_disease',
+    'Part 2: Associated Comorbidities and Medical Management':'mitral-regurgitation-part-2-associated-comorbidities-and-medical-management',
+    'Part 3: Surgical Management and Hemodynamic Considerations':'mitral-regurgitation-part-3-surgical-management-and-hemodynamic-considerations'
+  };
+  // Quoted titles with no single matching page on the site: leave as text.
+  var OA_SKIP = ['Postpartum Hemorrhage','Anesthetic Considerations After Heart Transplantation','Regional Anesthesia in Cardiac Surgery: An Overview of Fascial Plane Chest Wall Blocks,'];
+  // Titles written without quotation marks.
+  var OA_BARE = ['Cerebral Vasospasm','Moyamoya Disease','Anesthesia for Awake Craniotomy','Brainstem Manipulation During Surgery','Venous Air Embolism','Acute Subdural Hematoma','Anesthesia for Pituitary Surgery','Anesthetic Considerations for Deep Brain Stimulation','Spine Surgery: Special Considerations','Spinal Cord Injury','Cerebral Oximetry and Near Infrared Spectroscopy','Anesthesia for Orthopedic Surgeries','Awake Fiberoptic Intubation','Methyl Methacrylate Complications and Bone Cement Implantation Syndrome','Fat Embolism','Monitored Anesthesia Care','Bladder Point-of-Care Ultrasound','Tranexamic Acid in Trauma','Trauma-Induced Coagulopathy','Ultrasound in Trauma','Anesthesia for Abdominal Trauma'];
+  function oaUrl(t){
+    if (OA_SKIP.indexOf(t) !== -1) return '';
+    return OA + (OA_ODD[t] || t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) + '/';
+  }
+  function link(url, text){ return '<a class="src-link" href="' + url.replace(/&(?!amp;)/g,'&amp;') + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'; }
+  function trimUrl(u){
+    var m; while ((m = /[.,;:]$/.exec(u)) || (/\)$/.test(u) && u.split(')').length > u.split('(').length)) u = u.slice(0,-1);
+    return u;
+  }
+  function find(text, re, make, out){
+    var g = new RegExp(re.source, 'g' + (re.ignoreCase ? 'i' : '')), m;
+    while ((m = g.exec(text))) { var r = make(m); if (r) out.push({at:m.index, len:r.len || m[0].length, html:r.html}); if (!m[0]) g.lastIndex++; }
+  }
+  function linkText(text, oa, addressesOnly){
+    var hits = [];
+    find(text, /https?:\/\/[^\s<>"'`]+/, function(m){ if (text.slice(m.index - 2, m.index) === '](') return; /* markdown link, handled by the page */ var u = trimUrl(m[0]); return {len:u.length, html:link(u, u.replace(/^https?:\/\/(www\.)?/,''))}; }, hits);
+    find(text, /\bdoi:? ?(10\.\d{4,}\/[^\s<>"'`]+)/i, function(m){ var d = trimUrl(m[1]), n = m[0].length - (m[1].length - d.length); return {len:n, html:link(DOI + d, m[0].slice(0,n))}; }, hits);
+    find(text, /\bPMIDs?:? ?\d{6,8}(?:(?:, | and |, and )\d{6,8})*/, function(m){ return {html:m[0].replace(/\d{6,8}/g, function(n){ return link(PM + n + '/', n); })}; }, hits);
+    find(text, /\bPMC\d{6,8}\b/, function(m){ return {html:link(PMC + m[0] + '/', m[0])}; }, hits);
+    if (!addressesOnly) NAMED.forEach(function(r){ find(text, r[0], function(m){ return {html:link(r[1], m[0])}; }, hits); });
+    if (oa) {
+      find(text, /(['‘])([A-Z][^'’]{5,120}?)(['’])(?![a-z])/, function(m){ var u = oaUrl(m[2]); return u && {html:m[1] + link(u, m[2]) + m[3]}; }, hits);
+      OA_BARE.forEach(function(t){ find(text, new RegExp(t.replace(/[-:.]/g,'\\$&')), function(){ return {html:link(oaUrl(t), t)}; }, hits); });
+      find(text, /(Aneurysmal Subarachnoid Hemorrhage Parts )1([–-])2/, function(m){ return {html:m[1] + link(OA + 'aneurysmal-subarachnoid-hemorrhage-part-1-epidemiology-pathophysiology-diagnosis-cardiac-complications/', '1') + m[2] + link(OA + 'aneurysmal-subarachnoid-hemorrhage-part-2-management-and-anesthetic-considerations/', '2')}; }, hits);
+      find(text, /Methyl Methacrylate \/ Bone Cement Implantation Syndrome/, function(m){ return {html:link(oaUrl('Methyl Methacrylate Complications and Bone Cement Implantation Syndrome'), m[0])}; }, hits);
+      find(text, /Adult Liver Transplantation: Anesthetic (?:&|&amp;) Surgical Considerations/, function(m){ return {html:link(OA + 'adult-liver-transplantation-anesthetic-considerations/', m[0])}; }, hits);
+    }
+    hits.sort(function(a,b){ return a.at - b.at || b.len - a.len; });
+    var o = '', p = 0;
+    hits.forEach(function(h){ if (h.at < p) return; o += text.slice(p, h.at) + h.html; p = h.at + h.len; });
+    return o + text.slice(p);
+  }
+  // addressesOnly: for clinical text, link only addresses and reference numbers already written there.
+  window.ORACLE_SRC = function(html, addressesOnly){
+    if (typeof html !== 'string' || !html) return html;
+    var oa = !addressesOnly && /OpenAnesthesia|\bOA\b/.test(html);
+    // Existing links and tags pass through untouched.
+    return html.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/i).map(function(s, i){ return i % 2 ? s : linkText(s, oa, addressesOnly); }).join('');
+  };
 
   // ---- drivers ----
   if (APP === 'proc') {
