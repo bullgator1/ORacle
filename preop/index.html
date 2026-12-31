@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f73ee33">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-6fb9b7d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1756,40 +1756,50 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'danger', label:'🛑 HARD STOP — confirm trigger-free plan before induction',
       main:'Personal or family MH history = trigger-free machine confirmed + dantrolene available + attending aware before induction',
       detail:'No volatile agents. No succinylcholine. Machine must be prepped (flush per institution protocol, ideally with activated charcoal filters). Dantrolene must be in the room. <strong>Verify all three with the attending before bringing the patient back.</strong> If any element is uncertain, delay the case.',
+      cite:'MHAUS workstation preparation (https://www.mhaus.org/healthcare-professionals/mhaus-recommendations/preparation-of-anesthesia-workstations-to-anesthetize-mh-susceptible-patients/).',
       related:[
         {label:'Pseudocholinesterase deficiency (related avoid-the-wrong-drug)', render:renderRFPChE}
       ]});
     rec({tone:'danger', label:'Triggers to AVOID',
       main:'All volatile anesthetics + succinylcholine',
-      detail:'Volatile triggers: sevoflurane, isoflurane, desflurane, halothane, enflurane. Succinylcholine is the only IV trigger. Nitrous oxide is SAFE. All other IV drugs are safe (propofol, ketamine, etomidate, opioids, benzodiazepines, non-depolarizing NMBs).'});
+      detail:'Volatile triggers: sevoflurane, isoflurane, desflurane, halothane, enflurane. Succinylcholine is the only IV trigger. Nitrous oxide is SAFE. All other IV drugs are safe (propofol, ketamine, etomidate, opioids, benzodiazepines, non-depolarizing NMBs).',
+      cite:'OpenAnesthesia, Malignant Hyperthermia (https://www.openanesthesia.org/keywords/malignant-hyperthermia/).'});
     rec({tone:'warn', label:'Pre-op preparation',
-      main:'Trigger-free machine: flush ≥20 min, remove vaporizers, fresh circuit, activated charcoal filters',
-      detail:'Modern flush times vary by machine (Aisys: 75 min, GE Aestiva: 104 min without filters; 90 sec WITH activated charcoal filters like Vapor-Clean). Use the filter approach when possible — much faster.<br><br>Confirm dantrolene availability (36 vials of 20 mg, or Ryanodex 250 mg vials). MHAUS hotline: 1-800-MH-HYPER.'});
+      main:'Fastest: activated charcoal filters after a 90-second flush at 10 L/min or more',
+      detail:'<ul><li>Remove or tape off the vaporizers. Fresh circuit and bag. Change the CO2 absorbent if you can</li><li>A filter goes on both the inspiratory and expiratory ports</li><li>No filters: flush for the time your machine\'s maker gives. It runs from 10 to over 90 minutes</li><li>Dantrolene on hand: 36 vials of 20 mg, or 3 vials of Ryanodex 250 mg</li><li>MHAUS hotline: 1-800-644-9737</li></ul>',
+      cite:'MHAUS workstation preparation (https://www.mhaus.org/healthcare-professionals/mhaus-recommendations/preparation-of-anesthesia-workstations-to-anesthetize-mh-susceptible-patients/); AANA template (https://www.aana.com/wp-content/uploads/2023/01/aana-mh-policy-template.pdf).'});
     rec({tone:'info', label:'Family history alone',
       main:'Treat as susceptible unless proven otherwise',
-      detail:'A first-degree relative with confirmed MH = treat patient as susceptible. Caffeine-halothane contracture test is gold standard but rarely available. Genetic testing (RYR1, CACNA1S) has imperfect sensitivity. The safest approach is trigger-free plan.'});
-    rec({tone:'warn', label:'Conditions associated with MH susceptibility',
-      main:'Central core disease, King-Denborough, multiminicore disease, RYR1 myopathies',
-      detail:'Some myopathies (Duchenne, Becker) are not true MH but cause hyperkalemic arrest with succinylcholine + volatile — treat the same way (trigger-free).'});
+      detail:'A first-degree relative with confirmed MH = treat patient as susceptible. Caffeine-halothane contracture test is gold standard but rarely available. Genetic testing (RYR1, CACNA1S) has imperfect sensitivity. The safest approach is trigger-free plan.',
+      cite:'OpenAnesthesia, Malignant Hyperthermia (https://www.openanesthesia.org/keywords/malignant-hyperthermia/).'});
+    rec({tone:'warn', label:'Conditions linked to MH',
+      main:'Central core disease, King-Denborough, multiminicore disease, other RYR1 myopathies',
+      detail:'<strong>Duchenne and Becker are different.</strong> They are not MH, but succinylcholine or volatiles can cause rhabdomyolysis and hyperkalemic arrest. Never give succinylcholine; use a trigger-free anesthetic. If they arrest, treat high potassium first.',
+      cite:'OpenAnesthesia, Malignant Hyperthermia (https://www.openanesthesia.org/keywords/malignant-hyperthermia/).'});
     rec({tone:'info', label:'If MH crisis develops',
-      main:'Stop triggers · 100% O2 high flow · dantrolene 2.5 mg/kg q5min · cool · treat hyperK + acidosis',
-      detail:'Call for help, MHAUS hotline. Continue dantrolene until symptoms resolve (often 10+ mg/kg total). ICU postop. Refer to MHAUS for testing and family counseling.'});
+      main:'Stop triggers. 100% oxygen at high flow. Dantrolene 2.5 mg/kg IV, fast. Call 1-800-644-9737',
+      detail:'<ul><li>Repeat dantrolene until it works. Some need more than 10 mg/kg</li><li>Treat high potassium, acidosis and arrhythmias. No calcium-channel blockers with dantrolene</li><li>Cool if above 39°C; stop at 38°C</li><li>ICU afterward, then refer for testing and family counseling</li></ul>',
+      cite:'MHAUS crisis guidance (https://www.mhaus.org/healthcare-professionals/managing-a-crisis/).'});
   }
 
   function renderRFPChE() {
     title('Pseudocholinesterase deficiency');
     rec({tone:'warn', label:'Avoid',
       main:'Succinylcholine and mivacurium',
-      detail:'Both depend on plasma cholinesterase for metabolism. Deficient patients have prolonged paralysis: heterozygous → 20-30 min; homozygous (rare, 1:2500-3000) → 4-8 hours.'});
+      detail:'One abnormal gene: the block usually lasts somewhat longer. Two abnormal genes: paralysis can last for hours. Ester local anesthetics such as chloroprocaine may also last longer.',
+      cite:'OpenAnesthesia, Pseudocholinesterase Deficiency (https://www.openanesthesia.org/keywords/pseudocholinesterase-deficiency/).'});
     rec({tone:'info', label:'Causes',
-      main:'Genetic (most common dibucaine-resistant variant) · acquired (liver disease, malnutrition, pregnancy, plasmapheresis)',
-      detail:'Dibucaine number test: normal &gt;70; heterozygote 40-60; homozygote &lt;30.'});
+      main:'Inherited, or acquired from liver disease, malnutrition, pregnancy or plasma exchange',
+      detail:'Dibucaine number: normal about 80; one abnormal gene 50–60; two abnormal genes 20–30. Send it with an enzyme level, once the block has fully worn off.',
+      cite:'OpenAnesthesia, Pseudocholinesterase Deficiency (https://www.openanesthesia.org/keywords/pseudocholinesterase-deficiency/); dibucaine number (https://www.openanesthesia.org/dibucaine-number).'});
     rec({tone:'success', label:'Plan',
-      main:'Use rocuronium (reversible with sugammadex) or cisatracurium (Hofmann elimination)',
-      detail:'Both have predictable duration independent of plasma cholinesterase. Rocuronium 1.2 mg/kg gives intubating conditions in ~60 sec, similar to sux, with full sugammadex reversibility.'});
-    rec({tone:'info', label:'If sux given inadvertently',
-      main:'Maintain ventilation and sedation until block fully resolves',
-      detail:'No specific reversal. Don\'t extubate until TOF ratio fully recovered. Document for future anesthetics; refer family for screening.'});
+      main:'Rocuronium or cisatracurium, with quantitative monitoring',
+      detail:'Neither depends on this enzyme. For rapid sequence, rocuronium 1.2 mg/kg works about as fast as succinylcholine, and sugammadex can reverse it.',
+      cite:'OpenAnesthesia, Pseudocholinesterase Deficiency (https://www.openanesthesia.org/keywords/pseudocholinesterase-deficiency/).'});
+    rec({tone:'info', label:'If succinylcholine was already given',
+      main:'Keep them ventilated and sedated until the block is gone',
+      detail:'<ul><li>Confirm recovery with a nerve stimulator before extubating</li><li>Do not give another relaxant until twitches are back, or you will not know which drug is acting</li><li>Plasma is not recommended to speed recovery</li><li>Tell the patient, document it and advise family testing</li></ul>',
+      cite:'OpenAnesthesia, Pseudocholinesterase Deficiency (https://www.openanesthesia.org/keywords/pseudocholinesterase-deficiency/); dibucaine number (https://www.openanesthesia.org/dibucaine-number).'});
   }
 
   function renderRFLVAD() {
@@ -2584,11 +2594,12 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (drug === 'warfarin') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'4-factor PCC (Kcentra) 25-50 U/kg IV (dose by INR) + IV vitamin K 5-10 mg',
-        detail:'<strong>4F-PCC dosing (Kcentra):</strong><ul><li>INR 2-3.9: 25 U/kg (max 2500 U)</li><li>INR 4-6: 35 U/kg (max 3500 U)</li><li>INR &gt;6: 50 U/kg (max 5000 U)</li></ul>Onset minutes; lasts ~6-8 h. Combine with vitamin K for sustained reversal (vitamin K takes 12-24 h to work). FFP is slower and requires larger volumes (15-20 mL/kg) — reserved for situations where PCC unavailable.',
-        cite:'ACCP 2022; AHA/ACC.'});
+        detail:'<strong>4F-PCC dosing (Kcentra):</strong><ul><li>INR 2 to under 4: 25 U/kg (max 2500 U)</li><li>INR 4-6: 35 U/kg (max 3500 U)</li><li>INR &gt;6: 50 U/kg (max 5000 U)</li></ul>Onset minutes; dose on weight up to 100 kg; do not repeat. Give vitamin K with it to keep the effect going; vitamin K takes hours to work.<br><br><strong>Do not give with HIT</strong> (it contains heparin) or DIC. Boxed warning: arterial and venous clots. Use plasma only if PCC is unavailable: it is slower and needs a large volume.',
+        cite:'Kcentra label (https://www.fda.gov/media/85512/download); ACC 2020 bleeding pathway.'});
       rec({tone:'info', label:'If not bleeding but need urgent reversal',
         main:'Hold warfarin + IV vitamin K 5-10 mg; PCC only if surgery within hours',
-        detail:'For non-bleeding patients needing urgent surgery, vitamin K alone may suffice if 12+ hours available. PCC adds rapid correction at cost of thromboembolic risk.'});
+        detail:'For non-bleeding patients needing urgent surgery, vitamin K alone may suffice if 12+ hours available. PCC adds rapid correction at cost of thromboembolic risk.',
+        cite:'Kcentra label (https://www.fda.gov/media/85512/download). The 12-hour cutoff is general practice, not from the label.'});
     } else if (drug === 'oral-Xa') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'Life-threatening bleeding with recent factor Xa inhibitor: consider 4-factor PCC per institutional reversal pathway (off-label).',
@@ -2596,7 +2607,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         cite:'FDA safety communication Dec 18, 2025; Federal Register 2026-24603; ACC 2020 bleeding pathway.'});
       rec({tone:'info', label:'If last dose &gt;24-48 h ago + normal renal function',
         main:'Drug levels often subclinical; may not need reversal',
-        detail:'Apixaban half-life 8-12 h, rivaroxaban 5-13 h. Last dose 48+ h ago + normal renal function = likely sub-therapeutic. Specific anti-Xa assay (if available) can confirm.'});
+        detail:'Apixaban half-life 8-12 h, rivaroxaban 5-13 h. Last dose 48+ h ago + normal renal function = likely sub-therapeutic. Specific anti-Xa assay (if available) can confirm.',
+        cite:'ACC 2020 bleeding pathway.'});
     } else if (drug === 'dabigatran') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'Idarucizumab (Praxbind) 5 g IV (two 2.5 g vials, sequential)',
@@ -2604,16 +2616,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         cite:'RE-VERSE AD (single-arm cohort); US Praxbind prescribing information.'});
     } else if (drug === 'heparin') {
       rec({tone:'danger', label:'Reversal',
-        main:'Protamine 1 mg per 100 units heparin given in past 2-3 h',
-        detail:'<ul><li>Heparin within 30 min: 1 mg per 100 units</li><li>30-60 min: 0.5 mg per 100 units</li><li>60-120 min: 0.25 mg per 100 units</li><li>Adjust for ongoing UFH infusion: protamine reverses ~100 U per 1 mg</li></ul>Watch for hypotension and rare anaphylaxis. Slow IV push.'});
+      main:'Protamine 1 mg per 100 units of heparin given in the last 2–3 hours (max 50 mg per dose)',
+      detail:'<ul><li>Bolus given 30–60 minutes ago: about half that dose</li><li>Older doses need less. Recheck aPTT or ACT</li><li>Still prolonged: 0.5 mg per 100 units</li><li>Give slowly, over about 10 minutes. Watch for low blood pressure, anaphylaxis and pulmonary hypertension</li></ul>Not for cardiopulmonary bypass dosing.',
+      cite:'Neurocritical Care Society/SCCM 2016 (doi:10.1007/s12028-015-0222-x).'});
     } else if (drug === 'lmwh') {
-      rec({tone:'warn', label:'Reversal — incomplete',
-        main:'Protamine ~1 mg per 1 mg enoxaparin (only ~60% effective)',
-        detail:'LMWH reversal is incomplete because protamine binds only the longer heparin chains, not the smaller anti-Xa-active fragments. Use the full dose for last 8 h enoxaparin, half-dose for 8-12 h.<br><br>Andexanet has been studied for LMWH but is no longer available in US (see oral Xa note).'});
+      rec({tone:'warn', label:'Reversal is incomplete',
+      main:'Enoxaparin in the last 8 hours: protamine 1 mg per 1 mg (max 50 mg)',
+      detail:'<ul><li>8–12 hours ago: 0.5 mg per 1 mg</li><li>After 12 hours: usually not useful, unless kidney function is poor</li><li>Reverses only about 60% of the anti-Xa effect</li><li>Give slowly, over about 10 minutes</li></ul>Andexanet is no longer sold in the US.',
+      cite:'Neurocritical Care Society/SCCM 2016 (doi:10.1007/s12028-015-0222-x).'});
     } else if (drug === 'fonda') {
-      rec({tone:'warn', label:'Reversal',
-        main:'No specific reversal — supportive care, consider rVIIa for life-threatening bleeding',
-        detail:'Fondaparinux is a pure anti-Xa pentasaccharide. Protamine does not work. rVIIa (NovoSeven) 90 mcg/kg has been used off-label for life-threatening bleeding. Half-life 17-21 h (longer in renal failure). Dialysis does NOT remove it.'});
+      rec({tone:'warn', label:'No specific reversal',
+      main:'Life-threatening bleeding: activated PCC (FEIBA) 20 units/kg, or rVIIa 90 mcg/kg if it cannot be used',
+      detail:'Both are off-label and raise clot risk. Call hematology and pharmacy first. Protamine does not work, and dialysis removes little. Half-life is 17–21 hours, longer with poor kidney function.',
+      cite:'Neurocritical Care Society/SCCM 2016 (doi:10.1007/s12028-015-0222-x).'});
     }
     note('All reversal should be discussed with the prescribing service / hematology when time permits, and the indication for AC should be reviewed (e.g., mechanical valve = higher consequence of full reversal).');
   }
@@ -2664,7 +2679,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'warn', label:'Neuraxial / deep plexus blocks', main:'Separate ASRA 5th edition timing applies; do not use the surgical hold schedule',
       related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'No routine bridging', main:'Heparin bridging is not routine for DOAC interruption',
-      detail:'PAUSE studied an interruption protocol without bridging in AF patients on apixaban, dabigatran or rivaroxaban. It excluded CrCl below 25 for apixaban and below 30 for dabigatran/rivaroxaban. BRIDGE studied warfarin, not DOACs. Discuss exceptional thrombotic risk or prolonged interruption with the anticoagulation team.'});
+      detail:'PAUSE studied an interruption protocol without bridging in AF patients on apixaban, dabigatran or rivaroxaban. It excluded CrCl below 25 for apixaban and below 30 for dabigatran/rivaroxaban. BRIDGE studied warfarin, not DOACs. Discuss exceptional thrombotic risk or prolonged interruption with the anticoagulation team.',
+      cite:'PAUSE (prospective cohort, PMID 31380891); BRIDGE trial NEJM 2015; ACCP 2022.'});
   }
 
   function renderDabigatran() {
@@ -2695,7 +2711,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
       main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
-      detail:'Most patients\' INR will fall below 1.5 by 5 days. Confirm with INR check the day before or day of surgery. If still elevated: vitamin K 1-2.5 mg PO is gentle and effective.',
+      detail:'Most patients\' INR will fall below 1.5 by 5 days. Check the INR the day before if you can. CHEST advises against routine vitamin K for an INR above 1.5 in the last 1–2 days. If a low oral dose (1–2.5 mg) is used, recheck the INR.',
       cite:'ACCP 2022.',
       related:[
         {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}
@@ -2705,8 +2721,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'BRIDGE was a randomized trial in warfarin-treated AF: no bridging was noninferior for arterial thromboembolism and reduced major bleeding. Mechanical valves were excluded; recent stroke and very high-risk groups were excluded or underrepresented. Other indications require separate guideline-based thrombotic-risk assessment.',
       cite:'BRIDGE trial NEJM 2015.'});
     rec({tone:'warn', label:'Consider bridging only for very high thrombotic risk',
-      main:'Recent VTE &lt;3 months · mechanical mitral valve · older mechanical aortic valve · recent stroke',
-      detail:'Bridging = LMWH (enoxaparin 1 mg/kg BID) starting when INR &lt;2, stopping 24 h before surgery (last dose 24 h prior, dose reduced if needed). Restart LMWH 24 h post-op for low-bleed cases, 48-72 h for high-bleed. Restart warfarin POD 1.'});
+      main:'Decide with the prescriber',
+      detail:'<ul><li>Mechanical valve: mitral with a risk factor, older-generation valve, or a clot in the last 3 months</li><li>AF: stroke or TIA in the last 3 months, or CHA2DS2-VASc 7 or higher</li><li>VTE in the last 3 months, or severe thrombophilia</li></ul><strong>How:</strong> last LMWH dose about 24 hours before surgery, at half the total daily dose. Restart full dose about 24 hours after low or moderate bleeding-risk surgery, 48–72 hours after high. Restart warfarin within 24 hours.',
+      cite:'ACCP 2022.'});
     rec({tone:'info', label:'Mechanical valves — recent guidance is more permissive',
       main:'Modern bileaflet aortic valves often don\'t need bridging if no other risk factors',
       detail:'CHEST 2022 suggests against routine bridging for mechanical valves but supports selected high-risk exceptions; 2024 AHA/ACC also supports individualized bridging for high thrombotic risk (e.g., mechanical mitral valve, recent stroke, recent LV thrombus). Discuss with prescribing team; not an automatic bridge for all mechanical valves or AF.',
@@ -2739,21 +2756,33 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderUFH() {
     title('Unfractionated heparin (UFH)');
     rec({tone:'info', label:'IV infusion',
-      main:'Hold 4-6 h before surgery; check PTT to confirm normalization',
-      detail:'UFH half-life is 1-2 h. PTT should normalize within 4-6 h. For shorter holds, check PTT.'});
-    rec({tone:'info', label:'Subcutaneous prophylaxis (5000 U BID/TID)',
-      main:'Hold ≥4 h before surgery / neuraxial',
-      detail:'Per ASRA 2025: SC UFH prophylaxis ≥4 h hold before neuraxial.'});
-    rec({tone:'info', label:'Subcutaneous higher dose (7500-10,000 U BID/TID)',
-      main:'Hold ≥12 h before neuraxial',
-      detail:'Higher-dose SC UFH has more variable absorption. ASRA 2025 recommends 12 h hold and consideration of PTT check.'});
+      main:'Stop at least 4 hours before surgery; 4–6 hours and a normal aPTT before neuraxial',
+      detail:'Restart 24 hours or more after surgery, without a bolus, when bleeding is controlled.',
+      cite:'ACCP 2022; ASRA 2025.'});
+    rec({tone:'info', label:'Subcutaneous 5,000 units BID or TID',
+      main:'Neuraxial: wait 4–6 hours, or confirm normal coagulation',
+      detail:'On heparin more than 4 days: check platelets first.',
+      cite:'ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    rec({tone:'info', label:'Subcutaneous 7,500–10,000 units',
+      main:'Neuraxial: wait at least 12 hours and confirm normal coagulation',
+      detail:'Above 10,000 units per dose, or above 20,000 a day: at least 24 hours and normal coagulation.',
+      cite:'ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
   }
 
   function renderFonda() {
     title('Fondaparinux');
-    rec({tone:'warn', label:'Hold 36-48 h before surgery (longer with renal impairment)',
-      main:'Half-life 17-21 h; longer in renal failure',
-      detail:'No specific reversal. For neuraxial: ASRA recommends 36-42 h hold for prophylactic dosing. Therapeutic dosing or renal impairment: 4-5 half-lives.'});
+    rec({tone:'warn', label:'Low dose (prophylaxis)',
+      main:'Neuraxial: 36 hours if young, 42 hours if elderly, with normal kidney function',
+      detail:'CrCl 30–50: at least 58 hours. CrCl below 30: avoid neuraxial. Half-life is 17–21 hours and there is no specific reversal.',
+      cite:'ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    rec({tone:'danger', label:'Treatment dose',
+      main:'Neuraxial: at least 70 hours if young, 105 hours if elderly, with normal kidney function',
+      detail:'Longer with kidney impairment. A calibrated anti-Xa level helps. For surgery without a block, set the timing with the prescriber.',
+      cite:'ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
   }
 
   function renderACCath() {
@@ -2789,39 +2818,46 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderACResume() {
     title('Resuming AC after surgery');
     rec({tone:'info', label:'General principles',
-      main:'Match restart timing to surgical bleeding risk and AC indication',
-      detail:'Restart sooner for high thrombotic risk (mechanical valve, recent VTE). Restart later for high bleeding risk surgery (intracranial, spinal, urologic). 24-72 h is the typical range.'});
+      main:'Match restart timing to bleeding risk and to why they take it',
+      detail:'The surgeon confirms hemostasis. After a block or catheter, use the later of the surgical and neuraxial times.',
+      cite:'ACCP 2022; ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'Warfarin',
-      main:'Resume POD 1 if hemostasis adequate; full effect takes 5-7 days',
-      detail:'No loading dose typically needed if patient was at steady state pre-op. INR back to therapeutic in 4-7 days.'});
+      main:'Within 24 hours, at the usual dose',
+      detail:'No loading dose. Full effect takes about 5–7 days.',
+      cite:'ACCP 2022.'});
     rec({tone:'info', label:'DOACs',
-      main:'24-72 h post-op based on bleeding risk',
-      detail:'<ul><li>Low bleed risk: 24 h post-op</li><li>Standard surgery: 48-72 h</li><li>Major surgery / high bleed: 72 h+</li></ul>Mechanical valves: NOT for warfarin replacement (DOACs not approved for mechanical valves).'});
+      main:'About 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      detail:'These work within hours, so an early dose is full anticoagulation. Do not use a DOAC in place of warfarin for a mechanical valve.',
+      cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022.'});
     rec({tone:'info', label:'LMWH',
-      main:'Prophylactic doses can usually resume at 12-24 h; therapeutic at 24-72 h',
-      detail:'Major orthopedic surgery: bridging back to warfarin with LMWH is common. Postop bleeding events are bimodal — early (procedural) and late (after restart).'});
+      main:'Full dose: about 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      detail:'Low-dose prophylaxis can usually start sooner. Check the neuraxial timing first if there was a block.',
+      cite:'ACCP 2022.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'Antiplatelets',
-      main:'Resume aspirin POD 1 in most cases; P2Y12 inhibitors per surgical and cardiology input',
-      detail:'For stent patients: aspirin should be uninterrupted if at all possible (see Stents/DAPT page). P2Y12 restart depends on stent recency and bleeding risk.',
-      related:[
-        {label:'Stents / DAPT detail', render:renderStents}
-      ]});
+      main:'Within 24 hours when bleeding is controlled, at the usual maintenance dose',
+      detail:'With a stent, aspirin should not be interrupted if it can be avoided. Ask cardiology before giving a loading dose.',
+      cite:'ACCP 2022; 2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.',
+      related:[{label:'Stents / DAPT detail', render:renderStents}]});
   }
 
   function renderAntiplateletRoot() {
     title('Antiplatelets — elective surgery');
-    rec({tone:'info', label:'Aspirin (any dose)',
-      main:'Continue for most cardiovascular indications',
-      detail:'2024 AHA/ACC: continue aspirin perioperatively for secondary prevention unless very high bleed risk (intracranial, prostate). Stopping aspirin has small thrombotic risk; continuing has small bleeding risk; net is usually favorable to continue.<br><br>Primary prevention: hold for almost all surgeries (no thrombotic benefit, only bleed risk).'});
-    rec({tone:'warn', label:'P2Y12 inhibitors — depends on stent history',
-      main:'For DAPT after stent: don\'t stop without cardiology input',
-      detail:'<ul><li><strong>Clopidogrel:</strong> hold 5-7 days for elective surgery if cardiology cleared</li><li><strong>Ticagrelor:</strong> hold 5 days (faster recovery than clopidogrel)</li><li><strong>Prasugrel:</strong> hold 7-10 days</li></ul>',
-      related:[
-        {label:'Stents / DAPT timing tables', render:renderStents}
-      ]});
-    rec({tone:'success', label:'Aspirin and NSAIDs — no restriction for neuraxial',
-      main:'ASRA 2025: aspirin and NSAIDs do not require hold for neuraxial procedures',
-      detail:'This represents a longstanding ASRA position. The aspirin + DOAC or aspirin + LMWH combinations still require holding the AC component per the specific guidelines for that drug.'});
+    rec({tone:'info', label:'Aspirin',
+      main:'Prior coronary stent: continue unless bleeding risk outweighs it',
+      detail:'<ul><li>Other cardiovascular disease: continue in most cases. Weigh it for surgery where bleeding is dangerous, such as intracranial or spinal</li><li>Primary prevention only: usually stop</li><li>If stopping, 7 days or less is enough</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5; ACCP 2022.'});
+    rec({tone:'warn', label:'P2Y12 inhibitors',
+      main:'After a stent, do not stop without cardiology',
+      detail:'<ul><li><strong>Clopidogrel:</strong> 5 days</li><li><strong>Ticagrelor:</strong> 3–5 days</li><li><strong>Prasugrel:</strong> 7–10 days</li></ul>These are surgical holds. Neuraxial needs longer for some: clopidogrel 5–7 days, ticagrelor 5, prasugrel 7–10.',
+      cite:'ACCP 2022; ASRA 2025.',
+      related:[{label:'Stents / DAPT detail', render:renderStents}, {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    rec({tone:'success', label:'Aspirin or NSAID alone',
+      main:'No hold needed for neuraxial',
+      detail:'If they also take an anticoagulant or another antiplatelet, follow the timing for that drug.',
+      cite:'ASRA 2025.',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
   }
   // ============ DIABETES / BG ============
   function renderBGRoot() {
@@ -3332,8 +3368,9 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderStents() {
     title('Stents / DAPT timing');
     rec({tone:'info', label:'2024 AHA/ACC framework',
-      main:'Timing depends on stent type, indication (ACS vs CCD), urgency, and time elapsed',
-      detail:'See timing table below.'});
+      main:'Elective surgery waits longest after a stent placed for ACS',
+      detail:'Timing depends on stent type, why it was placed, how urgent surgery is and whether an antiplatelet has to stop.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.'});
     stage.appendChild(optGrid([
       {title:'Balloon angioplasty (no stent)', onClick:()=>showStent('balloon')},
       {title:'Bare-metal stent (BMS)', onClick:()=>showStent('bms')},
@@ -3347,28 +3384,31 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     pushStep(type, () => showStent(type));
     if (type === 'balloon') {
       title('Balloon angioplasty (no stent)');
-      rec({tone:'success', label:'Delay ≥14 days',
-        main:'Continue aspirin through surgery if possible',
-        detail:'Healing of the vessel without metal scaffold takes ~2 weeks. After 14 days, restenosis risk drops dramatically.'});
+      rec({tone:'success', label:'Delay at least 14 days',
+      main:'Continue aspirin through surgery if possible',
+      detail:'Applies to elective surgery.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.'});
     }
     if (type === 'bms') {
       title('Bare-metal stent (BMS)');
-      rec({tone:'warn', label:'Delay ≥30 days',
-        main:'After 30 days: continue aspirin, P2Y12 can be held if necessary',
-        detail:'BMS endothelializes by ~4-6 weeks. Stent thrombosis risk in the first 30 days is high without DAPT.'});
+      rec({tone:'warn', label:'Delay at least 30 days',
+      main:'Then continue aspirin; the P2Y12 inhibitor can be held if cardiology agrees',
+      detail:'Within 30 days of any stent: elective surgery that means stopping an antiplatelet is Class 3, harm.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.'});
     }
     if (type === 'desacs') {
       title('DES for ACS');
-      rec({tone:'danger', label:'Delay ≥12 months ideally',
-        main:'Time-sensitive surgery: ≥6 months acceptable; minimum 3 months',
-        detail:'<ul><li>&lt;3 months: do not proceed with elective NCS — very high stent thrombosis risk</li><li>3-6 months: time-sensitive only with multidisciplinary discussion</li><li>6-12 months: elective acceptable with continued aspirin, hold P2Y12 minimally</li><li>&gt;12 months: standard pre-op approach</li></ul>',
-        cite:'2024 AHA/ACC §11.2.'});
+      rec({tone:'danger', label:'Elective surgery: 12 months or more',
+      main:'Time-sensitive surgery: may be considered from 3 months, if waiting is riskier than a cardiac event',
+      detail:'<ul><li>Applies when an antiplatelet must be stopped</li><li>Within 30 days of any stent: elective surgery that means stopping an antiplatelet is Class 3, harm</li><li>30 days to 3 months: keep both antiplatelets going unless bleeding risk is worse</li><li>Continue aspirin throughout if possible</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.'});
     }
     if (type === 'desccd') {
       title('DES for chronic coronary disease (CCD)');
-      rec({tone:'warn', label:'Delay ≥6 months ideally',
-        main:'Time-sensitive: ≥3 months acceptable',
-        detail:'<ul><li>&lt;1 month: do not proceed elective</li><li>1-3 months: time-sensitive only</li><li>3-6 months: elective acceptable with continued aspirin</li><li>&gt;6 months: standard approach</li></ul>'});
+      rec({tone:'warn', label:'Elective surgery: 6 months or more',
+      main:'Time-sensitive surgery: may be considered from 3 months, if waiting is riskier than a cardiac event',
+      detail:'<ul><li>Applies when an antiplatelet must be stopped</li><li>Within 30 days of any stent: elective surgery that means stopping an antiplatelet is Class 3, harm</li><li>30 days to 3 months: keep both antiplatelets going unless bleeding risk is worse</li><li>Continue aspirin throughout if possible</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.'});
     }
     if (type === 'timesens') {
       title('Time-sensitive surgery on DAPT');
@@ -4152,16 +4192,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAbxDefault() {
     title('Cefazolin — default agent');
-    rec({tone:'success', label:'Standard adult dosing',
-      main:'2 g IV (3 g if &gt;120 kg) within 60 min of incision',
-      detail:'<ul><li>Pediatric: 25 mg/kg up to adult dose</li><li>Redose: every 4 h for prolonged surgery, or after &gt;1.5 L blood loss</li><li>Half-life 1.5-2 h; therapeutic for ~4 h</li></ul>',
-      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
+    rec({tone:'success', label:'Standard dosing',
+      main:'2 g IV (3 g at 120 kg or more) within 60 minutes before incision',
+      detail:'<ul><li>Children: 30 mg/kg, up to the adult dose</li><li>Repeat every 4 hours, counted from the pre-op dose, or after more than 1.5 L blood loss</li><li>Finish the dose before a tourniquet goes up</li></ul>',
+      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines; SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67).'});
     rec({tone:'info', label:'Timing',
-      main:'Within 60 min of incision (within 120 min for vanco/fluoroquinolones)',
-      detail:'Optimal: 30-60 min before incision. Too early or too late both reduce efficacy.'});
-    rec({tone:'info', label:'Continuing prophylaxis postop',
-      main:'Single preop dose usually sufficient; some procedures get 24 h coverage',
-      detail:'Most clean procedures: single preop dose. Cardiac, vascular grafts, joint arthroplasty: 24 h. Extended courses do not reduce SSI and increase resistance.'});
+      main:'Within 60 minutes of incision; start vancomycin or a fluoroquinolone within 120 minutes',
+      detail:'Start vancomycin early enough for the infusion to finish.',
+      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
+    rec({tone:'info', label:'After surgery',
+      main:'Stop when the incision is closed, even with a drain',
+      detail:'Doses after closure have not been shown to reduce infection. They add resistance, C. difficile and kidney injury. Some cardiac and joint teams still continue for 24 hours: follow the surgeon and local policy.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67).'});
   }
 
   function renderAbxPCN() {
@@ -4172,12 +4214,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAbxMRSA() {
     title('MRSA coverage');
-    rec({tone:'warn', label:'Add vanco when',
-      main:'Known MRSA colonization · prior MRSA infection · institutional high prevalence · high-risk procedure',
-      detail:'<ul><li>Joint replacement, cardiac, neurosurgery: many institutions add vanco for known/suspected colonization</li><li>Vanco 15-20 mg/kg IV over 60-90 min, started 120 min before incision</li><li>Continue cefazolin alongside (don\'t replace) — covers MSSA, gram-negatives</li><li>Single preop dose unless extended postop coverage indicated</li></ul>'});
+    rec({tone:'warn', label:'When to add vancomycin',
+      main:'Known MRSA carrier, especially with an implant, or an MRSA outbreak',
+      detail:'<ul><li>Not for routine use</li><li>15 mg/kg IV, started within 120 minutes before incision. Give it slowly, about 1 hour per gram</li><li>Give it <strong>with</strong> cefazolin, not instead: vancomycin is weaker against ordinary staph and does not cover gram-negatives</li><li>One pre-op dose is usually enough</li></ul>',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
     rec({tone:'info', label:'Decolonization',
-      main:'Mupirocin nasal + CHG bathing pre-op reduces SSI in carriers',
-      detail:'5 days mupirocin + CHG bathing pre-op for known/screened nasal MRSA carriers in joint replacement and cardiac surgery.'});
+      main:'Nasal mupirocin twice a day for up to 5 days, plus daily chlorhexidine washing',
+      detail:'Recommended before orthopedic and cardiothoracic surgery. Nasal povidone-iodine is an alternative.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67).'});
   }
 
   function renderAbxProcedure() {
@@ -4196,79 +4240,97 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderAbxColorectal() {
     title('Colorectal surgery');
     rec({tone:'info', label:'IV antibiotic',
-      main:'Cefazolin + metronidazole · or cefoxitin · or ertapenem',
-      detail:'Need both aerobic and anaerobic coverage. Cefoxitin alone covers both. Ertapenem (1 g IV) increasingly used for both prophylaxis and treatment of high-risk patients.'});
-    rec({tone:'info', label:'Oral antibiotics + mechanical bowel prep',
-      main:'Erythromycin + neomycin or metronidazole + neomycin × 3 doses pre-op',
-      detail:'OABx + MBP combined reduces SSI more than either alone (multiple RCTs, meta-analyses). Many institutions now standard.'});
+      main:'Cefazolin + metronidazole, or cefoxitin, or ertapenem',
+      detail:'Covers both aerobes and anaerobes. Cefoxitin wears off fast: repeat every 2 hours. Stop when the incision is closed.',
+      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines; SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67).'});
+    rec({tone:'info', label:'Oral antibiotics + bowel prep',
+      main:'Neomycin with erythromycin or metronidazole, the day before',
+      detail:'Given with mechanical bowel prep and in addition to the IV dose. SHEA lists oral plus IV antibiotics as an essential practice.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
   }
 
   function renderAbxGU() {
     title('GU procedures');
-    rec({tone:'info', label:'Routine cystoscopy',
-      main:'No prophylaxis for sterile urine',
-      detail:'Treat known UTI before procedure. Routine prophylaxis not indicated.'});
-    rec({tone:'info', label:'Higher-risk GU (TURP, biopsy, instrumentation)',
-      main:'Fluoroquinolone (cipro 500 mg PO or 400 mg IV) · or TMP-SMX',
-      detail:'Adjust based on local resistance patterns. Prostate biopsy: add gentamicin for high-risk patients.'});
+    rec({tone:'info', label:'Diagnostic cystoscopy',
+      main:'Usually none if the urine is sterile',
+      detail:'Treat a known UTI first. Consider one dose for high-risk patients or if tissue is manipulated.',
+      cite:'AUA best practice statement 2019, Table V (https://www.auanet.org/Documents/Guidelines/PDF/Antimicrobial%20Prophylaxis%20Table%20V.pdf).'});
+    rec({tone:'info', label:'TURP, TURBT and other transurethral surgery',
+      main:'Cefazolin or TMP-SMX, one dose',
+      detail:'Alternatives: amoxicillin-clavulanate, or an aminoglycoside with or without ampicillin. Check recent urine cultures and local resistance.',
+      cite:'AUA best practice statement 2019, Table V (https://www.auanet.org/Documents/Guidelines/PDF/Antimicrobial%20Prophylaxis%20Table%20V.pdf).'});
+    rec({tone:'info', label:'Transrectal prostate biopsy',
+      main:'Fluoroquinolone, or a cephalosporin with or without an aminoglycoside, one dose',
+      detail:'Think about resistant organisms after recent antibiotics, travel or healthcare work.',
+      cite:'AUA best practice statement 2019, Table V (https://www.auanet.org/Documents/Guidelines/PDF/Antimicrobial%20Prophylaxis%20Table%20V.pdf).'});
   }
 
   function renderAbxOBGYN() {
     title('OB/GYN');
-    rec({tone:'info', label:'C-section',
-      main:'Cefazolin 2g (3g if &gt;120 kg) within 60 min of incision — BEFORE skin incision',
-      detail:'Pre-incision (not post-cord-clamp) is now standard — significant SSI reduction. Add azithromycin 500 mg IV for laboring or ruptured-membranes C-section.'});
+    rec({tone:'info', label:'Cesarean',
+      main:'Cefazolin 2 g (3 g at 120 kg or more) before skin incision',
+      detail:'Within 60 minutes before incision, not after cord clamping. In labor or with ruptured membranes, add azithromycin 500 mg IV over 1 hour.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ACOG Practice Bulletin 199 (doi:10.1097/AOG.0000000000002833); C/SOAP trial (doi:10.1056/NEJMoa1602044).'});
     rec({tone:'info', label:'Hysterectomy',
-      main:'Cefazolin 2g + metronidazole (vaginal contamination expected)',
-      detail:'Vaginal or abdominal hysterectomy: cefazolin + metronidazole. Add azithromycin if endometritis risk.'});
+      main:'Cefazolin 2 g (3 g at 120 kg or more)',
+      detail:'Any route. Some centers add metronidazole 500 mg for anaerobes; ACOG recommends cefazolin alone.',
+      cite:'ACOG Practice Bulletin 195 (doi:10.1097/AOG.0000000000002670).'});
   }
 
   function renderAbxOrtho() {
     title('Orthopedic');
-    rec({tone:'info', label:'Joint arthroplasty',
-      main:'Cefazolin 2g (3g if &gt;120 kg) + consider vanco for MRSA risk',
-      detail:'Tourniquet inflation: ensure full preop dose infused before inflation. Redose if surgery prolonged.'});
+    rec({tone:'info', label:'Joint replacement',
+      main:'Cefazolin 2 g (3 g at 120 kg or more)',
+      detail:'Add vancomycin only for a known MRSA carrier. Finish the dose before the tourniquet goes up.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
     rec({tone:'info', label:'Spine surgery',
-      main:'Cefazolin; add vanco for instrumentation in MRSA-risk patient',
-      detail:''});
+      main:'Cefazolin',
+      detail:'Add vancomycin for a known MRSA carrier, especially with hardware.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
     rec({tone:'info', label:'Open fracture',
-      main:'Antibiotic ASAP (in ED) — type/severity-dependent',
-      detail:'<ul><li>Gustilo I/II: cefazolin</li><li>Gustilo III: cefazolin + gentamicin (or pip-tazo)</li><li>Soil/farm contamination: add penicillin for Clostridium</li></ul>'});
+      main:'Antibiotics as soon as possible, ideally within 1 hour of arrival',
+      detail:'<ul><li>Gustilo I or II: cefazolin</li><li>Gustilo III: add gram-negative cover. Gentamicin is traditional; many trauma centers now use ceftriaxone</li><li>Farm soil or feces: add penicillin or another drug that covers Clostridium</li><li>Check whether it was given in the ED</li></ul>',
+      cite:'EAST guideline 2011 (doi:10.1097/TA.0b013e31820930e5). The 1-hour target and ceftriaxone come from trauma center protocols.'});
   }
 
   function renderAbxVascular() {
     title('Vascular surgery');
     rec({tone:'info', label:'Standard',
-      main:'Cefazolin (vanco added for grafts in MRSA-risk areas)',
-      detail:'Graft procedures: consider extended postop coverage 24 h. Continue dual coverage if MRSA-positive.'});
+      main:'Cefazolin',
+      detail:'Add vancomycin for a known MRSA carrier, especially with a graft. Stop when the incision is closed.',
+      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines; SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67).'});
   }
 
   function renderAbxCardiac() {
     title('Cardiac surgery');
     rec({tone:'info', label:'Standard',
-      main:'Cefazolin (vanco added for high MRSA-risk patients)',
-      detail:'Continue 24-48 h postop in some institutions. Decolonization protocols for staph nasal carriers.'});
+      main:'Cefazolin, plus vancomycin for a known MRSA carrier',
+      detail:'Decolonize staph carriers before surgery. SHEA advises stopping at closure; many cardiac programs continue for 24–48 hours, so follow the local protocol.',
+      cite:'SHEA/IDSA/APIC 2022 (doi:10.1017/ice.2023.67); ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
   }
 
   function renderAbxClean() {
     title('Clean general surgery (hernia, breast, thyroid)');
-    rec({tone:'info', label:'Usually no prophylaxis',
-      main:'For clean procedures without implant, prophylaxis often not needed',
-      detail:'Indications for prophylaxis in clean surgery: prosthetic material (mesh, implants), prolonged duration, immunocompromised patient.'});
+    rec({tone:'info', label:'Depends on the implant and the patient',
+      main:'Often none for thyroid or a short clean case without an implant',
+      detail:'Give cefazolin for mesh or another implant, and consider it with risk factors for infection.',
+      cite:'ASHP/IDSA/SIS/SHEA 2013 guidelines.'});
   }
 
   function renderAbxSpecial() {
     title('Special antibiotic situations');
     rec({tone:'info', label:'Endocarditis prophylaxis',
       main:'Only for highest-risk cardiac lesions undergoing specific procedures',
-      detail:'<ul><li>Prosthetic valve, prior endocarditis, certain congenital heart disease, cardiac transplant with valvulopathy</li><li>For dental procedures involving gingival manipulation</li><li>Amoxicillin 2 g PO 30-60 min before</li><li>Routine for GI/GU procedures: NOT indicated</li></ul>',
+      detail:'<ul><li>Prosthetic valve, prior endocarditis, certain congenital heart disease, cardiac transplant with valvulopathy</li><li>For dental procedures involving gingival manipulation</li><li>Amoxicillin 2 g PO 30–60 min before. Cannot take PO: cefazolin 1 g IV. <strong>Clindamycin is no longer recommended</strong></li><li>Routine for GI/GU procedures: NOT indicated</li></ul>',
       cite:'AHA 2007 (last updated 2021).'});
     rec({tone:'info', label:'Immunocompromised',
-      main:'Standard prophylaxis + consider broader coverage; coordinate with ID',
-      detail:'Neutropenic patients, recent chemo, transplant: ID consult for procedure-specific recommendations.'});
-    rec({tone:'info', label:'Infected joint / hardware',
-      main:'NOT prophylaxis — treatment. Hold prophylactic abx until cultures obtained.',
-      detail:'If draining a known infection, withhold preop antibiotics until intraoperative cultures obtained, then give empiric therapy. ID involvement.'});
+      main:'Standard prophylaxis for the procedure',
+      detail:'Ask ID about neutropenia, a transplant or past resistant organisms.',
+      cite:'General practice; no specific guideline cited.'});
+    rec({tone:'info', label:'Infected joint or hardware',
+      main:'Ask the surgeon before giving any antibiotic',
+      detail:'<ul><li>Infection suspected, organism unknown: AAOS advises holding antibiotics until cultures are taken</li><li>Organism already known, or infection unlikely: give the usual pre-op dose</li><li>One randomized trial found that a pre-op dose did not change culture results</li></ul>',
+      cite:'AAOS 2019 (https://aaos.org/globalassets/quality-and-practice-resources/pji/orthoguidelines_infographic_pji.pdf); Tetreault 2014 (PMC3889433).'});
   }
 
   // ============ OTHER MEDS ============
