@@ -189,6 +189,7 @@
     [/ADA Standards 2027 §16/, DOI+'10.2337/dc27-S016'],
     [/SAMBA 2024/, DOI+'10.1213/ANE.0000000000006791'],
     [/SAMBA 2021/, 'https://samba.memberclicks.net/assets/docs/SAMBA_Statements/SAMBA_Statement_IV-Breast-Surg.pdf'],
+    [/ANZCA PG18 Appendix 1 \(2023\)/, 'https://www.anzca.edu.au/resources/professional-documents/professional-document-appendix-topics/appendix-1-pg18(a).pdf'],
     [/Wijeysundera Lancet 2018/, DOI+'10.1016/S0140-6736(18)31131-0'],
     [/Lee Circulation 1999/, DOI+'10.1161/01.CIR.100.10.1043'],
     [/ACG 2025 \(Mahmud\)/, DOI+'10.14309/ajg.0000000000003616'],

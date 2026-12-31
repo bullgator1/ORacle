@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-9694772">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f4bbcdf">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4186,7 +4186,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderOtherRoot() {
     title('Other meds & fasting', 'Pick a topic.');
     stage.appendChild(optGrid([
-      {title:'Breast surgery — arm/IV side', sub:'SAMBA 2021', onClick:()=>go('Breast','b',renderBreastArm)},
+      {title:'Breast surgery — arm/IV side', sub:'SAMBA 2021, ANZCA 2023', onClick:()=>go('Breast','b',renderBreastArm)},
       {title:'ACEi / ARB', sub:'2024-2025 evidence', onClick:()=>go('ACEi','a',renderACEi)},
       {title:'Stress-dose steroids', onClick:()=>go('Steroids','s',renderSteroids)},
       {title:'Biologics / DMARDs (ACR/AAHKS 2022)', onClick:()=>go('Biologics','i',renderBiologics)},
@@ -4203,10 +4203,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderBreastArm() {
     title('Breast surgery — arm/IV side');
-    rec({tone:'success', label:'SAMBA 2021 position',
-      main:'Use the same arm for BP/IV as the surgical side is acceptable when no alternative',
-      detail:'<ul><li>Historic concern (lymphedema worsening, infection) is not well-supported</li><li>If contralateral arm has fistula or other contraindication: use ipsilateral with the surgical arm</li><li>Document the discussion</li><li>For bilateral surgery, foot or leg IV is an alternative</li></ul>',
-      cite:'SAMBA 2021 (Society for Ambulatory Anesthesia).'});
+    rec({tone:'success', label:'No lymphedema',
+      main:'IV, venipuncture and BP cuff on the surgical side are acceptable, with or without axillary node dissection',
+      detail:'<ul><li>SAMBA supports this and does not limit it to cases with no alternative</li><li>ANZCA: no contraindication to a cuff, peripheral IV or clinically indicated arterial line in that arm</li><li>Avoiding that arm is not by itself a reason for a central or arterial line</li><li>Discuss it with the patient; many were told to avoid that arm for life</li></ul>',
+      cite:'SAMBA 2021; ANZCA PG18 Appendix 1 (2023).'});
+    rec({tone:'warn', label:'Existing lymphedema',
+      main:'Consider another site where practicable; not an absolute contraindication',
+      detail:'Weigh this against the risk of a more invasive alternative.',
+      cite:'ANZCA PG18 Appendix 1 (2023).'});
+    rec({tone:'info', label:'Evidence',
+      main:'Mostly observational',
+      detail:'Retrospective series: 2 complications in 5,153 same-side IVs and 2 in 2,743 opposite-side IVs. Evidence for IVs is stronger than for BP cuffs.',
+      cite:'Naranjo, Anesth Analg 2021 (PMID 34043309); review, Ann Transl Med 2024 (PMC11304417).'});
   }
 
   function renderACEi() {
