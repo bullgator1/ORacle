@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-a7caf17">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-84c58d3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1858,74 +1858,88 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Bedside airway prediction tests');
     rec({tone:'success', label:'Upper Lip Bite Test (ULBT) — best single test',
       main:'Most specific bedside predictor of difficult laryngoscopy',
-      detail:'Patient bites their upper lip with lower incisors:<ul><li><strong>Class I:</strong> lower incisors fully cover the vermilion (upper lip border) → reassuring</li><li><strong>Class II:</strong> lower incisors bite the upper lip but don\'t fully cover the vermilion → intermediate</li><li><strong>Class III:</strong> lower incisors cannot bite the upper lip at all → high risk of difficult laryngoscopy</li></ul><br>Detsky JAMA 2019 meta-analysis: ULBT has the best positive likelihood ratio (~14) of any single bedside test. Specificity ~85-90%, sensitivity ~60-70%. Outperforms Mallampati alone.<br><br>Takes 5 seconds. Free. Underused.',
+      detail:'Patient bites their upper lip with lower incisors:<ul><li><strong>Class I:</strong> lower incisors fully cover the vermilion (upper lip border) → reassuring</li><li><strong>Class II:</strong> lower incisors bite the upper lip but don\'t fully cover the vermilion → intermediate</li><li><strong>Class III:</strong> lower incisors cannot bite the upper lip at all → high risk of difficult laryngoscopy</li></ul><br>Detsky JAMA 2019 meta-analysis: ULBT has the best positive likelihood ratio (~14) of any single bedside test. For difficult laryngoscopy in Cochrane 2018: sensitivity 67%, specificity 92%, so it still misses about 1 in 3. Outperforms Mallampati alone.<br><br>Takes 5 seconds. Free. Underused.',
       cite:'Detsky JAMA 2019; Roth Cochrane 2018.'});
     rec({tone:'info', label:'Mallampati classification',
       main:'Patient seated, mouth wide open, tongue protruded (no phonation)',
-      detail:'<ul><li><strong>Class I:</strong> soft palate, fauces, uvula, pillars visible</li><li><strong>Class II:</strong> soft palate, fauces, uvula visible</li><li><strong>Class III:</strong> soft palate, base of uvula visible</li><li><strong>Class IV:</strong> only hard palate visible</li></ul>Class III-IV correlates with difficulty. Specificity ~60-70% (lower than ULBT). Best used as part of a multi-test assessment, not alone.<br><br>Modified Mallampati (Samsoon-Young) is the version typically used clinically.'});
+      detail:'<ul><li><strong>Class I:</strong> soft palate, fauces, uvula, pillars visible</li><li><strong>Class II:</strong> soft palate, fauces, uvula visible</li><li><strong>Class III:</strong> soft palate, base of uvula visible</li><li><strong>Class IV:</strong> only hard palate visible</li></ul>Class III–IV correlates with difficulty. For difficult intubation in Cochrane 2018: sensitivity 51%, specificity 87%. It misses about half, so never use it alone.<br><br>This is the modified (Samsoon-Young) version.',
+      cite:'Roth Cochrane 2018.'});
     rec({tone:'info', label:'LEMON — predicting difficult intubation',
       main:'L Look · E Evaluate (3-3-2) · M Mallampati · O Obstruction · N Neck mobility',
-      detail:'<ul><li><strong>L — Look externally:</strong> beard, facial trauma, large incisors, large tongue, abnormal anatomy</li><li><strong>E — Evaluate 3-3-2:</strong> 3 fingers between teeth (mouth opening), 3 fingers from chin to hyoid (mandibular space), 2 fingers from hyoid to thyroid notch (laryngeal position)</li><li><strong>M — Mallampati class III or IV</strong></li><li><strong>O — Obstruction:</strong> stridor, muffled voice, foreign body, mass, peritonsillar abscess</li><li><strong>N — Neck mobility:</strong> reduced cervical range of motion (C-collar, ankylosing spondylitis, RA, post-radiation)</li></ul>'});
+      detail:'<ul><li><strong>L — Look externally:</strong> beard, facial trauma, large incisors, large tongue, abnormal anatomy</li><li><strong>E — Evaluate 3-3-2:</strong> 3 fingers between teeth (mouth opening), 3 fingers from chin to hyoid (mandibular space), 2 fingers from hyoid to thyroid notch (laryngeal position)</li><li><strong>M — Mallampati class III or IV</strong></li><li><strong>O — Obstruction:</strong> stridor, muffled voice, foreign body, mass, peritonsillar abscess</li><li><strong>N — Neck mobility:</strong> reduced cervical range of motion (C-collar, ankylosing spondylitis, RA, post-radiation)</li></ul>',
+      cite:'Memory aid from emergency airway teaching. It has not been shown to rule out a difficult airway; Roth Cochrane 2018.'});
     rec({tone:'info', label:'MOANS — predicting difficult MASK ventilation',
       main:'M Mask seal · O Obesity/Obstruction · A Age &gt; 55 · N No teeth · S Stiff lungs',
-      detail:'<ul><li><strong>M — Mask seal compromised:</strong> beard, facial trauma, blood</li><li><strong>O — Obesity (BMI &gt;26) or upper airway obstruction</strong></li><li><strong>A — Age &gt; 55</strong></li><li><strong>N — No teeth</strong> (loss of facial structure compromises mask fit)</li><li><strong>S — Stiff lungs / chest:</strong> asthma, COPD, restrictive disease, ARDS, late pregnancy</li></ul>Difficult mask ventilation is a separate predictor from difficult intubation. The dangerous combination is patients who are difficult to mask AND difficult to intubate — these are the patients who need awake intubation or careful pre-O2 + alternative plans ready.'});
+      detail:'<ul><li><strong>M — Mask seal compromised:</strong> beard, facial trauma, blood</li><li><strong>O — Obesity (BMI &gt;26) or upper airway obstruction</strong></li><li><strong>A — Age &gt; 55</strong></li><li><strong>N — No teeth</strong> (loss of facial structure compromises mask fit)</li><li><strong>S — Stiff lungs / chest:</strong> asthma, COPD, restrictive disease, ARDS, late pregnancy</li></ul>Difficult mask ventilation is a separate predictor from difficult intubation. The dangerous combination is patients who are difficult to mask AND difficult to intubate — these are the patients who need awake intubation or careful pre-O2 + alternative plans ready.',
+      cite:'Memory aid from emergency airway teaching. It has not been shown to rule out a difficult airway; Roth Cochrane 2018.'});
     rec({tone:'info', label:'RODS — predicting difficult SUPRAGLOTTIC airway',
       main:'R Restricted mouth opening · O Obstruction · D Distorted anatomy · S Stiff lungs/c-spine',
-      detail:'<ul><li><strong>R — Restricted mouth opening</strong> (&lt; 3 cm)</li><li><strong>O — Obstruction</strong> at or below glottis</li><li><strong>D — Distorted airway anatomy</strong></li><li><strong>S — Stiff lungs or stiff c-spine</strong></li></ul>Relevant because LMA/SGA is often the rescue device — if it\'s also predicted difficult, you need a fallback to surgical airway earlier in the plan.'});
+      detail:'<ul><li><strong>R — Restricted mouth opening</strong> (&lt; 3 cm)</li><li><strong>O — Obstruction</strong> at or below glottis</li><li><strong>D — Distorted airway anatomy</strong></li><li><strong>S — Stiff lungs or stiff c-spine</strong></li></ul>Relevant because LMA/SGA is often the rescue device — if it\'s also predicted difficult, you need a fallback to surgical airway earlier in the plan.',
+      cite:'Memory aid from emergency airway teaching. It has not been shown to rule out a difficult airway; Roth Cochrane 2018.'});
     rec({tone:'warn', label:'No single test is sufficient',
       main:'Use multiple tests; combine with history and the gestalt assessment',
-      detail:'All bedside tests have moderate sensitivity at best. The single highest-yield combination: ULBT + 3-3-2 + history. Even with negative tests, ~10% of "predicted easy" airways turn out difficult — always have a rescue plan ready.<br><br>The biggest predictor of difficult airway remains a documented history of one — read prior anesthesia records.',
-      cite:'Detsky JAMA 2019; ASA Difficult Airway Algorithm 2022.'});
+      detail:'All bedside tests have moderate sensitivity at best. Combine several findings with the history. In a Danish study of 188,064 patients, <strong>93% of difficult intubations and 94% of difficult mask ventilations were not predicted</strong>. Have a rescue plan every time.<br><br>The biggest predictor of difficult airway remains a documented history of one — read prior anesthesia records.',
+      cite:'Detsky JAMA 2019; Nørskov, Anaesthesia 2015 (doi:10.1111/anae.12955); ASA Difficult Airway 2022.'});
   }
 
   function renderDifficultAirwayHistory() {
     title('Red flags — beyond the bedside exam');
     rec({tone:'warn', label:'History',
       main:'Prior difficult, OSA, head/neck surgery, radiation, congenital syndromes',
-      detail:'<strong>Highest-risk historical features:</strong><ul><li>Prior failed intubation / unanticipated awake fiberoptic / cricothyrotomy</li><li>Prior anesthesia note mentioning difficulty (CL grade ≥3, multiple attempts, blade changes)</li><li>Severe OSA (especially with daytime symptoms)</li><li>Head/neck radiation (especially &gt; 6 months out — fibrosis worsens with time)</li><li>Prior head/neck surgery, tumor, or trauma</li><li>Burn or scarring around the face/neck</li><li>Congenital syndromes (Pierre Robin, Treacher Collins, Goldenhar, mucopolysaccharidoses)</li><li>Rheumatoid arthritis (atlanto-axial instability, cricoarytenoid arthritis, TMJ involvement)</li><li>Ankylosing spondylitis (fused cervical spine)</li><li>Goiter or anterior neck mass</li><li>Acromegaly (macroglossia, mandibular overgrowth, soft tissue redundancy)</li></ul>'});
+      detail:'<strong>Highest-risk historical features:</strong><ul><li>Prior failed intubation / unanticipated awake fiberoptic / cricothyrotomy</li><li>Prior anesthesia note mentioning difficulty (CL grade ≥3, multiple attempts, blade changes)</li><li>Severe OSA (especially with daytime symptoms)</li><li>Head/neck radiation (especially &gt; 6 months out — fibrosis worsens with time)</li><li>Prior head/neck surgery, tumor, or trauma</li><li>Burn or scarring around the face/neck</li><li>Congenital syndromes (Pierre Robin, Treacher Collins, Goldenhar, mucopolysaccharidoses)</li><li>Rheumatoid arthritis (atlanto-axial instability, cricoarytenoid arthritis, TMJ involvement)</li><li>Ankylosing spondylitis (fused cervical spine)</li><li>Goiter or anterior neck mass</li><li>Acromegaly (macroglossia, mandibular overgrowth, soft tissue redundancy)</li></ul>',
+      cite:'ASA Difficult Airway 2022; DAS awake intubation guideline 2020 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7078877/).'});
     rec({tone:'warn', label:'Anatomic high-risk signs',
       main:'Severely limited mouth opening, severely limited neck extension, micrognathia, large tongue',
-      detail:'<ul><li>Mouth opening &lt; 3 cm (less than 2 fingerbreadths)</li><li>Neck extension &lt; 35° (or fixed flexion)</li><li>Thyromental distance &lt; 6 cm</li><li>Sternomental distance &lt; 12.5 cm</li><li>Receding chin (micrognathia)</li><li>Large tongue (macroglossia)</li><li>Short, thick neck (neck circumference &gt; 43 cm)</li><li>Beard + obesity</li><li>Buck teeth or prominent incisors</li><li>Edentulous (difficult mask seal)</li></ul>'});
+      detail:'<ul><li>Mouth opening &lt; 3 cm (less than 2 fingerbreadths)</li><li>Neck extension &lt; 35° (or fixed flexion)</li><li>Thyromental distance &lt; 6 cm</li><li>Sternomental distance &lt; 12.5 cm</li><li>Receding chin (micrognathia)</li><li>Large tongue (macroglossia)</li><li>Short, thick neck (neck circumference &gt; 43 cm)</li><li>Beard + obesity</li><li>Buck teeth or prominent incisors</li><li>Edentulous (difficult mask seal)</li></ul>The cutoffs are common teaching values and vary between studies.',
+      cite:'ASA Difficult Airway 2022; Roth Cochrane 2018.'});
     rec({tone:'info', label:'Prior anesthesia records',
       main:'Read them. Always.',
-      detail:'A prior "easy intubation" 10 years ago in a now-obese, post-radiated patient is not reassuring. A prior "difficult intubation, used Glidescope" is gold — replicate that approach.<br><br>If records aren\'t available pre-op: ask the patient ("Has anyone ever told you they had trouble putting a breathing tube in?"). Patients often remember being told.'});
+      detail:'A prior "easy intubation" 10 years ago in a now-obese, post-radiated patient is not reassuring. A prior "difficult intubation, used Glidescope" is gold — replicate that approach.<br><br>If records aren\'t available pre-op: ask the patient ("Has anyone ever told you they had trouble putting a breathing tube in?"). Patients often remember being told. Document any difficulty you find, and give the patient a letter.',
+      cite:'ASA Difficult Airway 2022.'});
   }
 
   function renderDifficultAirwayPlan() {
     title('Plan if predicted difficult');
-    rec({tone:'success', label:'Awake fiberoptic intubation — safest default for severe cases',
-      main:'Reserves all airway options',
-      detail:'<ul><li>Preserves spontaneous ventilation and protective reflexes</li><li>Topicalize (4% lidocaine atomized, glossopharyngeal/SLN blocks, transtracheal lidocaine — beware total dose, max ~9 mg/kg)</li><li>Sedate with dexmedetomidine ± low-dose remifentanil — preserves airway reflexes; avoid propofol/midazolam bolus</li><li>Confirm tube placement (capnography + visualization) BEFORE pushing induction agent</li><li>Have a backup plan ready — even awake fiberoptic can fail</li></ul>'});
+    rec({tone:'success', label:'Awake intubation — safest when you may not be able to rescue',
+      main:'Consider it whenever you expect difficulty. Flexible scope or video laryngoscope',
+      detail:'<ul><li>High-flow nasal oxygen the whole time. Sitting up</li><li><strong>Topicalize well and test it.</strong> Lidocaine from every route: no more than 9 mg/kg lean body weight. That is a ceiling, not a target, and toxicity has been seen below it</li><li>Superior laryngeal and glossopharyngeal blocks raise lidocaine levels: only if experienced</li><li>Sedation is optional and never replaces topicalization. One drug: remifentanil or dexmedetomidine. Not propofol alone</li><li><strong>Two checks before induction:</strong> see the tube in the trachea, and a capnography trace</li><li>Three attempts, plus one by someone more experienced. Then postpone if you can</li></ul>',
+      cite:'DAS awake intubation guideline 2020 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7078877/).'});
     rec({tone:'info', label:'Video laryngoscopy — DAS 2025 endorses first-line for most cases',
       main:'Glidescope, C-MAC, McGrath, KingVision',
-      detail:'DAS 2025 guidelines explicitly recommend first-line VL for predicted difficult airway (and reasonable for routine intubation). VL is technique-dependent — practice with the device you\'ll use. Hyperangulated blades (Glidescope) require a stylet shaped to the curve. Standard-geometry VL (C-MAC Mac blade) can be used like a direct laryngoscope with a video assist.<br><br>DAS 2025 also emphasizes earlier neuromuscular block, continuous oxygen delivery throughout (including high-flow nasal O2), and confirming ventilation with waveform capnography.<br><br>Reserve awake fiberoptic for severe anatomic abnormality, known prior failed VL, or planned surgical airway.',
+      detail:'DAS 2025 guidelines explicitly recommend first-line VL for predicted difficult airway (and reasonable for routine intubation). VL is technique-dependent — practice with the device you\'ll use. Hyperangulated blades (Glidescope) require a stylet shaped to the curve. Standard-geometry VL (C-MAC Mac blade) can be used like a direct laryngoscope with a video assist.<br><br>DAS 2025 also emphasizes earlier neuromuscular block, continuous oxygen delivery throughout (including high-flow nasal O2), and confirming ventilation with waveform capnography.<br><br>If you might not be able to oxygenate after induction, intubate awake instead.',
       cite:'DAS 2025 (Ahmad et al. BJA 2026); Lewis Cochrane 2022.'});
     rec({tone:'info', label:'Other techniques',
-      main:'LMA-conduit (Aintree catheter through LMA), rigid bronchoscopy, retrograde intubation, awake tracheostomy',
-      detail:'<ul><li><strong>LMA + Aintree:</strong> place LMA, pass fiberoptic with Aintree catheter through it, exchange to ETT over the Aintree. Useful when DL/VL fails but LMA seats.</li><li><strong>Rigid bronchoscopy:</strong> ENT/thoracic indication, especially with mass or stenosis.</li><li><strong>Awake tracheostomy under local:</strong> for severe anatomic obstruction where any sedation risks losing the airway entirely.</li></ul>'});
-    rec({tone:'warn', label:'Verbalize the plan BEFORE induction',
-      main:'Team brief: planned technique, Plan B, Plan C, who does what',
-      detail:'Mark the cricothyroid membrane in the highest-risk cases. Have the difficult airway cart in the room (not down the hall). ENT or surgeon physically present (not "on call") for the worst-case patients. Discuss in advance who calls the rescue and who performs it.'});
+      main:'Intubate through an SGA with a scope, rigid bronchoscopy, retrograde wire, awake tracheostomy',
+      detail:'<ul><li><strong>SGA + Aintree:</strong> scope loaded with an Aintree catheter through the SGA, then railroad the tube. Never pass a tube blindly through an SGA</li><li><strong>Rigid bronchoscopy:</strong> with ENT or thoracic surgery, for a mass or stenosis</li><li><strong>Awake tracheostomy:</strong> when losing the airway would be unrecoverable</li></ul>',
+      cite:'ASA Difficult Airway 2022; DAS 2025 Guidelines.'});
+    rec({tone:'warn', label:'Say the plan out loud before induction',
+      main:'Plans A, B, C and D, and who does what',
+      detail:'<ul><li>Find and mark the cricothyroid membrane before induction, neck extended. Use ultrasound: fingers alone are often wrong</li><li>Difficult airway cart in the room</li><li>Surgeon at the bedside, not on call, for the worst airways</li><li>Agree who calls for help and who cuts</li></ul>',
+      cite:'DAS 2025 Guidelines; ASA Difficult Airway 2022.'});
   }
 
   function renderDifficultAirwayRescue() {
     title('Failed airway rescue plan');
     rec({tone:'danger', label:'Failed intubation — call for help, oxygenate',
-      main:'Priorities: ventilation > intubation. SpO2 > 90% always.',
-      detail:'If after 2-3 attempts at intubation you don\'t have a tube → STOP attempting intubation, ventilate. Multiple attempts at laryngoscopy worsen airway edema and bleeding. Call for help early.'});
+      main:'At most 3 attempts, plus 1 by someone more experienced',
+      detail:'<ul><li>If oxygen drops at any point, stop the attempt and ventilate</li><li>Change something each time: position, blade, operator, bougie or stylet</li><li>No sustained CO2 trace means no tube in the trachea. Take it out</li><li>Check that the patient is fully relaxed</li></ul>',
+      cite:'DAS 2025 Guidelines.'});
     rec({tone:'warn', label:'Bag-mask ventilation',
-      main:'2-person 2-hand technique, oral and nasal airways, optimize position',
-      detail:'<ul><li>Two-person technique: one holds mask, two-handed (thumb-down or thumb-up grip), other squeezes bag</li><li>Oral airway + nasal airways (one in each nare) often dramatically improves seal</li><li>Sniffing position; ramp obese patients (ear-to-sternal-notch alignment)</li><li>Jaw thrust beats chin lift in the obstructed airway</li></ul>'});
-    rec({tone:'warn', label:'LMA / SGA',
-      main:'2nd-generation device with gastric port preferred (LMA ProSeal, i-gel, LMA Supreme)',
-      detail:'Place if bag-mask is failing or as a rescue. Confirm with capnography. Once oxygenating: decide whether to continue with LMA, exchange to ETT (via Aintree catheter), wake patient, or proceed to surgical airway.'});
+      main:'Two people, two hands on the mask, oral airway, head up',
+      detail:'<ul><li>One person holds the mask with both hands; the other squeezes the bag</li><li>Add a nasal airway if there is no contraindication</li><li>Ramp obese patients: ear level with the sternal notch</li><li>Jaw thrust. Watch the CO2 trace, not only the chest</li></ul>',
+      cite:'DAS 2025 Guidelines; ASA Difficult Airway 2022.'});
+    rec({tone:'warn', label:'SGA (plan B)',
+      main:'Second-generation device. At most 3 tries',
+      detail:'<ul><li>Release cricoid pressure to place it. Confirm with a CO2 trace</li><li>Once oxygenating: <strong>stop and think. Waking the patient is the default</strong></li><li>If surgery is essential: intubate through it with a scope, go on with the SGA, or front-of-neck airway. All are high risk</li><li>Fails: one last best mask attempt while the scalpel kit is opened</li></ul>',
+      cite:'DAS 2025 Guidelines.'});
     rec({tone:'danger', label:'🛑 HARD STOP — Cannot-intubate-cannot-oxygenate (CICO) → surgical airway NOW',
       main:'Cricothyrotomy. Don\'t wait until SpO2 in 50s.',
-      detail:'<ul><li><strong>Scalpel-bougie-tube technique with VERTICAL skin incision</strong> (DAS 2025 update — standardized vertical incision replaces prior debate over horizontal vs vertical): vertical incision over cricothyroid membrane, identify membrane by palpation, transverse stab into membrane, rotate scalpel 90°, bougie through stab, 6.0 ETT over bougie.</li><li>Needle cricothyrotomy with jet ventilation is a bridge only — high complication rate, barotrauma risk. DAS 2025 deprioritizes this approach in favor of scalpel-bougie-tube.</li><li>Mental preparation: rehearse this in your mind for every difficult airway. Decision threshold: "if I can\'t oxygenate by any means, I will cut at SpO2 X."</li></ul>',
+      detail:'<ul><li>Say it out loud: "Can\'t intubate, can\'t oxygenate." Neck fully extended, full relaxation, oxygen still running from above</li><li>Scalpel (10 blade), bougie, 6.0 cuffed tube</li><li><strong>Default: vertical midline skin cut, up to 8 cm</strong>. Find the membrane with your finger and stab through it transversely</li><li>If the membrane was clearly felt or marked beforehand, one transverse stab through skin and membrane is enough</li><li>Turn the blade 90°, slide the bougie in 10–15 cm, railroad the tube, confirm CO2</li><li>Needle and jet ventilation is not the preferred route: high failure and barotrauma risk</li></ul>',
       cite:'DAS 2025 Guidelines (Ahmad et al. BJA 2026;136:283-307); ASA Difficult Airway 2022.'});
     rec({tone:'info', label:'Wake the patient',
-      main:'Always an option if surgery is elective and you got into trouble before incision',
-      detail:'For elective cases with a predictable failed airway, reversing/waking and rescheduling with a different plan (awake fiberoptic, surgical standby) is usually the right move. "I can fix this if I just try harder" is the classic trap.'});
+      main:'The default once you can oxygenate, unless surgery cannot wait',
+      detail:'<ul><li>Reverse fully, guided by a quantitative monitor. Watch for laryngospasm</li><li><strong>Sugammadex is not a rescue plan for a failed airway.</strong> It takes time to draw up, and it does not open an obstructed airway</li><li>If you gave sugammadex and need to relax again, rocuronium may not work. Use cisatracurium or succinylcholine</li><li>Come back with a different plan, usually awake</li></ul>',
+      cite:'DAS 2025 Guidelines. The choice of second relaxant follows labeling and standard practice.'});
   }
   // ============ DAY-OF-SURGERY CHANGES ============
   function renderDayOfRoot() {
@@ -2208,38 +2222,49 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderAspirationRisk() {
     title('Aspiration risk stratification');
-    rec({tone:'danger', label:'High aspiration risk → treat as full stomach (RSI)',
-      main:'Active vomiting · bowel obstruction · ileus · severe GERD with regurgitation · achalasia · gastroparesis · pregnancy (≥20 wk or labor) · trauma · NPO violation · recent GLP-1 with risk factors',
-      detail:'These patients should get RSI with cricoid pressure (controversial but still common), Sellick maneuver, awake or rapid-sequence induction with rapid-onset NMB (rocuronium 1.2 mg/kg or sux 1-1.5 mg/kg).'});
-    rec({tone:'warn', label:'Intermediate risk → modify plan but full RSI may not be needed',
-      main:'Mild-to-moderate GERD · early pregnancy &lt;20 wk · obesity (BMI &gt;35-40) · diabetic without gastroparesis symptoms · hiatal hernia without symptoms',
-      detail:'Consider: head-up positioning during induction, modified RSI (gentle mask ventilation while waiting for paralysis), H2 blocker + non-particulate antacid, RSI with cricoid pressure as conservative default. Discuss with surgical team.'});
-    rec({tone:'success', label:'Standard risk',
-      main:'Appropriately NPO, no GI red flags, no special anatomy',
-      detail:'Standard induction. The vast majority of fasted patients are at very low aspiration risk (incidence ~1:2000-10,000; clinically significant ~1:10,000+).'});
+    rec({tone:'danger', label:'High risk: treat as a full stomach',
+      main:'RSI with a cuffed tube, or a block with minimal sedation',
+      detail:'<ul><li>Vomiting, bowel obstruction or ileus, acute abdomen, upper GI bleed</li><li>Achalasia, severe reflux with regurgitation, gastroparesis with symptoms</li><li>Not fasted, trauma, emergency surgery, recent opioids</li><li>Second half of pregnancy, labor, and just after delivery</li><li>GLP-1 with GI symptoms, dose escalation or solids on ultrasound</li></ul>',
+      cite:'DAS 2025 Guidelines; ASA 2017 (PMID 28045707); Nason, Thorac Surg Clin 2015 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4517287/). The pregnancy cutoff varies between sources.',
+      related:[{label:'RSI vs modified RSI', render:renderRSI}]});
+    rec({tone:'warn', label:'In between: look harder',
+      main:'Diabetes, controlled reflux, small hiatal hernia, high BMI, earlier pregnancy',
+      detail:'<ul><li>Ask about symptoms <strong>today</strong>, and about lying flat</li><li>Diabetes: in one review, 28% had a full stomach on ultrasound despite fasting</li><li>Head up, suction on, low threshold for a tube over an SGA</li></ul>',
+      cite:'Scoping review of gastric ultrasound in diabetes (https://core.ac.uk/outputs/736243750). The grouping is clinical judgment.',
+      related:[{label:'Gastric ultrasound', render:renderGastricUS}]});
+    rec({tone:'success', label:'Low risk',
+      main:'Fasted, no symptoms, elective',
+      detail:'Aspiration happens in about 1 in 2,000–3,000 anesthetics overall. It is far more common in emergencies.',
+      cite:'Nason, Thorac Surg Clin 2015 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4517287/).'});
     rec({tone:'info', label:'When in doubt',
-      main:'Gastric ultrasound — see the dedicated page',
-      detail:'Especially useful when fasting history is unclear (cognitively impaired, language barrier, emergency case, GLP-1 with uncertain hold).'});
+      main:'Gastric ultrasound, or treat as full',
+      detail:'Routine antacids, H2 blockers or metoclopramide are not recommended when aspiration risk is not raised.',
+      cite:'ASA 2017 (PMID 28045707).',
+      related:[{label:'Gastric ultrasound', render:renderGastricUS}]});
   }
 
   function renderGastricUS() {
     title('Gastric ultrasound');
-    rec({tone:'success', label:'When it\'s useful',
-      main:'Uncertain fasting history, GLP-1 with unclear hold, "is this stomach empty?"',
-      detail:'Validated tool with growing adoption. Particularly useful for: emergency cases, cognitively impaired patients, language barriers, GLP-1 users where you\'re unsure if symptoms = full stomach, trauma patients.'});
+    rec({tone:'success', label:'When it helps',
+      main:'When the answer would change your plan',
+      detail:'Unclear fasting, urgent surgery, GLP-1 drugs, diabetes, language or memory barriers. If the patient clearly has a full stomach, skip it and treat them as full.',
+      cite:'Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113); DAS 2025 Guidelines.'});
     rec({tone:'info', label:'Technique',
-      main:'Curvilinear probe (2-5 MHz), patient in right lateral decubitus, scan antrum at the level of L1-L2',
-      detail:'Landmarks: aorta posteriorly, liver anteriorly, antrum between. Calculate antral cross-sectional area (CSA) with Perlas formula. Right lateral decubitus is more sensitive than supine because the antrum is the most dependent point.'});
-    rec({tone:'success', label:'Interpretation — Perlas grading',
-      main:'Grade 0 (empty), Grade 1 (clear fluid in RLD only), Grade 2 (clear fluid in supine + RLD), or solid/thick fluid = full',
-      detail:'<ul><li><strong>Grade 0:</strong> antrum empty in both supine and RLD → low risk, standard induction</li><li><strong>Grade 1:</strong> clear fluid in RLD only → estimated &lt;1.5 mL/kg, low risk</li><li><strong>Grade 2:</strong> clear fluid in both positions → &gt;1.5 mL/kg, high risk → consider RSI or delay</li><li><strong>Solid/thick contents (hyperechoic, "frosted glass" appearance):</strong> high risk regardless of position → delay if elective, RSI if must proceed</li></ul>',
-      cite:'Perlas Anesth Analg 2013; van de Putte BJA 2014.'});
-    rec({tone:'warn', label:'Quantitative formula',
-      main:'Gastric volume (mL) = 27 + (14.6 × right-lateral CSA) − (1.28 × age)',
-      detail:'Volume &gt;1.5 mL/kg generally considered "full stomach." But Perlas grading is faster and well-validated for clinical use.'});
-    rec({tone:'info', label:'Limitations',
-      main:'Doesn\'t work well after bariatric surgery, hiatal hernia, severe obesity',
-      detail:'Altered anatomy may make standard landmarks unreliable. Operator dependency improves with practice (~30-40 scans for proficiency). Doesn\'t replace clinical judgment — if patient is symptomatic, ultrasound finding doesn\'t override that.'});
+      main:'Curved low-frequency probe, sagittal, just below the xiphoid',
+      detail:'<ul><li>Scan supine, then <strong>right side down</strong>. Fluid falls into the antrum, so this view is needed to call it empty</li><li>Find the antrum between the left lobe of the liver and the pancreas, at the level of the aorta</li><li>Measure between contractions</li></ul>',
+      cite:'Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113).'});
+    rec({tone:'success', label:'Interpretation',
+      main:'Solids, thick fluid, or more than 1.5 mL/kg of clear fluid: full',
+      detail:'<ul><li><strong>Grade 0:</strong> empty in both positions. Low risk</li><li><strong>Grade 1:</strong> clear fluid with right side down only. Low volume, normal in about half of fasted patients</li><li><strong>Grade 2:</strong> clear fluid in both positions. Likely above 1.5 mL/kg: treat as full</li><li><strong>Solid or thick:</strong> bright or mixed, or "frosted glass." Full, whatever the volume</li></ul>',
+      cite:'Perlas Anesth Analg 2013; Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113); BJA Education 2019 (https://www.bjaed.org/article/S2058-5349(19)30047-2/fulltext).'});
+    rec({tone:'warn', label:'Volume formula',
+      main:'Volume (mL) = 27 + (14.6 × right-side-down area in cm²) − (1.28 × age)',
+      detail:'For clear fluid only, in adults. Divide by weight in kg and compare with 1.5 mL/kg.',
+      cite:'Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113).'});
+    rec({tone:'info', label:'Limits',
+      main:'Prior gastric or lower esophageal surgery, and hiatal hernia, make volume unreliable',
+      detail:'<ul><li>Seeing solids still counts</li><li>It does not show what is sitting in the <strong>esophagus</strong>, so it cannot clear a patient with achalasia</li><li>Takes about 33 supervised scans to reach 95% accuracy</li><li>Symptoms beat a reassuring scan</li></ul>',
+      cite:'Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113); BJA Education 2019 (https://www.bjaed.org/article/S2058-5349(19)30047-2/fulltext).'});
   }
 
   function renderGLP1Aspiration() {
@@ -2253,73 +2278,95 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderGERDAchalasia() {
     title('GERD / hiatal hernia / achalasia');
-    rec({tone:'info', label:'Mild-to-moderate GERD',
-      main:'On stable PPI/H2, no recent symptoms → proceed with standard induction',
-      detail:'The vast majority of GERD patients do not have clinically meaningful aspiration risk if appropriately fasted. H2 blocker + non-particulate antacid (sodium citrate 30 mL) can reduce gastric volume and acidity.'});
-    rec({tone:'warn', label:'Severe / refractory GERD',
-      main:'Daily symptoms despite optimized medical therapy, regurgitation, nocturnal symptoms',
-      detail:'Treat as elevated aspiration risk. RSI with cricoid, head-up positioning, suction immediately available. Some clinicians use awake fiberoptic for severe cases with morning regurgitation.'});
+    rec({tone:'info', label:'Controlled reflux',
+      main:'No symptoms on treatment: usually a standard induction',
+      detail:'Take the usual PPI or H2 blocker that morning. Extra antacids are not needed routinely.',
+      cite:'ASA 2017 (PMID 28045707). Standard induction for controlled reflux is common practice, not a guideline rule.'});
+    rec({tone:'warn', label:'Severe reflux',
+      main:'Regurgitation, symptoms lying flat or at night, or symptoms today: treat as full',
+      detail:'Head up, suction on, RSI with a cuffed tube. A non-particulate antacid such as sodium citrate 30 mL can be given just before induction.',
+      cite:'ASA 2017 (PMID 28045707); DAS 2025 Guidelines.',
+      related:[{label:'RSI vs modified RSI', render:renderRSI}]});
     rec({tone:'warn', label:'Hiatal hernia',
-      main:'Risk depends on size and symptoms — large symptomatic hernias = treat as full stomach',
-      detail:'Small asymptomatic hernias don\'t increase aspiration risk meaningfully. Large (&gt;5 cm) or symptomatic → treat as severe GERD. Paraesophageal hernias with regurgitation are highest risk.'});
+      main:'Go by symptoms and size',
+      detail:'Small and silent: standard care. Large, paraesophageal or symptomatic: treat as full. Gastric ultrasound volumes are unreliable here.',
+      cite:'Perlas, I-AIM framework, BJA 2016 (doi:10.1093/bja/aev113). The size grouping is common practice.',
+      related:[{label:'Gastric ultrasound', render:renderGastricUS}]});
     rec({tone:'danger', label:'Achalasia',
-      main:'Treat as full stomach regardless of fasting time',
-      detail:'The esophagus is a non-emptying reservoir. Food and fluid can sit in the esophagus for days. <strong>RSI with cricoid is mandatory.</strong> Consider awake fiberoptic for severe cases. Some authors recommend pre-op esophageal emptying (NG tube) before induction, especially for those not on liquid diet pre-op.'});
-    rec({tone:'info', label:'Post-myotomy / post-LINX',
-      main:'Closer to normal anatomy but treat with caution',
-      detail:'Recent surgical or endoscopic intervention (Heller myotomy, POEM, LINX device) — discuss with surgeon about expected residual reflux/retention. Generally treat as elevated risk for the first months.'});
+      main:'Treat as full, however long they have fasted',
+      detail:'<ul><li>Food sits in the <strong>esophagus</strong>, sometimes for days</li><li>Clear liquids only for 24–48 hours before, with the usual fast after that</li><li>Ask GI about emptying the esophagus first if a lot is retained</li><li>Head up, suction on, RSI. Cricoid pressure is optional and may not help here</li></ul>',
+      cite:'J Clin Med 2025, anesthesia for POEM (https://www.mdpi.com/2077-0383/14/18/6504); WJGE 2018 (https://www.wjgnet.com/1948-5190/full/v10/i9/193.htm).',
+      related:[{label:'RSI vs modified RSI', render:renderRSI}]});
+    rec({tone:'info', label:'After myotomy, POEM or LINX',
+      main:'Often better, not always normal',
+      detail:'Reflux is common after POEM, and some patients still retain food. Ask about symptoms now and talk with the surgeon. LINX is a magnet: check the model before MRI.',
+      cite:'General practice; no specific anesthesia guideline cited.'});
   }
 
   function renderGastroparesis() {
     title('Gastroparesis');
-    rec({tone:'warn', label:'Diabetic gastroparesis',
-      main:'Common in long-standing DM (esp. with autonomic neuropathy)',
-      detail:'Look for: postprandial nausea, early satiety, bloating, weight loss, erratic glucose control. Symptoms may be subtle. Up to 30-40% of long-standing T1DM patients have some degree of delayed gastric emptying — often subclinical.'});
+    rec({tone:'warn', label:'Who to suspect',
+      main:'Long-standing or poorly controlled diabetes, and anyone with early fullness, bloating or vomiting of old food',
+      detail:'Symptoms can be mild or absent. High glucose slows emptying further.',
+      cite:'ACG gastroparesis guideline 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9373497/).'});
     rec({tone:'warn', label:'Other causes',
-      main:'Idiopathic, post-surgical (vagotomy, fundoplication), post-viral, scleroderma, amyloidosis, paraneoplastic',
-      detail:'Medication-induced: opioids (very common), anticholinergics, GLP-1 agonists, cyclosporine. Always review the med list.'});
+      main:'Idiopathic, after viral illness or surgery, Parkinson disease, scleroderma',
+      detail:'Drugs that slow emptying: opioids, GLP-1 agonists, anticholinergics, cannabis. Check the medication list.',
+      cite:'ACG gastroparesis guideline 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9373497/).'});
     rec({tone:'info', label:'Plan',
-      main:'Extended fasting may help but is NOT reliable; treat as full stomach',
-      detail:'Even 12-24 h fasting may not empty a gastroparetic stomach. <strong>RSI is the standard.</strong> Consider: pre-op metoclopramide (10 mg IV 30 min before induction, though efficacy is variable), non-particulate antacid, H2 blocker. Gastric ultrasound very useful here.'});
-    rec({tone:'info', label:'Postop',
-      main:'Resume metoclopramide/domperidone; PONV prophylaxis aggressive; opioid-sparing analgesia',
-      detail:'These patients are prone to severe postop nausea. Use multimodal analgesia (regional, acetaminophen, ketorolac if appropriate). Multiple antiemetics (ondansetron + dexamethasone + droperidol or aprepitant).'});
+      main:'Longer fasting helps but does not guarantee an empty stomach',
+      detail:'<ul><li>Liquids the day before is reasonable if symptoms are active</li><li>Gastric ultrasound can change the plan. No ultrasound: treat as full</li><li>Metoclopramide 10 mg IV 20–30 minutes before lowered gastric volume in a small diabetes trial. Avoid it with bowel obstruction, Parkinson disease or a past dystonic reaction</li></ul>',
+      cite:'Jellish, Anesthesiology 2005 (doi:10.1097/00000542-200505000-00007); ACG gastroparesis guideline 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9373497/).',
+      related:[{label:'Gastric ultrasound', render:renderGastricUS}, {label:'RSI vs modified RSI', render:renderRSI}]});
+    rec({tone:'info', label:'After surgery',
+      main:'Restart home prokinetics. Keep opioids low. Plan for nausea',
+      detail:'Use regional and non-opioid pain relief, and two or more antiemetics. Check the QT if combining QT-prolonging drugs with a prokinetic. Domperidone is not FDA approved in the US.',
+      cite:'Fifth Consensus PONV Guidelines; ACG gastroparesis guideline 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9373497/).'});
   }
 
   function renderCHS() {
     title('Cannabis hyperemesis syndrome');
     rec({tone:'warn', label:'Recognition',
-      main:'Chronic heavy cannabis use + cyclic vomiting + relief with hot showers',
-      detail:'Often misdiagnosed as cyclic vomiting syndrome or gastroparesis. Classic triad: chronic daily cannabis use (often years), episodes of severe nausea/vomiting/abdominal pain, characteristic compulsive hot bathing during episodes. Increasingly common with legalization.'});
-    rec({tone:'warn', label:'Anesthesia implications',
-      main:'During active hyperemesis episode: treat as full stomach + dehydration',
-      detail:'Active CHS = high aspiration risk. Also: electrolyte abnormalities (hypoK from vomiting), dehydration, possible AKI. Delay elective surgery until episode resolves. For urgent cases: RSI, IV fluids, electrolyte correction.'});
-    rec({tone:'info', label:'Outside an active episode',
-      main:'Standard precautions usually fine; counsel on cessation',
-      detail:'Between episodes, gastric emptying is normal. Standard NPO and induction. Document the diagnosis. The only definitive treatment is cannabis cessation — counsel patient.'});
-    rec({tone:'info', label:'Differential',
-      main:'CHS vs gastroparesis vs CVS vs GLP-1 effect',
-      detail:'CHS: cannabis use, hot shower relief, recurrent. Gastroparesis: chronic symptoms, often DM. CVS: stereotyped episodes, often family history of migraine. GLP-1: recent dose escalation, dose-dependent. The history makes the diagnosis.'});
+      main:'Repeated vomiting episodes with heavy, long-term cannabis use',
+      detail:'<ul><li>3 or more episodes a year; use for over a year, more than 4 times a week</li><li>Hot showers often help, but that also happens in cyclic vomiting, so it does not prove the diagnosis</li><li>Stops only after 6 months or more without cannabis</li></ul>',
+      cite:'AGA practice update 2024 (doi:10.1053/j.gastro.2024.01.040).'});
+    rec({tone:'warn', label:'During an episode',
+      main:'Full stomach, dry, and often low potassium',
+      detail:'<ul><li>Postpone elective surgery</li><li>Urgent: RSI, fluids, check potassium, magnesium and creatinine</li><li>Ondansetron often fails. Haloperidol, droperidol and topical capsaicin are used: check the QT first</li></ul>',
+      cite:'AGA practice update 2024 (doi:10.1053/j.gastro.2024.01.040). RSI and labs are standard practice for active vomiting.',
+      related:[{label:'RSI vs modified RSI', render:renderRSI}]});
+    rec({tone:'info', label:'Between episodes',
+      main:'Usual fasting, but ask about symptoms today',
+      detail:'Cannabis itself slows emptying of solids, so do not assume an empty stomach. Ask about last use.',
+      cite:'AGA practice update 2024 (doi:10.1053/j.gastro.2024.01.040).'});
+    rec({tone:'info', label:'What else it could be',
+      main:'Obstruction, pancreatitis, DKA, pregnancy, gastroparesis, GLP-1 effect',
+      detail:'Rule out the dangerous ones first. There is no test that confirms the syndrome.',
+      cite:'AGA practice update 2024 (doi:10.1053/j.gastro.2024.01.040).'});
   }
 
   function renderRSI() {
     title('RSI vs modified RSI');
-    rec({tone:'info', label:'Classic RSI',
-      main:'Pre-oxygenate · induction agent · sux 1-1.5 mg/kg or roc 1.2 mg/kg · NO mask ventilation · cricoid pressure · intubate at full paralysis',
-      detail:'Goal: minimize time between loss of airway reflexes and securing the airway. Pre-oxygenation to ETO2 &gt;90% (3-5 min of tidal volume breathing or 8 vital capacity breaths). Roc 1.2 mg/kg gives intubating conditions at ~60 sec.'});
+    rec({tone:'info', label:'Rapid sequence induction',
+      main:'Preoxygenate head up, induction drug, then rocuronium 1.2 mg/kg or succinylcholine 1.5 mg/kg straight after',
+      detail:'<ul><li>Head up 30° or more. Preoxygenate to ETO2 90%</li><li>Suction on and under the pillow. Bougie or stylet ready, video laryngoscope first</li><li>Empty an NG tube that is already in</li><li>Give the full relaxant dose and wait for it: about 60 seconds</li><li>Confirm with a sustained CO2 trace</li></ul>',
+      cite:'DAS 2025 Guidelines; SCCM RSI guideline 2023 (doi:10.1097/CCM.0000000000006000). ETO2 90% is a common target.'});
     rec({tone:'warn', label:'Cricoid pressure (Sellick)',
       main:'Controversial — declining use but still standard in many centers',
       detail:'Original 1961 Sellick paper extrapolated from cadaver data. Randomized evidence (IRIS, 2019): aspiration was rare; the trial failed to show that sham pressure was noninferior. It did show poorer laryngoscopic views and longer intubation with cricoid pressure. It does not establish that cricoid is ineffective. If used: 10 N awake, 30 N once unconscious. Release if it worsens the view.',
       cite:'IRIS randomized noninferiority trial, PMID 30347104.'});
-    rec({tone:'info', label:'Modified RSI',
-      main:'Gentle mask ventilation (peak &lt;20 cmH2O) while waiting for paralysis',
-      detail:'Increasingly used for patients who can\'t tolerate apnea (obese, high O2 consumption, kids) but still need RSI. Low-pressure ventilation minimizes gastric insufflation while preserving oxygenation. Common in pediatric anesthesia and obese populations.'});
-    rec({tone:'success', label:'Rocuronium + sugammadex changes the calculus',
-      main:'Roc 1.2 mg/kg + sugammadex available = no real reason to use sux for most RSIs',
-      detail:'Roc 1.2 mg/kg: intubating conditions in ~60 sec (similar to sux). Reversible with sugammadex 16 mg/kg if can\'t-intubate-can\'t-ventilate. Avoids sux side effects (hyperK in burns/denervation, MH trigger, fasciculations, post-op myalgia). Standard now in many high-resource settings.'});
-    rec({tone:'warn', label:'When sux is still preferred',
-      main:'MH-resistant patient who needs short-duration paralysis, severe roc allergy, ECT',
-      detail:'Sux remains useful for ECT (short duration desired), some pediatric cases without IV access (IM sux 4 mg/kg), and the rare patient who can\'t receive rocuronium.'});
+    rec({tone:'info', label:'Ventilating during RSI',
+      main:'Gentle breaths are acceptable, and safer than letting oxygen fall',
+      detail:'<ul><li>Low pressure, under about 20 cmH2O</li><li>Do it for children, obesity, pregnancy, sepsis or anyone who desaturates fast</li><li>Nasal oxygen left on during laryngoscopy helps</li></ul>',
+      cite:'DAS 2025 Guidelines; SCCM RSI guideline 2023 (doi:10.1097/CCM.0000000000006000).'});
+    rec({tone:'success', label:'Rocuronium or succinylcholine',
+      main:'Either works. Pick by contraindications',
+      detail:'<ul><li>Rocuronium 1.2 mg/kg avoids high potassium, MH and muscle pain, but lasts much longer</li><li>Sugammadex 16 mg/kg reverses it, but <strong>do not count on that as your rescue plan</strong>. It takes time to prepare and does not open an airway</li><li>Your rescue is oxygenation: mask, SGA, then front-of-neck</li></ul>',
+      cite:'DAS 2025 Guidelines; SCCM RSI guideline 2023 (doi:10.1097/CCM.0000000000006000).'});
+    rec({tone:'warn', label:'When succinylcholine still makes sense',
+      main:'Short block wanted, rocuronium allergy, or no IV',
+      detail:'<ul><li>ECT and other very short cases</li><li>Laryngospasm without an IV: 4 mg/kg IM</li><li><strong>Avoid:</strong> MH risk, muscular dystrophy, high potassium, burns or crush after about 24–48 hours, stroke or cord injury after about 3 days, long immobility</li></ul>',
+      cite:'ANECTINE label. Onset times for high-potassium risk vary between sources.'});
   }
 
   function renderNPOExceptions() {
@@ -4507,6 +4554,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'info', label:'GLP-1 considerations',
       main:'See airway/aspiration section',
       detail:'Local practice default: hold weekly GLP-1 agents 7 days before elective surgery; assess residual aspiration risk and metabolic needs. External guidance differs.',
+      cite:'Local practice reported by clinician.',
       related:[
         {label:'GLP-1 + aspiration', render: renderGLP1Aspiration, title:'GLP-1 aspiration'}
       ]});
