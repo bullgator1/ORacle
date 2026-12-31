@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-16a9ffc">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-b4f6434">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4129,19 +4129,23 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderBupe() {
     title('Buprenorphine');
-    rec({tone:'success', label:'2024 consensus — continue buprenorphine perioperatively',
-      main:'Earlier "hold 72 h" practice has been superseded by continuation in most cases',
-      detail:'<ul><li>Continuing bupe at the patient\'s usual dose is now the standard recommendation</li><li>Higher-dose full agonists (fentanyl, hydromorphone) can overcome partial-agonist effect for breakthrough pain</li><li>Multimodal analgesia: regional, ketamine, acetaminophen, lidocaine infusion, dexmedetomidine</li><li>Avoid mixed agonist-antagonists (nalbuphine, butorphanol) — can precipitate withdrawal</li></ul>',
-      cite:'ASRA + Pain consensus 2021/2024 update.',
-      related:[
-        {label:'Chronic opioid use (related)', render: renderChronicOpioid, title:'Chronic opioids'}
-      ]});
-    rec({tone:'warn', label:'When to consider transition',
-      main:'Major surgery with anticipated very high analgesic needs (e.g., open abdominal, complex orthopedic)',
-      detail:'Some centers transition very high-dose bupe (≥24 mg/day) to lower bupe dose (8-16 mg) or transition pre-op with addiction medicine support. Not the default approach.'});
-    rec({tone:'info', label:'Postop',
-      main:'Resume usual bupe dose ASAP; coordinate with addiction medicine',
-      detail:'Avoid extended periods off bupe — relapse risk. Resume by POD#1 or sooner. Addiction medicine follow-up.'});
+    rec({tone:'success', label:'Continue it, including the day of surgery',
+      main:'Do not stop it and do not taper it, even above 16 mg a day',
+      detail:'<ul><li>Stopping risks relapse. Pain can still be controlled</li><li>Add regional, acetaminophen, an NSAID if safe, and ketamine</li><li>Still hurting: add a full opioid such as fentanyl or hydromorphone and titrate with monitoring. Doses may be higher than usual</li><li>Splitting the daily dose every 6–8 hours can help pain</li><li>Avoid nalbuphine and butorphanol</li></ul>',
+      cite:'Multisociety buprenorphine panel 2021 (doi:10.1136/rapm-2021-103007); the nalbuphine line is common practice.',
+      related:[{label:'Chronic opioids', render:renderChronicOpioid}]});
+    rec({tone:'warn', label:'Very painful surgery on a high dose',
+      main:'Some centers lower the dose first. The panel advises against doing this routinely',
+      detail:'Only with the prescriber and a pain or addiction service involved.',
+      cite:'Multisociety buprenorphine panel 2021 (doi:10.1136/rapm-2021-103007).'});
+    rec({tone:'info', label:'After surgery',
+      main:'Keep the usual dose going',
+      detail:'<ul><li>If doses were missed, call the prescriber before restarting. Giving it soon after a full opioid can cause withdrawal</li><li>Confirm the next prescription before discharge, and send home naloxone</li></ul>',
+      cite:'Multisociety buprenorphine panel 2021 (doi:10.1136/rapm-2021-103007); the restart advice is common practice.'});
+    rec({tone:'danger', label:'Naltrexone is different',
+      main:'It blocks opioids. Stop it before elective surgery',
+      detail:'<ul><li><strong>Tablet:</strong> 72 hours before</li><li><strong>Monthly injection:</strong> about 4 weeks after the last dose</li><li><strong>Emergency:</strong> regional, ketamine and non-opioids. Opioids may fail, and overcoming the block with big doses can stop breathing as it wears off</li></ul>',
+      cite:'Perioperative opioid use disorder review (https://pmc.ncbi.nlm.nih.gov/articles/PMC6523021/table/T5); the last warning is common practice.'});
   }
 
   function renderMethadone() {
@@ -4162,51 +4166,66 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderChronicOpioid() {
     title('Chronic opioid use');
-    rec({tone:'info', label:'Continue baseline opioid',
-      main:'Convert PO to IV/IM equivalents if NPO; add additional analgesia for surgery on top',
-      detail:'<ul><li>Don\'t taper or hold chronic opioid pre-op — risk of withdrawal + uncontrolled pain</li><li>Convert long-acting PO to equivalent IV/IM (e.g., MS Contin → IV morphine; OxyContin → IV oxycodone or morphine equiv.)</li><li>Surgical analgesia is ADDITIONAL to baseline</li><li>Multimodal: regional, ketamine, acetaminophen, NSAIDs (if not contraindicated), dexmedetomidine</li><li>Expect higher opioid requirements intraop and postop</li></ul>'});
-    rec({tone:'warn', label:'Tolerance + hyperalgesia',
-      main:'Chronic opioid users may have opioid-induced hyperalgesia — paradoxically worse pain',
-      detail:'Consider ketamine infusion intraop and low-dose postop (0.1-0.3 mg/kg/h). NMDA antagonism reduces tolerance and hyperalgesia.'});
+    rec({tone:'success', label:'Keep the baseline opioid going',
+      main:'Take the usual dose the morning of surgery. Surgical pain relief goes on top',
+      detail:'<ul><li>Cannot take pills: convert to IV. Start below the calculated dose, and check with pharmacy</li><li>Leave a fentanyl patch on, and keep warming devices off it</li><li>Add regional, acetaminophen, an NSAID if safe, and ketamine</li><li>Expect higher needs, but watch sedation and breathing closely</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'info', label:'Ketamine',
+      main:'Worth considering in opioid-tolerant patients',
+      detail:'<ul><li>Pain dosing: bolus up to 0.35 mg/kg. Infusion 0.1–0.5 mg/kg/h, and no more than 1 without close monitoring</li><li>Avoid in poorly controlled heart disease, active psychosis, severe liver disease, pregnancy, and raised intracranial or eye pressure</li></ul>',
+      cite:'Ketamine for acute pain guideline 2018 (doi:10.1097/AAP.0000000000000806).'});
   }
 
   function renderCannabis() {
     title('Cannabis');
-    rec({tone:'info', label:'Anesthetic considerations',
-      main:'Higher anesthetic requirements; smoke inhalation effects similar to tobacco',
-      detail:'<ul><li>Heavy users: increased propofol, ketamine, opioid requirements (some studies)</li><li>Smoke: airway hyperreactivity, similar to tobacco</li><li>Tachycardia and BP lability common</li><li>Watch for hyperemesis syndrome (chronic heavy users with cyclic vomiting)</li></ul>',
-      related:[
-        {label:'Cannabis hyperemesis (aspiration)', render: renderCHS, title:'CHS'}
-      ]});
-    rec({tone:'info', label:'Pre-op counseling',
-      main:'Stop ≥72 h before elective surgery; no withdrawal risk',
-      detail:'No specific perioperative withdrawal syndrome (unlike opioids/benzos). Discuss honestly with patient.'});
+    rec({tone:'info', label:'Before surgery',
+      main:'Ask everyone. There is no agreed stop date',
+      detail:'<ul><li>The guideline could not recommend for or against tapering</li><li><strong>Smoked today:</strong> wait at least 2 hours. <strong>Impaired:</strong> postpone elective surgery</li><li>Tell frequent users to expect more pain afterward</li></ul>',
+      cite:'ASRA Pain Medicine cannabis guideline 2023 (doi:10.1136/rapm-2022-104013).',
+      related:[{label:'Day-of: substance', render:renderDoSSubstance}]});
+    rec({tone:'info', label:'During surgery',
+      main:'Dose by effect',
+      detail:'<ul><li>Regular users may need more induction and maintenance drug</li><li>Smoking irritates the airway, as tobacco does</li><li>Recent use can cause a fast heart rate and swings in pressure</li><li>Higher risk of nausea and vomiting</li></ul>',
+      cite:'ASRA Pain Medicine cannabis guideline 2023 (doi:10.1136/rapm-2022-104013); the airway and heart rate lines are common practice.',
+      related:[{label:'Cannabis hyperemesis', render:renderCHS}]});
+    rec({tone:'warn', label:'Afterward: withdrawal is real',
+      main:'Irritable, anxious, sweating, not sleeping or eating',
+      detail:'Watch daily users. It usually starts within a day or two and is not dangerous by itself. Rule out alcohol withdrawal and other causes.',
+      cite:'ASRA Pain Medicine cannabis guideline 2023 (doi:10.1136/rapm-2022-104013); the timing is general knowledge.'});
   }
 
   function renderAlcohol() {
     title('Alcohol — chronic + withdrawal');
-    rec({tone:'warn', label:'Chronic heavy use',
-      main:'Hepatic effects, cardiomyopathy, electrolyte/nutritional deficits',
-      detail:'<ul><li>Liver: as per Liver section — Child-Pugh, MELD</li><li>Cardiac: alcoholic cardiomyopathy possible</li><li>Nutrition: thiamine (Wernicke prophylaxis), folate, Mg, K+</li><li>Pre-op CIWA assessment if reduction expected</li></ul>'});
+    rec({tone:'warn', label:'Heavy drinking',
+      main:'Look for liver disease, cardiomyopathy, low magnesium and potassium, and poor nutrition',
+      detail:'<ul><li>Ask how much, how often, the last drink, and any past withdrawal seizure or delirium tremens</li><li>Give thiamine</li><li><strong>Weeks to plan:</strong> offer help to stop. In 3 small trials, support programs seemed to cut complications</li><li><strong>Do not tell a dependent drinker to stop alone.</strong> Withdrawal can kill. Arrange supervised detox</li></ul>',
+      cite:'Cochrane 2018 (doi:10.1002/14651858.CD008343.pub3); ASAM alcohol withdrawal guideline 2020 (https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf); the history and organ list are common practice.'});
     rec({tone:'danger', label:'Withdrawal',
-      main:'12-72 h post cessation; benzo or dexmedetomidine treatment',
-      detail:'<ul><li>Tremor, tachycardia, HTN, anxiety (12-24 h)</li><li>Hallucinations (24-48 h)</li><li>Seizures (12-48 h)</li><li>Delirium tremens (48-72 h, mortality 5-15% untreated)</li><li>Treat with benzo (CIWA-driven) or dexmedetomidine</li><li>For elective surgery in heavy drinker: planned cessation 1-2 weeks pre-op with bridging benzo</li></ul>'});
-    rec({tone:'info', label:'Acute intoxication',
-      main:'See day-of substance — CANCEL elective',
-      detail:'Treat as full stomach + reduced sedative requirements + withdrawal risk postop.'});
+      main:'Benzodiazepine first',
+      detail:'<ul><li><strong>6–24 hours</strong> after the last drink: tremor, sweating, fast heart rate, high pressure</li><li><strong>8–48 hours:</strong> seizures</li><li><strong>48–96 hours:</strong> delirium tremens. Needs an ICU</li><li>Dexmedetomidine calms the patient but does not prevent seizures. Never use it alone</li><li>Postpone elective surgery</li></ul>',
+      cite:'ASAM alcohol withdrawal guideline 2020 (https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf); postponing is common practice.'});
+    rec({tone:'info', label:'Intoxicated today',
+      main:'Postpone elective surgery. Emergency: full stomach',
+      detail:'',
+      cite:'Common practice, not from a guideline.',
+      related:[{label:'Day-of: substance', render:renderDoSSubstance}]});
   }
 
   function renderStimulants() {
     title('Stimulants — cocaine, methamphetamine');
-    rec({tone:'danger', label:'Acute use',
-      main:'CANCEL elective — tachycardia, HTN, MI risk, arrhythmia',
-      detail:'Recent cocaine (within 24 h): hold for elective; ECG to rule out ischemia. Recent meth: longer half-life — hold longer.'});
-    rec({tone:'warn', label:'Anesthetic considerations',
-      main:'Avoid catecholamine-releasing agents; use direct agents cautiously',
-      detail:'<ul><li>Avoid ketamine, ephedrine (catecholamine excess)</li><li>Phenylephrine cautiously</li><li>Avoid beta-blockers alone (unopposed alpha)</li><li>Hyperthermia + rigidity = consider MH mimicker</li></ul>'});
-    rec({tone:'info', label:'Chronic use without acute intoxication',
-      main:'Generally OK to proceed; cardiac evaluation for chronic heavy users',
-      detail:'Look for cardiomyopathy, accelerated CAD, hypertensive damage.'});
+    rec({tone:'danger', label:'Intoxicated',
+      main:'Postpone elective surgery',
+      detail:'A positive urine test alone is not a reason to cancel. Day-of steps, blood pressure drugs and hyperthermia are on the day-of page.',
+      cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371).',
+      related:[{label:'Day-of: substance', render:renderDoSSubstance}]});
+    rec({tone:'warn', label:'Regular use, not intoxicated',
+      main:'Usually proceed, but look at the heart',
+      detail:'<ul><li>ECG. Echo if there is dyspnea or any sign of heart failure</li><li>Look for high blood pressure, coronary disease and cardiomyopathy</li><li>Pressure may drop after induction. Have phenylephrine or norepinephrine ready. Ephedrine may not work</li></ul>',
+      cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); 2024 AHA/ACC guideline, section 4.2; the vasopressor advice is common practice.'});
+    rec({tone:'info', label:'Prescribed stimulants (ADHD)',
+      main:'SPAQI: hold amphetamines on the day of surgery',
+      detail:'<ul><li>If it was already taken, that alone is not a reason to cancel. Check pressure and heart rate</li><li>Small case series found no harm in continuing</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/pdf); case series (https://www.researchgate.net/publication/6993099_General_Anesthesia_and_Chronic_Amphetamine_Use_Should_the_Drug_Be_Stopped_Preoperatively).'});
   }
 
   function renderMAOIs() {
@@ -4360,53 +4379,67 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderASAPS() {
     title('ASA Physical Status');
-    rec({tone:'info', label:'Definitions (ASA 2020 examples)',
-      main:'1 healthy · 2 mild systemic disease · 3 severe systemic disease · 4 severe + threat to life · 5 moribund · 6 brain-dead organ donor',
-      detail:'<ul><li><strong>ASA 1</strong>: healthy, non-smoker, no/minimal alcohol</li><li><strong>ASA 2</strong>: mild systemic disease without functional limitation (controlled HTN, well-controlled DM, mild COPD, pregnancy, obesity BMI 30-40)</li><li><strong>ASA 3</strong>: severe systemic disease with functional limitation (uncontrolled HTN/DM, BMI ≥40, active hepatitis, ESRD on HD, recent MI/stroke &gt;3 mo)</li><li><strong>ASA 4</strong>: severe systemic disease that is constant threat to life (recent MI/stroke &lt;3 mo, severe HF, sepsis)</li><li><strong>ASA 5</strong>: moribund, not expected to survive without surgery</li><li><strong>ASA 6</strong>: brain-dead organ donor</li><li>Add "E" for emergency</li></ul>',
-      cite:'ASA Physical Status Classification System, updated 2020.'});
-    rec({tone:'info', label:'Interrater variability',
-      main:'Significant — assignments differ across providers',
-      detail:'ASA-PS is a subjective rating with documented variability. Combine with objective measures (functional capacity, RCRI, etc.) for risk assessment.'});
+    rec({tone:'info', label:'The classes',
+      main:'Add E for an emergency',
+      detail:'<ul><li><strong>1:</strong> healthy, non-smoker, little or no alcohol</li><li><strong>2:</strong> mild disease, no real limits. Smoker, social drinker, normal pregnancy, BMI 30–40, well-controlled diabetes or hypertension, mild lung disease</li><li><strong>3:</strong> severe disease. Poor diabetes or pressure control, COPD, BMI 40 or more, pacemaker, moderately low EF, alcohol dependence, regular dialysis, MI, stroke, TIA or stents more than 3 months ago</li><li><strong>4:</strong> constant threat to life. Those events within 3 months, ongoing ischemia, severe valve disease, severely low EF, sepsis, DIC, kidney failure without regular dialysis</li><li><strong>5:</strong> not expected to survive without the operation</li><li><strong>6:</strong> brain-dead organ donor</li></ul>',
+      cite:'ASA Physical Status, amended December 2020 (https://asahq.org/resources/clinical-information/asa-physical-status-classification-system).'});
+    rec({tone:'info', label:'Limits',
+      main:'Raters often disagree, and it does not predict risk alone',
+      detail:'Use it with the type of surgery, frailty and functional capacity.',
+      cite:'ASA Physical Status, amended December 2020 (https://asahq.org/resources/clinical-information/asa-physical-status-classification-system); rater disagreement is general knowledge.'});
   }
 
   function renderCFS() {
     title('Clinical Frailty Scale (Rockwood)');
-    rec({tone:'info', label:'9-point scale',
-      main:'1 very fit → 9 terminally ill',
-      detail:'<ul><li>1 Very fit — active, robust, exercises regularly</li><li>2 Well — no active disease, exercises occasionally</li><li>3 Managing well — medical problems controlled, not active beyond walking</li><li>4 Vulnerable — slowed but not dependent</li><li>5 Mildly frail — needs help with high-order IADLs (housework, finances)</li><li>6 Moderately frail — needs help with all outside activities, stairs</li><li>7 Severely frail — completely dependent for ADLs; stable</li><li>8 Very severely frail — completely dependent + dying</li><li>9 Terminally ill — life expectancy &lt;6 mo</li></ul>'});
-    rec({tone:'warn', label:'CFS ≥5 = elevated periop risk',
-      main:'Mortality, delirium, prolonged LOS, postop dependence all increase with CFS',
-      detail:'CFS ≥6 = strongly consider goals-of-care discussion before major surgery; mortality 25-50% for major surgery. Shared decision-making essential.'});
+    rec({tone:'info', label:'If they are acutely ill, score how they were 2 weeks ago',
+      main:'Version 2.0',
+      detail:'<ul><li><strong>1</strong> Very fit</li><li><strong>2</strong> Fit: no active disease symptoms</li><li><strong>3</strong> Managing well: controlled disease, not active beyond walking</li><li><strong>4</strong> Very mild frailty: slowed up, but needs no daily help</li><li><strong>5</strong> Mild: needs help with money, transport, heavy housework</li><li><strong>6</strong> Moderate: needs help with all outside activities and keeping house</li><li><strong>7</strong> Severe: fully dependent for personal care, but stable</li><li><strong>8</strong> Very severe: fully dependent and near the end of life</li><li><strong>9</strong> Terminally ill: life expectancy under 6 months, not otherwise severely frail</li></ul>',
+      cite:'Clinical Frailty Scale 2.0, 2020 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7458601); the 2-week rule is from the scale’s user tips (https://cdn.dal.ca/content/dam/dalhousie/pdf/sites/gmr/CFS-Top-Tips_2020Jun05_EN_A4.pdf).'});
+    rec({tone:'warn', label:'5 or higher = frail',
+      main:'More death, delirium, complications and loss of independence',
+      detail:'<ul><li>Emergency laparotomy, age 65 and over: odds of death at 90 days about 3 times higher at score 5 and 6 times higher at 6–7, compared with score 1</li><li>Talk about goals and likely recovery before major surgery</li><li>Not validated in younger people or in stable lifelong disability</li></ul>',
+      cite:'ELF study, emergency laparotomy (doi:10.1097/SLA.0000000000003402); Clinical Frailty Scale 2.0, 2020 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7458601); the goals advice is common practice.'});
   }
 
   function renderMFI5() {
     title('mFI-5 — Modified Frailty Index');
     rec({tone:'info', label:'5 items, 1 point each',
-      main:'CHF, DM, HTN on meds, COPD, partially/totally dependent functional status',
-      detail:'<ul><li>1. Congestive heart failure</li><li>2. Diabetes mellitus</li><li>3. Hypertension requiring medication</li><li>4. COPD or pneumonia</li><li>5. Partially or totally dependent functional status</li></ul><br><strong>Score ≥2</strong>: associated with significantly increased morbidity, mortality, and prolonged LOS across surgical specialties.'});
-    rec({tone:'info', label:'Use',
-      main:'Quick frailty screening from chart; less subjective than CFS',
-      detail:'Easy to calculate from chart review. Multiple validation cohorts across surgical specialties.'});
+      main:'2 or more is usually called frail',
+      detail:'<ol><li>Congestive heart failure</li><li>Diabetes</li><li>Hypertension on medication</li><li>COPD</li><li>Partly or fully dependent for daily care</li></ol>',
+      cite:'Subramaniam, J Am Coll Surg 2018 (PMID 29155268); cutoff of 2: urologic surgery cohort (https://www.dovepress.com/postoperative-adverse-outcomes-in-patients-with-frailty-undergoing-uro-peer-reviewed-fulltext-article-CLEP).'});
+    rec({tone:'warn', label:'Limits',
+      main:'Four of the five items are diagnoses, not frailty',
+      detail:'<ul><li>Someone fit with diabetes and hypertension scores 2</li><li>It predicted poorly in high-risk surgery</li><li>Better: look at the patient and use the Clinical Frailty Scale</li></ul>',
+      cite:'High-risk surgery study 2024 (https://pmc.ncbi.nlm.nih.gov/articles/PMC11292114); the last line is a suggestion.',
+      related:[{label:'Clinical Frailty Scale', render:renderCFS}]});
   }
 
   function renderARISCAT() {
     title('ARISCAT — postop pulmonary complications');
     rec({tone:'info', label:'7 items',
       main:'Age, preop SpO2, recent respiratory infection, anemia, surgical site, surgery duration, emergency',
-      detail:'<ul><li>Age 51-80: 3 points; &gt;80: 16 points</li><li>SpO2 91-95%: 8 points; ≤90%: 24 points</li><li>Respiratory infection in past month: 17 points</li><li>Preop Hb ≤10: 11 points</li><li>Surgical incision: upper abdominal 15, intrathoracic 24</li><li>Surgery duration: 2-3 h: 16; &gt;3 h: 23</li><li>Emergency procedure: 8 points</li></ul>'});
+      detail:'<ul><li>Age 51-80: 3 points; &gt;80: 16 points</li><li>SpO2 91-95%: 8 points; ≤90%: 24 points</li><li>Respiratory infection in past month: 17 points</li><li>Preop Hb ≤10: 11 points</li><li>Surgical incision: upper abdominal 15, intrathoracic 24</li><li>Surgery duration: 2-3 h: 16; &gt;3 h: 23</li><li>Emergency procedure: 8 points</li></ul>',
+      cite:'ARISCAT table (https://pmc.ncbi.nlm.nih.gov/articles/PMC9999721/table/t0001).'});
     rec({tone:'info', label:'Risk by score',
-      main:'&lt;26 low · 26-44 intermediate · ≥45 high risk',
-      detail:'High risk = consider lung-protective ventilation, regional anesthesia, postop incentive spirometry, possible HFNC postop.'});
+      main:'Under 26 low (1.6%) · 26–44 intermediate (13%) · 45 or more high (42%)',
+      detail:'<ul><li><strong>Intermediate or high:</strong> lung-protective ventilation, full reversal, regional when it fits, early walking, deep breathing or incentive spirometry</li><li>Chest infection now: consider postponing elective surgery</li></ul>',
+      cite:'ARISCAT table (https://pmc.ncbi.nlm.nih.gov/articles/PMC9999721/table/t0001); ACP 2006 (PMID 16618955); ventilation, reversal and postponing are common practice.'});
   }
 
   function renderSTOPBang() {
     title('STOP-Bang — OSA screening');
-    rec({tone:'info', label:'8 items, 1 point each',
-      main:'S Snoring · T Tired · O Observed apnea · P Pressure (HTN) · B BMI · A Age · N Neck circumference · G Gender',
-      detail:'<ul><li>S — Snoring loudly?</li><li>T — Tired during the day?</li><li>O — Observed apnea / stop breathing?</li><li>P — Pressure (HTN treated)?</li><li>B — BMI &gt; 35?</li><li>A — Age &gt; 50?</li><li>N — Neck circumference &gt; 40 cm (~16 in)?</li><li>G — Gender male?</li></ul>'});
-    rec({tone:'info', label:'Risk interpretation',
-      main:'0-2 low · 3-4 intermediate · 5-8 high OSA risk',
-      detail:'Score ≥ 5 has high specificity for moderate-severe OSA. Plan for:<ul><li>Postop continuous SpO2 monitoring in higher-risk patients</li><li>Avoid heavy opioid loading</li><li>Multimodal/regional analgesia</li><li>Consider CPAP postop if known OSA</li></ul>'});
+    rec({tone:'info', label:'8 yes or no questions',
+      main:'1 point each',
+      detail:'<ul><li><strong>S</strong>nores loudly</li><li><strong>T</strong>ired in the daytime</li><li><strong>O</strong>bserved to stop breathing</li><li><strong>P</strong>ressure: has or is treated for hypertension</li><li><strong>B</strong>MI over 35</li><li><strong>A</strong>ge over 50</li><li><strong>N</strong>eck over 40 cm (16 in)</li><li><strong>G</strong>ender: male</li></ul>',
+      cite:'Chung, STOP-Bang, Chest 2016 (PMID 26378880).'});
+    rec({tone:'info', label:'What the score means',
+      main:'0–2 low · 3–4 intermediate · 5–8 high',
+      detail:'<ul><li>A score of 3 or more picks up 93% of moderate to severe OSA, but with many false alarms</li><li>Chance of moderate to severe OSA runs from 18% at 0–2 to 60% at 7–8</li></ul>',
+      cite:'Chung, STOP-Bang, Chest 2016 (PMID 26378880).'});
+    rec({tone:'warn', label:'High score, no diagnosis',
+      main:'Do not delay surgery just for a sleep study',
+      detail:'<ul><li>Treat as OSA: fewer opioids, regional when it fits, full reversal, extubate awake and head up, watch SpO2 longer</li><li><strong>Look further first</strong> if there is hypoventilation, severe pulmonary hypertension, low resting SpO2 with no other cause, or uncontrolled disease</li><li>Known OSA: bring the CPAP and use it before and after</li></ul>',
+      cite:'Society of Anesthesia and Sleep Medicine 2016 (https://pmc.ncbi.nlm.nih.gov/articles/PMC4956681); the anesthetic steps are common practice.'});
   }
 
   // ============ ANTIBIOTICS ============
@@ -4605,6 +4638,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Stopping vs continuing ACEi/ARB pre-op: similar outcomes — both strategies defensible',
       detail:'RCT in 2,222 adults on chronic renin-angiotensin system inhibitors undergoing major noncardiac surgery: the 28-day composite of death or major complications was 22% in each group; intraoperative hypotension was more frequent with continuation. Individualize, especially by indication (hypertension vs HFrEF) and procedure.',
       cite:'Stop-or-Not randomized trial, JAMA 2024, PMID 39212270.'});
+    rec({tone:'info', label:'2024 AHA/ACC',
+      main:'It depends on why the patient takes it',
+      detail:'<ul><li><strong>For blood pressure</strong>, well controlled, elevated-risk surgery: skipping it for 24 hours may help limit low pressure (Class 2b)</li><li><strong>For heart failure with a low EF:</strong> continuing is reasonable (Class 2a)</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 7.2.'});
     stage.appendChild(optGrid([
       {title:'I plan to HOLD ACEi/ARB pre-op', onClick:()=>renderACEiHold()},
       {title:'I plan to CONTINUE ACEi/ARB pre-op', onClick:()=>renderACEiContinue()},
@@ -4617,53 +4654,68 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderACEiHold() {
     pushStep('Hold strategy', renderACEiHold);
     title('Hold ACEi/ARB pre-op');
-    rec({tone:'info', label:'Hold 24 h pre-op',
-      main:'Decreases intraop hypotension risk',
-      detail:'Classic approach. Particularly reasonable for: long-acting agents (lisinopril), patients with marginal BP, major surgery with anticipated fluid shifts.'});
-    rec({tone:'info', label:'Resume',
-      main:'POD 1-2 once eating, hemodynamically stable, no AKI',
-      detail:'Confirm normal renal function and volume status before resuming.'});
+    rec({tone:'info', label:'Skip it for 24 hours before surgery',
+      main:'Less low pressure during surgery',
+      detail:'<ul><li>Low pressure needing treatment: 41% when stopped, 54% when continued</li><li>Death and major complications were the same. The trial stopped it 48 hours before</li><li>Expect somewhat higher pressure afterward</li></ul>',
+      cite:'Stop-or-Not, JAMA 2024 (PMID 39212270), summary (https://acc.org/latest-in-cardiology/clinical-trials/2024/08/29/03/47/stop-or-not); 2024 AHA/ACC guideline, section 7.2; meta-analysis 2025 (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12104715/).'});
+    rec({tone:'info', label:'Restart',
+      main:'As soon as pressure, volume and kidneys allow',
+      detail:'Often day 1 or 2. Write down who will restart it.',
+      cite:'The trial advised restarting early (Stop-or-Not, JAMA 2024 (PMID 39212270)); the day is common practice.'});
   }
 
   function renderACEiContinue() {
     pushStep('Continue strategy', renderACEiContinue);
     title('Continue ACEi/ARB pre-op');
-    rec({tone:'info', label:'Continue through surgery',
-      main:'Avoids HF/HTN rebound; outcomes similar to holding per Stop-or-Not',
-      detail:'Particularly reasonable for: HF (CHF with EF reduction), uncontrolled HTN, recent stroke. Anticipate vasoplegia and have vasopressors ready.'});
-    rec({tone:'warn', label:'Vasoplegia',
-      main:'Sometimes refractory to phenylephrine — consider vasopressin, methylene blue',
-      detail:'Vasopressin 1-2 U bolus or 0.04 U/min infusion. Methylene blue 1-2 mg/kg for refractory vasoplegia.'});
+    rec({tone:'info', label:'Take it the morning of surgery',
+      main:'Reasonable in heart failure with a low EF',
+      detail:'<ul><li>Overall outcomes match holding it</li><li>Expect more low pressure after induction. Induce slowly and have a vasopressor ready</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 7.2; Stop-or-Not, JAMA 2024 (PMID 39212270).',
+      related:[{label:'Low pressure during surgery', render:renderACEiHypo}]});
   }
 
   function renderACEiHypo() {
     pushStep('Hypotension', renderACEiHypo);
     title('Intraop hypotension on ACEi/ARB');
-    rec({tone:'info', label:'Initial measures',
-      main:'Volume + phenylephrine first; escalate to norepi/vasopressin if refractory',
-      detail:'<ul><li>500-1000 mL crystalloid bolus</li><li>Phenylephrine 50-100 μg boluses, then infusion</li><li>If refractory: vasopressin 1-2 U bolus, then 0.04 U/min infusion</li><li>Methylene blue 1-2 mg/kg for severe vasoplegia (consider especially if MAOI use or pheo physiology not present)</li></ul>'});
+    rec({tone:'warn', label:'First steps',
+      main:'Lighten the anesthetic, give fluid if dry, start a vasopressor',
+      detail:'<ul><li>Phenylephrine 50–100 mcg boluses, or norepinephrine</li><li>Look for another cause: bleeding, anaphylaxis, heart, tension pneumothorax, sepsis</li></ul>',
+      cite:'APSF 2012, vasoplegia and ACE inhibitors (https://www.apsf.org/article/vasoplegic-syndrome-and-renin-angiotensin-system-antagonists/); the dose and checklist are common practice.'});
+    rec({tone:'warn', label:'Not responding',
+      main:'Vasopressin',
+      detail:'<ul><li>Bolus 0.5–1 unit, then about 0.03 units/min</li><li>It works when phenylephrine and ephedrine do not, because it uses a different receptor</li><li>Too much can cause heart, gut or finger ischemia</li></ul>',
+      cite:'APSF 2012, vasoplegia and ACE inhibitors (https://www.apsf.org/article/vasoplegic-syndrome-and-renin-angiotensin-system-antagonists/); the ischemia warning is general knowledge.'});
+    rec({tone:'danger', label:'Methylene blue — last resort, off-label',
+      main:'Do not give it with an MAOI, SSRI, SNRI or other serotonergic drug',
+      detail:'<ul><li>It can cause <strong>fatal serotonin syndrome</strong>. The boxed warning also names opioids, so weigh it carefully in anyone who has had one</li><li>Contraindicated in G6PD deficiency</li><li>Pulse oximeter readings fall falsely</li><li>Dose in reports: 1–2 mg/kg IV, given slowly</li></ul>',
+      cite:'Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); APSF 2012, vasoplegia and ACE inhibitors (https://www.apsf.org/article/vasoplegic-syndrome-and-renin-angiotensin-system-antagonists/); the oximeter line is general knowledge.',
+      related:[{label:'Serotonergic drugs', render:renderSerotonergic}, {label:'MAOIs', render:renderMAOIs}]});
   }
 
   function renderACEiResume() {
     pushStep('Resume', renderACEiResume);
     title('Postop resumption');
-    rec({tone:'info', label:'POD 1-2 typically',
-      main:'When eating, hemodynamically stable, no AKI',
-      detail:'For HF patients: prioritize earlier resumption to maintain HF stability. Document target BP and renal function.'});
+    rec({tone:'info', label:'As soon as it is safe',
+      main:'Eating, stable pressure, no kidney injury',
+      detail:'<ul><li>Often day 1 or 2</li><li>Heart failure: restart early, and check with cardiology if it has to wait</li><li>Check creatinine and potassium after restarting</li></ul>',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderACEiSpecial() {
     pushStep('Special', renderACEiSpecial);
     title('ACEi/ARB special situations');
-    rec({tone:'info', label:'HF with reduced EF',
-      main:'Continue if at all possible — HF decompensation risk if held',
-      detail:'These are the patients who benefit most from continuing.'});
-    rec({tone:'info', label:'CKD',
-      main:'Hold if at risk of AKI; resume when renal function stable',
-      detail:'Especially for major surgery with anticipated hypotension or contrast.'});
-    rec({tone:'info', label:'Anticipated major fluid shifts',
-      main:'Hold pre-op; resume when volume stable',
-      detail:'Pancreatic, hepatic, vascular surgery — vasoplegia risk higher.'});
+    rec({tone:'info', label:'Heart failure with a low EF',
+      main:'Continuing is reasonable',
+      detail:'Class 2a. Sacubitril-valsartan contains an ARB, so expect the same low pressure.',
+      cite:'2024 AHA/ACC guideline, section 7.2; the sacubitril-valsartan line is general knowledge.'});
+    rec({tone:'info', label:'Kidney disease',
+      main:'Many hold it if kidney injury is likely',
+      detail:'Major surgery, expected low pressure or contrast. Severe kidney disease was excluded from the main trial.',
+      cite:'Common practice; Stop-or-Not, JAMA 2024 (PMID 39212270).'});
+    rec({tone:'info', label:'Large fluid shifts expected',
+      main:'Many hold it',
+      detail:'Liver, pancreas and major vascular surgery.',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderSteroids() {
