@@ -79,6 +79,7 @@
     {"t":"High spinal","ob":"high-spinal","proc":"anesthesia-essentials-spinal-anesthesia"},
     {"t":"Maternal LAST","ob":"last","preop":"la-toxicity","proc":"anesthesia-essentials-last"},
     {"t":"Maternal cardiac arrest","ob":"maternal-arrest","proc":"anesthesia-essentials-maternal-arrest"},
+    {"t":"Uterine relaxation","ob":"uterine-relaxation","proc":"anesthesia-essentials-tocolytics-uterotonics"},
     {"t":"Amniotic fluid embolism","ob":"afe","proc":"anesthesia-essentials-amniotic-fluid-embolism"},
     {"t":"Obstetric failed airway","ob":"failed-airway","preop":"rf-difficultAirway","proc":"anesthesia-essentials-adult-difficult-airway"},
     {"t":"Supraglottic airway","ob":"failed-airway","proc":"anesthesia-essentials-supraglottic-airways"}

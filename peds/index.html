@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-5011159">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-5435ea2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -536,33 +536,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     line-height: 1.5;
   }
 
-/* Standalone test warning (hidden only when the ORacle shell already displays it). */
-.oracle-module-notice{position:sticky;top:0;z-index:90;box-sizing:border-box;max-width:100%;padding:3px 10px;text-align:center;background:#eef2f5;color:#33414d;border-bottom:1px solid #cfd8df;font:500 12px/1.25 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
-.oracle-module-notice[hidden]{display:none!important}
 </style>
 <script>window.__ORACLE_APP="peds";</script>
 <script src="../xref.js"></script>
 </head>
 <body>
-<div id="oracle-module-notice" class="oracle-module-notice" role="note">Personal reference, not affiliated with any hospital</div>
-<script>
-(function(){
-  var notice=document.getElementById('oracle-module-notice');
-  // Default to visible, including if the shell is an older cached version without its warning.
-  try {
-    var frame=window.frameElement;
-    var shellNotice=window.parent!==window && window.parent.document.querySelector('.test-build-notice');
-    if(frame && /^if-(preop|proc|peds|ob)$/.test(frame.id) && shellNotice && shellNotice.getClientRects().length){
-      notice.hidden=true; return;
-    }
-  } catch(e) {}
-  document.documentElement.classList.add('oracle-standalone-test');
-  function syncHeight(){document.documentElement.style.setProperty('--oracle-notice-height',notice.getBoundingClientRect().height+'px');}
-  syncHeight();
-  if(window.ResizeObserver){new ResizeObserver(syncHeight).observe(notice);}
-  else window.addEventListener('resize',syncHeight);
-})();
-</script>
 
 <div id="oracle-boot-error" role="alert" style="display:none;position:fixed;inset:0;z-index:99999;background:#3d1414;color:#fff;font-family:-apple-system,system-ui,sans-serif;padding:28px 22px;overflow:auto;-webkit-overflow-scrolling:touch">
   <div style="max-width:560px;margin:0 auto">
@@ -630,7 +608,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   <div class="footer-note">
     <strong>Not a substitute for clinical judgment.</strong><br>
     Always verify doses against the actual vial concentration and current institutional protocols. A card calculates only if it asks a question or shows a number for your patient. Every other card is reference only. For most drugs, mL appears only after you match the strength on your label.<br>
-    Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · PALS 2025 bradycardia update (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · ASRA 2020 (LAST) · MHAUS · institutional convention.<br>
+    Sources: Coté's Practice of Anesthesia for Infants and Children · FDA labeling · <a href="https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-PALS-Bradycardia-250121.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit">PALS 2025 bradycardia update</a> (other PALS content pending full review) · APLS/Luscombe weight estimate · Holliday-Segar · <a href="https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity" target="_blank" rel="noopener noreferrer" style="color:inherit">ASRA 2020 (LAST)</a> · <a href="https://www.mhaus.org/healthcare-professionals/managing-a-crisis/" target="_blank" rel="noopener noreferrer" style="color:inherit">MHAUS</a> · institutional convention.<br>
     Originally designed by Dr. JP Wang. v3-web 2026.
   </div>
 </div>

@@ -82,7 +82,7 @@ const server = http.createServer((q, r) => { let n = decodeURIComponent(new URL(
         for (const k of keys) off += at20[k].length;
         await patient(5, 20);
         await go('b-rsi'); assert.equal(await page.locator('.dose-rule[data-rule^=rocuronium]').count(), 0, 'RSI has no calculated rocuronium');
-        assert(await page.locator('#oracle-module-notice').isVisible(), 'test-build banner stays');
+        assert((await page.locator('.oracle-build').innerText()).includes('Personal reference, not affiliated with any hospital'), 'footer notice stays');
         assert.deepEqual(errors, []);
         console.log(name, width, 'stale-input, refusal and unit checks passed;', keys.length, 'screens,', off, 'other items unchanged by weight');
       }
