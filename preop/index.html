@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-aa28f60">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f73ee33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3384,7 +3384,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('CIED — pacemaker / ICD / CRT', 'Step-by-step decision flow.');
     rec({tone:'info', label:'Why this matters',
       main:'Each device + each surgery has different EMI risk and intraop management',
-      detail:'EMI from monopolar electrosurgery can cause: pacing inhibition (catastrophic in dependent patients), inappropriate ICD shocks, reset to "default" mode, lead damage. Plan must be device-specific and surgery-specific.'});
+      detail:'EMI from monopolar electrosurgery can cause: pacing inhibition (catastrophic in dependent patients), inappropriate ICD shocks, reset to "default" mode, lead damage. Plan must be device-specific and surgery-specific.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     stage.appendChild(optGrid([
       {title:'Start the decision flow', sub:'Identify device + surgery + plan', onClick:()=>go('Flow','f',renderCIEDFlowStep1)},
       {title:'Pacemaker quick reference', onClick:()=>go('Pacer','p',renderCIEDPacer)},
@@ -3402,7 +3403,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('CIED flow — Step 1: device + dependence');
     rec({tone:'info', label:'Identify',
       main:'What device, what manufacturer, what indication, is the patient pacemaker-dependent?',
-      detail:'<ul><li>Pacemaker, ICD, or CRT (CRT-P / CRT-D)</li><li>Manufacturer (Medtronic, Boston Sci, Abbott/St Jude, Biotronik, BIOTRONIK)</li><li>Indication: complete heart block, sinus node dysfunction, primary/secondary prevention</li><li>Dependence: any underlying rhythm? Last device check?</li></ul>'});
+      detail:'<ul><li>Pacemaker, ICD, or CRT (CRT-P / CRT-D)</li><li>Manufacturer (Medtronic, Boston Scientific, Abbott/St Jude, Biotronik, MicroPort)</li><li>Indication: complete heart block, sinus node dysfunction, primary/secondary prevention</li><li>Dependence: any underlying rhythm? Last device check?</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     stage.appendChild(optGrid([
       {title:'I have the info — next step', onClick:()=>go('Step 2','2',renderCIEDFlowStep2)},
       {title:'I need help finding the info', onClick:()=>go('Info','i',renderCIEDInfo)}
@@ -3444,38 +3446,43 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       title('Pacemaker-dependent + high EMI');
       rec({tone:'danger', label:'Plan: program to asynchronous mode',
         main:'Reprogram to DOO/VOO pre-op; OR use magnet (most devices go async)',
-        detail:'<ul><li>Pre-op: reprogram to asynchronous (DOO/VOO) just before surgery</li><li>Alternatively: magnet over device intraop (verify magnet behavior in advance — varies by manufacturer)</li><li>External pacer pads on patient</li><li>Reprogram back postop</li><li>Confirm interrogation is current (routine battery interrogation within 12 months for pacer, 6 months for ICD; earlier if clinically indicated)</li></ul>'});
+        detail:'<ul><li>Pre-op: reprogram to asynchronous (DOO/VOO) just before surgery</li><li>Alternatively: magnet over the device. Verify its response first. <strong>Biotronik in its default setting paces asynchronously for only 10 beats</strong>, then returns to normal mode, and Micra does not respond to a magnet</li><li>External pacer pads on patient</li><li>Reprogram back postop</li><li>Confirm interrogation is current (routine battery interrogation within 12 months for pacer, 6 months for ICD; earlier if clinically indicated)</li></ul>',
+        cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement; Fernando, J Thorac Dis 2026 (PMC13266869).'});
     }
     if (scenario === 'pacer_dep_low') {
       title('Pacemaker-dependent + low EMI');
       rec({tone:'success', label:'Plan: usually no reprogramming needed',
         main:'Magnet immediately available; external pacer pads applied',
-        detail:'Surgery far from device + bipolar/minimal cautery — usually no preop reprogramming. Have magnet within reach, external pacing capability.'});
+        detail:'Surgery far from device + bipolar/minimal cautery — usually no preop reprogramming. Have magnet within reach, external pacing capability.',
+        cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     }
     if (scenario === 'pacer_indep_high') {
       title('Non-dependent pacemaker + high EMI');
       rec({tone:'warn', label:'Plan: consider magnet only',
-        main:'No reprogramming needed; magnet provides async pacing if needed',
-        detail:'Brief inhibition is OK since patient has underlying rhythm. Have magnet ready.'});
+        main:'Usually no reprogramming needed',
+        detail:'Brief inhibition is usually tolerated because the patient has an underlying rhythm. Have a magnet ready, know how this device responds to it, and use short bursts.',
+        cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     }
     if (scenario === 'icd_emi') {
       title('ICD + EMI');
       rec({tone:'danger', label:'Plan: disable tachy therapy pre-op',
         main:'Reprogram OFF or use magnet over generator',
-        detail:'<ul><li>EMI can trigger inappropriate ICD shock</li><li>Disable tachy therapy: reprogram OFF or magnet over generator (magnet suspends therapy in most ICDs)</li><li><strong>If also pacemaker-dependent:</strong> reprogram to asynchronous pacing. A magnet will not do this in an ICD</li><li>External defibrillator pads ON (anterior-posterior, away from device)</li><li>Continuous monitoring</li><li>Reprogram ON before leaving OR / PACU</li></ul>'});
+        detail:'<ul><li>EMI can trigger inappropriate ICD shock</li><li>Disable tachy therapy: reprogram OFF or magnet over generator (magnet suspends therapy in most ICDs)</li><li><strong>If also pacemaker-dependent:</strong> reprogram to asynchronous pacing. A magnet will not do this in an ICD</li><li>External defibrillator pads ON (anterior-posterior, away from device)</li><li>Continuous monitoring</li><li>Turn therapies back ON before the patient leaves monitoring</li></ul>',
+        cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     }
     if (scenario === 'icd_low') {
       title('ICD + low EMI');
       rec({tone:'success', label:'Plan: usually no changes',
         main:'Magnet immediately available',
-        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready; avoid placing one indiscriminately.'});
+        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready; avoid placing one indiscriminately.',
+        cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     }
   }
 
   function renderCIEDFlowMfr() {
     title('Manufacturer-specific plan');
-    rec({tone:'info', label:'Stub',
-      main:'Use Step 3 decision matrix; consult EP/CIED clinic for device-specific quirks',
+    rec({tone:'info', label:'By manufacturer',
+      main:'Use the Step 3 plan and the magnet card, then confirm with the device clinic or maker',
       detail:''});
   }
 
@@ -3488,26 +3495,32 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Pacemaker — quick reference');
     rec({tone:'info', label:'Pacing modes',
       main:'NBG code — first 3 letters most relevant',
-      detail:'<ul><li>1st letter: chamber paced (A/V/D)</li><li>2nd letter: chamber sensed (A/V/D/O)</li><li>3rd letter: response (I=inhibit, T=trigger, D=dual, O=none)</li><li>Examples: DDD = dual-chamber rate-adaptive; VVI = ventricular demand; VOO/DOO = asynchronous (no sensing)</li></ul>'});
+      detail:'<ul><li>1st letter: chamber paced (A/V/D)</li><li>2nd letter: chamber sensed (A/V/D/O)</li><li>3rd letter: response (I=inhibit, T=trigger, D=dual, O=none)</li><li>4th letter: R means rate-responsive</li><li>Examples: DDD = dual-chamber; DDDR = dual-chamber and rate-responsive; VVI = ventricular demand; VOO/DOO = asynchronous (no sensing)</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement.'});
     rec({tone:'warn', label:'Pacemaker-dependent patient',
       main:'No underlying rhythm — total reliance on device',
-      detail:'EMI causing pacing inhibition = asystole. These patients NEED async mode (programming or magnet) during high-EMI surgery.'});
+      detail:'EMI causing pacing inhibition = asystole. These patients NEED async mode (programming, or a magnet whose response is confirmed) during high-EMI surgery.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     rec({tone:'info', label:'Rate-responsive features',
       main:'Disable peri-operatively if possible — vibration/motion sensors confused by transport, cautery',
-      detail:'Some rate-adaptive pacemakers respond to minute ventilation or QT, others to motion. Cautery + transport = inappropriate rate changes. Disable if possible; otherwise have plan.'});
+      detail:'Some rate-adaptive pacemakers respond to minute ventilation or QT, others to motion. Cautery + transport = inappropriate rate changes. Disable if possible; otherwise have plan.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
   }
 
   function renderCIEDICD() {
     title('ICD — quick reference');
     rec({tone:'info', label:'Tachy therapy zones',
       main:'Anti-tachycardia pacing (ATP), low-energy cardioversion, high-energy defibrillation',
-      detail:'Modern ICDs deliver tiered therapy. EMI can trigger any of these inappropriately.'});
+      detail:'Modern ICDs deliver tiered therapy. EMI can trigger any of these inappropriately.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     rec({tone:'warn', label:'Plan',
       main:'Disable tachy therapy intraop: reprogram OFF or magnet',
-      detail:'<ul><li>Magnet suspends tachy therapy in most ICDs (some require reprogramming)</li><li>Verify magnet behavior pre-op for specific device</li><li>External defibrillator pads applied, ready to deliver therapy if needed</li><li>Continuous monitoring; convert any VT/VF externally</li></ul>'});
+      detail:'<ul><li>Magnet suspends tachy therapy in most ICDs (some require reprogramming)</li><li>Verify magnet behavior pre-op for specific device</li><li>External defibrillator pads applied, ready to deliver therapy if needed</li><li>If VT or VF occurs with a magnet on: stop cautery, take the magnet off and watch for the ICD to treat it. If it does not, defibrillate externally</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     rec({tone:'info', label:'Pacing functions',
       main:'ICDs also have pacing — same considerations as pacemaker if patient is pacing-dependent',
-      detail:'If ICD also pacing-dependent: reprogram to DOO/VOO + disable tachy. Otherwise just disable tachy.'});
+      detail:'If ICD also pacing-dependent: reprogram to DOO/VOO + disable tachy. Otherwise just disable tachy.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
   }
 
   function renderCIEDHRZ() {
@@ -3529,57 +3542,73 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderCIEDMagnet() {
     title('Magnet behavior — by manufacturer');
     rec({tone:'info', label:'Pacemaker — general',
-      main:'Magnet over generator → asynchronous pacing at preset rate',
-      detail:'<ul><li>Medtronic: ~85 ppm asynchronous</li><li>Boston Sci: ~100 ppm async or programmed magnet rate</li><li>Abbott: ~98 ppm async</li><li>Biotronik: ~90 ppm async</li><li>End-of-life: lower rate indicates battery depleted — replace</li></ul>'});
+      main:'Most pace asynchronously at a fixed rate while the magnet is on. Biotronik often does not',
+      detail:'<ul><li>Medtronic: 85 per minute (65 when the battery is low)</li><li>Boston Scientific: 100 (85 when low). The magnet response can be programmed off</li><li>Abbott/St Jude: about 100 (about 85 when low)</li><li>MicroPort/Sorin: 96 (80 when low)</li><li>A lower rate than expected suggests a low battery: have it checked</li></ul>',
+      cite:'Fernando, J Thorac Dis 2026 (PMC13266869); HRS/ASA 2011 consensus statement, magnet appendix.'});
+    rec({tone:'danger', label:'Biotronik pacemakers',
+      main:'Default setting: only 10 asynchronous beats at 90 per minute, then back to normal mode',
+      detail:'After those 10 beats cautery can inhibit pacing again, even with the magnet still on. For a pacemaker-dependent patient, reprogram to asynchronous mode instead of relying on a magnet.',
+      cite:'Fernando, J Thorac Dis 2026 (PMC13266869); HRS/ASA 2011 consensus statement, magnet appendix.'});
     rec({tone:'info', label:'ICD — general',
       main:'Magnet over generator → suspends tachy therapy; does NOT change pacing',
-      detail:'<ul><li>Magnet does not make ICD pace asynchronously — only suspends shock/ATP</li><li>If pacing-dependent + need tachy therapy off: reprogram, don\'t rely on magnet alone</li><li>Boston Sci ICD: prolonged magnet exposure (~30 sec) at programming-allowed setting can permanently disable — verify settings</li></ul>'});
+      detail:'<ul><li>Magnet does not make ICD pace asynchronously — only suspends shock/ATP</li><li>If pacing-dependent + need tachy therapy off: reprogram, don\'t rely on magnet alone</li><li>Some older Guidant/Boston Scientific ICDs can be turned off for good by a magnet. If it may be one, check the device afterward</li><li>Biotronik ICDs: the magnet effect ends after 8 hours</li><li>Many ICDs give no reliable sign that the magnet is working. It may fail with obesity or a deep generator</li></ul>',
+      cite:'Jacob, Europace 2011 (doi:10.1093/europace/eur137); 2020 ASA practice advisory; Fernando, J Thorac Dis 2026 (PMC13266869).'});
     rec({tone:'warn', label:'Practical tip',
       main:'Confirm magnet behavior for the specific device before relying on it',
-      detail:'Check device interrogation report or call manufacturer / EP. Devices can be programmed with non-default magnet behaviors.'});
+      detail:'Check device interrogation report or call manufacturer / EP. Devices can be programmed with non-default magnet behaviors.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
   }
 
   function renderCIEDInfo() {
     title('Pre-op CIED info to gather');
     rec({tone:'info', label:'Required for plan',
       main:'Device type, manufacturer, model, indication, dependence, last interrogation',
-      detail:'<ul><li>Patient-held device card (Medtronic, Boston Sci, etc.)</li><li>Routine battery interrogation within 12 months for pacemakers, 6 months for ICDs (earlier if symptoms, battery/device concerns or EP recommends)</li><li>Pacemaker-dependence assessment</li><li>Magnet behavior of the specific device</li></ul>'});
+      detail:'<ul><li>Patient-held device card (Medtronic, Boston Sci, etc.)</li><li>Routine battery interrogation within 12 months for pacemakers, 6 months for ICDs (earlier if symptoms, battery/device concerns or EP recommends)</li><li>Pacemaker-dependence assessment</li><li>Magnet behavior of the specific device</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement; 2020 ASA practice advisory, which prefers a check within 3–6 months.'});
     rec({tone:'warn', label:'If info unavailable',
       main:'Contact EP / device clinic; CXR can show device shape if generator unclear',
-      detail:'CXR may show device shape (ICD has thicker shocking coil). Manufacturer hotlines available 24/7. Some institutions can identify on chest x-ray by silhouette.'});
+      detail:'CXR may show device shape (ICD has thicker shocking coil). Manufacturer hotlines available 24/7. Some institutions can identify on chest x-ray by silhouette.',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
   }
 
   function renderCIEDIntraop() {
     title('CIED — intraop management');
     rec({tone:'info', label:'Key measures',
       main:'Bipolar cautery preferred · short bursts · grounding pad away from device · magnet within reach',
-      detail:'<ul><li><strong>Bipolar cautery</strong> wherever possible — minimal EMI</li><li><strong>Monopolar cautery</strong>: short bursts (&lt;5 sec), grounding pad on side opposite the device, away from current path through device</li><li><strong>Continuous ECG monitoring</strong></li><li><strong>External defib pads</strong> applied for any patient at risk of inappropriate shock or with disabled tachy therapy</li><li><strong>Magnet within reach</strong>, not in case cart</li></ul>'});
+      detail:'<ul><li><strong>Bipolar cautery</strong> wherever possible — minimal EMI</li><li><strong>Monopolar cautery</strong>: short bursts (&lt;5 sec), grounding pad on side opposite the device, away from current path through device</li><li><strong>Continuous ECG monitoring</strong></li><li><strong>External defib pads</strong> applied for any patient at risk of inappropriate shock or with disabled tachy therapy</li><li><strong>Magnet within reach</strong>, not in case cart</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
     rec({tone:'warn', label:'If pacing inhibited intraop',
-      main:'Apply magnet immediately; pause cautery; external pace if needed',
-      detail:'Watch the rhythm strip closely; pacing inhibition can be sudden in dependent patients. Magnet → async. If magnet doesn\'t restore, external transcutaneous pacing (have pads on already).'});
+      main:'Stop cautery first. Pacing usually returns at once',
+      detail:'For a pacemaker, a magnet may allow short bursts if its response is confirmed. A magnet will not make an ICD pace asynchronously. If pacing does not return, start transcutaneous pacing (pads already on).',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement.'});
   }
 
   function renderCIEDPostop() {
     title('CIED — postop care');
     rec({tone:'info', label:'Interrogation',
-      main:'Re-interrogate before discharge from PACU/ICU; restore programming',
-      detail:'<ul><li>Confirm function unchanged from pre-op</li><li>Restore tachy therapy in ICD</li><li>Restore rate-responsive features if disabled</li><li>Document interrogation</li></ul>'});
+      main:'If settings were changed, restore them before the patient leaves monitoring',
+      detail:'<ul><li>Turn ICD therapies back on and confirm it. Keep the patient monitored, with a defibrillator nearby, until then</li><li>Restore rate response if it was turned off</li><li>No settings changed and an uneventful case with monopolar: HRS/ASA 2011 allows a check within 1 month</li><li>Document who checked it and when</li></ul>',
+      cite:'HRS/ASA 2011 consensus statement, Tables 8 and 9; 2020 ASA practice advisory.'});
     rec({tone:'info', label:'When to interrogate urgently',
-      main:'Any inappropriate shocks intraop, suspected reset, or unexpected device behavior',
-      detail:'EP or device clinic urgently — don\'t wait for routine follow-up.'});
+      main:'Before leaving monitoring if anything unusual happened',
+      detail:'Examples: a shock, defibrillation or cardioversion, suspected reset, unexpected pacing, cautery close to the generator, CPR, large fluid shifts, or emergency surgery without a pre-op check.',
+      cite:'HRS/ASA 2011 consensus statement, Table 9; 2020 ASA practice advisory.'});
   }
 
   function renderCIEDSpecial() {
     title('Special devices');
-    rec({tone:'info', label:'Leadless pacemaker (Micra)',
-      main:'No lead, no pocket; magnet may not work',
-      detail:'Some leadless devices don\'t respond to magnet — verify with manufacturer. Reprogramming required for high-EMI cases.'});
+    rec({tone:'info', label:'Leadless pacemakers',
+      main:'Micra does not respond to a magnet. Aveir does',
+      detail:'<ul><li>Micra (Medtronic): reprogram if asynchronous pacing is needed</li><li>Aveir (Abbott): asynchronous at about 100 per minute, lower when the battery is low</li></ul>',
+      cite:'Fernando, J Thorac Dis 2026 (PMC13266869); 2020 ASA practice advisory.'});
     rec({tone:'info', label:'Subcutaneous ICD (S-ICD)',
-      main:'No transvenous lead; high-energy shock only (no pacing)',
-      detail:'Can only deliver shock, not pace. Disable shock therapy for EMI exposure. Magnet usually suspends.'});
+      main:'Gives shocks, but no ongoing pacing for a slow rhythm',
+      detail:'Suspend shocks for cautery that could interfere. A magnet usually does this, but placement matters: try the upper or lower edge of the generator. A tone often sounds, but not always.',
+      cite:'Fernando, J Thorac Dis 2026 (PMC13266869); 2020 ASA practice advisory.'});
     rec({tone:'info', label:'CRT-P / CRT-D',
       main:'Three leads (RA, RV, LV); biventricular pacing critical for HF',
-      detail:'Loss of biventricular pacing can acutely worsen HF in dependent patients. Maintain pacing throughout.'});
+      detail:'Loss of biventricular pacing can acutely worsen HF in dependent patients. Maintain pacing throughout. A magnet or asynchronous mode can change timing and drop blood pressure, so ask the device team.',
+      cite:'Fernando, J Thorac Dis 2026 (PMC13266869); 2020 ASA practice advisory.'});
     rec({tone:'info', label:'LVAD',
       main:'See LVAD red flag for full discussion',
       detail:'Continuous-flow device with its own controller. Coordinate with VAD team.',
@@ -3846,9 +3875,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderMethadone() {
     title('Methadone');
-    rec({tone:'success', label:'Continue at usual dose',
-      main:'Periop interruption risks withdrawal + relapse',
-      detail:'<ul><li>Continue usual oral dose; if NPO and surgery prolonged, IV or IM methadone (oral:IV ratio ~2:1)</li><li>Monitor QTc (methadone prolongs QT)</li><li>Multimodal analgesia for surgical pain — methadone does NOT cover acute pain in the tolerant patient</li><li>Coordinate with patient\'s methadone clinic</li></ul>'});
+    rec({tone:'success', label:'Continue the usual dose, including the morning of surgery',
+      main:'Stopping risks withdrawal and relapse',
+      detail:'<ul><li>Confirm the dose and the last day taken with the clinic. Do not give a full dose on the patient\'s word alone</li><li>If 3 or more days were missed, tolerance may have dropped. Do not give the full dose; agree a reduced one with the clinic</li><li>The usual dose does not treat surgical pain. Add multimodal and regional analgesia, plus short-acting opioid if needed</li></ul>',
+      cite:'Barreveld, Anesth Analg 2023 (doi:10.1213/ANE.0000000000006280). Missed doses: WHO guideline (https://www.ncbi.nlm.nih.gov/books/NBK143167/).'});
+    rec({tone:'warn', label:'If the patient cannot take it by mouth',
+      main:'Give it IV: one-third to one-half of the oral daily dose, divided over 24 hours',
+      detail:'Sources differ on the ratio, so start low, involve pharmacy and monitor sedation. Go back to the usual oral dose when possible.',
+      cite:'Barreveld, Anesth Analg 2023 (doi:10.1213/ANE.0000000000006280).'});
+    rec({tone:'warn', label:'QT interval',
+      main:'Get an ECG when the dose is high or other QT drugs are planned',
+      detail:'Correct potassium and magnesium. Be careful with ondansetron, droperidol and haloperidol.',
+      cite:'Barreveld, Anesth Analg 2023 (doi:10.1213/ANE.0000000000006280).'});
   }
 
   function renderChronicOpioid() {
@@ -3915,12 +3953,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderLithium() {
     title('Lithium');
-    rec({tone:'warn', label:'Hold 24-72 h pre-op for major surgery',
-      main:'Narrow therapeutic index; renal clearance affected by fluid shifts and NSAIDs',
-      detail:'<ul><li>Short surgery, minimal fluid shifts: continue</li><li>Major surgery: hold 24-72 h; check level if possible</li><li>NSAIDs and ACEi raise lithium levels — coordinate</li><li>Resume when eating + renal function stable</li></ul>'});
-    rec({tone:'info', label:'Anesthetic effects',
-      main:'Prolongs NMB; potential for neurotoxicity at high levels',
-      detail:'Monitor with TOF; reduce NMB doses.'});
+    rec({tone:'warn', label:'Major surgery: stop 72 hours before',
+      main:'Minor surgery: continue',
+      detail:'<ul><li>Reason: fluid shifts and kidney changes can push lithium into the toxic range</li><li>Published ranges run 24–72 hours; 72 is the US consensus figure</li><li>Tell the prescriber before stopping</li><li>In between, such as joint replacement or laparoscopic abdominal surgery: one review stops it the evening before</li><li>Check a level, creatinine and electrolytes before major surgery</li><li>Avoid NSAIDs. ACE inhibitors, ARBs and diuretics can also raise the level</li></ul>',
+      cite:'SPAQI psychiatric medications consensus (doi:10.1016/j.mayocp.2021.11.011); lithium perioperative review 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12875007/). Interactions: FDA lithium label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/018027s064lbl.pdf).'});
+    rec({tone:'info', label:'Restarting',
+      main:'When drinking well and stable, with sodium and kidney function back to baseline',
+      detail:'Recheck the level about 1 week later.',
+      cite:'lithium perioperative review 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12875007/).'});
+    rec({tone:'info', label:'During anesthesia',
+      main:'Can prolong neuromuscular block',
+      detail:'Use quantitative monitoring. Avoid dehydration and low sodium. Tremor, confusion or slow waking can be toxicity: send a level.',
+      cite:'FDA lithium label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2018/018027s064lbl.pdf).'});
   }
 
   function renderSerotonergic() {
@@ -3951,46 +3995,82 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderSCS() {
     title('Spinal cord stimulator');
-    rec({tone:'info', label:'Pre-op',
-      main:'Turn OFF before surgery; pause therapy during anesthesia',
-      detail:'<ul><li>Patient or rep turns device off before surgery</li><li>Bipolar cautery preferred</li><li>Avoid monopolar near device/leads</li><li>Document settings; resume programming postop</li></ul>'});
-    rec({tone:'warn', label:'MRI compatibility',
-      main:'Varies by device — confirm before any MRI',
-      detail:'Some SCS systems are MRI-conditional, others not. Identify device before MRI.'});
+    rec({tone:'warn', label:'Turn it off before surgery',
+      main:'The patient\'s controller usually does this, so ask them to bring it',
+      detail:'<ul><li>Abbott devices have a surgery mode. Confirm it is on before you start</li><li>Record the maker, settings, and where the generator and leads are</li><li>Pad the generator. If implanted in the last 6 weeks, avoid bending or twisting the spine</li></ul>',
+      cite:'Kavandi, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12605233/).'});
+    rec({tone:'info', label:'Cautery',
+      main:'Prefer bipolar',
+      detail:'If monopolar is needed, use low settings and short bursts. Put the return pad at least 10 cm from the generator, ideally on the other side.',
+      cite:'Kavandi, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12605233/).'});
+    rec({tone:'warn', label:'Neuraxial block',
+      main:'Avoid when there is a good alternative, but not an absolute contraindication',
+      detail:'Review imaging to see where the leads and tunneled wires run. Consider asking the pain specialist, and use imaging guidance.',
+      cite:'Kavandi, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12605233/).'});
+    rec({tone:'info', label:'Afterward',
+      main:'Turn it back on and confirm the settings',
+      detail:'Check the exact model before any MRI. Call the device team if stimulation or pain relief is lost.',
+      cite:'Kavandi, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12605233/).'});
   }
 
   function renderITPump() {
     title('Intrathecal pump');
-    rec({tone:'danger', label:'NEVER hold therapy',
-      main:'Sudden discontinuation = withdrawal (baclofen withdrawal is potentially fatal)',
-      detail:'<ul><li>Continue infusion through surgery</li><li>If pump replaced/refilled in OR — coordinate with pain management</li><li>Baclofen withdrawal: fever, rigidity, hallucinations, seizures, rhabdo, autonomic instability</li><li>Morphine pump withdrawal: opioid withdrawal — uncomfortable but not fatal</li></ul>'});
-    rec({tone:'info', label:'Anesthetic management',
-      main:'Continue baseline; supplement for surgical pain',
-      detail:'Tolerant to opioids/baclofen — expect high requirements for surgical analgesia.'});
+    rec({tone:'danger', label:'Keep the pump running',
+      main:'Stopping baclofen or clonidine suddenly can be life-threatening',
+      detail:'<ul><li>Find out which drug, the dose, the last check and the next refill date. Refill early if it is due around surgery</li><li>Baclofen withdrawal: rising spasticity, itching, fever, high blood pressure, agitation, seizures, muscle breakdown and organ failure</li><li>If the pump or catheter is damaged, call the pump team right away and plan replacement treatment</li><li>Clonidine withdrawal: severe high blood pressure, reported with stress cardiomyopathy</li></ul>',
+      cite:'Saleh, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12720335/). Clonidine: case report, Lee, J Med Toxicol 2016 (doi:10.1007/s13181-015-0505-9).'});
+    rec({tone:'info', label:'Pain control',
+      main:'Keep the pump at its usual rate and treat surgical pain separately',
+      detail:'Patients on an opioid pump may need more opioid than usual; short-acting drugs are easier to titrate. A baclofen-only pump does not cause opioid tolerance.',
+      cite:'Saleh, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12720335/).'});
+    rec({tone:'warn', label:'Cautery, neuraxial and MRI',
+      main:'Cautery usually needs no pump change. Avoid neuraxial unless there is a clear reason',
+      detail:'Know the catheter path first. For MRI, contact the pump team: some models stop during the scan, and others must be emptied beforehand to prevent an overdose.',
+      cite:'Saleh, Interv Pain Med 2025 (https://pmc.ncbi.nlm.nih.gov/articles/PMC12720335/). UKCPA handbook, baclofen (https://periop-handbook.ukclinicalpharmacy.org/drug/baclofen/).'});
   }
 
   function renderDBS() {
     title('Deep brain stimulator');
-    rec({tone:'warn', label:'Pre-op',
-      main:'Turn OFF before surgery to avoid EMI-triggered shocks',
-      detail:'<ul><li>Patient or rep turns off device pre-op</li><li>Bipolar cautery preferred</li><li>Monopolar far from device; grounding pad opposite side</li><li>Patient may have worsened Parkinsonian symptoms during OFF time — anticipate</li></ul>'});
-    rec({tone:'info', label:'MRI',
-      main:'Most DBS are MRI-conditional with specific protocols',
-      detail:'Confirm with neurosurgery / device manual before any MRI.'});
+    rec({tone:'warn', label:'Turn it off for surgery',
+      main:'Reduces interference with the device',
+      detail:'<ul><li>Ask the DBS team first. Find out why it is there and how bad symptoms get when it is off</li><li>Tremor or rigidity can come back, sometimes worse than before. Sedation can help if the patient is awake for a block</li><li>Under general anesthesia, turn it back on before reversal and wake-up</li><li>Continue Parkinson medicines on schedule (standard practice, not from the cited review)</li></ul>',
+      cite:'Yeoh, Can J Anesth 2017 (doi:10.1007/s12630-016-0794-8).'});
+    rec({tone:'danger', label:'Cautery and diathermy',
+      main:'Bipolar is safer. Never use diathermy (therapeutic deep heat)',
+      detail:'Diathermy has caused serious brain injury in patients with these devices. If monopolar is needed, keep the current path away from the generator and leads.',
+      cite:'Yeoh, Can J Anesth 2017 (doi:10.1007/s12630-016-0794-8).'});
+    rec({tone:'info', label:'Shock, MRI and afterward',
+      main:'Do not withhold a needed shock',
+      detail:'Place pads as far from the generator as practical and use the lowest effective energy. Check the exact model before any MRI. Confirm the original settings afterward.',
+      cite:'Yeoh, Can J Anesth 2017 (doi:10.1007/s12630-016-0794-8).'});
   }
 
   function renderVNS() {
-    title('Vagal nerve stimulator');
-    rec({tone:'info', label:'Pre-op',
-      main:'Generally continue; magnet stops/starts stimulation',
-      detail:'<ul><li>Cautery near device — bipolar preferred</li><li>Patient often has magnet at home — bring to OR if needed</li><li>VNS rarely affected by EMI from typical surgery</li></ul>'});
+    title('Vagus nerve stimulator');
+    rec({tone:'warn', label:'Before general or spinal anesthesia',
+      main:'Usually safer to have it turned off',
+      detail:'<ul><li>Contact the neurology or device team early to turn it off and decide when to restart</li><li>If it stays on: continuous ECG, and keep the magnet at hand</li><li>Risks while it is on: vocal cord closure with airway obstruction, especially with an SGA, and bradycardia</li><li>Keep seizure medicines going, and have a seizure plan while it is off</li></ul>',
+      cite:'Association of Anaesthetists VNS guideline 2023 (doi:10.1111/anae.16012).'});
+    rec({tone:'danger', label:'Magnet: swipe and hold do opposite things',
+      main:'Swiping gives an extra stimulation. Holding or taping it in place stops stimulation',
+      detail:'In an emergency, tape the magnet over the generator, usually in the left chest. A typical pacemaker magnet works if the patient\'s own magnet is not there.',
+      cite:'Association of Anaesthetists VNS guideline 2023 (doi:10.1111/anae.16012).'});
+    rec({tone:'info', label:'Cautery and MRI',
+      main:'Prefer bipolar. Turn the device off for MRI',
+      detail:'If monopolar is needed, place the return pad so current does not cross the generator or lead. Have the device checked afterward.',
+      cite:'Association of Anaesthetists VNS guideline 2023 (doi:10.1111/anae.16012).'});
   }
 
   function renderCochlear() {
     title('Cochlear implant');
-    rec({tone:'info', label:'Pre-op',
-      main:'External processor removed; internal implant safe with bipolar cautery',
-      detail:'<ul><li>Remove external processor</li><li>Bipolar cautery preferred; monopolar at least 6 inches from implant</li><li>MRI compatibility varies — most newer implants are MRI-conditional</li></ul>'});
+    rec({tone:'danger', label:'Head and neck surgery',
+      main:'No monopolar cautery on the head or neck, at any distance',
+      detail:'<ul><li>It can damage the implant or the cochlea</li><li>Bipolar is acceptable. Keep the tips off the implant and at least 1 cm from its electrodes; one MED-EL page says 2 cm, so check the brand</li><li>No ECT, and no diathermy (therapeutic deep heat) on the head or neck</li></ul>',
+      cite:'Cochlear Nucleus CI512 physician package insert (https://www.accessdata.fda.gov/cdrh_docs/pdf/P970051S205D.pdf); MED-EL safety information (https://www.bcig.org.uk/_userfiles/pages/files/medelsafetyguidelinesoctober2020.pdf).'});
+    rec({tone:'info', label:'Pre-op and other precautions',
+      main:'Take off the external processor, and plan how to communicate without it',
+      detail:'<ul><li>Leave it on until induction if possible, and give it back early in PACU</li><li>MRI only after checking the exact model. Some need the magnet removed or the head wrapped</li></ul>',
+      cite:'Cochlear Nucleus CI512 physician package insert (https://www.accessdata.fda.gov/cdrh_docs/pdf/P970051S205D.pdf); MED-EL safety information (https://www.bcig.org.uk/_userfiles/pages/files/medelsafetyguidelinesoctober2020.pdf).'});
   }
 
   // ============ RISK ASSESSMENT ============
