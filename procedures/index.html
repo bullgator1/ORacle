@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-aa28f60">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f73ee33">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -10329,7 +10329,7 @@ const PROCEDURES = [
     flags: [
       "**MAOIs + meperidine = potentially fatal serotonin toxicity — avoid meperidine, tramadol, methadone, and methylene blue.** Treat hypotension with **titrated DIRECT agents (phenylephrine/norepinephrine), NOT ephedrine** (indirect → hypertensive crisis). Modern practice continues MAOIs while avoiding these triggers.",
       "**Serotonin toxicity = neuromuscular hyperactivity (clonus, hyperreflexia) + autonomic instability + altered mental status** — and it overlaps MH, NMS, and sepsis. St. John's wort adds serotonergic load.",
-      "**Lithium: narrow therapeutic index (0.6–1.2 mmol/L), renally cleared — dehydration, NSAIDs, ACEi/ARB, and thiazides raise levels toward toxicity.** Hold for **major surgery (24–72 h)**; may continue for minor surgery with monitoring. Keep euvolemia and sodium balance.",
+      "**Lithium: narrow therapeutic index (0.6–1.2 mmol/L), renally cleared — dehydration, NSAIDs, ACEi/ARB, and thiazides raise levels toward toxicity.** Hold for **major surgery (72 h; published ranges run 24–72 h)**; may continue for minor surgery with monitoring. Keep euvolemia and sodium balance.",
       "**Lithium potentiates BOTH depolarizing and nondepolarizing block and lowers anesthetic requirement** — titrate agents, use **quantitative TOF monitoring**. Severe toxicity (>4 mEq/L, or seizures/dysrhythmia at any level) → hemodialysis (EXTRIP)."
     ],
     technique: {
@@ -10337,7 +10337,7 @@ const PROCEDURES = [
       steps: [
         "MAOIs (irreversible nonselective: phenelzine, isocarboxazid, tranylcypromine) raise synaptic serotonin/NE/dopamine → two perioperative dangers: serotonin toxicity (with serotonergic drugs) and exaggerated response to indirect sympathomimetics.",
         "MAOI-safe plan: avoid meperidine/tramadol/methadone/methylene blue; treat hypotension with low-dose titrated phenylephrine or norepinephrine; use LA-with-epinephrine cautiously and incrementally; stay vigilant for serotonin toxicity.",
-        "Lithium: check renal function, electrolytes, and ECG; hold 24–72 h before major surgery / continue minor with monitoring; avoid level-raising drugs (NSAIDs, ACEi/ARB, thiazides); maintain euvolemia and sodium.",
+        "Lithium: check renal function, electrolytes, and ECG; hold 72 h before major surgery (published ranges run 24–72 h) / continue minor with monitoring; avoid level-raising drugs (NSAIDs, ACEi/ARB, thiazides); maintain euvolemia and sodium.",
         "Lithium intra-op: reduced MAC and sedative need; more pronounced hypotension/bradycardia; titrate NMB with quantitative monitoring (prolonged succinylcholine and rocuronium reported).",
         "Lithium toxicity: GI upset, tremor, ataxia, confusion → seizures/coma; stop lithium, give isotonic fluids, correct sodium carefully; hemodialysis per EXTRIP (>4 mEq/L with renal impairment, or severe features at any level; watch for rebound after dialysis)."
       ]
@@ -12737,8 +12737,8 @@ const PROCEDURES = [
     snapshot: { position: "—", time: "—", ebl: "—", painScore: "—", anesthesia: "Reference (existing device, noncardiac surgery)", mortality: "Device-related; risk is EMI-driven inhibition or inappropriate shock" },
     flags: [
       "**EMI from monopolar electrocautery is the core hazard — and the umbilicus is the dividing line.** Surgery **above the umbilicus** risks clinically significant EMI; **below the umbilicus is minimal risk.** EMI can inhibit a pacemaker (→ bradycardia/asystole in a pacer-dependent patient) or be misread by an **ICD as VT/VF → inappropriate shock.** Bipolar cautery and the harmonic scalpel are low-risk; if monopolar is used, site the grounding pad so current doesn't cross the generator and use short bursts.",
-      "**A magnet does NOT do the same thing to a pacemaker and an ICD — know the difference cold.** Magnet over most **pacemakers → asynchronous pacing** (defeats EMI inhibition). Magnet over an **ICD → suspends shock therapy only; it does NOT change the pacing mode and does NOT make pacing asynchronous.** So a **pacer-dependent patient with an ICD facing above-umbilicus EMI must be reprogrammed** — a magnet alone leaves them vulnerable to inhibition.",
-      "**Whenever ICD shock therapy is off (magnet or reprogramming), external defibrillation pads must be on the patient and immediately available.** Confirm current device interrogation and battery status (routine intervals: pacemaker 12 months, ICD 6 months; earlier if clinically indicated); verify type, pacer-dependence and programming. **Leadless pacemakers generally have no magnet response**; subcutaneous ICDs can't pace long-term and are more EMI-susceptible (treat surgery above the groin as at-risk).",
+      "**A magnet does NOT do the same thing to a pacemaker and an ICD — know the difference cold.** Magnet over most **pacemakers → asynchronous pacing** (defeats EMI inhibition). **Biotronik pacemakers in their default setting do this for only 10 beats**, then return to normal mode. Magnet over an **ICD → suspends shock therapy only; it does NOT change the pacing mode and does NOT make pacing asynchronous.** So a **pacer-dependent patient with an ICD facing above-umbilicus EMI must be reprogrammed** — a magnet alone leaves them vulnerable to inhibition.",
+      "**Whenever ICD shock therapy is off (magnet or reprogramming), external defibrillation pads must be on the patient and immediately available.** Confirm current device interrogation and battery status (routine intervals: pacemaker 12 months, ICD 6 months; earlier if clinically indicated); verify type, pacer-dependence and programming. **Micra leadless pacemakers have no magnet response; Aveir does**; subcutaneous ICDs can't pace long-term and are more EMI-susceptible (treat surgery above the groin as at-risk).",
       "**Restore everything and re-interrogate.** Remove the magnet / reprogram to baseline before leaving the OR (pads stay until done). **Re-interrogate within ~1 month** routinely, and **immediately** after external cardioversion/defibrillation, transcutaneous pacing, major blood loss/electrolyte shifts, or any emergency case done without preop interrogation."
     ],
     technique: {
