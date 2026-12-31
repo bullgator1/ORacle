@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f73ee33">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-6fb9b7d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -171,7 +171,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .nav-empty { padding: 14px 24px; font-size: 12.5px; color: var(--ink-faint); font-style: italic; }
 
   /* ---------- MAIN ---------- */
-  .main { padding: 0; position: relative; }
+  .main { padding: 0; position: relative; min-width: 0; }
   .main-inner { max-width: 880px; margin: 0 auto; padding: 40px 56px 120px; }
 
   /* welcome / empty state */
@@ -221,7 +221,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   @media (max-width: 560px){ .howto-card .pillars { grid-template-columns: 1fr; } .howto-card { padding: 26px 22px; } }
 
   /* ---------- PROCEDURE VIEW ---------- */
-  .proc { animation: fade .35s ease; }
+  .proc { animation: fade .35s ease; overflow-wrap: anywhere; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   .proc-head { border-bottom: 2px solid var(--ink); padding-bottom: 18px; margin-bottom: 8px; }
@@ -9869,7 +9869,7 @@ const PROCEDURES = [
     flags: [
       "**Continue through the morning of surgery: beta-blockers, calcium-channel blockers, statins** (abrupt beta-blocker withdrawal is dangerous). **Hold ACEi/ARB ≥24 h** in most electives (less intraop hypotension, no MACE difference — STOP-or-NOT) — but **continuing is reasonable in HFrEF**, and held or not, be ready for **refractory hypotension** (have **vasopressin**).",
       "**Aspirin:** continue uninterrupted if **prior coronary/cerebrovascular stent, revascularization, or MI <1 yr**; interrupt ~7 d for stable CAD with no revascularization facing high-bleed surgery; **continue for carotid/vascular surgery and CABG**; resume <24 h. Don't stop dual antiplatelet within **12 months of a stent/MI/stroke** without a specialist.",
-      "**P2Y12 hold times: clopidogrel 5 d, ticagrelor 3–5 d, prasugrel 7 d.** For **neuraxial or deep blocks** (ASRA): clopidogrel/prasugrel **7–10 d**, ticagrelor **5 d**; **superficial blocks can proceed** on antiplatelets.",
+      "**P2Y12 hold times: clopidogrel 5 d, ticagrelor 3–5 d, prasugrel 7 d.** For **neuraxial or deep blocks** (ASRA 2025): clopidogrel **5–7 d**, prasugrel **7–10 d**, ticagrelor **5 d**; **superficial blocks can proceed** on antiplatelets.",
       "**Elective noncardiac surgery timing after PCI (2024 AHA/ACC): ≥30 days after a bare-metal stent; ≥6 months after a drug-eluting stent for chronic coronary disease; ≥12 months after a DES for ACS; ≥14 days after balloon angioplasty without a stent.** Time-sensitive surgery may proceed at **3 months** by multidisciplinary decision; **surgery within 30 days of PCI is Class 3 (harm)** (MACE ~10.5% at <30 d vs ~2.8% at 3 mo; MI 7.2% vs 0.5%). **Routine bridging with IV antiplatelets is not recommended** (no proven benefit; reserve for very-high-thrombotic-risk patients after multidisciplinary discussion). Continue aspirin 75–100 mg through surgery whenever possible.",
       "**Anticoagulants:** DOACs **hold ~2 d**, usually **no bridge**; **warfarin hold 5 d**, bridge with LMWH only for high VTE risk (**CHA₂DS₂-VASc ≥7**, severe thrombophilia, certain mechanical valves). **Hold loop diuretics; continue K-sparing.** Substitute IV/transdermal forms if NPO."
     ],
