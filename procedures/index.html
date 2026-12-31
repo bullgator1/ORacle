@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-5011159">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-2481f0c">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -4091,7 +4091,7 @@ const PROCEDURES = [
       "OB airway (if GA): reassess the airway right before induction — labor edema raises the Mallampati class (~one-third gain a grade) and shortens safe apnea (↓FRC, ↑O₂ consumption). Ramped/head-elevated position, optimize preoxygenation (tight mask ± high-flow nasal oxygen), RSI, video laryngoscopy first, a smaller 6.0–6.5 ETT, avoid nasal intubation; limit to ≤2 direct attempts before a supraglottic rescue; extubate awake (edema usually resolves ~24 h). (2026 OA.)",
         "Reduced doses (MAC ↓30%, MgSO4 interaction); MTP and atony cascade ready; constant communication with obstetrician.",
         "Neuraxial/GA recipe: spinal hyperbaric bupivacaine 0.75% 11–12 mg (ED95 ~11.2 mg) + fentanyl 10–25 mcg + preservative-free morphine 75–200 mcg (epidural morphine 1–3 mg) for a T4 block; incremental epidural top-up with neuraxial-compatible 2% lidocaine or 3% chloroprocaine, titrated to a verified surgical block and cumulative local-anesthetic exposure. For GA: volatile until delivery, then TIVA/opioid to preserve uterine tone — and beware the real awareness risk in obstetric GA. (2023 OA.)",
-        "MgSO4: therapeutic 5–9 mg/dL; toxicity ladder — loss of patellar reflex ~12, respiratory depression 15–20, cardiac arrest ≥24 mg/dL; rescue calcium gluconate 1 g IV. Mg potentiates nondepolarizers (titrate to twitches), not succinylcholine; a bolus (30 mg/kg if on Mg, 45 mg/kg if naïve) blunts the intubation pressor response. (2023 OA.)",
+        "MgSO4: therapeutic 5–9 mg/dL; toxicity ladder — loss of patellar reflex >9, respiratory paralysis >12, cardiac arrest >30 mg/dL (ACOG 2020); rescue calcium gluconate 1 g IV. Mg potentiates nondepolarizers (titrate to twitches), not succinylcholine; a bolus (30 mg/kg if on Mg, 45 mg/kg if naïve) blunts the intubation pressor response. (2023 OA.)",
         "Cord prolapse: Trendelenburg or knee-chest + manual elevation of the presenting part (± bladder fill 500–750 mL) maintained until uterine incision; GA/RSI for the crash section. (2025 OA.)",
         "Refractory atony: OB selects available uterine devices, compression sutures, vascular control, embolization or hysterectomy as appropriate; do not delay definitive source control while awaiting unavailable IR. Coordinate component therapy using serial fibrinogen/coagulation and ionized calcium assessment. See OB hemorrhage reference; Bakri and Jada are stocked locally; fibrinogen concentrate comes from pharmacy: order it and call."
       ],
@@ -11266,8 +11266,8 @@ const PROCEDURES = [
       mortality: "A leading cause of maternal and perinatal morbidity and mortality; risk persists postpartum"
     },
     flags: [
-      "**Treat severe-range BP urgently to prevent stroke.** For **systolic ≥160 or diastolic ≥110 mmHg** (the HDP article cites a diastolic threshold as low as ≥90), give **IV labetalol, IV hydralazine, or oral nifedipine within ~1 hour.** **Methylergonovine is contraindicated** for atony in these patients (severe hypertension).",
-      "**Magnesium is for seizure prophylaxis in severe features / eclampsia — not mild disease.** Therapeutic level **5–8 mg/dL** (HDP) / 5–9 mg/dL; **4–6 g IV load over 20–30 min then 1–2 g/h** until 24–48 h postpartum; an active seizure gets a **4–6 g bolus (or 2 g if already on Mg).** **Toxicity ladder: loss of patellar reflex ~12, respiratory depression 15–20, cardiac arrest ≥24 mg/dL → rescue with calcium gluconate 1 g IV.** Mg also gives fetal neuroprotection from viability to ~30–32 wk.",
+      "**Treat severe-range BP urgently to prevent stroke.** For **systolic ≥160 or diastolic ≥110 mmHg**, give **IV labetalol, IV hydralazine, or oral nifedipine within ~1 hour.** **Methylergonovine is contraindicated** for atony in these patients (severe hypertension).",
+      "**Magnesium is for seizure prophylaxis in severe features / eclampsia — not mild disease.** Therapeutic level **5–8 mg/dL** (HDP) / 5–9 mg/dL; **4–6 g IV load over 20–30 min then 1–2 g/h** until 24–48 h postpartum; an active seizure gets a **4–6 g bolus (or 2 g if already on Mg).** **Toxicity ladder: loss of patellar reflex >9, respiratory paralysis >12, cardiac arrest >30 mg/dL (ACOG 2020) → rescue with calcium gluconate 1 g IV.** Mg also gives fetal neuroprotection from viability to ~30–32 wk.",
       "**Magnesium potentiates nondepolarizers (not succinylcholine).** Titrate rocuronium/cisatracurium/vecuronium to a twitch monitor; sux is unaffected and safe for RSI. A **Mg bolus (30 mg/kg if already on Mg, 45 mg/kg if naïve)** blunts the laryngoscopy pressor response — useful if GA is unavoidable. Mg also raises postpartum hemorrhage risk.",
       "**Neuraxial is preferred over GA** (better outcomes; blunts pain-driven hypertension; avoids the edematous airway) — but **check the platelet count first (goal ≥70,000/µL)** and screen for HELLP/DIC, which can contraindicate it. The airway is extra-edematous; if GA is required, blunt the intubation response and have smaller tubes ready."
     ],
@@ -11304,7 +11304,7 @@ const PROCEDURES = [
     recall: {
       pimps: [
         "“BP threshold and time target for acute treatment in preeclampsia?” → severe-range (≥160 systolic / ≥110 diastolic) treated within ~1 hour, with labetalol, hydralazine, or nifedipine.",
-        "“Magnesium toxicity ladder?” → loss of patellar reflex ~12, respiratory depression 15–20, cardiac arrest ≥24 mg/dL; rescue with calcium gluconate 1 g IV.",
+        "“Magnesium toxicity ladder?” → loss of patellar reflex >9, respiratory paralysis >12, cardiac arrest >30 mg/dL (ACOG 2020); rescue with calcium gluconate 1 g IV.",
         "“Does magnesium affect succinylcholine?” → no; it potentiates nondepolarizers — titrate to twitches; sux is safe for RSI."
       ],
       pearls: [
