@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-068cc45">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-16a9ffc">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3048,11 +3048,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'Default FDA/ACC-AHA guidance includes HF indications. Verify specific drug, date of last dose and label. Newer SPAQI guidance differs; see the evidence card before individualized decisions. No local continuation policy is established here.',
       cite:'FDA Steglatro §2.2; ACC/AHA 2024 (doi:10.1016/j.jacc.2024.06.013); ADA 2027 §16.', related:[{label:'Emerging guidance and evidence',render:renderSGLT2SSTOP}]});
     rec({tone:'info', label:'Why hold',
-      main:'Risk of euglycemic DKA in the periop period',
-      detail:'SGLT2 inhibitors can cause euglycemic DKA (glucose 100-300 with profound ketoacidosis) during stress, surgery, infection, NPO. The mechanism: continued glucosuria + relative insulinopenia from stress → ketosis without significant hyperglycemia.'});
-    rec({tone:'warn', label:'If not held — risk assessment, not automatic clearance',
-      main:'Consider ketone and acid-base testing when indicated even if glucose is normal.',
-      detail:'Use the missed-hold workflow; weigh metabolic risk, urgency, and available monitoring.', related:[{label:'If not held',render:renderSGLT2NotHeld}]});
+      main:'Ketoacidosis can develop with a near-normal glucose',
+      detail:'The drug keeps glucose spilling into the urine. Fasting and surgical stress lower insulin effect, so ketones build up while glucose looks fine.',
+      cite:'ADA Standards 2027 §16; FDA labels.'});
+    rec({tone:'warn', label:'If not held',
+      main:'Check ketones and acid-base when indicated, even if glucose is normal',
+      detail:'Use the missed-hold steps. Weigh metabolic risk, urgency and monitoring.',
+      cite:'ADA Standards 2027 §16; the steps are common practice.',
+      related:[{label:'If not held', render:renderSGLT2NotHeld}]});
   }
 
   function renderSGLT2SSTOP() {
@@ -3105,9 +3108,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'SGLT2 inhibitors are associated with perioperative ketoacidosis, sometimes with near-normal glucose.',
       detail:'FDA labels and ADA Standards retain an elective hold of at least 3 days for empagliflozin, dapagliflozin and canagliflozin, and 4 days for ertugliflozin. Monitor for ketoacidosis after nonelective surgery.',
       cite:'ADA Standards 2027 §16; FDA labels.'});
-    rec({tone:'info', label:'Evidence · cardiorenal benefits',
-      main:'SGLT2 has powerful HFrEF and CKD benefits; minimize unnecessary interruption',
-      detail:'Avoid prolonged interruption; emerging SPAQI 2026 recommendations distinguish indication, fasting and surgical stress. See detailed evidence and alternative approach.', related:[{label:'Emerging guidance and evidence',render:renderSGLT2SSTOP}]});
+    rec({tone:'info', label:'Heart failure and kidney benefits',
+      main:'Do not leave it off longer than needed',
+      detail:'These drugs help in heart failure and chronic kidney disease. SPAQI 2026 separates patients by indication, fasting and surgical stress.',
+      cite:'SPAQI 2026 (doi:10.1016/j.bja.2026.02.031).',
+      related:[{label:'Emerging guidance and evidence', render:renderSGLT2SSTOP}]});
   }
 
   function renderInsulin() {
@@ -3138,19 +3143,26 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderOralAgents() {
     title('Oral diabetes agents');
+    rec({tone:'warn', label:'The two main sources disagree',
+      main:'ADA 2027: hold metformin and all other oral agents on the day of surgery',
+      detail:'SAMBA 2024, written for ambulatory surgery, lets several continue (below). Follow your local rule.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
     rec({tone:'info', label:'Metformin',
-      main:'Hold on day of surgery — general US ADA guidance.',
-      detail:'Usually continue until the day before if otherwise appropriate. Resume after adequate intake, stable renal function and hemodynamics; if iodinated contrast is planned or AKI/hypoxia is present, follow product label and institutional protocol. ACC/AHA 2024 considers perioperative continuation reasonable in selected patients; this is an alternative, not the ADA default. Individualize to procedure, renal function, fasting and local guidance.',
-      cite:'Established guidance differs: ADA 2026 §16; ACC/AHA 2024 §7.8 (doi:10.1016/j.jacc.2024.06.013).'});
-    rec({tone:'info', label:'Sulfonylureas (glipizide, glyburide, glimepiride)',
-      main:'Hold morning of surgery',
-      detail:'Risk of hypoglycemia during NPO. Resume with first meal.'});
+      main:'ADA: hold on the day of surgery',
+      detail:'<ul><li>SAMBA: take it, unless eGFR is under 45 or contrast or another nephrotoxin is planned</li><li>2024 AHA/ACC: continuing is reasonable in selected patients</li><li>Restart when eating and kidney function is stable</li></ul>',
+      cite:'ADA Standards 2027 §16; SAMBA 2024; 2024 AHA/ACC guideline.'});
+    rec({tone:'warn', label:'Sulfonylureas (glipizide, glyburide, glimepiride)',
+      main:'Hold the morning of surgery',
+      detail:'They cause low glucose while fasting. Restart with the first meal.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
     rec({tone:'info', label:'DPP-4 inhibitors (sitagliptin, linagliptin, saxagliptin)',
-      main:'May continue or hold; low risk either way',
-      detail:'Weak glucose-lowering effect; safe to continue, can hold for simplicity.'});
-    rec({tone:'info', label:'TZDs (pioglitazone)',
-      main:'May continue; fluid retention is the main concern',
-      detail:'Avoid in patients with HF. Otherwise continue.'});
+      main:'ADA: hold. SAMBA: take',
+      detail:'Low glucose is unlikely either way.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
+    rec({tone:'info', label:'Pioglitazone',
+      main:'ADA: hold. SAMBA: take',
+      detail:'It causes fluid retention. The label has a boxed warning for heart failure, so ask why a heart failure patient is on it.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024; pioglitazone label.'});
   }
 
   function renderHyperG() {
@@ -3230,66 +3242,85 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   function renderHyperGDex() {
-    title('8. Dexamethasone — 4 mg vs 8 mg in diabetics');
-    rec({tone:'success', label:'SAMBA 2024: use 4 mg, not 8 mg',
-      main:'The 8 mg dose produces meaningfully higher postop BG with no PONV benefit',
-      detail:'For PONV prophylaxis in known diabetics, 4 mg dexamethasone gives equivalent antiemetic effect with significantly less postop hyperglycemia. The 8 mg dose carries a glycemic cost without a corresponding antiemetic gain in this population.',
-      cite:'SAMBA 2024.'});
-    rec({tone:'warn', label:'T1DM and A1c &gt; 9%: individualize',
-      main:'Consider alternative PONV strategy',
-      detail:'For very poorly controlled diabetics or T1DM, even 4 mg dex can produce a meaningful BG bump. Consider a dex-sparing approach:<ul><li>Ondansetron + scopolamine patch</li><li>Propofol TIVA (intrinsic antiemetic effect)</li><li>Aprepitant for high-risk PONV</li><li>Acupressure / P6 stimulation as an adjunct</li></ul>'});
-    rec({tone:'info', label:'Non-diabetic patient',
-      main:'Standard 4–8 mg dexamethasone dosing per usual PONV protocol',
-      detail:'The 4-vs-8 question is specifically about diabetics. In non-diabetics, either dose is appropriate per institutional preference.'});
+    title('8. Dexamethasone in diabetes');
+    rec({tone:'success', label:'SAMBA 2024',
+      main:'Use 4 mg, not 8 mg',
+      detail:'<ul><li>Type 2 diabetes, one study: glucose rose 67 mg/dL over 24 hours after 4 mg, and 101 mg/dL after 8–10 mg</li></ul>',
+      cite:'SAMBA 2024; retrospective cohort, Duke (https://scholars.duke.edu/publication/1084052).'});
+    rec({tone:'info', label:'If 8 mg was given',
+      main:'Expect higher glucose. A large trial did not find more infection',
+      detail:'<ul><li>PADDI, 1,130 patients with diabetes, 8 mg against placebo: peak glucose about 34 mg/dL higher, worst at 8–12 hours</li><li>Wound infection 11.1% against 14.4%, not a significant difference</li><li>HbA1c above 9% was excluded, and nearly all had type 2</li></ul>',
+      cite:'Bach, Br J Anaesth 2026;137:460-469, summary (https://nysora.com/education-news/the-effect-of-intraoperative-dexamethasone-on-glycemic-responses-in-people-with-diabetes-mellitus/).'});
+    rec({tone:'warn', label:'Type 1, or HbA1c above 9%',
+      main:'Decide case by case',
+      detail:'<ul><li>Consider other antiemetics: ondansetron, scopolamine patch, aprepitant, propofol TIVA</li><li>If you give it, plan glucose checks through the peak</li></ul>',
+      cite:'SAMBA 2024; the alternatives are common practice.'});
+    rec({tone:'info', label:'No diabetes',
+      main:'4–8 mg, as usual for PONV',
+      detail:'',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderHyperGMeds() {
     title('9. Day-of medication management', 'Full hold/take list, plus pre-op hydration.');
     divider('HOLD day-of surgery');
     rec({tone:'warn', label:'Sulfonylureas',
-      main:'Glipizide, glyburide, glimepiride — HOLD',
-      detail:'Hypoglycemia risk while fasting. Resume with first meal.'});
+      main:'Glipizide, glyburide, glimepiride: HOLD',
+      detail:'Low glucose while fasting. Restart with the first meal.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
     rec({tone:'warn', label:'Meglitinides',
-      main:'Repaglinide, nateglinide — HOLD',
-      detail:'Same rationale as sulfonylureas (insulin secretagogues).'});
+      main:'Repaglinide, nateglinide: HOLD',
+      detail:'Same reason as sulfonylureas.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
     rec({tone:'warn', label:'GLP-1 agonists',
       main:'Local practice: hold weekly GLP-1/GIP-GLP-1 agents 7 days before elective surgery',
       detail:'Local operational default for weekly formulations; external guidance permits continuation in selected patients. See the full GLP-1 section for metabolic and aspiration-risk review. Daily local timing not confirmed.',
+      cite:'Local practice, clinician-reported.',
       related:[{label:'GLP-1 full guidance', render:renderGLP1}]});
-    rec({tone:'warn', label:'Amylin mimetics',
-      main:'Pramlintide — HOLD',
-      detail:'Slows gastric emptying; hypoglycemia risk fasting.'});
-    rec({tone:'warn', label:'SQ regular and rapid insulin in T2DM',
+    rec({tone:'warn', label:'Pramlintide',
+      main:'HOLD',
+      detail:'Slows the stomach, and can cause low glucose while fasting.',
+      cite:'SAMBA 2024.'});
+    rec({tone:'warn', label:'Mealtime insulin (regular, rapid-acting)',
       main:'HOLD while NPO',
-      detail:'Hypoglycemia risk. Resume with first meal post-op. Correctional rapid-acting insulin may be given per a patient-specific hospital order set.'});
-    rec({tone:'warn', label:'Alpha-glucosidase inhibitors',
-      main:'Acarbose, miglitol — HOLD if fasting',
-      detail:'Only act on ingested carbs; no purpose while NPO.'});
+      detail:'<ul><li>Restart with the first meal</li><li>Correction doses are separate: use the hospital order set</li><li>Type 1: never stop the basal insulin</li></ul>',
+      cite:'SAMBA 2024; ADA Standards 2027 §16.'});
+    rec({tone:'warn', label:'Acarbose, miglitol',
+      main:'HOLD while fasting',
+      detail:'They only work on food.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024.'});
     rec({tone:'warn', label:'Metformin',
       main:'ADA default: HOLD on day of surgery.',
-      detail:'Resume after adequate intake and stable renal function/hemodynamics; follow label and local protocol for iodinated contrast and AKI. ACC/AHA 2024 considers continuation reasonable in selected patients; see oral-agent guidance.',
-      cite:'ADA 2026 §16 (doi:10.2337/dc26-S016); ACC/AHA 2024 (doi:10.1016/j.jacc.2024.06.013).', related:[{label:'Oral agent guidance',render:renderOralAgents}]});
-    divider('TAKE day-of surgery');
-    rec({tone:'success', label:'DPP-4 inhibitors',
-      main:'Sitagliptin, linagliptin, saxagliptin, alogliptin — TAKE',
-      detail:'Minimal hypoglycemia risk; safe to continue.'});
-    rec({tone:'success', label:'Thiazolidinediones',
-      main:'Pioglitazone — TAKE',
-      detail:'No fasting-related hypoglycemia risk.'});
+      detail:'Resume after adequate intake and stable renal function/hemodynamics; follow label and local protocol for iodinated contrast and AKI. SAMBA 2024 lets patients take it unless eGFR is under 45 or a nephrotoxin is planned. ACC/AHA 2024 considers continuation reasonable in selected patients.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024; ACC/AHA 2024 (doi:10.1016/j.jacc.2024.06.013).', related:[{label:'Oral agent guidance',render:renderOralAgents}]});
+    divider('SOURCES DISAGREE');
+    rec({tone:'info', label:'DPP-4 inhibitors',
+      main:'Sitagliptin, linagliptin, saxagliptin, alogliptin. SAMBA: take. ADA: hold',
+      detail:'Low glucose is unlikely either way. Follow your local rule.',
+      cite:'SAMBA 2024; ADA Standards 2027 §16.',
+      related:[{label:'Oral agents', render:renderOralAgents}]});
+    rec({tone:'info', label:'Pioglitazone',
+      main:'SAMBA: take. ADA: hold',
+      detail:'Follow your local rule.',
+      cite:'SAMBA 2024; ADA Standards 2027 §16.',
+      related:[{label:'Oral agents', render:renderOralAgents}]});
     divider('HOLD 3–4 DAYS PRE-OP');
     rec({tone:'danger', label:'SGLT2 inhibitors',
-      main:'Canagliflozin, dapagliflozin, empagliflozin: 3 days. Ertugliflozin: 4 days.',
-      detail:'Euglycemic DKA risk. See SGLT2 guidance for agent-specific timing and the not-held workflow.',
+      main:'Canagliflozin, dapagliflozin, empagliflozin: 3 days. Ertugliflozin: 4 days',
+      detail:'Ketoacidosis risk, even with a near-normal glucose.',
+      cite:'ADA Standards 2027 §16; SAMBA 2024; FDA labels.',
       related:[{label:'SGLT2 full guidance', render:renderSGLT2}]});
     divider('LONG-ACTING BASAL INSULIN');
     rec({tone:'info', label:'Glargine, detemir, degludec',
-      main:'Individualize evening-before basal adjustment; ADA suggests long-acting basal analog 75–80% or NPH half-dose as a general framework, not an automatic order.',
-      detail:'Morning dosing depends on the exact insulin, schedule, fasting plan and glucose trend; use the approved individualized regimen. Preserve basal coverage for insulin-deficient patients. See the dedicated insulin page.',
-      related:[{label:'Insulin regimens — full', render:renderInsulin}]});
+      main:'Never skip basal insulin in type 1',
+      detail:'<ul><li><strong>Type 2:</strong> 75–80% of the usual dose the evening before</li><li><strong>Type 1:</strong> SAMBA gives the full dose the night before, or 80% if the patient runs low overnight or in the morning. ADA reduces to 75–80%</li><li>Morning doses depend on the insulin, the schedule and the glucose trend</li></ul>',
+      cite:'SAMBA 2024; ADA Standards 2027 §16.',
+      related:[{label:'Insulin regimens', render:renderInsulin}]});
     divider('INTERMEDIATE / MIXED INSULIN');
     rec({tone:'info', label:'NPH, 70/30, 75/25',
-      main:'Evening before: 75% of usual dose. Morning of: 50% of usual dose, or hold if BG &lt; 160.',
-      detail:'The mixed insulins are the trickiest — the short-acting component can produce fasting hypoglycemia.'});
+      main:'Evening before: 75–80%. Morning of: 50% if glucose is above 160. Otherwise hold',
+      detail:'<ul><li>ADA halves the NPH dose</li><li>Premixed insulin includes a mealtime part, which can cause a low while fasting. SAMBA treats it like NPH</li></ul>',
+      cite:'SAMBA 2024; ADA Standards 2027 §16.'});
     divider('PRE-OP HYDRATION');
     rec({tone:'warn', label:'SAMBA 2024: water, NOT carbohydrate drinks, in diabetic patients',
       main:'Skip the carb-loading drinks for diabetics',
@@ -3321,7 +3352,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderHyperGDocumentation() {
     title("Documenting the decision","Record what actually occurred; avoid automatic template assertions.");
     rec({tone:"info", label:"If correction is deferred", main:"Document actual clinical assessment and confirm an explicit handoff with a scheduled reassessment.", detail:"Communicate BG and time, trend, diabetes type, insulin already received (dose, product, route and time), basal coverage, device status, reason for deferral, receiving clinician, timing of next BG and plan for treatment/discharge. If the next check cannot reliably occur, do not defer on that basis.", cite:"ADA Standards of Care 2027 §16 (doi:10.2337/dc27-S016) · SAMBA 2024 (doi:10.1213/ANE.0000000000006791)"});
-    rec({tone:"info", label:"Chart elements", main:"BG [value/time], repeat/trend [ ], clinical assessment [ ], plan [ ].", detail:"If correction is deferred: record patient/procedural rationale, reassessment timing and receiving clinician only once confirmed. If treated, record exact product, units, route, time and follow-up. Do not use a generic rationale instead of an assessment."});
+    rec({tone:"info", label:"Chart elements", main:"BG [value/time], repeat/trend [ ], clinical assessment [ ], plan [ ].", detail:"If correction is deferred: record patient/procedural rationale, reassessment timing and receiving clinician only once confirmed. If treated, record exact product, units, route, time and follow-up. Do not use a generic rationale instead of an assessment.", cite:"Suggested wording, not from a guideline."});
   }
 
   function renderHyperGHandoff() {
@@ -3849,8 +3880,10 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'AV fistula / IV access', sub:'Site selection, BP cuff placement', onClick:()=>go('Access','a',renderESRDAccess)}
     ]));
     rec({tone:'info', label:'General principles',
-      main:'Last HD ideally 24 h pre-op (heparinized, may bleed) · check K+ + bicarb + ECG day-of · protect access',
-      detail:'Most ESRD patients on HD M-W-F or T-Th-Sa schedule. Goal is dialyzed within 24 h pre-op but not immediately before (residual heparin + relative volume depletion).'});
+      main:'Dialysis the day before surgery · potassium that day · protect the access arm',
+      detail:'<ul><li>Same-day dialysis: leave at least 7 hours before surgery when you can. Low blood pressure is more common sooner</li><li>Expect a dry patient just after dialysis and a wet one just before it</li></ul>',
+      cite:'Deng 2014 (PMID 24800198); Fielding-Singh Anesthesiology 2025.',
+      related:[{label:'HD timing', render:renderESRDTiming}]});
   }
 
   function renderESRDTiming() {
@@ -3858,16 +3891,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:"warn",label:"Local practice — seven-hour interval",main:"Between dialysis sessions when possible; same-day HD: at least 7 hours before surgery when medically feasible.",detail:"Memo examples: the day before or the day after dialysis. If HD is on surgery day, allow at least 7 hours from completion of HD to start of surgery when medically feasible. Assess actual dialysis anticoagulation, volume, electrolytes and neuraxial safety separately.",cite:"Local practice memo on dialysis patients having surgery (in effect; reported by the author 12/30/2026), unpublished.",related:[{label:"Local HD potassium and testing",render:renderESRDLabs}]});
     rec({tone:"info",label:"Clinical guidance — scheduling preference (not an enacted local cutoff)",main:"Prefer HD the day before surgery, or same-day HD with at least 7 hours of recovery when medically feasible.",detail:"For 24–48 hours since HD, assess clinical stability, volume, electrolytes and the planned procedure. Beyond 48 hours, reassess the need for preoperative HD and coordinate with nephrology rather than treating elapsed time as automatic cancellation. The ordinary thrice-weekly schedule may include a longer interdialytic gap; do not deliberately delay surgery just to extend recovery after HD. The 48-hour point is a practical reassessment trigger agreed in review, not a validated maximum or an additional institutional rule.",cite:"Clinical interpretation: Deng et al. 2014 (PMID 24800198); Fielding-Singh et al. 2022 (PMID 36326747); perioperative kidney review https://pmc.ncbi.nlm.nih.gov/articles/PMC13761351/"});
     rec({tone:"info",label:"Research evidence — retrospective pilot study (2014)",main:"Seven-hour signal: postoperative hypotension after major surgery, not a universal safety cutoff.",detail:"Deng, Lenart &amp; Applegate reviewed 238 chronic-HD patients undergoing general anesthesia; 198 were included after exclusions. For more substantial operations (Johns Hopkins categories 3–5), treated hypotension within 48 hours occurred in 63.6% when HD-to-induction was under 7 hours, 17.3% at 7–23.9 hours, and 9.2% beyond 24 hours. The study did not detect this association in minor surgery. The clinically important signal is the higher hypotension rate with induction before 7 hours. The grouped retrospective data do not establish an hour-by-hour gradient or additional benefit from deliberately waiting beyond 7 or 24 hours. Limited sample size, confounding and few emergency cases preclude a universal safety cutoff.",cite:"Deng J, Lenart J, Applegate RL. Heart Lung Vessel. 2014;6:52–59. PMID 24800198. https://pmc.ncbi.nlm.nih.gov/articles/PMC4009597/"});
-    rec({tone:'warn', label:'Missed HD',
-      main:'K+, volume status, ECG — usually need HD before elective surgery',
-      detail:'Assess potassium, ECG, volume and acid-base status; consult nephrology and arrange dialysis when indicated. Defer elective surgery for clinically significant unresolved abnormalities.',
-      related:[
-        {label:'Missed HD day-of (full)', render: renderDoSMetab, title:'Day-of metabolic'}
-      ]});
+    rec({tone:'warn', label:'Missed dialysis',
+      main:'Usually dialyze before elective surgery',
+      detail:'<ul><li>Check potassium, ECG, volume and acid-base</li><li>Call nephrology. Postpone elective surgery until it is sorted out</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025.',
+      related:[{label:'Day-of metabolic', render:renderDoSMetab}]});
     rec({tone:"info",label:"Separate question — avoid an unnecessarily long dialysis gap (2022 cohort)",main:"The local 7-hour interval is a minimum recovery interval, not a reason to postpone surgery for another day.",detail:"Fielding-Singh et al. found higher 90-day postoperative mortality with a last HD session 2 or 3 calendar days before surgery versus 1 day. The study measured days and did not record time of day. It concerns longer interdialytic intervals, not recovery during the first few hours after HD. It neither supports waiting past 24 hours nor establishes an exact 48-hour cutoff. Plan elective surgery around the usual dialysis schedule and reassess if dialysis is missed.",cite:"Fielding-Singh et al. JAMA 2022. PMID 36326747. https://pmc.ncbi.nlm.nih.gov/articles/PMC9634601/"});
     rec({tone:'info', label:'Peritoneal dialysis',
-      main:'Drain abdomen pre-op (especially for laparotomy); fewer electrolyte issues than missed HD',
-      detail:'Most PD patients tolerate longer interruptions. Resume PD postop once abdomen suitable.'});
+      main:'Drain the abdomen before surgery',
+      detail:'<ul><li>A full abdomen pushes up the diaphragm and raises aspiration risk</li><li>Switching to hemodialysis before major surgery did not improve outcomes in one small study</li><li>After a small incision, PD can often restart within about 48 hours. After a laparotomy, ask nephrology. They may need hemodialysis for a while</li><li>Keep the catheter sterile</li></ul>',
+      cite:'Zhang, Front Surg 2023 (doi:10.3389/fsurg.2022.1056908); the rest is common practice.'});
   }
 
   function renderESRDLabs() {
@@ -3886,43 +3919,50 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         {label:'Acute hyperkalemia (non-ESRD)', render: renderDoSMetab, title:'Day-of metabolic'}
       ]});
     rec({tone:'info', label:'Bicarbonate',
-      main:'Chronically low (~20-22) — don\'t over-correct',
-      detail:'Most ESRD patients have mild chronic metabolic acidosis. Acute aggressive correction → ionized Ca drops → arrhythmia. Treat severe acidosis (bicarb &lt;15) only if hemodynamically problematic.'});
-    rec({tone:'info', label:'Hgb',
-      main:'Often 9-11; rarely transfuse unless &lt;8 or symptomatic',
-      detail:'Most ESRD patients on ESA. Restrictive transfusion threshold applies. Pre-op transfusion can complicate future transplant by alloimmunization.'});
-    rec({tone:'info', label:'Coags',
-      main:'Uremic platelet dysfunction — qualitative defect, normal count',
-      detail:'Platelet count usually normal but function impaired. DDAVP 0.3 μg/kg IV can improve function for high-bleed surgery (cryoprecipitate also). Effect of dialysis on uremic bleeding is significant.'});
+      main:'Mildly low is common. Do not rush to correct it',
+      detail:'<ul><li>A fast bicarbonate push lowers ionized calcium and adds sodium and volume</li><li>Severe acidosis (under about 15): call nephrology. It usually needs dialysis</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'info', label:'Hemoglobin',
+      main:'Usually 10–11.5 g/dL on treatment. Avoid transfusion when you safely can',
+      detail:'<ul><li>Consider transfusion under 7 if stable, under 7.5 for cardiac surgery, under 8 for orthopedic surgery or significant heart disease. Symptoms count more than the number</li><li>Transfusion can sensitize a transplant candidate</li></ul>',
+      cite:'KDIGO anemia guideline 2026 (https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2026-Anemia-in-CKD-Guideline.pdf).'});
+    rec({tone:'info', label:'Bleeding',
+      main:'Platelets work poorly even when the count is normal',
+      detail:'<ul><li>Good dialysis helps. So does treating anemia</li><li><strong>Desmopressin 0.3 mcg/kg IV</strong> is an option for bleeding or high-bleed surgery. Evidence in dialysis patients is mixed. Watch for low blood pressure and low sodium</li><li>Ask about heparin at the last dialysis</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025; the dose is common practice.'});
   }
 
   function renderESRDVolume() {
     title('ESRD — volume / hemodynamics');
-    rec({tone:'warn', label:'Volume status',
-      main:'Variable: dry weight after HD vs interdialytic gains',
-      detail:'<ul><li>Just post-HD: relatively dry; hypotension on induction common</li><li>Pre-HD (especially missed HD): volume overloaded; pulmonary edema risk on induction</li><li>Assess JVD, weight vs dry weight, lungs, edema</li></ul>'});
-    rec({tone:'info', label:'Hemodynamics',
-      main:'Autonomic dysfunction, accelerated atherosclerosis, often LVH',
-      detail:'<ul><li>Higher rates of silent CAD, HFpEF</li><li>BP labile in OR — both hyper- and hypotension</li><li>Maintain MAP near baseline (often higher than non-uremic patients)</li><li>Art line for any non-trivial case</li></ul>'});
-    rec({tone:'warn', label:'Medications',
-      main:'ACEi/ARB often held; adjust other doses for ESRD',
-      detail:'Many anesthetics need dose adjustment in ESRD (morphine accumulates, gabapentin accumulates, etc.). Cisatracurium and rocuronium relatively spared.',
-      related:[
-        {label:'ACEi/ARB perioperative', render: renderACEi, title:'ACEi'}
-      ]});
+    rec({tone:'warn', label:'Volume',
+      main:'Compare today’s weight with the dry weight',
+      detail:'<ul><li><strong>Just after dialysis:</strong> dry. Expect low pressure at induction</li><li><strong>Before dialysis, or a missed session:</strong> wet. Risk of pulmonary edema</li><li>Listen to the lungs. Look for edema and JVD</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025.'});
+    rec({tone:'info', label:'Heart and blood pressure',
+      main:'Assume heart disease. Pressure swings both ways',
+      detail:'<ul><li>Coronary disease, thick ventricles, aortic stenosis and pulmonary hypertension are common, and often silent</li><li>Set the target from the patient’s own baseline</li><li>Consider an arterial line for poor control or long major surgery. Avoid the radial artery if you can: they may need it for access</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025; Chronic kidney disease and anaesthesia, BJA Education 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9463627/).'});
+    rec({tone:'warn', label:'Medicines',
+      main:'Some drugs last much longer',
+      detail:'<ul><li><strong>Relaxant:</strong> cisatracurium is the simple choice. Rocuronium lasts longer</li><li><strong>Sugammadex:</strong> the label does not recommend it in severe kidney disease, dialysis included. Many use it anyway. Monitor for return of block</li><li><strong>Succinylcholine:</strong> avoid if potassium is high or unknown</li><li><strong>Opioids:</strong> prefer fentanyl or hydromorphone (lower dose). Avoid morphine, meperidine, codeine and tramadol. The dialysis review also avoids oxycodone</li><li><strong>Gabapentin, pregabalin:</strong> small doses or none. <strong>Baclofen:</strong> avoid</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025, summary (https://nysora.com/education-news/comprehensive-perioperative-management-strategies-for-patients-on-maintenance-hemodialysis/); Chronic kidney disease and anaesthesia, BJA Education 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9463627/); Bridion label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/022225Orig1s012lbl.pdf); the succinylcholine line is common practice.',
+      related:[{label:'ACE inhibitors and ARBs', render:renderACEi}]});
   }
 
   function renderESRDAccess() {
     title('ESRD — AV access / IV access');
-    rec({tone:'danger', label:'Protect the access',
-      main:'NO BP cuff, NO IV, NO art line, NO blood draws on the fistula arm',
-      detail:'<ul><li>Document the fistula arm in pre-op note</li><li>Place BP cuff on the non-fistula arm or thigh</li><li>IV in the non-fistula arm</li><li>Art line in non-fistula radial (or femoral)</li><li>Even temporary occlusion can thrombose a fistula</li></ul>'});
-    rec({tone:'warn', label:'Intraop monitoring of fistula',
-      main:'Palpate thrill periodically; auscultate bruit',
-      detail:'Especially in long cases with hypotension — fistula can clot. Document patency at start and end of case.'});
-    rec({tone:'info', label:'No fistula — central catheter or AV graft',
-      main:'Similar precautions for AV graft; protect tunneled HD catheter',
-      detail:'HD catheters (tunneled) should not be accessed for routine fluids/meds — infection risk. Use peripheral IV. Some institutions allow HD catheter use in emergency with strict sterile technique.'});
+    rec({tone:'danger', label:'Protect the access arm',
+      main:'No BP cuff, IV, arterial line or blood draw on the fistula or graft arm',
+      detail:'<ul><li>Pad it, keep it straight, and keep it where you can reach it</li><li>Cuff on the other arm or a leg</li><li>IV in the other arm, in the back of the hand if you can. Save the forearm and upper arm veins</li><li>Central line: internal jugular. Avoid the subclavian, which can narrow and ruin future access</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025; Chronic kidney disease and anaesthesia, BJA Education 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9463627/).'});
+    rec({tone:'warn', label:'Check it works',
+      main:'Feel for a thrill before, during and after',
+      detail:'<ul><li>Low blood pressure and pressure on the arm can clot it</li><li>Write down that it was working at the start and end</li><li>Lost the thrill: raise the pressure, free the arm, and call the vascular surgeon</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025; the last step is common practice.'});
+    rec({tone:'info', label:'Dialysis catheter',
+      main:'Leave it alone unless you have no other access',
+      detail:'<ul><li>If you must use it: sterile technique, scrub the hub, and <strong>withdraw the lock before you inject.</strong> It may hold concentrated heparin</li><li>Relock it afterward per local policy</li></ul>',
+      cite:'Fielding-Singh Anesthesiology 2025.'});
   }
 
   // ============ LIVER DISEASE ============
@@ -3940,106 +3980,135 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     ]));
     rec({tone:'info', label:'Key principle',
       main:'Cirrhosis is a multi-organ disease, not just a coag/INR problem',
-      detail:'Volume, hemodynamics, renal function, immune status, drug metabolism, encephalopathy — all affected. Generic optimization is more important than any single number.'});
+      detail:'Volume, hemodynamics, renal function, immune status, drug metabolism, encephalopathy — all affected. Generic optimization is more important than any single number.',
+      cite:'ACG 2025 (Mahmud).'});
   }
 
   function renderLiverSeverity() {
     title('Severity scores');
     rec({tone:'info', label:'Child-Pugh',
-      main:'5 items: bilirubin, albumin, INR, ascites, encephalopathy',
-      detail:'<ul><li>Class A: 5-6 points (well-compensated)</li><li>Class B: 7-9 (moderate)</li><li>Class C: 10-15 (decompensated)</li></ul><br><strong>Periop mortality:</strong> A ~10%, B ~30%, C ~80% for major abdominal surgery (older data; modern care improved).'});
+      main:'Bilirubin, albumin, INR, ascites, encephalopathy',
+      detail:'<ul><li><strong>A</strong> 5–6 points · <strong>B</strong> 7–9 · <strong>C</strong> 10–15</li><li><strong>30-day mortality, general surgery at a liver center:</strong> A 3.0%, B 5.2%, C 14.3%</li><li>The often-quoted 10%, 30% and 80% come from older abdominal surgery series</li></ul>',
+      cite:'Surgical series, 2019 (https://pmc.ncbi.nlm.nih.gov/articles/PMC6795463); the older figures are widely quoted, not checked here.',
+      related:[{label:'Risk calculators', render:renderLiverRisk}]});
     rec({tone:'info', label:'MELD',
-      main:'INR, bilirubin, creatinine (MELD-Na adds Na)',
-      detail:'<ul><li>MELD &lt;10: low surgical risk</li><li>MELD 10-15: intermediate</li><li>MELD &gt;15: elevated; consider transplant evaluation</li><li>MELD &gt;20: very high mortality for elective major surgery</li></ul>Better predictor of short-term outcome than Child-Pugh.'});
+      main:'INR, bilirubin, creatinine. MELD-Na adds sodium',
+      detail:'<ul><li>Low MELD (6–9), Child-Pugh A, no portal hypertension and never decompensated: little added risk</li><li>Neither MELD nor Child-Pugh knows what operation is planned. Use a surgical calculator too</li></ul>',
+      cite:'ACG 2025 (Mahmud).',
+      related:[{label:'Risk calculators', render:renderLiverRisk}]});
   }
 
   function renderLiverRisk() {
     title('Perioperative risk assessment');
-    rec({tone:'info', label:'Mayo Risk Score',
-      main:'Online calculator: incorporates MELD, age, ASA, etiology',
-      detail:'Estimates 7-day, 30-day, 90-day, 1-year, 5-year mortality. Useful for shared decision-making in elective surgery in cirrhosis.'});
-    rec({tone:'info', label:'VOCAL-Penn',
-      main:'Validated cohort score for abdominal surgery in cirrhosis',
-      detail:'Incorporates MELD, age, surgery type, ASA. Better discrimination than Mayo in some cohorts.'});
-    rec({tone:'warn', label:'Decompensation = high risk',
-      main:'Active ascites, HE, recent variceal bleed, hepatorenal — all increase mortality',
-      detail:'These trump any score. Even Child-A patient with new ascites is at elevated risk.'});
+    rec({tone:'success', label:'VOCAL-Penn',
+      main:'The preferred calculator (vocalpennscore.com)',
+      detail:'<ul><li>Uses age, albumin, bilirubin, platelets, BMI, fatty liver disease, ASA class, type of surgery and emergency or elective</li><li>It does <strong>not</strong> use MELD</li><li>Predicted 90-day mortality above 15%: consider a transplant evaluation first</li></ul>',
+      cite:'ACG 2025 (Mahmud); EASL surgery in cirrhosis guideline 2025 (doi:10.1016/j.jhep.2025.04.008); VOCAL-Penn, Hepatology 2021 (PMID 32939786).'});
+    rec({tone:'info', label:'Mayo score',
+      main:'Uses MELD labs, age, ASA class and cause of cirrhosis',
+      detail:'Tends to overestimate risk in current patients. It does not account for the operation.',
+      cite:'VOCAL-Penn, Hepatology 2021 (PMID 32939786); ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/).'});
+    rec({tone:'warn', label:'Decompensated',
+      main:'Ascites, encephalopathy, variceal bleed or kidney injury: postpone elective surgery and optimize',
+      detail:'Call hepatology.',
+      cite:'ACG 2025 (Mahmud); when to postpone is common practice.'});
+    rec({tone:'danger', label:'Emergency surgery',
+      main:'Mortality is far higher than elective',
+      detail:'In one veterans study, 30-day mortality was 17.2% for emergency surgery and 2.1% for non-emergency.',
+      cite:'Review, 2024 (https://pmc.ncbi.nlm.nih.gov/articles/PMC11345995).'});
   }
 
   function renderLiverCoag() {
     title('Coagulopathy in cirrhosis — different rules');
-    rec({tone:'info', label:'Why INR is misleading',
-      main:'Cirrhosis has BALANCED coagulopathy — both pro- and anticoagulant factors reduced',
-      detail:'INR measures procoagulant factors but not the parallel reduction in protein C/S, antithrombin. Cirrhotic patients with INR 1.8 are NOT equivalently anticoagulated to a warfarin patient with INR 1.8. Many cirrhotic patients are actually hypercoagulable despite high INR.'});
-    rec({tone:'warn', label:'Practical implications',
-      main:'Don\'t reflexively transfuse FFP for elevated INR',
-      detail:'<ul><li>FFP rarely corrects INR in cirrhosis; volume overload risks</li><li>Bleeding risk correlates more with platelet count, fibrinogen, and clinical history than INR</li><li>Thromboelastography (TEG/ROTEM) better than INR for guiding transfusion</li><li>Cirrhotic patients have HIGHER VTE risk despite elevated INR</li></ul>',
-      cite:'AASLD 2025; ACG 2025 (Mahmud).'});
-    rec({tone:'warn', label:'Neuraxial considerations',
-      main:'Standard ASRA INR threshold (≤1.4) was developed for warfarin reversal — applies imperfectly to cirrhosis',
-      detail:'Some institutions accept higher INR (up to ~1.8-2.0) for neuraxial in cirrhosis with normal fibrinogen, platelets ≥75k, and no clinical bleeding history. <strong>This is not universally accepted</strong> — coordinate with attending and surgical team. TEG/ROTEM helpful.<br><br>Note: this is different from warfarin-anticoagulated patients, where the INR genuinely reflects pharmacologic anticoagulation.',
-      related:[
-        {label:'Warfarin neuraxial timing', render: renderWarfarin, title:'Warfarin'}
-      ]});
-    rec({tone:'info', label:'Other measures',
-      main:'Fibrinogen target &gt;100-150 · platelets &gt;50k for surgery, &gt;75k for neuraxial',
-      detail:'These thresholds better correlate with bleeding than INR in cirrhosis. Use cryoprecipitate for low fibrinogen; platelet transfusion for low count.'});
+    rec({tone:'info', label:'Why INR misleads',
+      main:'Clotting factors and natural anticoagulants both fall',
+      detail:'INR sees only one side. A patient with cirrhosis and an INR of 1.8 is not anticoagulated like one on warfarin. They can bleed or clot.',
+      cite:'ACG 2025 (Mahmud); EASL bleeding and thrombosis guideline 2022 (https://www.journal-of-hepatology.eu/article/S0168-8278(21)02033-X/pdf).'});
+    rec({tone:'warn', label:'What to do',
+      main:'Do not give plasma or vitamin K just to fix the INR',
+      detail:'<ul><li>Plasma adds volume and raises portal pressure</li><li><strong>Platelets:</strong> no count reliably predicts bleeding. Without TEG or ROTEM, consider correcting below 50,000 before major surgery</li><li><strong>Time to plan:</strong> avatrombopag or lusutrombopag can raise platelets over about 1–2 weeks</li><li><strong>Fibrinogen:</strong> do not correct routinely. Replace it if bleeding and under about 120 mg/dL</li><li><strong>VTE prophylaxis:</strong> a high INR does not protect against clots</li></ul>',
+      cite:'ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); EASL bleeding and thrombosis guideline 2022 (https://www.journal-of-hepatology.eu/article/S0168-8278(21)02033-X/pdf).'});
+    rec({tone:'warn', label:'Spinal or epidural',
+      main:'There is no agreed INR cutoff for cirrhosis',
+      detail:'<ul><li>EASL 2025 says regional anesthesia can be considered after weighing the risks</li><li>ASRA cutoffs were written for patients on anticoagulants</li><li>Many still want a near-normal INR and platelets of at least 70,000–75,000. Going outside that is an attending decision, with a reason written down</li><li>After surgery, clotting can worsen. Recheck before you pull an epidural</li></ul>',
+      cite:'EASL surgery in cirrhosis guideline 2025 (doi:10.1016/j.jhep.2025.04.008); the numbers are common practice.',
+      related:[{label:'Warfarin', render:renderWarfarin}]});
   }
 
   function renderLiverAscites() {
     title('Ascites');
-    rec({tone:'warn', label:'Pre-op',
-      main:'Optimize before elective surgery (diuretics, dietary Na restriction); LVP if tense',
-      detail:'Tense ascites compromises ventilation, increases aspiration risk, and may worsen postop incisional issues. Large-volume paracentesis (LVP) with albumin replacement (6-8 g/L removed) before major elective surgery.'});
-    rec({tone:'info', label:'Intraop',
-      main:'Lung-protective ventilation; restrictive fluid management',
-      detail:'Aggressive crystalloids → worsens ascites postop. Use blood products and albumin if volume needed.'});
-    rec({tone:'info', label:'Postop',
-      main:'Resume diuretics; SBP prophylaxis if applicable; restrict Na',
-      detail:'Worsening ascites postop is common — anticipate. SBP prophylaxis (norfloxacin, rifaximin) for high-risk patients.',
-      related:[
-        {label:'Varices (often coexist)', render: renderLiverVarices, title:'Varices'}
-      ]});
+    rec({tone:'warn', label:'Before surgery',
+      main:'Control it first. Drain it if tense',
+      detail:'<ul><li>Low-salt diet and diuretics, if the kidneys and sodium allow</li><li><strong>More than 5 L drained:</strong> give albumin, 6–8 g for each liter removed</li><li>New ascites, fever, pain or confusion: tap it to rule out infection</li><li>Tense ascites: treat as a full stomach. Expect fast desaturation</li></ul>',
+      cite:'ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); AASLD ascites guidance 2021 (doi:10.1002/hep.31884); the airway advice is common practice.'});
+    rec({tone:'info', label:'During surgery',
+      main:'Balanced crystalloid first. Avoid overload',
+      detail:'<ul><li>Pressure can fall when the abdomen is opened and fluid drains. Have a vasopressor ready</li><li>Lung-protective ventilation</li></ul>',
+      cite:'ADQI/ICA consensus 2024 (doi:10.1016/j.jhep.2024.03.031); the rest is common practice.'});
+    rec({tone:'info', label:'After surgery',
+      main:'Expect it to come back',
+      detail:'<ul><li>Restart diuretics when kidneys and pressure are stable</li><li>Continue infection prophylaxis if the patient was on it</li><li>No NSAIDs</li></ul>',
+      cite:'AASLD ascites guidance 2021 (doi:10.1002/hep.31884); restart timing is common practice.'});
   }
 
   function renderLiverVarices() {
     title('Varices');
-    rec({tone:'warn', label:'Pre-op',
-      main:'EGD within last year for moderate-severe cirrhosis; treat large varices before elective',
-      detail:'Banding or non-selective beta-blocker prophylaxis. Avoid coughing/straining on extubation.'});
-    rec({tone:'warn', label:'Intraop',
-      main:'Avoid TEE if recent banding (less than 6 weeks); minimize cough/buck on extubation',
-      detail:'NG/OG tubes — pass gently. Some institutions avoid in patients with very recent banding.',
-      related:[
-        {label:'Ascites (often coexist)', render: renderLiverAscites, title:'Ascites'}
-      ]});
+    rec({tone:'warn', label:'Before surgery',
+      main:'Keep the beta blocker going if systolic pressure stays above 90',
+      detail:'<ul><li>Carvedilol, propranolol or nadolol</li><li>A patient already on one may not need a screening endoscopy. Ask hepatology</li><li>Recent bleed: postpone elective surgery</li></ul>',
+      cite:'ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); portal hypertension review, 2024 (https://pmc.ncbi.nlm.nih.gov/articles/PMC11097249); postponing is common practice.'});
+    rec({tone:'info', label:'TEE and gastric tubes',
+      main:'Varices are a caution, not a ban',
+      detail:'<ul><li><strong>TEE:</strong> no overt GI bleeding in 191 patients with cirrhosis, 79 with varices. Few had been banded</li><li><strong>Gastric tube:</strong> bleeding risk is low. Pass it gently, and only if needed</li><li><strong>Banded in the last few weeks, or a recent bleed:</strong> ask GI first</li></ul>',
+      cite:'Sack, TEE and varices, 2021 (doi:10.1002/hep4.1635); enteric tube study 2020 (https://pmc.ncbi.nlm.nih.gov/articles/PMC7144797); the banding advice is common practice.'});
+    rec({tone:'info', label:'Emergence',
+      main:'Avoid coughing and straining',
+      detail:'They raise portal pressure.',
+      cite:'Common practice, not from a guideline.'});
   }
 
   function renderLiverHE() {
     title('Hepatic encephalopathy');
-    rec({tone:'warn', label:'Pre-op',
-      main:'Optimize lactulose / rifaximin; identify precipitant',
-      detail:'Active HE = elevated periop mortality. Reverse precipitant (infection, GI bleed, dehydration, sedatives) before elective surgery.'});
-    rec({tone:'info', label:'Intraop',
-      main:'Minimize sedatives; choose drugs not metabolized by liver where possible',
-      detail:'Benzos can worsen HE; use sparingly. Avoid morphine (active metabolite); consider remifentanil for opioid (no liver-dependent metabolism).'});
+    rec({tone:'warn', label:'Before surgery',
+      main:'Treat it and find the trigger before elective surgery',
+      detail:'<ul><li><strong>Lactulose</strong>, 2–3 soft stools a day, with or without rifaximin</li><li><strong>Look for:</strong> infection, GI bleed, constipation, dehydration, low potassium or sodium, sedatives</li><li>The patient may not be able to consent</li></ul>',
+      cite:'ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); the trigger list is general knowledge.'});
+    rec({tone:'info', label:'During and after',
+      main:'Avoid benzodiazepines. Keep opioids low',
+      detail:'<ul><li>Confused or drowsy: protect the airway. Treat as a full stomach</li><li>Remifentanil does not depend on the liver. Plan for pain when it stops</li><li>Restart lactulose early</li></ul>',
+      cite:'ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); airway and remifentanil advice is common practice.'});
   }
 
   function renderLiverRenal() {
     title('Hepatorenal / renal dysfunction');
-    rec({tone:'warn', label:'AKI in cirrhosis',
-      main:'Identify cause: prerenal, ATN, HRS, post-renal',
-      detail:'Hepatorenal syndrome (HRS) is a diagnosis of exclusion — type 1 (rapid progression) carries very high mortality. Treatment: albumin + vasopressin/terlipressin/midodrine + octreotide; consider transplant.'});
-    rec({tone:'info', label:'Intraop',
-      main:'Maintain MAP &gt;65, avoid nephrotoxins, judicious crystalloid',
-      detail:'NSAIDs, contrast, aminoglycosides — avoid. Use balanced crystalloid (LR) over normal saline (NS worsens hyperchloremic acidosis in this population).'});
+    rec({tone:'warn', label:'Kidney injury in cirrhosis',
+      main:'Give volume, stop nephrotoxins, look for infection',
+      detail:'<ul><li><strong>Hepatorenal syndrome:</strong> ascites, rising creatinine or low urine output, no improvement within 24 hours of enough volume, and no better explanation</li><li>The old rule of 48 hours of albumin first is no longer required</li><li><strong>Treatment:</strong> albumin plus terlipressin. Norepinephrine in the ICU is second choice. Midodrine with octreotide only if neither is possible</li><li>Call hepatology and nephrology. Think transplant</li></ul>',
+      cite:'ADQI/ICA consensus 2024 (doi:10.1016/j.jhep.2024.03.031).'});
+    rec({tone:'info', label:'During surgery',
+      main:'Protect the kidneys',
+      detail:'<ul><li>Balanced crystalloid rather than saline</li><li>No NSAIDs. Avoid aminoglycosides</li><li>Do not withhold IV contrast if the scan really matters</li><li>Keep MAP at least 65</li></ul>',
+      cite:'ADQI/ICA consensus 2024 (doi:10.1016/j.jhep.2024.03.031); the MAP goal is common practice.'});
   }
 
   function renderLiverDrugs() {
     title('Drug dosing in liver disease');
-    rec({tone:'info', label:'General principles',
-      main:'Reduce doses of drugs metabolized by liver; consider alternatives',
-      detail:'<ul><li><strong>Avoid or reduce</strong>: morphine, midazolam, fentanyl (accumulates), benzos generally, lidocaine for prolonged use, acetaminophen (limit to 2-3 g/day)</li><li><strong>Spared / preferred</strong>: remifentanil (esterase metabolism), cisatracurium (Hofmann elimination), atracurium</li><li><strong>NMBs</strong>: cisatracurium ideal; rocuronium and vecuronium prolonged in liver dysfunction</li><li><strong>Volatiles</strong>: sevoflurane and desflurane fine; isoflurane historically caused hepatotoxicity (rare)</li></ul>'});
+    rec({tone:'danger', label:'Avoid',
+      main:'NSAIDs, benzodiazepines, morphine, codeine, tramadol, meperidine',
+      detail:'Kidney injury, bleeding, encephalopathy, or unpredictable effect.',
+      cite:'AASLD symptom guidance 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9942270/); ACG guideline summary, 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13155640/); the meperidine line is common practice.'});
+    rec({tone:'success', label:'Pain',
+      main:'Acetaminophen up to 2 g a day comes first',
+      detail:'<ul><li>500 mg every 6 hours</li><li>Opioid needed: low-dose hydromorphone or oxycodone, spaced further apart. Fentanyl is fine in small doses, but infusions build up</li><li>Gabapentin: start at 300 mg a day or less</li><li>Blocks help if clotting allows</li></ul>',
+      cite:'AASLD symptom guidance 2022 (https://pmc.ncbi.nlm.nih.gov/articles/PMC9942270/); fentanyl and block advice is common practice.'});
+    rec({tone:'info', label:'Relaxants',
+      main:'Cisatracurium does not depend on the liver',
+      detail:'<ul><li><strong>Rocuronium:</strong> lasts longer. In one study recovery to TOF ratio 0.7 took 115 minutes, against 76</li><li><strong>Succinylcholine:</strong> may last a little longer in severe disease</li><li><strong>Sugammadex:</strong> not studied in liver disease by the maker. Monitor the block</li></ul>',
+      cite:'van Miert, rocuronium in cirrhosis, 1997 (PMID 9278198); European Bridion label (https://www.ema.europa.eu/en/medicines/human/epar/bridion); the rest is common practice.'});
+    rec({tone:'info', label:'Induction and maintenance',
+      main:'Smaller doses, given slowly',
+      detail:'<ul><li>Propofol, sevoflurane, desflurane and isoflurane are all fine</li><li>Lidocaine and other amide infusions build up. Lower the dose or avoid</li></ul>',
+      cite:'Common practice, not from a guideline.'});
   }
 
   // ============ SUBSTANCES ============
