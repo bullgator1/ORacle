@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-96d267a">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-90cb736">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -979,7 +979,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
   function note(text, kind) {
     if (_indexingMode) { _indexingMode.content.push(text); return; }
-    const n = el('div', 'note' + (kind ? ' ' + kind : ''), text);
+    const n = el('div', 'note' + (kind ? ' ' + kind : ''), window.ORACLE_SRC ? ORACLE_SRC(text, !/^Sources?:/.test(text)) : text);
     stage.appendChild(n);
   }
   function optGrid(opts) {
@@ -1019,7 +1019,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     // Source toggle
     if (d.src) {
       const tg = el('button', 'src-toggle', 'Source');
-      const body = el('div', 'src-body', d.src);
+      const body = el('div', 'src-body', window.ORACLE_SRC ? ORACLE_SRC(d.src) : d.src);
       tg.onclick = function() {
         tg.classList.toggle('open');
         body.classList.toggle('open');
@@ -2122,7 +2122,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     left.appendChild(el('div', 'd-name', definition.name));
     left.appendChild(el('div', 'd-sub', [definition.dose, view.sub].filter(Boolean).join(' · ')));
     if (view.src) {
-      const tg = el('button', 'src-toggle', 'Source'), body = el('div', 'src-body', view.src);
+      const tg = el('button', 'src-toggle', 'Source'), body = el('div', 'src-body', window.ORACLE_SRC ? ORACLE_SRC(view.src) : view.src);
       tg.onclick = () => { tg.classList.toggle('open'); body.classList.toggle('open'); };
       left.appendChild(tg); left.appendChild(body);
     }

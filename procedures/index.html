@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-96d267a">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-90cb736">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -14877,7 +14877,7 @@ const PROCEDURES = [
    RENDERING
    ============================================================ */
 
-function mdBold(s){ return s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function mdBold(s){ s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); return window.ORACLE_SRC ? ORACLE_SRC(s, true) : s; }
 
 /* Across the Drapes — renders the optional surgeon's-eye-view (Surgical Recall) content.
    Returns '' when p.recall is absent, so existing entries are unaffected.
@@ -15414,7 +15414,7 @@ function renderProcedure(p){
       ${pearlBlock(p.clinicalPearls)}
       ${drapesBlock(p.recall)}
 
-      <div class="source-note">Source: ${p.source}<br>This is a study/clinical-prep reference, not a substitute for the primary text or institutional protocol. Verify drug doses independently.</div>
+      <div class="source-note">Source: ${window.ORACLE_SRC ? ORACLE_SRC(p.source) : p.source}<br>This is a study/clinical-prep reference, not a substitute for the primary text or institutional protocol. Verify drug doses independently.</div>
     </article>`;
   document.querySelector('.main').scrollTop = 0;
   window.scrollTo(0,0);

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-96d267a">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-90cb736">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1354,7 +1354,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (label) html += `<div class="rec-label">${label}</div>`;
     html += `<div class="rec-main">${main}</div>`;
     if (detail) html += `<div class="rec-detail">${detail}</div>`;
-    if (cite) html += `<div class="cite">${cite}</div>`;
+    if (cite) html += `<div class="cite">${window.ORACLE_SRC ? ORACLE_SRC(cite) : cite}</div>`;
     c.innerHTML = html;
     if (related && related.length) {
       const rl = document.createElement('div');
