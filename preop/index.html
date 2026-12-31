@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-b4f6434">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-d3e49a5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2179,18 +2179,23 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderQProceed() {
     title('Can I proceed today?');
     rec({tone:"warn",label:"Local HD memo",main:"Elective maintenance HD only: day-of potassium required.",detail:"Memo specifies K+ 3.5–5.1 mEq/L: no potassium intervention; 5.2–6.0: 12-lead ECG, no symptoms and no hyperkalemic ECG changes before proceeding; &gt;6.0: reschedule elective case and consider ED evaluation. These are local criteria, not general emergency-treatment thresholds or automatic clearance. See full memo workflow.",cite:"Local practice memo on dialysis patients having surgery (in effect; reported by the author 12/30/2026), unpublished.",related:[{label:"Local HD: potassium bands and day-of testing",render:renderESRDLabs},{label:"Local HD: timing",render:renderESRDTiming}]});
-    rec({tone:'info', label:'Scope of this page — day-of decisions only',
-      main:'These thresholds answer "should I proceed right now?" — they are NOT the right thresholds for pre-op optimization decisions weeks in advance',
-      detail:'Day-of decisions and advance optimization differ in urgency and opportunity to correct abnormalities. Both require clinical context, the risks of delay, and the approved institutional policy; neither a normal ECG nor chronic CKD establishes anesthetic clearance.'});
-    rec({tone:'danger', label:'Hard stops — cancel or delay',
-      main:'Conditions that almost always justify delay for elective surgery',
-      detail:'<ul><li>Active ACS, decompensated HF, new significant arrhythmia</li><li>Hemodynamically significant valvular disease not yet evaluated</li><li>Symptomatic severe AS without prior intervention</li><li>Recent MI &lt;60 days (for elective)</li><li>Recent stroke &lt;3 months (for elective)</li><li>Untreated severe HTN (&gt;180/110) on the day</li><li>Active respiratory infection with fever, productive cough, or wheezing</li><li>Uncontrolled DM with DKA/HHS</li><li>Clinically significant unresolved electrolyte abnormality</li><li>Acute kidney injury in evolution</li><li>NPO violation that\'s incompatible with the planned anesthetic</li></ul>'});
-    rec({tone:'warn', label:'Soft stops — pause and consider',
-      main:'Often proceed-able but warrant a brief discussion',
-      detail:'<ul><li>BP 160-180 / 100-110 — usually proceed; resume meds postop</li><li>Mild URI without fever in adult — usually proceed</li><li>Recent COVID: follow ASA/APSF 2023 timing and risk assessment; no elective procedure within 2 weeks</li><li>HbA1c &gt;9% for elective — discuss optimization opportunity</li><li>Stable chronic electrolyte abnormalities — individualized assessment, not automatic clearance</li><li>Abnormal preop test that doesn\'t change management</li></ul>'});
-    rec({tone:'success', label:'Almost always proceed',
-      main:'Conditions that frequently get over-cancelled',
-      detail:'<ul><li>Asymptomatic mild HTN</li><li>Stable chronic conditions on stable meds</li><li>Mild anemia (Hb &gt;8) for low-blood-loss surgery</li><li>Distant MI (&gt;1 year) without symptoms, on optimal medical therapy</li><li>HbA1c 7-9% for non-elective cases</li><li>Abnormal CXR finding that\'s chronic and not new</li></ul>'});
+    rec({tone:'info', label:'What this page is for',
+      main:'Deciding today. Not for planning weeks ahead',
+      detail:'With time to plan, many of these can be fixed first.',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'danger', label:'Usually postpone elective surgery',
+      main:'If any of these is present',
+      detail:'<ul><li>Active coronary syndrome, decompensated heart failure, new significant arrhythmia</li><li>MI within 60 days. Stroke or TIA within 3 months</li><li>Severe aortic stenosis with symptoms, or a suspected serious valve problem with no echo</li><li>New dyspnea, or new wheeze that does not clear</li><li>Fever with chest signs, pneumonia, or suspected sepsis</li><li>DKA or HHS</li><li>Serious electrolyte problem or new kidney injury</li><li>New focal deficit or new confusion</li><li>Intoxication</li><li>Not fasted long enough for the planned anesthetic</li></ul>',
+      cite:'2024 AHA/ACC guideline; 2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); the rest is common practice.',
+      related:[{label:'Day-of: cardiovascular', render:renderDoSCV}, {label:'Day-of: respiratory', render:renderDoSResp}]});
+    rec({tone:'warn', label:'Pause and talk it over',
+      main:'Often fine to proceed',
+      detail:'<ul><li><strong>BP 180/110 or higher, no symptoms:</strong> repeat it. Postponing may be considered for elevated-risk surgery if it was also high before today</li><li><strong>Mild cold, clear chest:</strong> usually proceed</li><li><strong>Recent COVID:</strong> no elective surgery within 2 weeks. Weigh the risk from 2 to 7 weeks</li><li><strong>HbA1c 8% or higher:</strong> ask if there is time to improve it. Do not postpone on HbA1c alone</li><li><strong>Positive cocaine test, no symptoms:</strong> often proceed</li><li>An abnormal result that would not change your plan</li></ul>',
+      cite:'2024 AHA/ACC guideline, section 6.2; ASA/APSF 2023 (https://www.apsf.org/news-updates/asa-and-apsf-joint-statement-on-elective-surgery-and-anesthesia-for-patients-after-covid-19-infection/); ADA Standards 2027 §16; 2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); the cold advice is common practice.'});
+    rec({tone:'success', label:'Usually proceed',
+      main:'Often canceled without need',
+      detail:'<ul><li>High blood pressure below 180/110, no symptoms</li><li>Stable long-term disease on steady medicines</li><li>Mild stable anemia, low blood loss surgery</li><li>Old MI, no symptoms, good treatment</li><li>A known, unchanged finding on ECG or chest X-ray</li></ul>',
+      cite:'2024 AHA/ACC guideline; the anemia and X-ray lines are common practice.'});
   }
 
   function renderQHoldMed() {
@@ -2217,28 +2222,35 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderQAmbulatory() {
     title('Is this patient suitable for ambulatory surgery?');
-    rec({tone:'success', label:'Generally suitable',
-      main:'ASA I-II, well-controlled ASA III; stable comorbidities; reliable caregiver and follow-up',
-      detail:'Most adult outpatient surgery is safe even with significant comorbidity if the disease is stable and optimized. Age alone is not a contraindication.'});
-    rec({tone:'warn', label:'Caution — case-by-case',
-      main:'OSA (especially severe, untreated), severe HF, ESRD, recent cardiac events, frail elderly',
-      detail:'<ul><li><strong>OSA:</strong> STOP-Bang ≥5 + planned opioids → consider observation</li><li><strong>BMI &gt;50:</strong> ambulatory feasible but may need observation</li><li><strong>Recent MI/stroke/HF admission within 3 months:</strong> consider 23-h observation</li><li><strong>Frail (CFS ≥6):</strong> often need extended observation regardless of procedure</li><li><strong>No reliable caregiver at home:</strong> consider admit</li></ul>'});
-    rec({tone:'danger', label:'Not suitable for outpatient',
-      main:'Unstable conditions, high-risk procedure, no support at home',
-      detail:'<ul><li>Active decompensated cardiac/respiratory disease</li><li>Anticipated high postop analgesic requirement (open joint, major abdominal)</li><li>Anticipated significant blood loss</li><li>Severe untreated OSA with planned opioid-heavy anesthetic</li><li>Patient lives alone and procedure has any moderate complication risk</li></ul>'});
+    rec({tone:'success', label:'Usually suitable',
+      main:'Stable disease, a procedure with manageable pain and bleeding, and someone to take them home',
+      detail:'Age alone does not rule it out. Many joint replacements now go home the same day in selected patients.',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'Think it through',
+      main:'Case by case',
+      detail:'<ul><li><strong>Sleep apnea, known or suspected:</strong> suitable if other disease is controlled, they will use CPAP, and pain can be managed mostly without opioids</li><li><strong>BMI 50 or higher:</strong> more complications. Choose carefully</li><li><strong>BMI 40–50:</strong> depends on sleep apnea and other disease</li><li><strong>Dialysis, stable heart failure, frailty:</strong> plan for possible observation</li><li><strong>MI within 60 days or stroke within 3 months:</strong> elective surgery should wait, not just move to observation</li></ul>',
+      cite:'SAMBA sleep apnea statement (https://www.semanticscholar.org/paper/Society-for-Ambulatory-Anesthesia-Consensus-on-of-Joshi-Ankichetty/8e5eba8c4f4c1f8445a2fbf19c8a47b93cd9dd7a); BMI review (PMID 26658175); 2024 AHA/ACC guideline; the dialysis and frailty line is common practice.',
+      related:[{label:'STOP-Bang', render:renderSTOPBang}]});
+    rec({tone:'danger', label:'Not suitable',
+      main:'Do it where they can stay overnight',
+      detail:'<ul><li>Unstable heart or lung disease</li><li>Severe untreated sleep apnea with strong opioids expected</li><li>Large blood loss, or pain that needs IV opioids</li><li>No safe way home or no one to help after sedation or GA</li></ul>',
+      cite:'SAMBA sleep apnea statement (https://www.semanticscholar.org/paper/Society-for-Ambulatory-Anesthesia-Consensus-on-of-Joshi-Ankichetty/8e5eba8c4f4c1f8445a2fbf19c8a47b93cd9dd7a); the rest is common practice.'});
   }
 
   function renderQLines() {
     title('Do I need an art line / central line?');
-    rec({tone:'info', label:'Arterial line — indications',
-      main:'Beat-to-beat BP monitoring needed, frequent ABGs, or vasoactive infusions expected',
-      detail:'<ul><li>Major fluid shifts expected (&gt;2L blood loss potential)</li><li>Pre-existing severe cardiac/pulmonary disease (severe AS, PHTN, recent MI, severe HF)</li><li>Surgery in prone, sitting, or beach-chair position</li><li>Induced hypotension or one-lung ventilation</li><li>Cases &gt;3-4 hours with significant comorbidity</li><li>Tight BP targets (recent stroke, vascular surgery)</li><li>Frequent ABGs or labs anticipated</li></ul>'});
-    rec({tone:'info', label:'Central line — indications',
-      main:'Vasoactive infusions, large-volume resuscitation, CVP, or peripheral access inadequate',
-      detail:'<ul><li>Anticipated vasopressor infusion (norepi, vasopressin) — although peripheral norepi at low doses for short durations is increasingly accepted</li><li>Massive transfusion likely</li><li>Inability to obtain reliable peripheral access</li><li>Need for CVP/ScvO2 monitoring</li><li>Pulmonary artery catheter access</li><li>Long-term IV access (chemo, TPN) — but use PICC team</li></ul>'});
-    rec({tone:'warn', label:'Don\'t default to invasive monitoring',
-      main:'Each line has real complication rates',
-      detail:'Art line: hematoma, thrombosis, infection, distal ischemia. Central line: pneumothorax, arterial puncture, infection, thrombosis. If you can manage the case with NIBP and a good IV, do that. Reassess as the case evolves.'});
+    rec({tone:'info', label:'Arterial line',
+      main:'When beat-to-beat pressure or repeated blood gases would change what you do',
+      detail:'<ul><li><strong>Patient:</strong> serious heart disease, raised intracranial pressure, aneurysm at risk of rupture</li><li><strong>Surgery:</strong> intracranial, major vascular, sitting position, or low pressure or large blood loss expected</li><li>Vasopressor infusion, or repeated blood gases</li><li>High risk at induction: place it before induction</li></ul>',
+      cite:'German Society of Anaesthesiology guideline 2024 (doi:10.1007/s10877-024-01132-7); blood gases, infusions and timing are common practice.'});
+    rec({tone:'info', label:'Central line',
+      main:'Access or drugs that a good peripheral IV cannot handle',
+      detail:'<ul><li>No reliable peripheral access</li><li>Several or high-dose vasopressors, or a long infusion</li><li>Irritating drugs</li><li>Pulmonary artery catheter</li><li>For fast transfusion, two large peripheral IVs or a wide sheath beat a triple-lumen</li><li>Short, low-dose norepinephrine through a good peripheral IV is widely used. Watch the site</li></ul>',
+      cite:'Common practice, not from a guideline.'});
+    rec({tone:'warn', label:'Neither is free',
+      main:'If a cuff and a good IV will do, use them',
+      detail:'<ul><li>Arterial line: hematoma, clot, infection, ischemia</li><li>Central line: arterial puncture, pneumothorax, infection, clot</li><li>No line: cycle the cuff at least every 3 minutes under GA</li></ul>',
+      cite:'German Society of Anaesthesiology guideline 2024 (doi:10.1007/s10877-024-01132-7) for cuff timing; the rest is common practice.'});
   }
   // ============ AIRWAY / ASPIRATION ============
   function renderAirwayRoot() {
@@ -2256,7 +2268,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     ]));
     rec({tone:'warn', label:'⚠ Commonly missed — airway / aspiration',
       main:'Patterns easy to walk past',
-      detail:'<ul><li><strong>Prior "uncomplicated" intubation that was actually 3 attempts with blade changes</strong> — the EMR summary says "intubated" but the actual anesthesia record tells a different story. Read the anesthesia note, not the chart summary.</li><li><strong>Achalasia masquerading as "GERD"</strong> — patient with regurgitation of undigested food hours after eating, weight loss, nocturnal cough. Even with prolonged NPO, esophagus retains food. Treat as full stomach.</li><li><strong>OSA in the patient without a sleep study</strong> — high BMI + neck circumference + snoring history but never tested. STOP-Bang ≥ 5 = strong predictor of OSA, treat as if OSA confirmed for difficult mask + postop monitoring planning.</li><li><strong>Anterior airway mass missed because of no hoarseness</strong> — slow-growing thyroid masses, lymphomas. Ask about positional dyspnea, voice changes (even subtle), difficulty swallowing solids. Image if any concern before induction.</li><li><strong>GLP-1 with "I held it" but dose-escalation phase</strong> — patient on weight-loss dosing currently up-titrating has higher gastric retention even with hold. 24-hour clear liquid diet is appropriate even with drug held.</li><li><strong>Severe RA with atlanto-axial instability never imaged</strong> — long-standing RA + neck pain + neuro symptoms = consider C-spine flex/ex imaging before manipulation. Awake intubation if instability confirmed.</li><li><strong>Edentulous patient (predictor of difficult MASK, not intubation)</strong> — easy to underestimate the mask-seal challenge. Have oral and nasal airways immediately available; consider leaving dentures in for induction, remove after intubation.</li></ul>'});
+      detail:'<ul><li><strong>Prior "uncomplicated" intubation that was actually 3 attempts with blade changes</strong> — the EMR summary says "intubated" but the actual anesthesia record tells a different story. Read the anesthesia note, not the chart summary.</li><li><strong>Achalasia masquerading as "GERD"</strong> — patient with regurgitation of undigested food hours after eating, weight loss, nocturnal cough. Even with prolonged NPO, esophagus retains food. Treat as full stomach.</li><li><strong>OSA in the patient without a sleep study</strong> — high BMI + neck circumference + snoring history but never tested. STOP-Bang ≥ 5 = strong predictor of OSA, treat as if OSA confirmed for difficult mask + postop monitoring planning.</li><li><strong>Anterior airway mass missed because of no hoarseness</strong> — slow-growing thyroid masses, lymphomas. Ask about positional dyspnea, voice changes (even subtle), difficulty swallowing solids. Image if any concern before induction.</li><li><strong>GLP-1 with "I held it" but dose-escalation phase</strong> — patient on weight-loss dosing currently up-titrating has higher gastric retention even with hold. 24-hour clear liquid diet is appropriate even with drug held.</li><li><strong>Severe RA with atlanto-axial instability never imaged</strong> — long-standing RA + neck pain + neuro symptoms = consider C-spine flex/ex imaging before manipulation. Awake intubation if instability confirmed.</li><li><strong>Edentulous patient (predictor of difficult MASK, not intubation)</strong> — easy to underestimate the mask-seal challenge. Have oral and nasal airways immediately available; consider leaving dentures in for induction, remove after intubation.</li></ul>', cite:'Dentures: randomized trial, summary (https://clinician.nejm.org/EM200708030000004). Neck imaging in rheumatoid arthritis: OpenAnesthesia (https://www.openanesthesia.org/keywords/atlantoaxial-instability/); studies show no consensus on routine films (PMID 22334269). GLP-1 diet: 2024 multisociety guidance (doi:10.1007/s00464-024-11263-2). The rest is common practice.'});
   }
 
   function renderAspirationRisk() {
@@ -2416,16 +2428,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'Local practice reported by clinician; generally follows ASA guidance; ASA 2017 (PMID 28045707), 2023 (PMID 36629465).'});
     rec({tone:'warn', label:'NPO violation — elective procedure',
       main:'Do not routinely proceed before the ASA minimum interval',
-      detail:'Verify type, quantity and timing. If the requisite interval is not met, wait until it is met unless the attending makes an individualized, documented risk-benefit decision. Consider additional delay when gastric emptying may be impaired. Gastric ultrasound by a trained clinician may assist, but does not eliminate aspiration risk.'});
+      detail:'Verify type, quantity and timing. If the requisite interval is not met, wait until it is met unless the attending makes an individualized, documented risk-benefit decision. Consider additional delay when gastric emptying may be impaired. Gastric ultrasound by a trained clinician may assist, but does not eliminate aspiration risk.', cite:'ASA 2017 (PMID 28045707) and 2023 (PMID 36629465); the attending exception and ultrasound advice are common practice.'});
     rec({tone:'warn', label:'Urgent / emergency procedure',
       main:'Balance aspiration risk against harm from delay',
-      detail:'Emergency pathology, pain, opioids and impaired gastric emptying can increase aspiration risk despite fasting. Establish urgency with surgery; choose airway and induction strategy according to risk and airway difficulty. Do not delay time-critical care solely to meet elective fasting intervals.'});
+      detail:'Emergency pathology, pain, opioids and impaired gastric emptying can increase aspiration risk despite fasting. Establish urgency with surgery; choose airway and induction strategy according to risk and airway difficulty. Do not delay time-critical care solely to meet elective fasting intervals.', cite:'Common practice. ASA 2017 (PMID 28045707) and 2023 (PMID 36629465) cover healthy elective patients only.'});
     rec({tone:'info', label:'Uncertain fasting history',
       main:'Clarify history with patient/caregiver/interpreter and assess risk',
-      detail:'If the history remains unreliable, consider gastric ultrasound if trained and available. An indeterminate or reassuring scan is not a guarantee against aspiration.'});
+      detail:'If the history remains unreliable, consider gastric ultrasound if trained and available. An indeterminate or reassuring scan is not a guarantee against aspiration.', cite:'Common practice, not from a guideline.'});
     rec({tone:'info', label:'Approved medications and gum',
       main:'Follow anesthesia instructions for specific medications',
-      detail:'A small sip with specifically approved oral medication is distinct from unrestricted clear-liquid intake. In healthy adults, gum chewing alone need not delay anesthesia after gum is removed. Clear carbohydrate drinks follow the two-hour cutoff when appropriate.'});
+      detail:'A small sip with specifically approved oral medication is distinct from unrestricted clear-liquid intake. In healthy adults, gum chewing alone need not delay anesthesia after gum is removed. Clear carbohydrate drinks follow the two-hour cutoff when appropriate.', cite:'ASA 2017 (PMID 28045707) and 2023 (PMID 36629465).'});
   }
 
   // ============ LABS / TESTING ============
@@ -2670,15 +2682,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderLATumescent() {
     title('Tumescent lidocaine / liposuction','Technique-specific pharmacokinetic evidence.');
     rec({tone:'warn',label:'Preliminary estimates, not universal maxima',main:'Klein and Jeske (2016): estimated 28 mg/kg without liposuction and 45 mg/kg with liposuction.',detail:'These apply to the studied dilute subcutaneous tumescent lidocaine with epinephrine technique only; not an institutional dose limit or a target. Liposuction removes some drug; if the procedure changes or is cancelled, exposure changes. No automatic dose or volume output.',cite:'Klein & Jeske 2016: https://pubmed.ncbi.nlm.nih.gov/26895001/'});
-    rec({tone:'danger',label:'Delayed systemic toxicity',main:'Plan monitoring and rescue for delayed absorption; coordinate all local anesthetic exposure.',detail:'Review drug interactions and organ function, track cumulative lidocaine, avoid unnecessary additional local anesthetic, have 20% lipid readily available, and arrange appropriate recovery and instructions for urgent assessment of toxicity symptoms after discharge.'});
+    rec({tone:'danger', label:'Toxicity comes late',
+      main:'Lidocaine peaks about 12–14 hours after tumescent infiltration',
+      detail:'<ul><li>Add up all local anesthetic from every team. Avoid more in the next day</li><li>Lidocaine is cleared by the liver. Look for drugs that slow CYP3A4 or CYP1A2</li><li>Keep 20% lipid at hand</li><li>Going home: tell the patient and escort what toxicity feels like, and to call 911</li></ul>',
+      cite:'OpenAnesthesia, tumescent liposuction (https://www.openanesthesia.org/keywords/tumescent-liposuction/); Klein 1990 (PMID 2179348); discharge advice is common practice.',
+      related:[{label:'LAST', render:renderLAToxicity}]});
   }
 
   function renderLAToxicity() {
     title('LAST — Local Anesthetic Systemic Toxicity','Stop injection. Call for help. Get the lipid kit.');
     rec({tone:'danger',label:'20% lipid emulsion — give early',main:'Over 70 kg: about 100 mL over 2–3 min, then about 250 mL over 15–20 min.',detail:'Under 70 kg: 1.5 mL/kg over 2–3 min, then 0.25 mL/kg/min; consider pump under 40 kg. At the 70 kg boundary consult the checklist/team. Repeat bolus and double infusion if unstable. Continue at least 15 min after stability; max total 12 mL/kg.',cite:'ASRA 2020 checklist: https://rapm.bmj.com/content/46/1/81'});
-    rec({tone:'warn',label:'Airway + seizures',main:'Oxygenate, ventilate to normocapnia; benzodiazepines preferred for seizures.',detail:'If propofol is the only seizure-control agent, use small doses with caution for cardiovascular depression. Propofol is NOT lipid rescue.'});
+    rec({tone:'warn',label:'Airway + seizures',main:'Oxygenate, ventilate to normocapnia; benzodiazepines preferred for seizures.',detail:'If propofol is the only seizure-control agent, use small doses with caution for cardiovascular depression. Propofol is NOT lipid rescue.', cite:'ASRA 2020 checklist: https://rapm.bmj.com/content/46/1/81.'});
     rec({tone:'danger',label:'Modified resuscitation',main:'High-quality CPR when indicated; start epinephrine at ≤1 mcg/kg.',detail:'Avoid vasopressin, beta blockers, calcium channel blockers and additional local anesthetics. Consider cardiopulmonary bypass/ECMO early for refractory instability. Sodium bicarbonate is reasonable for life-threatening wide-complex tachycardia due to LAST (AHA 2025), not a routine fixed-dose LAST treatment.',cite:'ASRA 2020; AHA 2025 special circumstances: https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation'});
-    rec({tone:'info',label:'Observation',main:'At least 2 h after seizure, 4–6 h after cardiovascular instability; individualize after arrest.'});
+    rec({tone:'info',label:'Observation',main:'At least 2 h after seizure, 4–6 h after cardiovascular instability; individualize after arrest.', cite:'ASRA 2020 checklist: https://rapm.bmj.com/content/46/1/81; the cardiac arrest line is common practice.'});
     note('ASRA 2020 is the currently published checklist; ASRA anticipates an update in early 2027. Re-review then. Peds ORacle → LAST uses the same checklist.');
   }
 
@@ -2734,7 +2750,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function showReversal(drug) {
     title('Reversal — ' + drug);
-    if (['warfarin','oral-Xa','dabigatran'].includes(drug)) rec({tone:'warn',label:'Local practice — getting Kcentra or Praxbind, day or night',main:'Order it in the Epic order set, then call pharmacy. An OR runner can pick it up if needed.',detail:'Neither is in the OR or L&amp;D dispensing machines that were checked, so call early. Ask pharmacy about availability and how long it will take. Do not delay other indicated measures.'});
+    if (['warfarin','oral-Xa','dabigatran'].includes(drug)) rec({tone:'warn',label:'Local practice — getting Kcentra or Praxbind, day or night',main:'Order it in the Epic order set, then call pharmacy. An OR runner can pick it up if needed.',detail:'Neither is in the OR or L&amp;D dispensing machines that were checked, so call early. Ask pharmacy about availability and how long it will take. Do not delay other indicated measures.', cite:'Local practice, clinician-reported.'});
     if (drug === 'warfarin') {
       rec({tone:'danger', label:'Major bleeding / emergent surgery',
         main:'4-factor PCC (Kcentra) 25-50 U/kg IV (dose by INR) + IV vitamin K 5-10 mg',
@@ -2821,7 +2837,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
         cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022; JAMA 2024 review.'});
     }
     rec({tone:'warn', label:'Neuraxial / deep plexus blocks', main:'Separate ASRA 5th edition timing applies; do not use the surgical hold schedule',
-      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+      cite:'ASRA 2025 (doi:10.1136/rapm-2024-105766).', related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'No routine bridging', main:'Heparin bridging is not routine for DOAC interruption',
       detail:'PAUSE studied an interruption protocol without bridging in AF patients on apixaban, dabigatran or rivaroxaban. It excluded CrCl below 25 for apixaban and below 30 for dabigatran/rivaroxaban. BRIDGE studied warfarin, not DOACs. Discuss exceptional thrombotic risk or prolonged interruption with the anticoagulation team.',
       cite:'PAUSE (prospective cohort, PMID 31380891); BRIDGE trial NEJM 2015; ACCP 2022.'});
@@ -2841,7 +2857,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Dabigatran hold — elective surgery');
     if (renal === 'severe') {
       rec({tone:'warn', label:'Advanced renal impairment', main:'No automatic PAUSE schedule',
-        detail:'PAUSE excluded dabigatran patients with CrCl below 30. Review indication, renal function, timing and bleeding risk with anticoagulation team; apply separate neuraxial restrictions.'});
+        detail:'PAUSE excluded dabigatran patients with CrCl below 30. Review indication, renal function, timing and bleeding risk with anticoagulation team; apply separate neuraxial restrictions.', cite:'PAUSE (prospective cohort, PMID 31380891).'});
     } else {
       rec({tone:'warn', label:'PAUSE calendar-day schedule',
         main:renal === 'moderate' ? 'Low/moderate: omit 2 preceding days · High: omit 4 preceding days' : 'Low/moderate: omit 1 preceding day · High: omit 2 preceding days',
@@ -3129,7 +3145,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function showInsulin(type) {
     title('Insulin — ' + type);
-    const cite = 'Established guidance: ADA 2026 section 16 https://doi.org/10.2337/dc26-S016';
+    const cite = 'ADA Standards 2027 §16 (doi:10.2337/dc27-S016).';
     rec({tone:'warn',label:'Confirm regimen and timing before orders',main:'Use individualized perioperative insulin plan, including diabetes type, recent glucose, fasting, renal function, last dose and hypoglycemia history.',detail:'ADA reference framework: reduce evening-before long-acting basal analog to 75–80% of usual dose or NPH to one-half; adjust for individual circumstances. Morning dosing depends on formulation, schedule and institution. Do not use a generic percent across different insulins.',cite});
     if (type === 'basal-bolus') {
       rec({tone:'info',label:'Basal plus prandial',main:'Preserve necessary basal coverage; hold nutritional insulin when not eating.',detail:'Correction insulin only with an individualized monitored plan; resume nutritional doses when intake resumes.',cite});
@@ -3661,7 +3677,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('CIED flow — Step 3: decision');
     rec({tone:'info', label:'Decision matrix',
       main:'Combine device type, dependence, EMI risk, and surgery urgency',
-      detail:''});
+      detail:'', cite:'2020 ASA practice advisory.'});
     stage.appendChild(optGrid([
       {title:'Pacemaker-dependent + high EMI risk', onClick:()=>renderCIEDFlowDecision('pacer_dep_high')},
       {title:'Pacemaker-dependent + low EMI risk', onClick:()=>renderCIEDFlowDecision('pacer_dep_low')},
@@ -3714,7 +3730,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Manufacturer-specific plan');
     rec({tone:'info', label:'By manufacturer',
       main:'Use the Step 3 plan and the magnet card, then confirm with the device clinic or maker',
-      detail:''});
+      detail:'', cite:'2020 ASA practice advisory; the order of steps is common practice.'});
   }
 
   function renderCIEDFlowMfrPlan() { renderCIEDFlowMfr(); }
@@ -3843,7 +3859,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'info', label:'LVAD',
       main:'See LVAD red flag for full discussion',
       detail:'Continuous-flow device with its own controller. Coordinate with VAD team.',
-      related:[
+      cite:'Common practice, not from a guideline.', related:[
         {label:'LVAD red flag', render: renderRFLVAD, title:'LVAD'}
       ]});
   }
@@ -4230,15 +4246,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderMAOIs() {
     title('MAOIs');
-    rec({tone:'danger', label:'Avoid indirect-acting sympathomimetics',
-      main:'Ephedrine, pseudoephedrine, cocaine — hypertensive crisis',
-      detail:'MAOIs prevent breakdown of catecholamines. Indirect sympathomimetics release endogenous catecholamines → hypertensive crisis. Use direct agents (phenylephrine, norepi) only, at reduced dose.'});
-    rec({tone:'danger', label:'Avoid serotonergic agents',
-      main:'Meperidine, tramadol, methylene blue, MDMA, dextromethorphan',
-      detail:'Combination with MAOI → serotonin syndrome (hyperthermia, rigidity, autonomic instability). Use morphine, fentanyl, hydromorphone safely.'});
-    rec({tone:'info', label:'Continue vs hold',
-      main:'Modern approach: continue if possible (depression untreated has its own risks)',
-      detail:'Older recommendation was to hold 2 weeks pre-op. Newer: continue if surgery can avoid the problem drugs. Discuss with psychiatry.'});
+    rec({tone:'success', label:'Continue it, and tell the whole team',
+      main:'Take it on the day of surgery, with an MAOI-safe anesthetic',
+      detail:'<ul><li>Stopping risks a relapse of depression</li><li>The alternative is stopping 2 weeks ahead, only with psychiatry</li><li>Applies to phenelzine, tranylcypromine, isocarboxazid and the selegiline patch</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext).'});
+    rec({tone:'danger', label:'Never: serotonergic drugs',
+      main:'Meperidine, tramadol, methadone, methylene blue, dextromethorphan',
+      detail:'<ul><li>Risk of fatal serotonin syndrome: agitation, clonus, high temperature, rigidity</li><li>Linezolid is also an MAOI</li><li>SPAQI also lists ondansetron as an interaction. Weigh it, and watch</li><li><strong>Usual choices:</strong> morphine or hydromorphone. Fentanyl is used, carefully. Watch for serotonin toxicity</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); the opioid choices are common practice.'});
+    rec({tone:'danger', label:'Never: ephedrine',
+      main:'Severe hypertension',
+      detail:'<ul><li>Same for cocaine and amphetamines</li><li><strong>Low pressure:</strong> phenylephrine or norepinephrine. Start with small doses and titrate</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the vasopressor advice is common practice.'});
   }
 
   function renderLithium() {
@@ -4259,15 +4278,18 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderSerotonergic() {
     title('Serotonergic agents');
-    rec({tone:'info', label:'SSRIs / SNRIs',
-      main:'Continue periop — abrupt discontinuation has its own risks',
-      detail:'Avoid combining with tramadol, meperidine, methylene blue, MAOIs, linezolid, dextromethorphan — serotonin syndrome.'});
-    rec({tone:'warn', label:'Methylene blue',
-      main:'Avoid in patients on serotonergic agents',
-      detail:'Methylene blue is a potent MAOI — case reports of severe serotonin syndrome when given to patients on SSRIs (parathyroid surgery is classic context).'});
-    rec({tone:'info', label:'Tramadol',
-      main:'Avoid with other serotonergic agents and MAOIs',
-      detail:'Tramadol has serotonergic properties + weak opioid activity. Use standard opioids instead in patients on SSRIs.'});
+    rec({tone:'success', label:'SSRIs and SNRIs',
+      main:'Continue, including the day of surgery',
+      detail:'<ul><li>Stopping causes withdrawal and relapse</li><li>They slightly raise bleeding risk, more so with an NSAID or antiplatelet</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the bleeding line is general knowledge.'});
+    rec({tone:'danger', label:'Methylene blue',
+      main:'Do not give it with these drugs',
+      detail:'It acts as an MAOI. The boxed warning names SSRIs, SNRIs, MAOIs and opioids.',
+      cite:'Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf).'});
+    rec({tone:'warn', label:'Other drugs that add up',
+      main:'Avoid tramadol and meperidine. Think twice about linezolid',
+      detail:'<ul><li>Usual doses of fentanyl and ondansetron are widely used. Know the signs</li><li><strong>Signs:</strong> agitation, clonus, sweating, high temperature. Can look like malignant hyperthermia</li><li><strong>Treat:</strong> stop the drugs, benzodiazepine, cool, support. Call poison control: 1-800-222-1222</li></ul>',
+      cite:'Common practice, not from a guideline.'});
   }
   // ============ IMPLANTED DEVICES ============
   function renderDevicesRoot() {
@@ -4740,13 +4762,15 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderBiologics() {
     title('Biologics / DMARDs (ACR/AAHKS 2022)');
-    rec({tone:'info', label:'General principle',
-      main:'Hold biologics for one dosing interval pre-op for elective orthopedic surgery',
-      detail:'Goal: reduce SSI without flaring autoimmune disease. ACR/AAHKS 2022 provides drug-specific timing.'});
+    rec({tone:'info', label:'Who this covers',
+      main:'Elective hip and knee replacement. Other surgery: ask rheumatology',
+      detail:'<ul><li>Weigh infection against a flare</li><li><strong>Biologics:</strong> skip one dose, and operate after that dose would have been due. Example: every 4 weeks means surgery in week 5</li><li><strong>Restart</strong> when the wound is healing, sutures are out and there is no infection. Usually about 14 days</li></ul>',
+      cite:'ACR/AAHKS 2022 (https://www.aahks.org/wp-content/uploads/2026/03/Periop-Management-of-Antirheumatic-Drugs.pdf); timing summary (https://www.hmpgloballearningnetwork.com/site/rheum/news/medications-patients-undergoing-hip-knee-replacement-updated).'});
     rec({tone:'info', label:'Common drugs',
-      main:'Methotrexate continue · TNF inhibitors hold 1 dose interval · JAK inhibitors hold per drug',
-      detail:'<ul><li><strong>Methotrexate</strong>: continue</li><li><strong>Hydroxychloroquine</strong>: continue</li><li><strong>Sulfasalazine</strong>: continue</li><li><strong>TNF inhibitors</strong> (etanercept, adalimumab, infliximab): hold 1 dosing interval pre-op; resume 2 weeks post if healing well</li><li><strong>IL-6 (tocilizumab)</strong>: hold 1 interval</li><li><strong>IL-1 (anakinra)</strong>: hold 24-48 h</li><li><strong>JAK inhibitors</strong> (tofacitinib, baricitinib): hold 3-7 days</li><li><strong>Rituximab</strong>: schedule surgery 7 mo after last dose ideally; resume 4 weeks post</li></ul>',
-      cite:'ACR/AAHKS 2022 Guideline.'});
+      main:'Keep the older drugs. Pause biologics and JAK inhibitors',
+      detail:'<ul><li><strong>Continue:</strong> methotrexate, leflunomide, hydroxychloroquine, sulfasalazine</li><li><strong>Skip one dosing interval:</strong> TNF inhibitors, tocilizumab, abatacept, secukinumab</li><li><strong>JAK inhibitors</strong> (tofacitinib, baricitinib, upadacitinib): stop 3 days before</li><li><strong>Rituximab:</strong> operate in month 7 after the last dose. Severe lupus: months 4–6</li><li><strong>Severe lupus:</strong> usually continue. Ask rheumatology</li><li><strong>Steroids</strong> for RA, spondylitis, psoriatic arthritis or lupus: usual daily dose, no added stress dose. Not for adrenal disease or juvenile arthritis</li></ul>',
+      cite:'ACR/AAHKS 2022 (https://www.aahks.org/wp-content/uploads/2026/03/Periop-Management-of-Antirheumatic-Drugs.pdf); summary (https://dig.pharmacy.uic.edu/faqs/2023-2/january-2023-faqs/what-recent-updates-are-available-to-guide-decisions-on-use-of-immunosuppressant-antirheumatic-drugs-perioperatively-for-orthopedic-procedures).',
+      related:[{label:'Steroids', render:renderSteroids}]});
   }
 
   function renderNPO() {
@@ -4770,22 +4794,27 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       main:'Resume breastfeeding as soon as the mother is alert and able',
       detail:'Most anesthetic drugs at standard doses produce negligible levels in breast milk. "Pump and dump" is generally not necessary after routine anesthesia.',
       cite:'ASA Statement on Resuming Breastfeeding after Anesthesia.'});
-    rec({tone:'info', label:'Drugs of concern',
-      main:'Codeine, tramadol — avoid in breastfeeding mothers',
-      detail:'CYP2D6 ultrarapid metabolizers can produce dangerously high morphine levels — fatal cases reported. Use morphine or hydromorphone directly, in low doses.'});
+    rec({tone:'warn', label:'Avoid',
+      main:'Codeine, tramadol and meperidine',
+      detail:'<ul><li>The FDA advises against codeine and tramadol while breastfeeding. Some mothers turn them into much stronger drug, and babies have died after codeine</li><li>Meperidine sedates the baby</li><li>If an opioid is needed: smallest dose, shortest time. Watch the baby for sleepiness and poor feeding</li></ul>',
+      cite:'ASA breastfeeding statement (https://asahq.org/standards-and-practice-parameters/statement-on-resuming-breastfeeding-after-anesthesia); FDA 2017 (https://fda.gov/media/104268/download); SOAP (https://soap.org/assets/infographic/Lactation.pdf).'});
   }
 
   function renderPregTest() {
     title('Pregnancy testing');
-    rec({tone:'info', label:'When to offer',
-      main:'All patients of reproductive potential (biologically female with intact uterus, regardless of identification)',
-      detail:'Offer with explanation and respect for autonomy. Document offer + result (or decline).'});
+    rec({tone:'info', label:'Who',
+      main:'Offer it to anyone who could be pregnant when the result would change the plan',
+      detail:'<ul><li>Offer, explain, get consent, and record the answer</li><li>A home test does not replace a hospital test</li><li>A very early pregnancy can be missed. Tests are reliable from about 14 days after conception</li></ul>',
+      cite:'ASA pregnancy testing statement (https://www.asahq.org/standards-and-practice-parameters/statement-on-pregnancy-testing-prior-to-anesthesia-and-surgery).'});
     rec({tone:'info', label:'Declines',
-      main:'Patient declining is permissible — document the conversation',
-      detail:'<ul><li>Explain implications of pregnancy on anesthesia/surgery decisions</li><li>Document refusal</li><li>Some hospitals require additional documentation or contraindicate certain elective procedures without testing</li></ul>'});
-    rec({tone:'warn', label:'Positive test',
-      main:'See day-of "Other" section — discuss with patient + surgeon + OB',
-      detail:'Reschedule elective; modify plan for urgent/emergent. Avoid teratogenic exposures.'});
+      main:'The patient may say no',
+      detail:'<ul><li>Explain what a pregnancy could change, and write down the talk</li><li>Testing without consent violates the patient’s autonomy</li><li>Hospital rules vary</li></ul>',
+      cite:'ASA pregnancy testing statement (https://www.asahq.org/standards-and-practice-parameters/statement-on-pregnancy-testing-prior-to-anesthesia-and-surgery).'});
+    rec({tone:'warn', label:'Always check the result before induction',
+      main:'Missed results led to claims against anesthesiologists',
+      detail:'Positive: tell the patient privately first.',
+      cite:'ASA pregnancy testing statement (https://www.asahq.org/standards-and-practice-parameters/statement-on-pregnancy-testing-prior-to-anesthesia-and-surgery); telling the patient first is common practice.',
+      related:[{label:'Positive test', render:renderDoSOther}]});
   }
 
   function renderBeta() {
@@ -4882,34 +4911,43 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   // ============ ANTI-PARKINSON MEDS ============
   function renderParkinsons() {
     title('Anti-Parkinson medications');
-    rec({tone:'danger', label:'Do NOT interrupt levodopa',
-      main:'Continue levodopa/carbidopa — give the morning dose; missed doses → rigidity, aspiration risk, even neuroleptic malignant syndrome-like crisis',
-      detail:'Short half-life — even a few missed doses cause marked "off" rigidity that compromises ventilation/swallow and slows recovery. Give the usual dose with a sip of water on the morning of surgery and resume ASAP post-op (NG/OG if needed for prolonged NPO).',
-      cite:'Jaffe 5e App. F (2014) — verify against current neuro-anesthesia guidance.'});
-    rec({tone:'warn', label:'Avoid dopamine-antagonist antiemetics',
-      main:'Do NOT give metoclopramide, prochlorperazine, promethazine, droperidol, haloperidol — they worsen parkinsonism',
-      detail:'For PONV in a Parkinson patient, use a <strong>5-HT₃ antagonist (ondansetron)</strong> ± dexamethasone instead. Avoid centrally-acting dopamine blockers entirely.'});
-    rec({tone:'info', label:'Other agents — hold rules',
-      main:'Selegiline (MAO-B): stop ~3 days pre-op · entacapone/tolcapone, dopamine agonists: hold morning of surgery, resume when taking PO',
-      detail:'<ul><li><strong>Selegiline / rasagiline (MAO-B):</strong> hold ~3 d; MAO-B selectivity is dose-dependent — at higher doses, treat as a nonselective MAOI for anesthetic-drug interactions (avoid meperidine; caution with indirect sympathomimetics and serotonergics).</li><li><strong>Entacapone, tolcapone (COMT):</strong> hold morning of surgery; resume when stable on PO.</li><li><strong>Dopamine agonists (ropinirole, pramipexole, bromocriptine, pergolide):</strong> give morning of surgery to avoid precipitating NMS; resume when taking PO.</li><li><strong>Anticholinergics:</strong> parenteral diphenhydramine/benztropine can cover symptoms if NPO.</li></ul>',
-      cite:'Jaffe 5e App. F (2014).'});
+    rec({tone:'danger', label:'Do not miss levodopa',
+      main:'Give it on time, including the morning of surgery',
+      detail:'<ul><li>Missed doses cause rigidity, trouble breathing and swallowing, and a crisis like neuroleptic malignant syndrome</li><li>Restart as soon as possible. Use a gastric tube if they cannot swallow</li><li>Long case or long NPO: ask neurology ahead of time. A rotigotine patch is one option</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); Parkinson review (https://www.elsevier.es/en-revista-neurologia-english-edition--495-articulo-perioperative-management-parkinson-s-disease-S217358081200003X); the tube advice is common practice.'});
+    rec({tone:'success', label:'Other Parkinson medicines',
+      main:'SPAQI: continue them all, including the morning of surgery',
+      detail:'<ul><li>Dopamine agonists (ropinirole, pramipexole, rotigotine) and entacapone or tolcapone: continue</li><li><strong>Exception:</strong> awake deep brain stimulator placement. The team usually holds them that day</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); summary (https://www.pharmacist.com/DesktopModules/EasyDNNNews/DocumentDownload.ashx?portalid=0&moduleid=3675&articleid=1218&documentid=57).'});
+    rec({tone:'warn', label:'Selegiline, rasagiline, safinamide (MAO-B)',
+      main:'Continue, but use an MAOI-safe anesthetic',
+      detail:'<ul><li>Older advice was to stop them up to 3 weeks before. SPAQI now continues them</li><li>No meperidine, tramadol, methadone or methylene blue</li><li>Avoid ephedrine. Titrate phenylephrine in small doses</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); the drug list follows the MAOI card.',
+      related:[{label:'MAOIs', render:renderMAOIs}]});
+    rec({tone:'danger', label:'Do not give dopamine blockers',
+      main:'Metoclopramide, prochlorperazine, promethazine, droperidol, haloperidol',
+      detail:'They worsen parkinsonism. For nausea use ondansetron, with or without dexamethasone. On an MAO-B drug, weigh ondansetron and watch.',
+      cite:'Common practice, not from a guideline.'});
   }
 
   // ============ ESTROGEN / OCP / HRT ============
   function renderEstrogen() {
     title('Estrogen — OCP / HRT / SERM');
-    rec({tone:'warn', label:'Balance VTE risk against the reason for the drug',
-      main:'Estrogen-containing contraceptives, HRT, and SERMs all raise VTE risk — weigh against bleeding/contraception/oncologic considerations',
-      detail:'No single mandate to stop. The decision turns on the surgery\'s VTE risk, the patient\'s baseline thrombotic risk, and the consequence of stopping (unintended pregnancy, menopausal symptoms, breast-cancer therapy).',
-      cite:'Jaffe 5e App. F (2014) — verify against current ob/perioperative guidance.'});
-    rec({tone:'info', label:'If continued → prophylax',
-      main:'Continuing estrogen through surgery is reasonable for many — pair with VTE prophylaxis',
-      detail:'For higher-VTE-risk surgery, either stop the estrogen well in advance <strong>or</strong> continue it and ensure mechanical + pharmacologic VTE prophylaxis. Estrogen is a 1-point Caprini factor (OCP/HRT) and feeds the overall score.',
+    rec({tone:'warn', label:'Birth control and hormone therapy with estrogen',
+      main:'Guidance differs. Match it to the clot risk',
+      detail:'<ul><li><strong>SPAQI (US):</strong> continue, including the day of surgery, after weighing clot risk</li><li><strong>NICE (UK) and US labels:</strong> stop, or consider stopping, 4 weeks before major surgery</li><li>Stopping makes most sense when clot risk is high and there is time</li><li>Stopping has a cost: unplanned pregnancy or bad symptoms. Arrange other birth control</li><li>Skin patches carry less clot risk than pills</li><li>Progestin-only birth control: continue</li></ul>',
+      cite:'SPAQI hormonal medicines 2021 (https://files.medelement.com/uploads/materials/4a71e09edc70dd59d5c641f2f5f48714.pdf); HRT scoping review 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13167339/); UK policy based on NICE NG89 (https://www.royaldevon.nhs.uk/media/dsyind0e/foi-rdf2473-24-management-of-oral-anticoagulants-in-elective-surgery.pdf).',
       related:[{label:'VTE risk (Caprini)', render:renderVTE}]});
-    rec({tone:'info', label:'SERMs (tamoxifen, raloxifene)',
-      main:'Same VTE-balance logic; coordinate with the oncologist before holding',
-      detail:'Do not unilaterally stop breast-cancer therapy for surgery — discuss with the treating oncologist and base the hold/continue decision on VTE risk vs. oncologic need.',
-      cite:'Jaffe 5e App. F (2014).'});
+    rec({tone:'info', label:'If it was not stopped',
+      main:'Proceed, and give clot prevention',
+      detail:'It counts in the Caprini score. Do not cancel for it alone.',
+      cite:'Common practice, not from a guideline.',
+      related:[{label:'VTE risk (Caprini)', render:renderVTE}]});
+    rec({tone:'info', label:'Tamoxifen, raloxifene',
+      main:'It depends on why they take it',
+      detail:'<ul><li><strong>Tamoxifen for breast cancer:</strong> continue. Ask oncology before any hold</li><li><strong>Raloxifene for osteoporosis, with other clot risks:</strong> stop at least 7 days before (SPAQI). The label says at least 72 hours before long immobility</li><li>Both raise clot risk</li></ul>',
+      cite:'SPAQI hormonal medicines 2021 (https://files.medelement.com/uploads/materials/4a71e09edc70dd59d5c641f2f5f48714.pdf); raloxifene label (https://webarchive.library.unt.edu/eot2008/20090117142406/http:/dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?id=8760); asking oncology is common practice.',
+      related:[{label:'VTE risk (Caprini)', render:renderVTE}]});
   }
 
   // ============ STEP REGISTRATION ============
