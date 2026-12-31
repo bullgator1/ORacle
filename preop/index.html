@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-30-4bb104d">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-9694772">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3380,7 +3380,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Start the decision flow', sub:'Identify device + surgery + plan', onClick:()=>go('Flow','f',renderCIEDFlowStep1)},
       {title:'Pacemaker quick reference', onClick:()=>go('Pacer','p',renderCIEDPacer)},
       {title:'ICD quick reference', onClick:()=>go('ICD','i',renderCIEDICD)},
-      {title:'High-risk zone for cautery', sub:'HRS/ASA 2011: the umbilicus is the dividing line', onClick:()=>go('HRZ','z',renderCIEDHRZ)},
+      {title:'High-risk zone for cautery', sub:'The umbilicus is the dividing line', onClick:()=>go('HRZ','z',renderCIEDHRZ)},
       {title:'Magnet behavior', onClick:()=>go('Magnet','m',renderCIEDMagnet)},
       {title:'Pre-op CIED info to gather', onClick:()=>go('Info','n',renderCIEDInfo)},
       {title:'Intraop management', onClick:()=>go('Intraop','x',renderCIEDIntraop)},
@@ -3409,7 +3409,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     rec({tone:'info', label:'Where will monopolar cautery be used?',
       main:'The umbilicus is the dividing line',
       detail:'<ul><li><strong>Above the umbilicus</strong> (upper abdomen, chest, arms, head, neck): higher EMI risk. Plan for a magnet or reprogramming</li><li><strong>Below the umbilicus or leg</strong>: low EMI risk, with the return pad on the thigh or buttock</li><li>Risk is greatest when the current path passes within 6 inches of the generator <strong>or leads</strong></li><li>Being more than 6 inches away does not by itself make an above-umbilicus case low risk</li></ul>',
-      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
     stage.appendChild(optGrid([
       {title:'Next step — manufacturer-specific plan', onClick:()=>go('Step 3','3',renderCIEDFlowStep3)}
     ]));
@@ -3459,7 +3459,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       title('ICD + low EMI');
       rec({tone:'success', label:'Plan: usually no changes',
         main:'Magnet immediately available',
-        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready; placing one as a precaution is a reasonable alternative.'});
+        detail:'Bipolar cautery and below-umbilicus surgery rarely triggers inappropriate ICD therapy. Have magnet ready; avoid placing one indiscriminately.'});
     }
   }
 
@@ -3505,16 +3505,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('CIED — high-risk zone for cautery');
     rec({tone:'warn', label:'Higher risk: above the umbilicus',
       main:'Monopolar cautery on the upper abdomen, chest, arms, head or neck',
-      detail:'<ul><li>Risk is greatest when the current path crosses the generator or leads</li><li>Keep the current path more than 6 inches from the generator <strong>and the leads</strong></li><li><strong>ICD:</strong> suspend tachyarrhythmia detection, by magnet or programmer</li><li><strong>Pacemaker-dependent:</strong> asynchronous pacing is preferred for most procedures, by magnet or programmer</li><li><strong>Pacemaker-dependent with an ICD:</strong> needs a programmer. A magnet does not make an ICD pace asynchronously</li></ul>',
-      cite:'HRS/ASA 2011 consensus statement, sections 3.2 and 3.8, Table 3.'});
+      detail:'<ul><li>Risk is greatest when the current path crosses the generator or leads</li><li>Keep the current path more than 6 inches from the generator <strong>and the leads</strong></li><li><strong>ICD:</strong> suspend tachyarrhythmia detection, by magnet or programmer</li><li><strong>Pacemaker-dependent:</strong> asynchronous pacing, by magnet or programmer. Some leadless pacemakers do not respond to a magnet</li><li><strong>Pacemaker-dependent with an ICD:</strong> needs a programmer. A magnet does not make an ICD pace asynchronously</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement, sections 3.2 and 3.8, Table 3.'});
     rec({tone:'success', label:'Lower risk: below the umbilicus',
       main:'Interference is unlikely with an upper-chest device and the return pad on the thigh or buttock',
-      detail:'<ul><li>Pacemaker: usually no reprogramming; go asynchronous only if significant inhibition is seen</li><li>ICD: a precautionary magnet is a reasonable alternative to no intervention</li><li>Lower extremity: neither reprogramming nor a magnet is considered mandatory</li></ul>',
-      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
+      detail:'<ul><li>Pacemaker: usually no reprogramming; go asynchronous only if significant inhibition is seen</li><li>ICD: suspending detection may be unnecessary. HRS/ASA 2011 accepts a precautionary magnet; the 2020 ASA advisory warns against indiscriminate magnet use on ICDs</li><li>Lower extremity: neither reprogramming nor a magnet is considered mandatory</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement, section 3.8, Table 3.'});
     rec({tone:'info', label:'Every case',
-      main:'Magnet and external defibrillator immediately available; pulse waveform monitored',
-      detail:'<ul><li>Use bipolar, or short monopolar bursts</li><li>Place the return pad so current avoids the device and leads. For device-side arm surgery, put it on the same arm</li><li>Confirm the magnet response beforehand; some ICDs are programmed to ignore a magnet</li></ul>',
-      cite:'HRS/ASA 2011 consensus statement, section 3.8, Table 7.'});
+      main:'Magnet, temporary pacing and external defibrillator immediately available; pulse waveform monitored',
+      detail:'<ul><li>Use bipolar or an ultrasonic scalpel if possible; otherwise short, irregular monopolar bursts at the lowest feasible energy</li><li>Place the return pad so current avoids the device and leads. For device-side arm surgery, put it on the same arm</li><li>Check the magnet response on the interrogation report. Most ICDs give no reliable confirmation, and a magnet may fail with obesity, a deep generator or a subcutaneous ICD</li><li>Suspend the rate-response sensor. In an ICD this needs a programmer</li><li><strong>VT/VF with a magnet on the ICD:</strong> stop cautery, remove the magnet and watch for ICD therapy. If it does not resume promptly, defibrillate externally, pads not over the generator</li><li>Keep the patient monitored until ICD therapies are back on</li></ul>',
+      cite:'2020 ASA practice advisory; HRS/ASA 2011 consensus statement, section 3.8, Table 7.'});
   }
 
   function renderCIEDMagnet() {
