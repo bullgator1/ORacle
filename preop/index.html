@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-6fb9b7d">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-a7caf17">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1634,121 +1634,138 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderRFSevereAS() {
     title('Severe aortic stenosis');
-    rec({tone:'danger', label:'🛑 HARD STOP — symptomatic severe AS',
-      main:'Chest pain, syncope, dyspnea at rest, or new HF symptoms = STOP, discuss with attending + cardiology before proceeding with elective NCS',
-      detail:'Symptomatic severe AS without prior intervention carries 10-30% periop mortality for major NCS (2024 AHA/ACC). Consider AVR/TAVR first. For urgent cases that cannot wait: full monitoring (art line, often TEE), accept higher risk, document discussion. <strong>Do not induce an undiagnosed/uncorrected symptomatic severe AS without explicit attending awareness and a hemodynamic plan.</strong>',
-      related:[
-        {label:'Cardiac testing — when to order echo/stress', render:()=>{ path = [{label:'Cardiac', key:'card', render:renderCardRoot}]; ctx={}; draw(); window.scrollTo(0,0); }}
-      ]});
+    rec({tone:'danger', label:'🛑 HARD STOP — severe AS with symptoms',
+      main:'Chest pain, syncope, breathlessness or heart failure: stop elective surgery and call cardiology',
+      detail:'Severe AS should be evaluated for a valve intervention before elective surgery. If surgery cannot wait, go ahead with a hemodynamic plan, an arterial line and the attending aware.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.4.1.',
+      related:[{label:'Cardiac testing — when to order echo/stress', render:()=>{ path = [{label:'Cardiac', key:'card', render:renderCardRoot}]; ctx={}; draw(); window.scrollTo(0,0); }}]});
     rec({tone:'danger', label:'Why this is a red flag',
-      main:'Fixed cardiac output → can\'t compensate for vasodilation or hypovolemia',
-      detail:'Severe AS defined by ANY of: mean gradient ≥40 mmHg, AVA ≤1.0 cm², peak velocity ≥4 m/s. With induction-induced vasodilation, SVR drops faster than CO can rise → severe hypotension → reduced coronary perfusion → ischemia → death spiral.<br><br>2024 AHA/ACC NCS: severe symptomatic AS without prior intervention is associated with 10-30% perioperative mortality for major NCS.'});
+      main:'Fixed output: the heart can\'t make up for vasodilation or low volume',
+      detail:'<ul><li>Severe means any of: valve area under 1.0 cm², mean gradient 40 mmHg or more, peak velocity 4 m/s or more</li><li>One study: 30-day mortality 4.3% with untreated severe AS, and no deaths after valve replacement</li><li>Another: major cardiac events 20.5% untreated, 5.4% after replacement</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.4.1.'});
     rec({tone:'warn', label:'Pre-op workflow',
-      main:'Symptomatic severe AS → consider AVR/TAVR before elective NCS',
-      detail:'<ul><li>Echo within 1 year (or sooner if symptoms changed)</li><li>Cardiology consult for symptomatic severe AS</li><li>For urgent NCS that can\'t wait: proceed with maximal monitoring (art line, often TEE)</li><li>Asymptomatic severe AS: lower (but still elevated) risk — can usually proceed with appropriate monitoring</li></ul>',
-      cite:'2024 AHA/ACC NCS §10.1.'});
-    rec({tone:'info', label:'Intraop hemodynamic goals',
-      main:'Maintain SVR · maintain preload · slow-to-normal HR · sinus rhythm',
-      detail:'Phenylephrine is the workhorse. Norepinephrine if combined HF. Avoid tachycardia (reduces LV filling time, worsens subendocardial ischemia). Avoid bradycardia (fixed SV → low CO). Atrial kick contributes ~40% of LV filling in severe AS — defend sinus rhythm aggressively. Art line before induction.'});
-    rec({tone:'warn', label:'Avoid', main:'Spinal anesthesia (sudden SVR drop), aggressive propofol bolus',
-      detail:'Spinal is relatively contraindicated for major procedures in severe AS — sympathetic blockade causes sudden hypotension that\'s hard to rescue. Slow-titration epidural may be acceptable. Etomidate is favored over propofol for induction. Ketamine acceptable if rate-controlled.'});
+      main:'Suspected moderate or severe AS: echo before higher-risk surgery',
+      detail:'No symptoms, normal LV function and an echo within a year: low-risk elective surgery is reasonable. For anything bigger, involve cardiology.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.4.1.'});
+    rec({tone:'info', label:'Intraop goals',
+      main:'Keep SVR, preload and sinus rhythm. Low-normal heart rate',
+      detail:'<ul><li>Arterial line before induction</li><li>Start the vasopressor with induction: norepinephrine or phenylephrine</li><li>Keep pressure within 20% of baseline</li><li>Atrial kick can supply up to 40% of filling: treat new AF quickly</li><li>Pads on before induction</li></ul>',
+      cite:'Weisheit, Anaesthesiologie 2024 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10920418). Phenylephrine as an option is standard practice, not from this review.'});
+    rec({tone:'warn', label:'Technique',
+      main:'Avoid sudden vasodilation, whatever the technique',
+      detail:'<ul><li>Single-shot spinal: avoid in severe AS. It is hard to undo</li><li>Slowly dosed epidural or spinal catheter: reasonable with an arterial line and a vasopressor running. Reviews have not shown it to be worse than GA</li><li>Induction: small, slow doses. Avoid ketamine, which raises heart rate</li></ul>',
+      cite:'Weisheit, Anaesthesiologie 2024 (https://pmc.ncbi.nlm.nih.gov/articles/PMC10920418); Tabrizi, J Cardiothorac Vasc Anesth 2024 (doi:10.1053/j.jvca.2023.09.027).'});
   }
 
   function renderRFPHTN() {
     title('Pulmonary hypertension');
-    rec({tone:'danger', label:'🛑 HARD STOP — severe PHTN with RV failure',
-      main:'sPAP &gt; 70 OR symptomatic RV failure = STOP, discuss with attending + PHTN specialist',
-      detail:'Severe PHTN with RV dysfunction has 4-26% perioperative mortality. Elective NCS: postpone for optimization. Continue all PHTN-specific therapy through morning of surgery. For unavoidable surgery: art line + inhaled pulmonary vasodilator available + ICU postop + consider PA catheter or TEE. <strong>Do not anesthetize severe PHTN without a clear hemodynamic plan and attending involvement.</strong>',
-      related:[
-        {label:'Full PHTN section — eval, intraop, RV rescue', render:renderPHTNRoot}
-      ]});
-    rec({tone:'danger', label:'Why this is a red flag',
-      main:'Perioperative mortality 4-26% depending on severity; RV failure is the killer',
-      detail:'Pulmonary hypertension definitions (2022 ESC/ERS): mPAP &gt;20 mmHg at rest by RHC. Anesthesia stressors (hypoxia, hypercarbia, acidosis, nitrous, positive pressure ventilation, hypothermia) all increase PVR. RV is poorly tolerant of acute afterload increases → RV failure → cardiogenic shock.'});
+    rec({tone:'danger', label:'🛑 HARD STOP — severe PH or RV failure',
+      main:'Elective surgery: stop, and involve a PH specialist or center',
+      detail:'<ul><li>Severe: mean PA pressure above 40, PVR above 5 Wood units, or significant RV dysfunction on echo</li><li>Emergency surgery carries much higher risk: 15% mortality against 2% in one PAH study</li><li>Do not start without a hemodynamic plan and the attending aware</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.3.2; AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136).',
+      related:[{label:'Full PHTN section — eval, intraop, RV rescue', render:renderPHTNRoot}]});
     rec({tone:'warn', label:'Pre-op workflow',
-      main:'Echo with RV assessment; consider PHTN specialist consult for severe disease',
-      detail:'Look for: RV dilation, RV hypokinesis, septal flattening, TR jet velocity, TAPSE. Severe PHTN (sPAP &gt;70 or symptomatic RV failure) → strongly consider postponing elective NCS for optimization. Continue all PHTN-specific therapy (sildenafil, bosentan, prostacyclins) through morning of surgery.'});
+      main:'Continue every PH drug, including the morning of surgery',
+      detail:'<ul><li><strong>Never stop an infused or inhaled prostacyclin.</strong> Rebound can be fatal. Have a backup pump and line plan</li><li>Echo: RV size and function, flattened septum, TR velocity, pericardial effusion</li><li>Extra risk: emergency surgery, longer than 3 hours, higher-risk surgery</li></ul>',
+      cite:'AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136); 2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.3.2.'});
     rec({tone:'info', label:'Intraop strategy',
-      main:'Avoid PVR-increasing stressors. Have inhaled pulmonary vasodilator available.',
-      detail:'<ul><li>Maintain oxygenation (SpO2 &gt;95%), normocarbia (PaCO2 35-40), avoid acidosis</li><li>Lung-protective ventilation but avoid high PEEP (compresses pulmonary vessels)</li><li>Inhaled nitric oxide or inhaled epoprostenol if PVR rises</li><li>Norepinephrine + vasopressin preferred vasopressors (less pulmonary vasoconstriction than pure α-agonists)</li><li>Avoid nitrous oxide (raises PVR)</li><li>Art line; consider PA catheter or TEE for major cases</li></ul>'});
-    rec({tone:'warn', label:'If RV fails intraop',
-      main:'Sequence: oxygenate, ventilate, vasopressors, inhaled pulmonary vasodilator, inotropes',
-      detail:'Epinephrine or milrinone if pure vasopressor failing. ECMO/transfer to ICU if persistent. Surgery may need to be aborted.'});
+      main:'Protect systemic pressure, and avoid anything that raises PVR',
+      detail:'<ul><li>Avoid hypoxia, high CO2, acidosis, cold, pain and nitrous oxide</li><li>Tidal volume 6–8 mL/kg, PEEP 5–10, low airway pressures</li><li>Arterial line. TEE for major cases. A PA catheter is not routine</li><li><strong>Norepinephrine or vasopressin</strong> before phenylephrine. Keep vasopressin at or below 0.08 units/min</li><li>Avoid single-shot spinal; a slow epidural is easier to control</li></ul>',
+      cite:'AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136).'});
+    rec({tone:'warn', label:'If the RV fails',
+      main:'Oxygenate, ventilate, raise systemic pressure, then inhaled vasodilator and inotrope',
+      detail:'<ul><li>Inhaled nitric oxide 20–40 ppm, or inhaled epoprostenol 10–50 ng/kg/min</li><li>Low blood pressure: epinephrine. Milrinone or dobutamine can drop pressure, so run a vasopressor with them</li><li>Treat AF or flutter early</li><li>Not recovering: call for ECMO and stop surgery if possible</li></ul>',
+      cite:'AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136).'});
   }
 
   function renderRFRecentMI() {
     title('Recent MI');
     rec({tone:'danger', label:'🛑 HARD STOP — MI within 60 days',
-      main:'Elective NCS within 60 days of MI = STOP, discuss with attending + cardiology',
-      detail:'Reinfarction risk highest in first 60 days. <strong>For elective surgery: postpone</strong>. For time-sensitive (e.g., cancer) or urgent surgery in this window: multidisciplinary decision required, document risks, maximal monitoring. <strong>Do not proceed on autopilot.</strong>',
-      related:[
-        {label:'Stents/DAPT timing tables', render:renderStents}
-      ]});
+      main:'Postpone elective surgery and involve cardiology',
+      detail:'If it cannot wait, decide together with cardiology and surgery, and document the plan. A stent usually means waiting longer.',
+      cite:'ACC/AHA perioperative guidance, summarized in CCJM 2025 (https://www.ccjm.org/content/92/4/213).',
+      related:[{label:'Stents/DAPT timing tables', render:renderStents}]});
     rec({tone:'danger', label:'Why this is a red flag',
-      main:'Risk of reinfarction is highest in the first 60 days post-MI',
-      detail:'Classic Steen 1978 data: MACE risk after NCS within 3 mo of MI ~30%; 3-6 mo ~15%; &gt;6 mo ~5%. Modern data with revascularization is better but the principle holds — the closer to the MI, the higher the risk.<br><br>2024 AHA/ACC: delay elective NCS for ≥60 days after MI when possible.'});
-    rec({tone:'warn', label:'Timing-by-intervention',
-      main:'See the Stents/DAPT page for full breakdown',
-      detail:'<ul><li><strong>Balloon angioplasty (no stent):</strong> delay ≥14 days</li><li><strong>BMS:</strong> delay ≥30 days</li><li><strong>DES for ACS:</strong> delay ≥12 months (≥3 mo if time-sensitive)</li><li><strong>DES for CCD:</strong> delay ≥6 months (≥3 mo if time-sensitive)</li><li><strong>DES at &lt;1 mo:</strong> do not proceed with elective NCS</li><li><strong>MI without revascularization:</strong> delay ≥60 days</li></ul>',
-      cite:'2024 AHA/ACC NCS §11.2.'});
-    rec({tone:'info', label:'If surgery must proceed within the high-risk window',
-      main:'Multidisciplinary decision; maximal monitoring; minimize DAPT interruption',
-      detail:'Cardiology + surgery + anesthesia discussion. Continue aspirin if at all possible. P2Y12 may need to be bridged with short-acting IV agent (cangrelor) in highest-risk patients. Art line, troponin trending, telemetry, postop ICU.'});
+      main:'The sooner after an MI, the higher the risk of another',
+      detail:'<ul><li>Up to 30 days: 33% had another MI after surgery</li><li>31–60 days: 19%</li><li>61–90 days: 8%</li><li>91–180 days: 6%</li></ul>From 1999–2004 California data, mostly larger operations. Rates today may be lower.',
+      cite:'Livhits, Ann Surg 2011 (doi:10.1097/SLA.0b013e3182125196).'});
+    rec({tone:'warn', label:'Timing by treatment',
+      main:'Use the longest wait that applies',
+      detail:'<ul><li><strong>MI without a stent or surgery:</strong> 60 days or more</li><li><strong>Balloon only:</strong> 14 days or more after the procedure, but the 60 days after an MI still applies</li><li><strong>Bare-metal stent:</strong> 30 days or more, same caution</li><li><strong>Drug-eluting stent for ACS:</strong> 12 months or more; time-sensitive from 3 months</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5.',
+      related:[{label:'Stents/DAPT timing tables', render:renderStents}]});
+    rec({tone:'info', label:'If surgery must go ahead',
+      main:'Continue aspirin if possible, and keep both antiplatelets if bleeding allows',
+      detail:'<ul><li>Arterial line, tight control of heart rate and pressure, avoid anemia</li><li>Troponin and ECG after surgery; monitored bed</li><li>IV antiplatelet bridging is not routine: only selected patients, with cardiology</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 7.5. Monitoring steps are standard practice.'});
   }
 
   function renderRFRecentStroke() {
     title('Recent stroke / TIA');
-    rec({tone:'danger', label:'🛑 HARD STOP — stroke within 3 months',
-      main:'Elective NCS within 3 months of stroke = STOP, discuss with attending + neurology',
-      detail:'Periop stroke/MACE risk within 3 mo of CVA ~70× baseline (Jorgensen JAMA 2014). For elective: postpone. For time-sensitive in 3-9 mo window: active discussion of risk, BP within 10% of baseline, continue antiplatelet when possible. <strong>Do not proceed with elective NCS in the first 3 months post-stroke without explicit attending awareness.</strong>'});
+    rec({tone:'danger', label:'🛑 HARD STOP — stroke or TIA within 3 months',
+      main:'Postpone elective surgery and involve neurology',
+      detail:'Emergency surgery should not be delayed. For time-sensitive surgery, weigh the risk with neurology, surgery and the patient.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.7.'});
     rec({tone:'danger', label:'Why this is a red flag',
-      main:'Perioperative stroke risk highest within 9 months of prior CVA',
-      detail:'Jorgensen et al. JAMA 2014 (Danish cohort, N=481k): MACE/stroke risk after NCS within 3 mo of CVA ~70× higher; 3-6 mo ~24×; 6-12 mo ~12×; &gt;12 mo ~5× baseline. The curve plateaus around 9 months.'});
-    rec({tone:'warn', label:'2024 AHA/ACC recommendation',
-      main:'Delay elective NCS ≥3 months after stroke; preferably ≥9 months for elective cases',
-      detail:'For time-sensitive surgery in the 3-9 month window: proceed with active discussion of risks, maintain BP within 10% of preop baseline (especially avoid hypotension), continue antiplatelet when possible.',
-      cite:'2024 AHA/ACC NCS.'});
+      main:'Risk is highest early, and levels off at about 9 months',
+      detail:'<ul><li>Under 3 months: about 14 times the odds of a major cardiovascular event</li><li>3–6 months: about 5 times</li><li>6–12 months: about 3 times</li><li>After 12 months: about 2.5 times</li></ul>',
+      cite:'Jørgensen, JAMA 2014 (doi:10.1001/jama.2014.8165).'});
+    rec({tone:'warn', label:'How long to wait',
+      main:'At least 3 months (2024 AHA/ACC)',
+      detail:'An AHA/ASA statement from 2021 suggested at least 6 months, ideally 9. If surgery is truly elective, waiting longer is reasonable.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.7; AHA/ASA statement 2021 (doi:10.1161/CIR.0000000000000968).'});
     rec({tone:'info', label:'Recent TIA',
-      main:'Treat similarly to recent stroke for the first 3 months',
-      detail:'TIA carries similar early recurrence risk to completed stroke. Work-up for stroke etiology should be complete before elective NCS (carotid imaging, echo, rhythm monitoring).'});
+      main:'Same 3-month wait',
+      detail:'Check that the workup is finished: carotid imaging, rhythm monitoring and echo.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.7. The workup list is standard practice.'});
     rec({tone:'warn', label:'Intraop strategy',
-      main:'Maintain BP within 10% of baseline (don\'t over- or under-shoot)',
-      detail:'Both hypotension AND hypertension worsen outcomes in this population. Art line for any moderate-risk case. Avoid hypocarbia (cerebral vasoconstriction). Maintain hematocrit &gt;28-30% for cerebral oxygen delivery.'});
+      main:'Avoid low blood pressure and big swings',
+      detail:'<ul><li>Keep close to baseline; many aim for within 10–20%. Keep MAP above 70</li><li>Beach chair: correct the cuff pressure for the height of the head</li><li>Keep CO2 normal</li><li>Continue aspirin and statin when possible</li><li>New deficit afterward: call a stroke code</li></ul>',
+      cite:'APSF 2025 (https://www.apsf.org/article/perioperative-stroke-prevention-a-review-of-recent-guidelines-for-noncardiac-and-nonneurologic-surgery/); AHA/ASA statement 2021 (doi:10.1161/CIR.0000000000000968). The 10–20% range is common practice, not a guideline target.'});
   }
 
   function renderRFMediastinal() {
     title('Mediastinal mass / anterior airway mass');
-    rec({tone:'danger', label:'🛑 HARD STOP — positional symptoms',
-      main:'Orthopnea, syncope when supine, audible stridor, or &gt; 50% tracheal/PA compression on CT = STOP, multidisciplinary plan required',
-      detail:'Mediastinal mass with positional symptoms or significant compression on imaging is a life-threatening setup for general anesthesia. <strong>Do not induce without:</strong> thoracic surgery aware and available, ECMO/femoral cannulation site preparation discussed, plan for awake fiberoptic with spontaneous ventilation, semi-upright/lateral positioning. Some cases warrant ECMO standby; some require deferring sedation entirely and using local with the surgical team. Attending + thoracic surgery involvement is mandatory.'});
+    rec({tone:'danger', label:'🛑 HARD STOP — symptoms lying flat, or compression on CT',
+      main:'Orthopnea, stridor, syncope, SVC syndrome, or airway more than 50% narrowed: don\'t induce without a team plan',
+      detail:'<ul><li>Thoracic surgery or ENT present, with a rigid bronchoscope</li><li>ECMO decided <strong>before</strong> induction. For high risk, cannulas in place or ready and circuit primed. Calling for it after collapse is too late</li><li>If these are not available here, transfer</li></ul>',
+      cite:'APSF, Anterior Mediastinal Mass (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/); Blank and de Souza, Can J Anesth 2011 (doi:10.1007/s12630-011-9539-x).'});
     rec({tone:'danger', label:'Why this is a red flag',
-      main:'Loss of airway or cardiovascular collapse on induction — both are catastrophic',
-      detail:'Anterior mediastinal masses (lymphoma, thymoma, teratoma, retrosternal goiter) can compress: (1) trachea/main bronchi → airway obstruction with positive pressure or paralysis, (2) SVC → preload drop, (3) heart/great vessels → tamponade-like physiology, (4) pulmonary artery → RV failure.<br><br>Symptoms while awake/upright may be minimal; supine + anesthesia + paralysis = catastrophe.'});
+      main:'Airway or circulation can collapse at induction',
+      detail:'The mass can press on the trachea and bronchi, SVC, pulmonary artery or heart. Lying flat, losing muscle tone and losing spontaneous breathing all make it worse. A patient with few symptoms can still collapse, especially a child.',
+      cite:'APSF, Anterior Mediastinal Mass (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/).'});
     rec({tone:'warn', label:'Pre-op evaluation',
-      main:'CT chest, PFTs (look for flow-volume loop flattening), echo, supine vs upright symptom assessment',
-      detail:'<ul><li>CT chest: tracheal narrowing, PA compression, pericardial effusion</li><li>Flow-volume loop: extrathoracic obstruction = flattened inspiratory; intrathoracic = flattened expiratory; fixed = both</li><li>Echo: RV function, pericardial effusion</li><li>Ask about positional symptoms — orthopnea, syncope when supine</li></ul>'});
+      main:'CT, echo, and what happens when they lie flat',
+      detail:'<ul><li>CT: trachea, main bronchi, SVC, pulmonary artery</li><li>Echo: heart compression, pericardial effusion</li><li>Ask which position feels best. That is your rescue position</li><li>Higher risk in adults: peak flow under 40% predicted, or a mixed obstructive-restrictive pattern</li></ul>',
+      cite:'APSF, Anterior Mediastinal Mass (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/).'});
     rec({tone:'info', label:'Plan',
-      main:'Awake fiberoptic intubation; maintain spontaneous ventilation; have rescue plan',
-      detail:'<ul><li>Inhalational induction or awake fiberoptic; AVOID paralysis until airway secure AND ventilation confirmed below the obstruction</li><li>Position: semi-upright or lateral if supine worsens symptoms</li><li>Rigid bronchoscopy or ECMO standby for severe cases — discuss with thoracic surgery</li><li>Femoral cannulation site prepped for emergency ECMO if &gt;50% tracheal compression or PA compression</li></ul>'});
-    rec({tone:'warn', label:'If cardiovascular collapse occurs',
-      main:'Turn patient prone or lateral; bypass / ECMO if available',
-      detail:'Lateral or prone position can decompress airway and great vessels. Surgical biopsy under local with patient awake/seated may be the safest path forward for tissue diagnosis.'});
+      main:'Safest is tissue under local, sitting up',
+      detail:'<ul><li>Ask about another biopsy site, or steroids or radiation first. Involve oncology, since steroids can hide the diagnosis</li><li>Leg IV if the SVC is blocked. Arterial line before induction</li><li>GA needed: awake intubation or slow induction, half sitting, breathing on their own</li><li>Avoid relaxants. If one is needed, first prove that you can ventilate by hand</li></ul>',
+      cite:'APSF, Anterior Mediastinal Mass (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/); Blank and de Souza, Can J Anesth 2011 (doi:10.1007/s12630-011-9539-x).'});
+    rec({tone:'warn', label:'If it collapses',
+      main:'Change position now: their best position, lateral or prone',
+      detail:'<ul><li>Get spontaneous breathing back if you can. Try CPAP</li><li>Pass the tube or a rigid bronchoscope beyond the narrowing</li><li>Low pressure: fluid, position and a vasopressor. Ask the surgeon to lift the mass if the chest is open</li><li>Not improving: ECMO</li></ul>',
+      cite:'APSF, Anterior Mediastinal Mass (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/).'});
   }
 
   function renderRFTrachealStenosis() {
     title('Severe tracheal stenosis');
-    rec({tone:'danger', label:'🛑 HARD STOP — stridor or stenosis &lt; 6 mm',
-      main:'Audible stridor, exercise-limiting dyspnea, or imaging showing &lt; 6 mm stenosis = STOP, ENT/thoracic involvement before induction',
-      detail:'Severe tracheal stenosis is a setup for cannot-ventilate-cannot-oxygenate scenario. <strong>Required before proceeding:</strong> CT showing exact diameter, ENT or thoracic surgeon in room with rigid bronchoscope ready, multiple ETT sizes (5.0, 4.5), heliox available, cricothyrotomy kit immediately at hand, attending involvement, plan for awake intubation or awake tracheostomy under local for &lt; 4 mm stenosis. <strong>Do not approach this airway on autopilot.</strong>'});
+    rec({tone:'danger', label:'🛑 HARD STOP — stridor at rest, or narrowing to about 5–6 mm',
+      main:'Don\'t induce until ENT or thoracic surgery is in the room with a rigid bronchoscope',
+      detail:'<ul><li>Agree on plans A, B and C out loud</li><li>Small tubes ready: 5.0 and smaller, including long microlaryngoscopy tubes</li><li><strong>A cricothyrotomy will not help if the narrowing is below it.</strong> Know the level</li><li>Very severe or low: discuss ECMO before induction</li></ul>',
+      cite:'Isono, Anesthesiology 2010 (doi:10.1097/ALN.0b013e3181d4051a); Tracheal resection review (https://www.scienceopen.com/document/read?vid=d2bfe150-497a-4f59-86fb-e1c9d8ba92c7).'});
     rec({tone:'danger', label:'Why this is a red flag',
-      main:'May not pass standard ETT; rapid desaturation possible',
-      detail:'Causes: prior prolonged intubation, post-tracheostomy, GPA, idiopathic subglottic stenosis, post-radiation, tumor. Symptoms (stridor, exercise dyspnea) may be subtle until critical.'});
+      main:'You may be able to see the cords and still not ventilate',
+      detail:'Breathlessness on exertion starts at about half the normal diameter (around 8 mm). Stridor at rest means about 5–6 mm. Causes: past intubation or tracheostomy, GPA, idiopathic subglottic stenosis, radiation, tumor.',
+      cite:'Liu, Ann Palliat Med 2021 (https://apm.amegroups.org/article/view/65736/html).'});
     rec({tone:'warn', label:'Pre-op evaluation',
-      main:'CT neck/chest, flow-volume loop, ENT consult, prior imaging if available',
-      detail:'Measure stenosis diameter. &lt;6 mm typically needs small ETT or rigid bronchoscopy. &lt;4 mm may require jet ventilation or surgical airway. Get ENT or thoracic involved early.'});
+      main:'CT neck and chest: diameter, length and level',
+      detail:'Compare the narrowest point with the <strong>outer</strong> diameter of your tube (a 5.0 tube is about 7 mm outside). Look at old scopes and anesthesia records. Ask about recent change.',
+      cite:'Isono, Anesthesiology 2010 (doi:10.1097/ALN.0b013e3181d4051a). Tube size is approximate and varies by brand.'});
     rec({tone:'info', label:'Plan',
-      main:'Awake fiberoptic with smaller ETT, OR rigid bronchoscopy, OR awake tracheostomy under local',
-      detail:'<ul><li>Have multiple ETT sizes including 5.0 and 4.5</li><li>Maintain spontaneous ventilation</li><li>Heliox can buy time if obstruction develops</li><li>ENT in the room with rigid bronchoscope ready</li><li>Cricothyrotomy kit immediately available</li></ul>'});
+      main:'Keep them breathing until the airway is secure',
+      detail:'<ul><li>Under about 5 mm: awake bronchoscopic approach, rigid bronchoscopy, or awake tracheostomy below the narrowing</li><li>About 5–8 mm: slow induction with spontaneous breathing, surgeon scrubbed</li><li>Do not push a tube blindly through: swelling or bleeding can close it</li><li>Heliox can buy time, but limits oxygen</li><li>Extubate fully awake, with the same team there</li></ul>',
+      cite:'Tracheal resection review (https://www.scienceopen.com/document/read?vid=d2bfe150-497a-4f59-86fb-e1c9d8ba92c7); Isono, Anesthesiology 2010 (doi:10.1097/ALN.0b013e3181d4051a).'});
   }
 
   function renderRFMH() {
@@ -1804,21 +1821,27 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
 
   function renderRFLVAD() {
     title('LVAD');
-    rec({tone:'warn', label:'Pre-op considerations',
-      main:'Continuous flow — no pulse, MAP only',
-      detail:'Modern LVADs (HeartMate 3, HeartWare) are continuous-flow. Standard pulse oximetry may not read; standard NIBP unreliable. Use Doppler for MAP measurement (target 70-90 mmHg). Art line for any non-trivial case.',
-      related:[
-        {label:'Full Implanted Devices section', render:renderDevicesRoot}
-      ]});
-    rec({tone:'info', label:'Device-specific info to gather',
-      main:'Device model, settings, recent flow logs, anticoagulation status, last interrogation',
-      detail:'Involve VAD coordinator/team early. Bring device controller to OR. Check battery, alarms, INR (target 2-3 for HeartMate 3), aspirin status.'});
+    rec({tone:'danger', label:'Call the VAD team first',
+      main:'Every LVAD patient, before any elective surgery',
+      detail:'<ul><li>Get: device model, usual flow, speed, power and pulsatility, recent alarms, INR</li><li>Bring the controller, charged batteries and a power cable</li><li>If there is no VAD team here, transfer when it is safe</li></ul>',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.3.4; Burcar, Curr Opin Anaesthesiol 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13084291/).'});
+    rec({tone:'warn', label:'Monitoring',
+      main:'Often no pulse. MAP target about 75–90 mmHg',
+      detail:'<ul><li>Cuff and pulse oximeter may not read. Use Doppler, or an ultrasound-guided arterial line for anything but minor cases</li><li>Sources vary: some use 60–80 or 70–90. Do not let MAP fall below 60</li><li>Capnography still works</li></ul>',
+      cite:'Burcar, Curr Opin Anaesthesiol 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13084291/); ESC HFA paper 2021 (doi:10.1002/ehf2.13590).'});
     rec({tone:'warn', label:'Hemodynamics',
-      main:'Preload-dependent; afterload-sensitive; avoid RV failure',
-      detail:'LVAD output depends on preload (RV function, volume status) and inversely on afterload (SVR). Hypovolemia → suck-down events. High SVR → reduced flow. Maintain volume and modest afterload. Watch for RV failure (the LVAD doesn\'t help the RV).'});
+      main:'Needs preload and a working RV. High SVR cuts flow',
+      detail:'<ul><li><strong>Suction event:</strong> low flow, low pressure, ventricular arrhythmia. Give a small fluid bolus unless the RV is failing, then ask the VAD team to lower the speed</li><li><strong>RV failure:</strong> avoid hypoxia, high CO2 and acidosis. Inotrope, plus an inhaled vasodilator</li><li>Move position slowly: head-up drops preload</li></ul>',
+      cite:'Burcar, Curr Opin Anaesthesiol 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13084291/).'});
+    rec({tone:'danger', label:'Unresponsive or arrest',
+      main:'Check perfusion, not the pulse. Then the pump: hum, power, driveline, alarms',
+      detail:'<ul><li><strong>Poor perfusion: start chest compressions</strong> while someone else checks the pump</li><li>Perfusion is adequate, so no compressions, with any of these: normal skin color and warmth, normal capillary refill, MAP above 50, or ETCO2 above 20 through a tracheal tube</li><li>Defibrillate as usual. Keep pads off the pump and any ICD</li><li>Give ACLS drugs as usual</li></ul>',
+      cite:'AHA 2025 LVAD algorithm (https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-SC-ACLS-LVAD-250515.pdf); Burcar, Curr Opin Anaesthesiol 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13084291/).'});
     rec({tone:'info', label:'Anticoagulation',
-      main:'Most LVAD patients on warfarin + aspirin; discuss timing with VAD team',
-      detail:'For elective NCS, bridge plan should be set with cardiology. Cautery: bipolar preferred near device. EMI risk less than CIED but consider for monopolar.'});
+      main:'Warfarin, INR usually 2–3. Newer patients may not take aspirin',
+      detail:'<ul><li>Plan any hold or heparin bridge with the VAD team</li><li>Emergency: small, careful reversal agreed with them. Pump clot is the risk</li><li>Many also have an ICD: plan for cautery</li><li>Clean technique around the driveline</li></ul>',
+      cite:'Burcar, Curr Opin Anaesthesiol 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13084291/).',
+      related:[{label:'CIED — intraop management', render:renderCIEDIntraop}]});
   }
 
   function renderRFDifficultAirway() {
@@ -2558,24 +2581,31 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   function renderUrgentRoot() {
     title('Urgent surgery — hold & minimize delay');
     rec({tone:'warn', label:'General approach',
-      main:'Hold the AC, time the surgery as soon as feasible, generally no reversal unless bleeding',
-      detail:'For urgent surgery (within 24-48 h), hold AC and time the case to allow some clearance. Most DOACs have meaningful drug-level decline within 12-24 h. Reversal agents are usually reserved for emergent bleeding or life/limb cases, not urgent elective.'});
-    rec({tone:'info', label:'For specific guidance',
-      main:'See the elective AC section but compress timelines',
-      detail:'Same drug-specific principles apply; just expedited.',
-      related:[
-        {label:'Elective AC timing tables', render:renderACRoot}
-      ]});
-    rec({tone:'success', label:'When urgent surgery is acceptable to proceed without reversal',
-      main:'Low-bleed-risk procedures, last dose &gt;12-24 h ago, no active bleeding',
-      detail:'Minor surgery on a patient with last DOAC dose 24-48 h prior typically proceeds without reversal. Discuss with surgical team about expected bleeding.'});
+      main:'Hold the anticoagulant and time surgery as soon as it is safe. Reversal is usually for bleeding or surgery that cannot wait',
+      detail:'<ul><li>Find the drug, the last dose and kidney function</li><li>Emergency means within 6 hours; urgent, 6–24; semi-urgent, 24–48</li><li>If waiting is safe, waiting is better than reversing</li></ul>',
+      cite:'ISTH guidance 2024 (doi:10.1016/j.jtha.2024.07.009).'});
+    rec({tone:'info', label:'DOAC and a drug level',
+      main:'Below 50 ng/mL: surgery without reversal is reasonable',
+      detail:'<ul><li>50 or above with high bleeding risk: wait if you can, or reverse if you cannot</li><li>Some teams use 30 for neurosurgery</li><li>A normal PT or aPTT does not rule out apixaban or rivaroxaban. A normal thrombin time rules out dabigatran</li></ul>Neuraxial has its own limits: use the ASRA page.',
+      cite:'ISTH guidance 2024 (doi:10.1016/j.jtha.2024.07.009); ESAIC guideline 2024 (doi:10.1097/EJA.0000000000001968).',
+      related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
+    rec({tone:'info', label:'No drug level available',
+      main:'Go by last dose, kidney function and bleeding risk',
+      detail:'Minor surgery often goes ahead without reversal. For high-bleeding-risk surgery, waiting 48 hours avoids reversal if the patient can safely wait.',
+      cite:'ISTH guidance 2024 (doi:10.1016/j.jtha.2024.07.009).',
+      related:[{label:'Elective AC timing tables', render:renderACRoot}]});
   }
 
   function renderEmergentRoot() {
     title('Emergent surgery — reversal needed');
-    rec({tone:'danger', label:'Get a recent INR / drug level if possible — but don\'t delay life-saving surgery',
-      main:'Reversal indicated for: life-threatening bleeding, intracranial bleeding, emergent surgery within hours of last dose',
-      detail:'For known anticoagulants, reverse specifically. For unknown but suspected anticoagulant exposure: PCC 4-factor 25-50 U/kg covers warfarin and (less specifically) DOAC factor Xa inhibitors. Discuss with hematology if uncertain.'});
+    rec({tone:'danger', label:'Send an INR and a drug level, but don\'t delay life-saving surgery',
+      main:'Reverse for life-threatening or intracranial bleeding, or for high-bleeding-risk surgery that cannot wait',
+      detail:'<ul><li>Pick the drug below for its reversal</li><li>Call pharmacy early</li><li>Every reversal agent carries a clot risk</li></ul>',
+      cite:'ISTH guidance 2024 (doi:10.1016/j.jtha.2024.07.009); ESAIC guideline 2024 (doi:10.1097/EJA.0000000000001968).'});
+    rec({tone:'warn', label:'Anticoagulant unknown',
+      main:'Look for the drug first: family, pharmacy, chart, pill bottles',
+      detail:'<ul><li>INR clearly high: treat as warfarin</li><li>Prolonged thrombin time: think dabigatran or heparin. PCC is not the first choice for either</li><li>Anti-Xa level raised: a factor Xa inhibitor or a heparin</li><li>Still unknown and bleeding to death: 4-factor PCC 25–50 units/kg is a reasonable off-label step. Call hematology</li></ul>',
+      cite:'ISTH guidance 2024 (doi:10.1016/j.jtha.2024.07.009); ESAIC guideline 2024 (doi:10.1097/EJA.0000000000001968). The unknown-drug steps are general reasoning, not a guideline recommendation.'});
     stage.appendChild(optGrid([
       {title:'Warfarin', onClick:()=>{ ctx.drug = 'warfarin'; pickDrugForReversal('warfarin'); }},
       {title:'Apixaban / Rivaroxaban (oral Xa)', onClick:()=>{ ctx.drug = 'oral-Xa'; pickDrugForReversal('oral-Xa'); }},
@@ -2627,7 +2657,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else if (drug === 'fonda') {
       rec({tone:'warn', label:'No specific reversal',
       main:'Life-threatening bleeding: activated PCC (FEIBA) 20 units/kg, or rVIIa 90 mcg/kg if it cannot be used',
-      detail:'Both are off-label and raise clot risk. Call hematology and pharmacy first. Protamine does not work, and dialysis removes little. Half-life is 17–21 hours, longer with poor kidney function.',
+      detail:'Both are off-label and raise clot risk. <strong>Local practice:</strong> call the blood bank first; both are ordered through it. Call hematology too. Protamine does not work, and dialysis removes little. Half-life is 17–21 hours, longer with poor kidney function.',
       cite:'Neurocritical Care Society/SCCM 2016 (doi:10.1007/s12028-015-0222-x).'});
     }
     note('All reversal should be discussed with the prescribing service / hematology when time permits, and the indication for AC should be reviewed (e.g., mechanical valve = higher consequence of full reversal).');
@@ -2711,7 +2741,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
       main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
-      detail:'Most patients\' INR will fall below 1.5 by 5 days. Check the INR the day before if you can. CHEST advises against routine vitamin K for an INR above 1.5 in the last 1–2 days. If a low oral dose (1–2.5 mg) is used, recheck the INR.',
+      detail:'Most patients\' INR will fall below 1.5 by 5 days. Check the INR the day before if you can. Giving vitamin K for a mildly high INR is usually the surgeon\'s call, and it is not routine. If a block is planned, speak up early: the INR has to be in the normal range first. Recheck it after any vitamin K.',
       cite:'ACCP 2022.',
       related:[
         {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}
@@ -3665,17 +3695,19 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       detail:'<ul><li>Group 1: PAH (idiopathic, heritable, drug, CTD)</li><li>Group 2: left heart disease</li><li>Group 3: lung disease/hypoxia</li><li>Group 4: chronic thromboembolic (CTEPH)</li><li>Group 5: multifactorial</li></ul>',
       cite:'ESC/ERS 2022.'});
     rec({tone:'warn', label:'Severity',
-      main:'sPAP &gt;70 OR symptomatic RV failure = severe',
-      detail:'Periop mortality for severe PHTN: 4-26% depending on surgery type and reserve.',
-      related:[
-        {label:'PHTN red flag (full management)', render: renderRFPHTN, title:'PHTN'}
-      ]});
+      main:'Severe: mean PA pressure above 40, PVR above 5 Wood units, or significant RV dysfunction on echo',
+      detail:'In a PAH study, perioperative mortality was 3.5% overall: 2% for planned surgery, 15% for emergencies.',
+      cite:'2024 AHA/ACC guideline (doi:10.1161/CIR.0000000000001285), section 6.3.2.',
+      related:[{label:'PHTN red flag (full management)', render:renderRFPHTN}]});
     rec({tone:'info', label:'Pre-op',
-      main:'Continue all PHTN-specific therapy through surgery',
-      detail:'Sildenafil, bosentan, prostacyclins — never hold without a plan. Coordinate with PHTN specialist.'});
+      main:'Continue all PH drugs through surgery',
+      detail:'Never stop an infused or inhaled prostacyclin. Coordinate with the PH specialist.',
+      cite:'AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136).'});
     rec({tone:'info', label:'Intraop',
-      main:'Avoid PVR-raising stressors; have inhaled pulmonary vasodilator ready',
-      detail:'Oxygenation, normocarbia, normothermia, avoid acidosis. Norepi + vasopressin preferred vasopressors. Art line; PA catheter or TEE for major cases.'});
+      main:'Avoid raising PVR, and have an inhaled vasodilator ready',
+      detail:'Norepinephrine or vasopressin before phenylephrine. Arterial line. Full steps are on the red flag page.',
+      cite:'AHA scientific statement 2023 (doi:10.1161/CIR.0000000000001136).',
+      related:[{label:'PHTN red flag (full management)', render:renderRFPHTN}]});
   }
   // ============ DIALYSIS / ESRD ============
   function renderESRD() {
