@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f905610">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-2212cca">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2140,8 +2140,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Other — day-of changes');
     rec({tone:'warn', label:'Positive pregnancy test',
       main:'Tell the patient privately. Postpone elective surgery',
-      detail:'<ul><li><strong>Elective:</strong> wait until after delivery</li><li><strong>Needed surgery:</strong> never deny or delay it because of pregnancy, in any trimester</li><li>Call obstetrics. No anesthetic in current use has been shown to cause birth defects in humans at usual doses</li><li><strong>Fetal heart:</strong> before viability, check by Doppler before and after. Once viable, monitor heart rate and contractions before and after at minimum. Monitoring during surgery is case by case</li><li>From about 20 weeks: tilt left. Avoid NSAIDs from 20 weeks. Expect faster desaturation and higher aspiration risk</li></ul>',
-      cite:'ACOG Committee Opinion 775 (https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/04/nonobstetric-surgery-during-pregnancy); NSAID limit per FDA 2020.'});
+      detail:'<ul><li><strong>Elective:</strong> wait until after delivery</li><li><strong>Needed surgery:</strong> never deny or delay it because of pregnancy, in any trimester</li><li>Call obstetrics. No anesthetic in current use has been shown to cause birth defects in humans at usual doses, and there is no evidence in humans that it harms the developing brain</li><li>Screen for clot risk and give prophylaxis to match. If viable but preterm, ask obstetrics about steroids. Watch for preterm labor afterward</li><li><strong>Fetal heart:</strong> before viability, check by Doppler before and after. Once viable, monitor heart rate and contractions before and after at minimum. Monitoring during surgery is case by case</li><li>From about 20 weeks: tilt left. Avoid NSAIDs from 20 weeks. Expect faster desaturation and higher aspiration risk</li></ul>',
+      cite:'ACOG Committee Opinion 775 (https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/04/nonobstetric-surgery-during-pregnancy); NSAID limit per FDA 2020 (https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic).'});
     rec({tone:'warn', label:'New bruising or petechiae',
       main:'CBC and coagulation tests before a neuraxial block or major surgery',
       detail:'<ul><li>Low platelets, antiplatelet or anticoagulant drugs, liver disease, sepsis, DIC, inherited disorder</li><li>Ask about nosebleeds, gums, dental work, past surgery and family</li><li>A normal platelet count and PT/PTT do not rule out platelet dysfunction or von Willebrand disease</li><li>Unexplained bruising in a child or vulnerable adult: consider abuse</li></ul>',
@@ -2819,8 +2819,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Factor Xa inhibitor pre-op hold', 'Elective procedures; assess procedure and patient bleeding risk.');
     stage.appendChild(optGrid([
       {title:'Minimal bleeding risk', sub:'Selected minor dental, skin or ophthalmic procedures', onClick:()=>showDOACRec('minimal')},
-      {title:'Low/moderate bleeding risk', sub:'Confirm actual procedure risk', onClick:()=>showDOACRec('low')},
-      {title:'High bleeding risk', sub:'Major surgery', onClick:()=>showDOACRec('high')}
+      {title:'Low/moderate bleeding risk', sub:'Such as lap chole, hernia, hysterectomy, arthroscopy, endoscopy with biopsy', onClick:()=>showDOACRec('low')},
+      {title:'High bleeding risk', sub:'Such as cancer, major joint, bowel, spine, TURP, polyp removal, most surgery over 45 minutes', onClick:()=>showDOACRec('high')}
     ]));
   }
 
@@ -2833,8 +2833,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else {
       rec({tone:risk === 'low' ? 'success' : 'warn', label:risk === 'low' ? 'Omit the entire preceding calendar day' : 'Omit both preceding calendar days',
         main:risk === 'low' ? 'No doses the day before or on procedure day before surgery' : 'No doses for two days before surgery or on procedure day before surgery',
-        detail:(risk === 'low' ? 'Resume approximately 24 h afterward' : 'Resume 48–72 h afterward') + ' if hemostasis permits. This is a calendar-day schedule, not a fixed number of skipped doses or exactly 24/48 clock hours. Applies to typical elective apixaban/rivaroxaban patients with CrCl ≥30; edoxaban is a guideline extrapolation, not a PAUSE cohort. For advanced renal dysfunction, unusual thrombotic risk, urgent surgery or interacting drugs, individualize with the anticoagulation team.',
-        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022; JAMA 2024 review.'});
+        detail:(risk === 'low' ? 'Resume at least 24 h afterward' : 'Resume 48–72 h afterward') + ' if hemostasis permits. This is a calendar-day schedule, not a fixed number of skipped doses or exactly 24/48 clock hours. Applies to typical elective apixaban/rivaroxaban patients with CrCl ≥30; edoxaban is a guideline extrapolation, not a PAUSE cohort. For advanced renal dysfunction, unusual thrombotic risk, urgent surgery or interacting drugs, individualize with the anticoagulation team.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022; JAMA 2024 review.'});
     }
     rec({tone:'warn', label:'Neuraxial / deep plexus blocks', main:'Separate ASRA 5th edition timing applies; do not use the surgical hold schedule',
       cite:'ASRA 2025 (doi:10.1136/rapm-2024-105766).', related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
@@ -2861,8 +2861,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else {
       rec({tone:'warn', label:'PAUSE calendar-day schedule',
         main:renal === 'moderate' ? 'Low/moderate: omit 2 preceding days · High: omit 4 preceding days' : 'Low/moderate: omit 1 preceding day · High: omit 2 preceding days',
-        detail:'Also omit doses on procedure day before surgery. Resume about 24 h after low/moderate or 48–72 h after high bleeding risk surgery once hemostasis permits. Minimal-risk procedures may only need omission of one dose or continuation under procedure-specific guidance. Neuraxial/deep blocks require separate ASRA timing.',
-        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022.',
+        detail:'Also omit doses on procedure day before surgery. Resume at least 24 h after low/moderate or 48–72 h after high bleeding risk surgery once hemostasis permits. Minimal-risk procedures may only need omission of one dose or continuation under procedure-specific guidance. Neuraxial/deep blocks require separate ASRA timing.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022.',
         related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     }
   }
@@ -2871,7 +2871,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
       main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
-      detail:'Most patients\' INR will fall below 1.5 by 5 days. Check the INR the day before if you can. Giving vitamin K for a mildly high INR is usually the surgeon\'s call, and it is not routine. If a block is planned, speak up early: the INR has to be in the normal range first. Recheck it after any vitamin K.',
+      detail:'Most patients\' INR will fall below 1.5 by 5 days; about 1 in 14 will not. Older patients, very low warfarin doses, a higher INR target or a starting INR above 3.5 may need longer. Checking the INR the day before is most useful in them, or before a block. If it is still above 1.5 a day or two before, vitamin K is not routine: the guideline advises against it as a habit, and it is usually the surgeon\'s call. If a block is planned, speak up early: the INR has to be in the normal range first. Recheck it after any vitamin K.',
       cite:'ACCP 2022.',
       related:[
         {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}
@@ -2882,7 +2882,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'BRIDGE trial NEJM 2015.'});
     rec({tone:'warn', label:'Consider bridging only for very high thrombotic risk',
       main:'Decide with the prescriber',
-      detail:'<ul><li>Mechanical valve: mitral with a risk factor, older-generation valve, or a clot in the last 3 months</li><li>AF: stroke or TIA in the last 3 months, or CHA2DS2-VASc 7 or higher</li><li>VTE in the last 3 months, or severe thrombophilia</li></ul><strong>How:</strong> last LMWH dose about 24 hours before surgery, at half the total daily dose. Restart full dose about 24 hours after low or moderate bleeding-risk surgery, 48–72 hours after high. Restart warfarin within 24 hours.',
+      detail:'<ul><li>Mechanical valve: mitral with a risk factor, older-generation valve, or a stroke, TIA or embolus in the last 3 months</li><li>AF: stroke or TIA in the last 3 months, CHA2DS2-VASc 7 or higher, or rheumatic valve disease</li><li>VTE in the last 3 months, severe thrombophilia, antiphospholipid antibodies, or some active cancers</li><li>Any of these: a stroke around a past surgery</li></ul><strong>How:</strong> last LMWH dose about 24 hours before surgery, at half the total daily dose. Restart full dose at least 24 hours after low or moderate bleeding-risk surgery, 48–72 hours after high. Restart warfarin within 24 hours.',
       cite:'ACCP 2022.'});
     rec({tone:'info', label:'Mechanical valves — recent guidance is more permissive',
       main:'Modern bileaflet aortic valves often don\'t need bridging if no other risk factors',
@@ -2903,7 +2903,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (type === 'therapeutic') {
       rec({tone:'warn', label:'Hold 24 h before surgery',
         main:'Last therapeutic dose at least 24 h before surgery',
-        detail:'Reduce dose to half on the day before if BID. Resume therapeutic dose 24-72 h post-op based on bleeding risk.',
+        detail:'The day before, give half the total daily dose: the morning dose only if BID, or about half of a once-daily dose. Resume the therapeutic dose at least 24 h after low or moderate bleeding-risk surgery, 48–72 h after high. Anti-Xa levels are not routine.',
         cite:'ACCP 2022; ASRA 2025.'});
     } else {
       rec({tone:'success', label:'Hold 12 h before surgery',
@@ -2984,14 +2984,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'Warfarin',
       main:'Within 24 hours, at the usual dose',
-      detail:'No loading dose. Full effect takes about 5–7 days.',
+      detail:'No loading dose. Full effect takes about 4–8 days.',
       cite:'ACCP 2022.'});
     rec({tone:'info', label:'DOACs',
-      main:'About 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      main:'At least 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
       detail:'These work within hours, so an early dose is full anticoagulation. Do not use a DOAC in place of warfarin for a mechanical valve.',
       cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022.'});
     rec({tone:'info', label:'LMWH',
-      main:'Full dose: about 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      main:'Full dose: at least 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
       detail:'Low-dose prophylaxis can usually start sooner. Check the neuraxial timing first if there was a block.',
       cite:'ACCP 2022.',
       related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
@@ -4240,7 +4240,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); 2024 AHA/ACC guideline, section 4.2; the vasopressor advice is common practice.'});
     rec({tone:'info', label:'Prescribed stimulants (ADHD)',
       main:'SPAQI: hold amphetamines on the day of surgery',
-      detail:'<ul><li>If it was already taken, that alone is not a reason to cancel. Check pressure and heart rate</li><li>Small case series found no harm in continuing</li></ul>',
+      detail:'<ul><li>If it was already taken, that alone is not a reason to cancel. Check pressure and heart rate</li><li>Small case series found no harm in continuing</li><li>Also hold methylphenidate and atomoxetine that day. Continue guanfacine</li><li>If pressure drops, use phenylephrine or epinephrine. Ephedrine may not work</li></ul>',
       cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/pdf); case series (https://www.researchgate.net/publication/6993099_General_Anesthesia_and_Chronic_Amphetamine_Use_Should_the_Drug_Be_Stopped_Preoperatively).'});
   }
 
@@ -4248,16 +4248,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('MAOIs');
     rec({tone:'success', label:'Continue it, and tell the whole team',
       main:'Take it on the day of surgery, with an MAOI-safe anesthetic',
-      detail:'<ul><li>Stopping risks a relapse of depression</li><li>The alternative is stopping 2 weeks ahead, only with psychiatry</li><li>Applies to phenelzine, tranylcypromine, isocarboxazid and the selegiline patch</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext).'});
+      detail:'<ul><li>Stopping risks a relapse of depression</li><li>The alternative is stopping 10–14 days ahead, only with psychiatry</li><li>Keep the tyramine-free diet up to surgery</li><li>Applies to phenelzine, tranylcypromine, isocarboxazid and the selegiline patch</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
     rec({tone:'danger', label:'Never: serotonergic drugs',
       main:'Meperidine, tramadol, methadone, methylene blue, dextromethorphan',
-      detail:'<ul><li>Risk of fatal serotonin syndrome: agitation, clonus, high temperature, rigidity</li><li>Linezolid is also an MAOI</li><li>SPAQI also lists ondansetron as an interaction. Weigh it, and watch</li><li><strong>Usual choices:</strong> morphine or hydromorphone. Fentanyl is used, carefully. Watch for serotonin toxicity</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); the opioid choices are common practice.'});
+      detail:'<ul><li>Risk of fatal serotonin syndrome: agitation, clonus, high temperature, rigidity</li><li>Linezolid is also an MAOI</li><li>Ondansetron-type drugs are listed as a possible trigger. Weigh it, and watch</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); dextromethorphan from the SPAQI neurologic paper (doi:10.1016/j.mayocp.2021.11.010); linezolid is general knowledge.'});
+    rec({tone:'info', label:'Opioids that can be used',
+      main:'SPAQI: morphine, fentanyl, alfentanil, remifentanil',
+      detail:'<ul><li>Use less and titrate. MAOIs can raise opioid levels and cause oversedation</li><li>Rare serotonin reactions with fentanyl are reported, so still watch</li><li>Hydromorphone is a morphine derivative and is commonly used</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the hydromorphone line is common practice.'});
     rec({tone:'danger', label:'Never: ephedrine',
       main:'Severe hypertension',
-      detail:'<ul><li>Same for cocaine and amphetamines</li><li><strong>Low pressure:</strong> phenylephrine or norepinephrine. Start with small doses and titrate</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the vasopressor advice is common practice.'});
+      detail:'<ul><li>Same for cocaine and amphetamines</li><li><strong>Avoid ketamine and pancuronium</strong></li><li><strong>Epinephrine in local anesthetic</strong> can cause an exaggerated rise in pressure. That includes an epidural test dose</li><li><strong>Low pressure:</strong> a direct drug. Phenylephrine in small steps, or norepinephrine</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the test dose and norepinephrine points are common practice.'});
+    rec({tone:'info', label:'The rest of the anesthetic',
+      main:'Spinal and epidural are not contraindicated',
+      detail:'<ul><li>Propofol and volatile agents are fine</li><li>Rocuronium and the other nondepolarizers are fine, except pancuronium</li><li><strong>Phenelzine</strong> can prolong succinylcholine</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
   }
 
   function renderLithium() {
@@ -4280,16 +4288,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Serotonergic agents');
     rec({tone:'success', label:'SSRIs and SNRIs',
       main:'Continue, including the day of surgery',
-      detail:'<ul><li>Stopping causes withdrawal and relapse</li><li>They slightly raise bleeding risk, more so with an NSAID or antiplatelet</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the bleeding line is general knowledge.'});
+      detail:'<ul><li>Stopping causes withdrawal and relapse</li><li><strong>Bleeding:</strong> more transfusion in orthopedic surgery and more hematomas in breast surgery. Worse with an NSAID or blood thinner. Heart bypass studies mostly showed no increase</li><li><strong>Pain:</strong> some SSRIs block the step that activates codeine, oxycodone and hydrocodone. Morphine, hydromorphone or fentanyl work better</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
     rec({tone:'danger', label:'Methylene blue',
       main:'Do not give it with these drugs',
       detail:'It acts as an MAOI. The boxed warning names SSRIs, SNRIs, MAOIs and opioids.',
       cite:'Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf).'});
     rec({tone:'warn', label:'Other drugs that add up',
-      main:'Avoid tramadol and meperidine. Think twice about linezolid',
-      detail:'<ul><li>Usual doses of fentanyl and ondansetron are widely used. Know the signs</li><li><strong>Signs:</strong> agitation, clonus, sweating, high temperature. Can look like malignant hyperthermia</li><li><strong>Treat:</strong> stop the drugs, benzodiazepine, cool, support. Call poison control: 1-800-222-1222</li></ul>',
-      cite:'Common practice, not from a guideline.'});
+      main:'Avoid tramadol, meperidine and methadone. Think twice about linezolid',
+      detail:'<ul><li>SPAQI also lists ondansetron. Usual doses of fentanyl and ondansetron are widely used. Know the signs</li><li><strong>Signs:</strong> agitation, clonus, sweating, diarrhea, high temperature. Clonus and gut symptoms point away from neuroleptic malignant syndrome. Can look like malignant hyperthermia</li><li><strong>Treat:</strong> stop the drugs, benzodiazepine, cool, support. Cyproheptadine is the antidote, by mouth or tube. Call poison control: 1-800-222-1222</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the usual-dose, benzodiazepine, linezolid and route lines are common practice.'});
   }
   // ============ IMPLANTED DEVICES ============
   function renderDevicesRoot() {
@@ -4633,6 +4641,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Beta blockers', onClick:()=>go('Beta','t',renderBeta)},
       {title:'Statins', onClick:()=>go('Statins','x',renderStatins)},
       {title:'Herbals / supplements', sub:'SPAQI 2021', onClick:()=>go('Herbals','h',renderHerbals)},
+      {title:'Seizure, dementia & psychiatric meds', sub:'SPAQI 2022', onClick:()=>go('NeuroPsych','y',renderNeuroPsych)},
       {title:'Anti-Parkinson meds', onClick:()=>go('Parkinsons','k',renderParkinsons)},
       {title:'Estrogen / OCP / HRT', sub:'VTE balance', onClick:()=>go('Estrogen','e',renderEstrogen)}
     ]));
@@ -4909,25 +4918,57 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   // ============ ANTI-PARKINSON MEDS ============
+  function renderNeuroPsych() {
+    title('Seizure, dementia and psychiatric medicines');
+    rec({tone:'success', label:'Almost all of these: continue',
+      main:'Take them on the day of surgery',
+      detail:'SPAQI consensus. Lithium, stimulants, MAOIs and Parkinson medicines have their own rules.',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).', related:[{label:'Lithium', render:renderLithium}, {label:'Stimulants', render:renderStimulants}, {label:'MAOIs', render:renderMAOIs}, {label:'Parkinson medicines', render:renderParkinsons}, {label:'SSRIs and SNRIs', render:renderSerotonergic}]});
+    rec({tone:'danger', label:'Seizure medicines',
+      main:'Never skip. Plan an IV option if more than one dose will be missed',
+      detail:'<ul><li><strong>Exception:</strong> surgery with brain mapping. Ask the surgeon whether to hold</li><li>IV forms: levetiracetam, lacosamide, valproate, phenytoin or fosphenytoin</li><li>Carbamazepine and phenytoin shorten rocuronium-type block. Monitor and expect to redose</li><li>Valproate can make propofol hit harder</li><li>Topiramate, zonisamide and acetazolamide can cause a metabolic acidosis</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'warn', label:'Dementia: donepezil, rivastigmine, galantamine',
+      main:'Continue, and plan the muscle relaxant',
+      detail:'<ul><li>Succinylcholine can last about 25–30 minutes instead of 10–12</li><li>Neostigmine may not reverse well. Use rocuronium or vecuronium with sugammadex, or cisatracurium</li><li>Can add to bradycardia from beta blockers</li><li>Donepezil takes 2–3 weeks to clear, so skipping one dose gains nothing</li><li>Memantine: continue. Caution with ketamine</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'info', label:'Benzodiazepines taken daily',
+      main:'Continue. Stopping can cause withdrawal and seizures',
+      detail:'Expect extra sedation with opioids, and delirium in older patients. If they cannot take pills, convert to an IV one.',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'info', label:'Antipsychotics',
+      main:'Continue. Stopping can bring back psychosis and worsen confusion after surgery',
+      detail:'<ul><li>Many prolong the QT. Check the ECG, potassium and magnesium, and be careful with ondansetron, droperidol and methadone</li><li>Expect lower pressure and poor temperature control</li><li>No metoclopramide</li><li>Rigid, hot and confused: think neuroleptic malignant syndrome</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); droperidol is general knowledge.'});
+    rec({tone:'info', label:'Tricyclics, trazodone, mirtazapine, bupropion',
+      main:'Continue',
+      detail:'<ul><li><strong>Tricyclics:</strong> ECG first. Avoid ephedrine and be careful with ketamine. Norepinephrine is the first choice for low pressure. Start low</li><li><strong>Trazodone, mirtazapine:</strong> QT and serotonin cautions, as for SSRIs</li><li><strong>Bupropion:</strong> lowers the seizure threshold</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
+    rec({tone:'info', label:'MS and myasthenia medicines',
+      main:'Continue',
+      detail:'<ul><li><strong>Pyridostigmine:</strong> take it that day. Succinylcholine lasts longer and neostigmine may not reverse well</li><li><strong>Fingolimod and similar:</strong> heart block with beta or calcium channel blockers, and QT prolongation</li><li><strong>Infusions</strong> such as ocrelizumab or natalizumab: do not interrupt. Some experts avoid the week after a dose and the week before the next. Ask neurology</li><li>Prednisone over 7.5 mg a day for more than 4 weeks: consider a stress dose</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).', related:[{label:'Steroids', render:renderSteroids}]});
+  }
+
   function renderParkinsons() {
     title('Anti-Parkinson medications');
     rec({tone:'danger', label:'Do not miss levodopa',
       main:'Give it on time, including the morning of surgery',
-      detail:'<ul><li>Missed doses cause rigidity, trouble breathing and swallowing, and a crisis like neuroleptic malignant syndrome</li><li>Restart as soon as possible. Use a gastric tube if they cannot swallow</li><li>Long case or long NPO: ask neurology ahead of time. A rotigotine patch is one option</li></ul>',
-      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); Parkinson review (https://www.elsevier.es/en-revista-neurologia-english-edition--495-articulo-perioperative-management-parkinson-s-disease-S217358081200003X); the tube advice is common practice.'});
+      detail:'<ul><li>Missed doses cause rigidity, trouble breathing and swallowing, and a crisis like neuroleptic malignant syndrome (about 4% die with treatment, 20% without)</li><li>Keep the home dose and times. Restart as soon as possible</li><li>Cannot swallow: use a disintegrating tablet (no water needed), or immediate-release tablets crushed down a gastric tube. Do not crush controlled-release</li><li>Long case or long NPO: ask neurology ahead of time. A rotigotine patch is one option</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); Parkinson review (https://www.elsevier.es/en-revista-neurologia-english-edition--495-articulo-perioperative-management-parkinson-s-disease-S217358081200003X).'});
     rec({tone:'success', label:'Other Parkinson medicines',
       main:'SPAQI: continue them all, including the morning of surgery',
-      detail:'<ul><li>Dopamine agonists (ropinirole, pramipexole, rotigotine) and entacapone or tolcapone: continue</li><li><strong>Exception:</strong> awake deep brain stimulator placement. The team usually holds them that day</li></ul>',
+      detail:'<ul><li>Dopamine agonists (ropinirole, pramipexole, rotigotine), entacapone, tolcapone, opicapone, amantadine and benztropine: continue</li><li>Dopamine agonists can cause delirium. Some papers hold them; SPAQI does not</li><li><strong>Entacapone-type drugs:</strong> epinephrine, norepinephrine and dobutamine can hit harder. Start low</li><li><strong>Rotigotine patch:</strong> keep warmers off it. Heat speeds absorption</li><li><strong>Exception:</strong> awake deep brain stimulator placement. They may be held that day. Confirm with the surgeon</li></ul>',
       cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); summary (https://www.pharmacist.com/DesktopModules/EasyDNNNews/DocumentDownload.ashx?portalid=0&moduleid=3675&articleid=1218&documentid=57).'});
     rec({tone:'warn', label:'Selegiline, rasagiline, safinamide (MAO-B)',
       main:'Continue, but use an MAOI-safe anesthetic',
-      detail:'<ul><li>Older advice was to stop them up to 3 weeks before. SPAQI now continues them</li><li>No meperidine, tramadol, methadone or methylene blue</li><li>Avoid ephedrine. Titrate phenylephrine in small doses</li></ul>',
-      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); the drug list follows the MAOI card.',
+      detail:'<ul><li>Older advice was to stop them 1–2 weeks before. SPAQI continues them, and says to warn the whole team</li><li>No meperidine, tramadol, methadone, tapentadol, dextromethorphan, cyclobenzaprine or methylene blue</li><li>Ask about antidepressants. The table lists SSRIs, SNRIs and tricyclics as contraindicated with these drugs</li><li>No ephedrine. Atropine and isoproterenol are also listed as able to cause a hypertensive crisis. Titrate phenylephrine in small doses</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00849-1/fulltext); methylene blue from its label; the phenylephrine line is common practice.',
       related:[{label:'MAOIs', render:renderMAOIs}]});
     rec({tone:'danger', label:'Do not give dopamine blockers',
       main:'Metoclopramide, prochlorperazine, promethazine, droperidol, haloperidol',
-      detail:'They worsen parkinsonism. For nausea use ondansetron, with or without dexamethasone. On an MAO-B drug, weigh ondansetron and watch.',
-      cite:'Common practice, not from a guideline.'});
+      detail:'They worsen parkinsonism. For nausea use ondansetron, with or without dexamethasone. On an MAO-B drug, ondansetron is listed for serotonin syndrome, so weigh it and watch. <strong>Never ondansetron with apomorphine.</strong>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010); droperidol and dexamethasone are common practice; apomorphine US label (https://drugs.com/pro/apokyn.html).'});
   }
 
   // ============ ESTROGEN / OCP / HRT ============
@@ -5152,6 +5193,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('risk-vte', 'VTE risk (Caprini)', renderVTE, ['Risk']);
   registerStep('risk-ponv', 'PONV risk & prophylaxis', renderPONV, ['Risk']);
   registerStep('oth-herbals', 'Herbals / supplements', renderHerbals, ['Other']);
+  registerStep('oth-neuropsych', 'Seizure, dementia & psychiatric meds', renderNeuroPsych, ['Other']);
   registerStep('oth-parkinsons', 'Anti-Parkinson meds', renderParkinsons, ['Other']);
   registerStep('oth-estrogen', 'Estrogen / OCP / HRT', renderEstrogen, ['Other']);
 

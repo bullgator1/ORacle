@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-f905610">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-2212cca">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -5713,7 +5713,7 @@ const PROCEDURES = [
         "For the hypotensive patient: tailor induction and neuromuscular blockade to airway, shock, contraindications and resuscitation. Succinylcholine is contraindicated after the acute phase of major burns, multiple trauma, extensive denervation or upper motor neuron injury (US label); do not use a universal 48-hour safe window. See Burn/SCI references and current product label. Avoid neuraxial in unresolved hypovolemia.",
         "Decompress tamponade; DLT/BB for thoracotomy; damage-control (abbreviated) surgery if unstable.",
         "Permissive (hypotensive) resuscitation: target SBP ~80–90 mmHg until major bleeding is controlled — EXCEPT in TBI, where hypotension worsens outcome (keep normotensive). REBOA can temporize exsanguinating sub-diaphragmatic hemorrhage as a bridge to control. (2023 OA.)",
-        "Chest-trauma specifics: a tracheobronchial injury (usually within 2 cm of the carina) needs lung isolation with the cuff placed DISTAL to the tear; suspect a tension pneumothorax if hypotension/bradycardia follow intubation/PPV (decompress immediately); a hemothorax draining >1500 mL at once or >200 mL/h for 4 h is a surgical indication. (2023 OA.)"
+        "Chest-trauma specifics: a tracheobronchial injury (usually within 2 cm of the carina) needs lung isolation with the cuff placed DISTAL to the tear; suspect a tension pneumothorax if hypotension/bradycardia follow intubation/PPV (decompress immediately); for a hemothorax, ATLS 11 bases the decision to operate on shock and ongoing bleeding, not on a set chest tube output; >1500 mL at once or >200 mL/h for 4 h is the older teaching and still a warning sign."
       ],
       post: [
         "ICU; continued resuscitation/rewarming/coagulation correction; planned re-exploration.",
@@ -5728,7 +5728,7 @@ const PROCEDURES = [
       "**Basilar skull fracture signs: 'raccoon eyes'** (periorbital bruising) and **Battle's sign** (mastoid bruising) — a relative contraindication to nasal tubes/NG (cribriform-plate risk)."
     ]
   },
-    source: "Jaffe 5e (2014), General Surgery §7.14 Trauma, p. 730–751 (tube thoracostomy; ED thoracotomy; neck-trauma exploration; chest trauma — tamponade/great-vessel/tracheobronchial; abdominal trauma — damage control/hepatic-splenic/vascular). Chest-trauma airway/OLV overlaps Thoracic and Cardiovascular sections. Enriched with dated OpenAnesthesia updates: TXA dosing/window (Tranexamic Acid in Trauma, 2026; Trauma-Induced Coagulopathy, 2023), FAST/E-FAST/TEE (Ultrasound in Trauma, 2026), shock induction agents (Anesthesia for Abdominal Trauma, 2023). Permissive-hypotension target (SBP 80–90; normotensive in TBI) and REBOA per OpenAnesthesia (Trauma-Induced Coagulopathy 2023; Anesthesia for Abdominal Trauma 2023). Chest-trauma specifics per OpenAnesthesia 'Anesthesia for Thoracic Trauma' (2023).. Consolidation update: ANECTINE current US prescribing information, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c; label contraindication supersedes universal 48 h cutoff."
+    source: "Jaffe 5e (2014), General Surgery §7.14 Trauma, p. 730–751 (tube thoracostomy; ED thoracotomy; neck-trauma exploration; chest trauma — tamponade/great-vessel/tracheobronchial; abdominal trauma — damage control/hepatic-splenic/vascular). Chest-trauma airway/OLV overlaps Thoracic and Cardiovascular sections. Enriched with dated OpenAnesthesia updates: TXA dosing/window (Tranexamic Acid in Trauma, 2026; Trauma-Induced Coagulopathy, 2023), FAST/E-FAST/TEE (Ultrasound in Trauma, 2026), shock induction agents (Anesthesia for Abdominal Trauma, 2023). Permissive-hypotension target (SBP 80–90; normotensive in TBI) and REBOA per OpenAnesthesia (Trauma-Induced Coagulopathy 2023; Anesthesia for Abdominal Trauma 2023). Chest-trauma specifics per OpenAnesthesia 'Anesthesia for Thoracic Trauma' (2023); hemothorax per ATLS 11th edition course manual, chapter 5. Consolidation update: ANECTINE current US prescribing information, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c; label contraindication supersedes universal 48 h cutoff."
   },
 {
     id: "office-facial-laser-rf",
@@ -6022,8 +6022,8 @@ const PROCEDURES = [
     },
     flags: [
       "**Tension pneumothorax = severe hypotension + hypoxemia with dyspnea/tachypnea/tachycardia — but disconnect the circuit first to exclude autoPEEP; it takes seconds**, especially with apparent bilateral tension PTX (autoPEEP is far more common in the ventilated patient and is fixed by disconnecting the circuit, not by a needle).",
-      "**Adults: 4th/5th intercostal space, just in front of the mid-axillary line.** The 2nd space at the midclavicular line is the accepted alternative, and the usual site in children. Use a long catheter in adults (14 g, about 8 cm); a 5 cm one may not reach. **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
-      "**If the needle fails, or the patient is ventilated and arresting, do a finger thoracostomy** at the same side site if you are trained in it.",
+      "**Adults: 4th/5th intercostal space, just in front of the mid-axillary line.** The 2nd space at the midclavicular line is the accepted alternative, and the usual site in children, though ATLS 11 also accepts the side site, at or just above the inframammary fold. Late pregnancy: go 1–2 spaces higher, or use the 2nd space. Use a long catheter in adults (14 g, about 8 cm); a 5 cm one may not reach. **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
+      "**Finger thoracostomy is an equal first choice if you are trained in it** (ATLS 11), at the same side site. Use it if the needle fails or the patient is ventilated and arresting. Tension can come back after either one, so stay and watch until the chest tube is in.",
       "**This is a temporizing bridge, not the definitive fix** — it converts a tension PTX to a simple PTX. A chest tube must still follow; the catheter may be held in place until the tube is placed.",
       "**Lung ultrasound is >90% sensitive/specific for pneumothorax** and can catch a progressive PTX before it tensions — useful when the diagnosis is uncertain and time allows."
     ],
@@ -6063,7 +6063,7 @@ const PROCEDURES = [
       "**Tension pneumothorax is a clinical diagnosis — don't wait for a film:** **tracheal deviation (away), absent breath sounds, hyperresonance** on the affected side, with hypotension/distended neck veins. Decompress immediately (needle, then chest tube)."
     ]
   },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); needle size and site summary (https://simkit.co/needle-decompression/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); needle size and site summary (https://simkit.co/needle-decompression/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). ATLS 11th edition course manual, chapter 5 (American College of Surgeons)."
   },
   {
     id: "emergency-tube-thoracostomy",
@@ -6082,7 +6082,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Insert within the 'safe triangle' (lateral border of pectoralis major, anterior border of latissimus dorsi, the nipple line) — typically the 4th–5th intercostal space, anterior-to-mid axillary line.** Go just ABOVE the rib to avoid the neurovascular bundle.",
-      "**Size:** about 28–32 Fr for traumatic hemothorax. A 14 Fr pigtail is an option for a simple pneumothorax in a stable patient. Before draining a large hemothorax, have IV access and blood ready.",
+      "**Size (ATLS 11):** a 14 Fr catheter works as well as a larger tube for most pneumothoraces and hemothoraces, with less pain. Massive or tension hemothorax: 24 Fr or larger. Many surgeons still choose 28–32 Fr for traumatic blood. **Drain** a hemothorax over about 300 mL. A symptom-free pneumothorax under 3.5 cm on CT can often be watched, but **positive-pressure ventilation makes that more likely to fail**: ask about a tube before GA. Before draining a large hemothorax, have IV access and blood ready.",
       "**Use finger sweep before inserting the tube** — confirm you're in the pleural space and clear adhesions/lung from the tract; blunt dissection (not the trocar driven blind) avoids visceral injury.",
       "**Chest-tube insertion is genuinely painful** — provide local anesthetic infiltration (and sedation/analgesia if the patient can tolerate it); an awake trauma patient needs real analgesia.",
       "**Connect to an underwater seal/drainage system and confirm position** (swing/bubbling, then chest X-ray); a tube that's subcutaneous or in the fissure won't drain."
@@ -6114,11 +6114,11 @@ const PROCEDURES = [
         "Connect to underwater seal; avoid trocar-driven blind insertion."
       ],
       post: [
-        "Confirm position/function with CXR; manage ongoing output (watch for large hemothorax → OR).",
+        "Confirm position/function with CXR; manage ongoing output (shock or ongoing bleeding → OR).",
         "Ongoing analgesia; monitor for re-expansion pulmonary edema, infection, dislodgement."
       ]
     },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). ATLS 11th edition course manual, chapter 5 (American College of Surgeons)."
   },
   {
     id: "emergency-vascular-access-cutdown-io",
@@ -6309,7 +6309,8 @@ const PROCEDURES = [
     },
     flags: [
       "**Be ready for two opposite catastrophes: vessel rupture (→ acute hemorrhage/↑ICP, reverse heparin with protamine, lower BP) and thromboembolic occlusion (→ stroke, may need induced hypertension).** The interventionalist will call for rapid, large swings in BP and anticoagulation — anticipate them.",
-      "**Stroke thrombectomy (2026 AHA/ASA):** keep BP at or below **180/105** during the case and for 24 h after. Once the vessel is open, do **not** push systolic below **140**; that caused harm. Avoid hypotension at induction. GA or sedation are both acceptable.",
+      "**Stroke thrombectomy (2026 AHA/ASA):** bring BP to **185/110** or below before the case, then keep it at or below **180/105** during and for 24 h after. Once the vessel is open, do **not** push systolic below **140**; that caused harm. The exception is another reason for a lower target, such as a tandem carotid lesion: agree it with the proceduralist. Avoid hypotension at induction. GA and sedation gave similar 90-day outcomes in trials.",
+      "**After alteplase or tenecteplase:** hold off on arterial lines, nasogastric tubes and bladder catheters if you can manage safely without them. Watch for tongue, lip or throat swelling. Larynx, palate or mouth-floor swelling that grows within 30 min may need a tube; awake fiberoptic by mouth is preferred, because a nasal tube can bleed. Stop any alteplase still running and hold ACE inhibitors. **Bleeding in the head:** stop the drug, CT, fibrinogen level, cryoprecipitate 10 units to keep fibrinogen at 150 mg/dL or above, and consider TXA 1 g over 10 min.",
       "**Heparinization is managed to an ACT target intraprocedure** — know the plan, have protamine ready for rupture, and coordinate every anticoagulation change with the proceduralist.",
       "**Immobility is essential during image acquisition/roadmapping** — GA gives a still field for delicate work; if using sedation, the patient must hold still on command. A remote, dark, radiation-exposed environment with limited access to the patient.",
       "**Large iodinated-contrast loads** → watch renal function and contrast reactions; strict neuro checks on emergence (GA can mask a procedural stroke)."
@@ -6338,7 +6339,8 @@ const PROCEDURES = [
       ],
       intra: [
         "Immobility; tight BP control; heparin to ACT with protamine ready; manage rupture/occlusion catastrophes.",
-        "Limit contrast; remote-location monitoring vigilance."
+        "Limit contrast; remote-location monitoring vigilance.",
+        "Stroke: treat glucose above 180 or below 60 mg/dL; tight control (80–130) did not help and caused lows. Treat temperature above 37.5 °C; do not cool below normal. Treat hypoxia; extra oxygen has not clearly helped patients who are not hypoxic, though early thrombectomy trials look promising."
       ],
       post: [
         "Prompt neuro checks; manage BP per lesion treated; ICU for ruptured aneurysm/stroke.",
@@ -8763,7 +8765,7 @@ const PROCEDURES = [
     phases: {
       pre: [
         "Structured bleeding history; medication review; selective labs and VET for high-loss cases. Screen for anemia and treat the cause early (PBM card); Hb <13 g/dL in adult nonpregnant major surgery is a screening definition, not a universal treatment target. IV iron requires iron deficiency and appropriate indication.",
-        "Standardized antithrombotic plan: warfarin stop 5 d; DOAC hold 2–3 d (longer in renal impairment); balance stent/thrombotic risk against bleeding for P2Y12."
+        "Standardized antithrombotic plan: warfarin stop 5 d; DOAC 2 days off before high bleeding-risk surgery (longer in renal impairment or before neuraxial); balance stent/thrombotic risk against bleeding for P2Y12."
       ],
       intra: [
         "High-capacity access, arterial line and point-of-care testing as appropriate; warm patient and blood, restore perfusion, monitor/correct ionized calcium and minimize crystalloid; avoid permissive hypotension with suspected significant TBI.",
@@ -9884,7 +9886,7 @@ const PROCEDURES = [
       "**Aspirin:** continue uninterrupted if **prior coronary/cerebrovascular stent, revascularization, or MI <1 yr**; interrupt ~7 d for stable CAD with no revascularization facing high-bleed surgery; **continue for carotid/vascular surgery and CABG**; resume <24 h. Don't stop dual antiplatelet within **12 months of a stent/MI/stroke** without a specialist.",
       "**P2Y12 hold times: clopidogrel 5 d, ticagrelor 3–5 d, prasugrel 7 d.** For **neuraxial or deep blocks** (ASRA 2025): clopidogrel **5–7 d**, prasugrel **7–10 d**, ticagrelor **5 d**; **superficial blocks can proceed** on antiplatelets.",
       "**Elective noncardiac surgery timing after PCI (2024 AHA/ACC): ≥30 days after a bare-metal stent; ≥6 months after a drug-eluting stent for chronic coronary disease; ≥12 months after a DES for ACS; ≥14 days after balloon angioplasty without a stent.** Time-sensitive surgery may proceed at **3 months** by multidisciplinary decision; **surgery within 30 days of PCI is Class 3 (harm)** (MACE ~10.5% at <30 d vs ~2.8% at 3 mo; MI 7.2% vs 0.5%). **Routine bridging with IV antiplatelets is not recommended** (no proven benefit; reserve for very-high-thrombotic-risk patients after multidisciplinary discussion). Continue aspirin 75–100 mg through surgery whenever possible.",
-      "**Anticoagulants:** DOACs **hold ~2 d**, usually **no bridge**; **warfarin hold 5 d**, bridge with LMWH only for high VTE risk (**CHA₂DS₂-VASc ≥7**, severe thrombophilia, certain mechanical valves). **Hold loop diuretics; continue K-sparing.** Substitute IV/transdermal forms if NPO."
+      "**Anticoagulants:** DOACs: **1 day off before low or moderate bleeding-risk surgery, 2 days off before high** (dabigatran longer if CrCl <50), **no routine bridge**; **warfarin hold 5 d**, bridge with LMWH only for high clot risk (**CHA₂DS₂-VASc ≥7**, severe thrombophilia, certain mechanical valves). **Hold loop diuretics; continue K-sparing.** Substitute IV/transdermal forms if NPO."
     ],
     technique: {
       summary: "Reference card for the continue-vs-hold decision on chronic medications before noncardiac surgery — cardiovascular drugs, antiplatelets, and anticoagulants — with the regional-anesthesia (ASRA) timing. Anchored to the 2024 AHA/ACC perioperative cardiovascular guideline. Reference content (not a Jaffe procedure).",
@@ -9892,7 +9894,7 @@ const PROCEDURES = [
         "Reconcile every chronic medication; the default is to continue cardiovascular optimization unless there is a bleeding, interaction, or fasting reason to hold.",
         "ACEi/ARB: hold ≥24 h in controlled-BP electives (especially hypovolemic, elderly, on multiple antihypertensives, or having neuraxial/blood-loss surgery); continue if HFrEF, uncontrolled HTN, or a short low-risk case — individualize.",
         "Aspirin and P2Y12: decide by surgical bleed risk × thrombotic risk; high-bleed surgery wants no residual effect (4–5 half-lives), minimal-bleed can proceed on therapy; resume both within 24 h when hemostasis allows.",
-        "Warfarin/DOAC: stop by half-life (warfarin 5 d, DOAC ~2 d); bridge only the high-VTE patient; a VTE within 3 months needing urgent surgery is a specialist decision."
+        "Warfarin/DOAC: stop by half-life (warfarin 5 d, DOAC 1–2 d by bleeding risk); bridge only the patient at high clot risk; a VTE within 3 months needing urgent surgery is a specialist decision."
       ]
     },
     physiology: [
@@ -9921,7 +9923,7 @@ const PROCEDURES = [
       pimps: [
         "“Which chronic meds go through the morning of surgery?” → beta-blockers, calcium-channel blockers, statins.",
         "“Induction hypotension resistant to phenylephrine/ephedrine in an ACEi patient — next drug?” → vasopressin.",
-        "“Clopidogrel before a neuraxial?” → hold 7 days (ASRA)."
+        "“Clopidogrel before a neuraxial?” → hold 5–7 days (ASRA 2025)."
       ],
       pearls: [
         "Holding ACEi/ARB trades less intraoperative hypotension for more postoperative hypertension, with no difference in major cardiac events (Stop-or-Not: intraop hypotension 41% held vs 54% continued; SPACE: postop SBP >180 in 24% held vs 12% continued).",
@@ -11446,18 +11448,18 @@ const PROCEDURES = [
       mortality: "Loss of airway control is the most common cause of anesthesia-related maternal mortality"
     },
     flags: [
-      "**Never deny or delay medically necessary surgery for pregnancy** — that harms mother and fetus. **No anesthetic agent in standard use is proven teratogenic at any gestational age**; postpone only truly **elective** surgery (to ~6 weeks postpartum). The **second trimester is preferred** for non-elective cases (lowest preterm-delivery risk).",
+      "**Never deny or delay medically necessary surgery for pregnancy** — that harms mother and fetus. **No anesthetic agent in standard use is proven teratogenic at any gestational age**; postpone only truly **elective** surgery (to ~6 weeks postpartum). The second trimester is often preferred when surgery can safely wait, but ACOG 775 says not to delay necessary surgery in any trimester.",
       "**The airway is the killer.** Difficult intubation and difficult mask ventilation are both increased; **loss of airway control is the leading cause of anesthesia-related maternal death.** Use **video laryngoscopy**, a **downsized ETT**, and **never nasal intubation**; Mallampati is more predictive than in nonpregnant patients and class-IV airways are ~34% more common. From ~18–20 wk, treat as a full stomach (**aspiration prophylaxis, RSI, left uterine displacement**).",
-      "**Protect the fetus by protecting maternal physiology: avoid hypotension, hypoxia, hypercarbia, and hypo-/hyperthermia.** MAC is reduced (sedatives act at lower doses). **Avoid sugammadex in non-emergent pregnancy** (SOAP 2019 — progesterone binding). NSAIDs are avoided after ~32 wk (premature ductus closure); give antenatal corticosteroids for fetal lung maturity once viable, per MFM.",
+      "**Protect the fetus by protecting maternal physiology: avoid hypotension, hypoxia, hypercarbia, and hypo-/hyperthermia.** MAC is reduced (sedatives act at lower doses). **Avoid sugammadex in non-emergent pregnancy** (SOAP 2019 — progesterone binding). **Avoid NSAIDs from 20 weeks** (FDA 2020: fetal kidney injury and low amniotic fluid; ductus closure is the added risk from about 30). Once viable and preterm, ask obstetrics about steroids. **Screen for clot risk** and give prophylaxis to match.",
       "**Get obstetric/neonatal consultation and plan fetal monitoring.** Previable → Doppler FHR before and after; viable → electronic FHR + contraction monitoring before and after; **intraoperative** monitoring only if the fetus is viable, it is feasible, an OB with cesarean privileges is available, the patient has consented to emergency cesarean, and the surgery permits safe interruption."
     ],
     technique: {
       summary: "Reference card for anesthetizing the pregnant patient for non-obstetric surgery — teratogenicity and timing, the maternal physiology to protect, airway/aspiration, drug caveats, and fetal monitoring. Reference content (not a Jaffe procedure).",
       steps: [
-        "Timing: urgent/emergent surgery is never denied; elective surgery waits until ~6 weeks postpartum; non-elective surgery is best in the second trimester. Major organogenesis is complete by ~8 weeks, but neuro/pulmonary development continues.",
+        "Timing: urgent/emergent surgery is never denied; elective surgery waits until ~6 weeks postpartum; necessary surgery goes ahead in any trimester. Major organogenesis is complete by ~8 weeks, but neuro/pulmonary development continues.",
         "Maternal physiology to defend across trimesters: reduced FRC with increased O₂ consumption (fast desaturation), increased CO/HR with decreased SVR, GERD/aspiration risk, and aortocaval compression in later gestation (left uterine displacement).",
         "Airway/aspiration: anticipate difficult airway, VL first, downsized ETT, no nasal route, advanced airway devices ready, aspiration prophylaxis and RSI once the patient is a full stomach.",
-        "Drugs: limited benzodiazepines are acceptable (no cleft-palate link); reduce doses (lower MAC); avoid sugammadex non-emergently (progesterone binding); avoid NSAIDs after ~32 wk; give corticosteroids for fetal lung maturity when viable.",
+        "Drugs: limited benzodiazepines are acceptable (no cleft-palate link); reduce doses (lower MAC); avoid sugammadex non-emergently (progesterone binding); avoid NSAIDs from 20 wk; give corticosteroids for fetal lung maturity when viable.",
         "Fetal monitoring per the viability-based algorithm above, coordinated with obstetrics/neonatology; intraoperative FHR is reserved for the specific viable-fetus criteria and has not been shown to improve outcomes on its own."
       ]
     },
@@ -11477,13 +11479,13 @@ const PROCEDURES = [
         "Left uterine displacement; VL with a downsized ETT (no nasal); RSI; maintain normotension/oxygenation/normocarbia/normothermia; reduced anesthetic doses; avoid sugammadex non-emergently; FHR per algorithm."
       ],
       post: [
-        "Resume fetal monitoring per viability; multimodal analgesia avoiding NSAIDs after ~32 wk; watch for preterm contractions and coordinate ongoing obstetric care."
+        "Resume fetal monitoring per viability; multimodal analgesia, no NSAIDs from 20 wk; VTE prophylaxis by risk; watch for preterm contractions and coordinate ongoing obstetric care."
       ]
     },
     recall: {
       pimps: [
         "“Are anesthetic agents teratogenic at standard doses?” → no agent in standard use is proven teratogenic at any gestational age; don't delay necessary surgery.",
-        "“Preferred timing for non-elective surgery in pregnancy?” → the second trimester (lowest preterm-delivery risk).",
+        "“Preferred timing for necessary surgery in pregnancy?” → when it is needed, in any trimester. The second is often preferred only if waiting is safe.",
         "“Which reversal agent is cautioned against in pregnancy?” → sugammadex non-emergently (SOAP 2019, progesterone binding)."
       ],
       pearls: [
@@ -11492,7 +11494,7 @@ const PROCEDURES = [
         "From mid-pregnancy: full-stomach precautions, RSI, and left uterine displacement."
       ]
     },
-    source: "OpenAnesthesia: 'Nonobstetric Surgery in Pregnancy' (Blair & Daly, 2023-10-16; ACOG Opinion 775, SOAP 2019 sugammadex statement, OAA/DAS obstetric airway guidance). Cross-cutting reference (not a Jaffe procedure)."
+    source: "OpenAnesthesia: 'Nonobstetric Surgery in Pregnancy' (Blair & Daly, 2023-10-16; ACOG Opinion 775, SOAP 2019 sugammadex statement, OAA/DAS obstetric airway guidance). ACOG Committee Opinion 775: https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/04/nonobstetric-surgery-during-pregnancy . FDA NSAID warning: https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic . Cross-cutting reference (not a Jaffe procedure)."
   }
   ,
   {
@@ -14043,12 +14045,12 @@ const PROCEDURES = [
     ebl: "—",
     painScore: "—",
     anesthesia: "Reference (catastrophic obstetric complication)",
-    mortality: "Rare but potentially life-threatening; mortality may be as high as 60%; true incidence unknown"
+    mortality: "Rare but potentially life-threatening; about 20–40% or more die in classic cases (SMFM 2026); older sources say up to 60%. About 2–6 per 100,000 births"
   },
   flags: [
     "**AFE classically presents as the triad of acute respiratory distress, hypotension/hemodynamic instability, and coagulopathy** — most often during labor or the immediate postpartum period. It is a clinical diagnosis with **no definitive test** and nonspecific signs, so early recognition and aggressive resuscitation are crucial for maternal and fetal outcomes. **Patients often present in cardiac arrest.**",
     "AFE is a clinical diagnosis, not a checklist diagnosis. Strict research case-definition criteria are designed for research specificity and must not exclude atypical clinical cases. Consider other causes concurrently and treat immediately.",
-    "**A biphasic cardiovascular response: within the first 30 minutes, then — if the patient survives — left ventricular failure and pulmonary edema.** Survivors of the first phase concomitantly develop DIC and hemorrhage. **AFE may present atypically as DIC and hemorrhage WITHOUT preceding cardiovascular collapse**, so unexplained peripartum coagulopathy should raise suspicion.",
+    "**A biphasic cardiovascular response: pulmonary hypertension and right ventricular failure within the first 30 minutes, then — if the patient survives — left ventricular failure and pulmonary edema.** Survivors of the first phase concomitantly develop DIC and hemorrhage. **AFE may present atypically as DIC and hemorrhage WITHOUT preceding cardiovascular collapse**, so unexplained peripartum coagulopathy should raise suspicion.",
     "**Treatment is largely supportive — cardiovascular support, treatment of hypoxemia, and aggressive management of hemorrhage/coagulopathy.** For acute RV failure: vasopressors (norepinephrine), inotropes (milrinone or dobutamine), pulmonary vasodilators (inhaled nitric oxide or epoprostenol), and **avoidance of excessive fluid**. If unstable or prolonged CPR despite interventions, **consider ECMO.**"
   ],
   technique: {
@@ -14057,7 +14059,7 @@ const PROCEDURES = [
       "Suspect AFE with unexplained sudden cardiorespiratory compromise or severe coagulopathy during labor or the peripartum period; resuscitate immediately while evaluating alternative causes.",
       "Anticipate cardiac arrest; initiate maternal resuscitation/ACLS adapted for pregnancy and prepare for the biphasic course (early collapse, then LV failure and pulmonary edema).",
       "For acute RV failure: norepinephrine (vasopressor), milrinone or dobutamine (inotrope), inhaled nitric oxide or epoprostenol (pulmonary vasodilator); avoid excessive fluid administration.",
-      "Aggressively manage DIC/hemorrhage — amniotic fluid contains tissue factor that binds factor VII and activates the cascade, with coagulopathy from both consumption and hyperfibrinolysis; resuscitate with blood products (RBC, FFP).",
+      "Aggressively manage DIC/hemorrhage — amniotic fluid contains tissue factor that binds factor VII and activates the cascade, with coagulopathy from both consumption and hyperfibrinolysis; resuscitate with blood products. Cryoprecipitate is preferred over plasma, to limit volume.",
       "If hemodynamically unstable or requiring prolonged CPR despite interventions, consider ECMO.",
       "Keep a broad differential (signs are nonspecific) and focus on optimizing both maternal and fetal well-being."
     ]
@@ -14086,7 +14088,7 @@ const PROCEDURES = [
       "Note that AFE can present atypically as DIC and hemorrhage without preceding cardiovascular collapse — keep it on the differential for unexplained peripartum coagulopathy."
     ]
   },
-  source: "SMFM Clinical Guideline No. 9: Amniotic fluid embolism: diagnosis and management (2016, reaffirmed 2024; doi:10.1016/j.ajog.2016.03.012); SMFM checklist for initial management of amniotic fluid embolism, 2021 (doi:10.1016/j.ajog.2021.01.001), replaced by the 2026 update (https://publications.smfm.org/publications/636-society-for-maternal-fetal-medicine-special-statement-checklist/)."
+  source: "SMFM Clinical Guideline No. 9: Amniotic fluid embolism: diagnosis and management (2016, reaffirmed 2024; doi:10.1016/j.ajog.2016.03.012); SMFM checklist for initial management of amniotic fluid embolism, 2021 (doi:10.1016/j.ajog.2021.01.001), replaced by the 2026 update, corrected September 2026 (https://pmc.ncbi.nlm.nih.gov/articles/PMC13591988/)."
 },
 {
   id: "anesthesia-essentials-awake-fiberoptic",
