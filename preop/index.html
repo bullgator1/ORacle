@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-2641167">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-396220e">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4240,7 +4240,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'2027 ASA preoperative advisory (doi:10.1097/ALN.0000000000006371); 2024 AHA/ACC guideline, section 4.2; the vasopressor advice is common practice.'});
     rec({tone:'info', label:'Prescribed stimulants (ADHD)',
       main:'SPAQI: hold amphetamines on the day of surgery',
-      detail:'<ul><li>If it was already taken, that alone is not a reason to cancel. Check pressure and heart rate</li><li>Small case series found no harm in continuing</li></ul>',
+      detail:'<ul><li>If it was already taken, that alone is not a reason to cancel. Check pressure and heart rate</li><li>Small case series found no harm in continuing</li><li>Also hold methylphenidate and atomoxetine that day. Continue guanfacine</li><li>If pressure drops, use phenylephrine or epinephrine. Ephedrine may not work</li></ul>',
       cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/pdf); case series (https://www.researchgate.net/publication/6993099_General_Anesthesia_and_Chronic_Amphetamine_Use_Should_the_Drug_Be_Stopped_Preoperatively).'});
   }
 
@@ -4248,16 +4248,24 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('MAOIs');
     rec({tone:'success', label:'Continue it, and tell the whole team',
       main:'Take it on the day of surgery, with an MAOI-safe anesthetic',
-      detail:'<ul><li>Stopping risks a relapse of depression</li><li>The alternative is stopping 2 weeks ahead, only with psychiatry</li><li>Applies to phenelzine, tranylcypromine, isocarboxazid and the selegiline patch</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext).'});
+      detail:'<ul><li>Stopping risks a relapse of depression</li><li>The alternative is stopping 10–14 days ahead, only with psychiatry</li><li>Keep the tyramine-free diet up to surgery</li><li>Applies to phenelzine, tranylcypromine, isocarboxazid and the selegiline patch</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
     rec({tone:'danger', label:'Never: serotonergic drugs',
       main:'Meperidine, tramadol, methadone, methylene blue, dextromethorphan',
-      detail:'<ul><li>Risk of fatal serotonin syndrome: agitation, clonus, high temperature, rigidity</li><li>Linezolid is also an MAOI</li><li>SPAQI also lists ondansetron as an interaction. Weigh it, and watch</li><li><strong>Usual choices:</strong> morphine or hydromorphone. Fentanyl is used, carefully. Watch for serotonin toxicity</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); the opioid choices are common practice.'});
+      detail:'<ul><li>Risk of fatal serotonin syndrome: agitation, clonus, high temperature, rigidity</li><li>Linezolid is also an MAOI</li><li>Ondansetron-type drugs are listed as a possible trigger. Weigh it, and watch</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf); dextromethorphan from the SPAQI neurologic paper (doi:10.1016/j.mayocp.2021.11.010); linezolid is general knowledge.'});
+    rec({tone:'info', label:'Opioids that can be used',
+      main:'SPAQI: morphine, fentanyl, alfentanil, remifentanil',
+      detail:'<ul><li>Use less and titrate. MAOIs can raise opioid levels and cause oversedation</li><li>Rare serotonin reactions with fentanyl are reported, so still watch</li><li>Hydromorphone is a morphine derivative and is commonly used</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the hydromorphone line is common practice.'});
     rec({tone:'danger', label:'Never: ephedrine',
       main:'Severe hypertension',
-      detail:'<ul><li>Same for cocaine and amphetamines</li><li><strong>Low pressure:</strong> phenylephrine or norepinephrine. Start with small doses and titrate</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the vasopressor advice is common practice.'});
+      detail:'<ul><li>Same for cocaine and amphetamines</li><li><strong>Avoid ketamine and pancuronium</strong></li><li><strong>Epinephrine in local anesthetic</strong> can cause an exaggerated rise in pressure. That includes an epidural test dose</li><li><strong>Low pressure:</strong> a direct drug. Phenylephrine in small steps, or norepinephrine</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the test dose and norepinephrine points are common practice.'});
+    rec({tone:'info', label:'The rest of the anesthetic',
+      main:'Spinal and epidural are not contraindicated',
+      detail:'<ul><li>Propofol and volatile agents are fine</li><li>Rocuronium and the other nondepolarizers are fine, except pancuronium</li><li><strong>Phenelzine</strong> can prolong succinylcholine</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
   }
 
   function renderLithium() {
@@ -4280,16 +4288,16 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Serotonergic agents');
     rec({tone:'success', label:'SSRIs and SNRIs',
       main:'Continue, including the day of surgery',
-      detail:'<ul><li>Stopping causes withdrawal and relapse</li><li>They slightly raise bleeding risk, more so with an NSAID or antiplatelet</li></ul>',
-      cite:'SPAQI psychiatric medicines 2022 (https://www.mayoclinicproceedings.org/article/S0025-6196(21)00850-8/fulltext); the bleeding line is general knowledge.'});
+      detail:'<ul><li>Stopping causes withdrawal and relapse</li><li><strong>Bleeding:</strong> more transfusion in orthopedic surgery and more hematomas in breast surgery. Worse with an NSAID or blood thinner. Heart bypass studies mostly showed no increase</li><li><strong>Pain:</strong> some SSRIs block the step that activates codeine, oxycodone and hydrocodone. Morphine, hydromorphone or fentanyl work better</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
     rec({tone:'danger', label:'Methylene blue',
       main:'Do not give it with these drugs',
       detail:'It acts as an MAOI. The boxed warning names SSRIs, SNRIs, MAOIs and opioids.',
       cite:'Methylene blue label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/204630Orig1s023correctedlbl.pdf).'});
     rec({tone:'warn', label:'Other drugs that add up',
-      main:'Avoid tramadol and meperidine. Think twice about linezolid',
-      detail:'<ul><li>Usual doses of fentanyl and ondansetron are widely used. Know the signs</li><li><strong>Signs:</strong> agitation, clonus, sweating, high temperature. Can look like malignant hyperthermia</li><li><strong>Treat:</strong> stop the drugs, benzodiazepine, cool, support. Call poison control: 1-800-222-1222</li></ul>',
-      cite:'Common practice, not from a guideline.'});
+      main:'Avoid tramadol, meperidine and methadone. Think twice about linezolid',
+      detail:'<ul><li>SPAQI also lists ondansetron. Usual doses of fentanyl and ondansetron are widely used. Know the signs</li><li><strong>Signs:</strong> agitation, clonus, sweating, diarrhea, high temperature. Clonus and gut symptoms point away from neuroleptic malignant syndrome. Can look like malignant hyperthermia</li><li><strong>Treat:</strong> stop the drugs, benzodiazepine, cool, support. Cyproheptadine is the antidote, by mouth or tube. Call poison control: 1-800-222-1222</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); the usual-dose, benzodiazepine, linezolid and route lines are common practice.'});
   }
   // ============ IMPLANTED DEVICES ============
   function renderDevicesRoot() {
@@ -4633,6 +4641,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       {title:'Beta blockers', onClick:()=>go('Beta','t',renderBeta)},
       {title:'Statins', onClick:()=>go('Statins','x',renderStatins)},
       {title:'Herbals / supplements', sub:'SPAQI 2021', onClick:()=>go('Herbals','h',renderHerbals)},
+      {title:'Seizure, dementia & psychiatric meds', sub:'SPAQI 2022', onClick:()=>go('NeuroPsych','y',renderNeuroPsych)},
       {title:'Anti-Parkinson meds', onClick:()=>go('Parkinsons','k',renderParkinsons)},
       {title:'Estrogen / OCP / HRT', sub:'VTE balance', onClick:()=>go('Estrogen','e',renderEstrogen)}
     ]));
@@ -4909,6 +4918,38 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   }
 
   // ============ ANTI-PARKINSON MEDS ============
+  function renderNeuroPsych() {
+    title('Seizure, dementia and psychiatric medicines');
+    rec({tone:'success', label:'Almost all of these: continue',
+      main:'Take them on the day of surgery',
+      detail:'SPAQI consensus. Lithium, stimulants, MAOIs and Parkinson medicines have their own rules.',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).', related:[{label:'Lithium', render:renderLithium}, {label:'Stimulants', render:renderStimulants}, {label:'MAOIs', render:renderMAOIs}, {label:'Parkinson medicines', render:renderParkinsons}, {label:'SSRIs and SNRIs', render:renderSerotonergic}]});
+    rec({tone:'danger', label:'Seizure medicines',
+      main:'Never skip. Plan an IV option if more than one dose will be missed',
+      detail:'<ul><li><strong>Exception:</strong> surgery with brain mapping. Ask the surgeon whether to hold</li><li>IV forms: levetiracetam, lacosamide, valproate, phenytoin or fosphenytoin</li><li>Carbamazepine and phenytoin shorten rocuronium-type block. Monitor and expect to redose</li><li>Valproate can make propofol hit harder</li><li>Topiramate, zonisamide and acetazolamide can cause a metabolic acidosis</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'warn', label:'Dementia: donepezil, rivastigmine, galantamine',
+      main:'Continue, and plan the muscle relaxant',
+      detail:'<ul><li>Succinylcholine can last about 25–30 minutes instead of 10–12</li><li>Neostigmine may not reverse well. Use rocuronium or vecuronium with sugammadex, or cisatracurium</li><li>Can add to bradycardia from beta blockers</li><li>Donepezil takes 2–3 weeks to clear, so skipping one dose gains nothing</li><li>Memantine: continue. Caution with ketamine</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'info', label:'Benzodiazepines taken daily',
+      main:'Continue. Stopping can cause withdrawal and seizures',
+      detail:'Expect extra sedation with opioids, and delirium in older patients. If they cannot take pills, convert to an IV one.',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).'});
+    rec({tone:'info', label:'Antipsychotics',
+      main:'Continue. Stopping can bring back psychosis and worsen confusion after surgery',
+      detail:'<ul><li>Many prolong the QT. Check the ECG, potassium and magnesium, and be careful with ondansetron, droperidol and methadone</li><li>Expect lower pressure and poor temperature control</li><li>No metoclopramide</li><li>Rigid, hot and confused: think neuroleptic malignant syndrome</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011); droperidol is general knowledge.'});
+    rec({tone:'info', label:'Tricyclics, trazodone, mirtazapine, bupropion',
+      main:'Continue',
+      detail:'<ul><li><strong>Tricyclics:</strong> ECG first. Avoid ephedrine and be careful with ketamine. Norepinephrine is the first choice for low pressure. Start low</li><li><strong>Trazodone, mirtazapine:</strong> QT and serotonin cautions, as for SSRIs</li><li><strong>Bupropion:</strong> lowers the seizure threshold</li></ul>',
+      cite:'SPAQI psychiatric medicines 2022 (doi:10.1016/j.mayocp.2021.11.011).'});
+    rec({tone:'info', label:'MS and myasthenia medicines',
+      main:'Continue',
+      detail:'<ul><li><strong>Pyridostigmine:</strong> take it that day. Succinylcholine lasts longer and neostigmine may not reverse well</li><li><strong>Fingolimod and similar:</strong> heart block with beta or calcium channel blockers, and QT prolongation</li><li><strong>Infusions</strong> such as ocrelizumab or natalizumab: do not interrupt. Some experts avoid the week after a dose and the week before the next. Ask neurology</li><li>Prednisone over 7.5 mg a day for more than 4 weeks: consider a stress dose</li></ul>',
+      cite:'SPAQI neurologic medicines 2022 (doi:10.1016/j.mayocp.2021.11.010).', related:[{label:'Steroids', render:renderSteroids}]});
+  }
+
   function renderParkinsons() {
     title('Anti-Parkinson medications');
     rec({tone:'danger', label:'Do not miss levodopa',
@@ -5152,6 +5193,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   registerStep('risk-vte', 'VTE risk (Caprini)', renderVTE, ['Risk']);
   registerStep('risk-ponv', 'PONV risk & prophylaxis', renderPONV, ['Risk']);
   registerStep('oth-herbals', 'Herbals / supplements', renderHerbals, ['Other']);
+  registerStep('oth-neuropsych', 'Seizure, dementia & psychiatric meds', renderNeuroPsych, ['Other']);
   registerStep('oth-parkinsons', 'Anti-Parkinson meds', renderParkinsons, ['Other']);
   registerStep('oth-estrogen', 'Estrogen / OCP / HRT', renderEstrogen, ['Other']);
 
