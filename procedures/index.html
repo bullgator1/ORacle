@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-c138277">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-befdb61">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -5713,7 +5713,7 @@ const PROCEDURES = [
         "For the hypotensive patient: tailor induction and neuromuscular blockade to airway, shock, contraindications and resuscitation. Succinylcholine is contraindicated after the acute phase of major burns, multiple trauma, extensive denervation or upper motor neuron injury (US label); do not use a universal 48-hour safe window. See Burn/SCI references and current product label. Avoid neuraxial in unresolved hypovolemia.",
         "Decompress tamponade; DLT/BB for thoracotomy; damage-control (abbreviated) surgery if unstable.",
         "Permissive (hypotensive) resuscitation: target SBP ~80–90 mmHg until major bleeding is controlled — EXCEPT in TBI, where hypotension worsens outcome (keep normotensive). REBOA can temporize exsanguinating sub-diaphragmatic hemorrhage as a bridge to control. (2023 OA.)",
-        "Chest-trauma specifics: a tracheobronchial injury (usually within 2 cm of the carina) needs lung isolation with the cuff placed DISTAL to the tear; suspect a tension pneumothorax if hypotension/bradycardia follow intubation/PPV (decompress immediately); a hemothorax draining >1500 mL at once or >200 mL/h for 4 h is a surgical indication. (2023 OA.)"
+        "Chest-trauma specifics: a tracheobronchial injury (usually within 2 cm of the carina) needs lung isolation with the cuff placed DISTAL to the tear; suspect a tension pneumothorax if hypotension/bradycardia follow intubation/PPV (decompress immediately); for a hemothorax, ATLS 11 bases the decision to operate on shock and ongoing bleeding, not on a set chest tube output; >1500 mL at once or >200 mL/h for 4 h is the older teaching and still a warning sign."
       ],
       post: [
         "ICU; continued resuscitation/rewarming/coagulation correction; planned re-exploration.",
@@ -5728,7 +5728,7 @@ const PROCEDURES = [
       "**Basilar skull fracture signs: 'raccoon eyes'** (periorbital bruising) and **Battle's sign** (mastoid bruising) — a relative contraindication to nasal tubes/NG (cribriform-plate risk)."
     ]
   },
-    source: "Jaffe 5e (2014), General Surgery §7.14 Trauma, p. 730–751 (tube thoracostomy; ED thoracotomy; neck-trauma exploration; chest trauma — tamponade/great-vessel/tracheobronchial; abdominal trauma — damage control/hepatic-splenic/vascular). Chest-trauma airway/OLV overlaps Thoracic and Cardiovascular sections. Enriched with dated OpenAnesthesia updates: TXA dosing/window (Tranexamic Acid in Trauma, 2026; Trauma-Induced Coagulopathy, 2023), FAST/E-FAST/TEE (Ultrasound in Trauma, 2026), shock induction agents (Anesthesia for Abdominal Trauma, 2023). Permissive-hypotension target (SBP 80–90; normotensive in TBI) and REBOA per OpenAnesthesia (Trauma-Induced Coagulopathy 2023; Anesthesia for Abdominal Trauma 2023). Chest-trauma specifics per OpenAnesthesia 'Anesthesia for Thoracic Trauma' (2023).. Consolidation update: ANECTINE current US prescribing information, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c; label contraindication supersedes universal 48 h cutoff."
+    source: "Jaffe 5e (2014), General Surgery §7.14 Trauma, p. 730–751 (tube thoracostomy; ED thoracotomy; neck-trauma exploration; chest trauma — tamponade/great-vessel/tracheobronchial; abdominal trauma — damage control/hepatic-splenic/vascular). Chest-trauma airway/OLV overlaps Thoracic and Cardiovascular sections. Enriched with dated OpenAnesthesia updates: TXA dosing/window (Tranexamic Acid in Trauma, 2026; Trauma-Induced Coagulopathy, 2023), FAST/E-FAST/TEE (Ultrasound in Trauma, 2026), shock induction agents (Anesthesia for Abdominal Trauma, 2023). Permissive-hypotension target (SBP 80–90; normotensive in TBI) and REBOA per OpenAnesthesia (Trauma-Induced Coagulopathy 2023; Anesthesia for Abdominal Trauma 2023). Chest-trauma specifics per OpenAnesthesia 'Anesthesia for Thoracic Trauma' (2023); hemothorax per ATLS 11th edition course manual, chapter 5. Consolidation update: ANECTINE current US prescribing information, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0b990f84-9515-44bd-a97d-a97bbead065c; label contraindication supersedes universal 48 h cutoff."
   },
 {
     id: "office-facial-laser-rf",
@@ -6022,8 +6022,8 @@ const PROCEDURES = [
     },
     flags: [
       "**Tension pneumothorax = severe hypotension + hypoxemia with dyspnea/tachypnea/tachycardia — but disconnect the circuit first to exclude autoPEEP; it takes seconds**, especially with apparent bilateral tension PTX (autoPEEP is far more common in the ventilated patient and is fixed by disconnecting the circuit, not by a needle).",
-      "**Adults: 4th/5th intercostal space, just in front of the mid-axillary line.** The 2nd space at the midclavicular line is the accepted alternative, and the usual site in children. Use a long catheter in adults (14 g, about 8 cm); a 5 cm one may not reach. **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
-      "**If the needle fails, or the patient is ventilated and arresting, do a finger thoracostomy** at the same side site if you are trained in it.",
+      "**Adults: 4th/5th intercostal space, just in front of the mid-axillary line.** The 2nd space at the midclavicular line is the accepted alternative, and the usual site in children, though ATLS 11 also accepts the side site, at or just above the inframammary fold. Late pregnancy: go 1–2 spaces higher, or use the 2nd space. Use a long catheter in adults (14 g, about 8 cm); a 5 cm one may not reach. **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
+      "**Finger thoracostomy is an equal first choice if you are trained in it** (ATLS 11), at the same side site. Use it if the needle fails or the patient is ventilated and arresting. Tension can come back after either one, so stay and watch until the chest tube is in.",
       "**This is a temporizing bridge, not the definitive fix** — it converts a tension PTX to a simple PTX. A chest tube must still follow; the catheter may be held in place until the tube is placed.",
       "**Lung ultrasound is >90% sensitive/specific for pneumothorax** and can catch a progressive PTX before it tensions — useful when the diagnosis is uncertain and time allows."
     ],
@@ -6063,7 +6063,7 @@ const PROCEDURES = [
       "**Tension pneumothorax is a clinical diagnosis — don't wait for a film:** **tracheal deviation (away), absent breath sounds, hyperresonance** on the affected side, with hypotension/distended neck veins. Decompress immediately (needle, then chest tube)."
     ]
   },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); needle size and site summary (https://simkit.co/needle-decompression/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); needle size and site summary (https://simkit.co/needle-decompression/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). ATLS 11th edition course manual, chapter 5 (American College of Surgeons)."
   },
   {
     id: "emergency-tube-thoracostomy",
@@ -6082,7 +6082,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Insert within the 'safe triangle' (lateral border of pectoralis major, anterior border of latissimus dorsi, the nipple line) — typically the 4th–5th intercostal space, anterior-to-mid axillary line.** Go just ABOVE the rib to avoid the neurovascular bundle.",
-      "**Size:** about 28–32 Fr for traumatic hemothorax. A 14 Fr pigtail is an option for a simple pneumothorax in a stable patient. Before draining a large hemothorax, have IV access and blood ready.",
+      "**Size (ATLS 11):** a 14 Fr catheter works as well as a larger tube for most pneumothoraces and hemothoraces, with less pain. Massive or tension hemothorax: 24 Fr or larger. Many surgeons still choose 28–32 Fr for traumatic blood. **Drain** a hemothorax over about 300 mL. A symptom-free pneumothorax under 3.5 cm on CT can often be watched, but **positive-pressure ventilation makes that more likely to fail**: ask about a tube before GA. Before draining a large hemothorax, have IV access and blood ready.",
       "**Use finger sweep before inserting the tube** — confirm you're in the pleural space and clear adhesions/lung from the tract; blunt dissection (not the trocar driven blind) avoids visceral injury.",
       "**Chest-tube insertion is genuinely painful** — provide local anesthetic infiltration (and sedation/analgesia if the patient can tolerate it); an awake trauma patient needs real analgesia.",
       "**Connect to an underwater seal/drainage system and confirm position** (swing/bubbling, then chest X-ray); a tube that's subcutaneous or in the fissure won't drain."
@@ -6114,11 +6114,11 @@ const PROCEDURES = [
         "Connect to underwater seal; avoid trocar-driven blind insertion."
       ],
       post: [
-        "Confirm position/function with CXR; manage ongoing output (watch for large hemothorax → OR).",
+        "Confirm position/function with CXR; manage ongoing output (shock or ongoing bleeding → OR).",
         "Ongoing analgesia; monitor for re-expansion pulmonary edema, infection, dislodgement."
       ]
     },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). ATLS 11th edition course manual, chapter 5 (American College of Surgeons)."
   },
   {
     id: "emergency-vascular-access-cutdown-io",
