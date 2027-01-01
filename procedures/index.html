@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-7e9e03a">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-23f99ed">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -11446,18 +11446,18 @@ const PROCEDURES = [
       mortality: "Loss of airway control is the most common cause of anesthesia-related maternal mortality"
     },
     flags: [
-      "**Never deny or delay medically necessary surgery for pregnancy** — that harms mother and fetus. **No anesthetic agent in standard use is proven teratogenic at any gestational age**; postpone only truly **elective** surgery (to ~6 weeks postpartum). The **second trimester is preferred** for non-elective cases (lowest preterm-delivery risk).",
+      "**Never deny or delay medically necessary surgery for pregnancy** — that harms mother and fetus. **No anesthetic agent in standard use is proven teratogenic at any gestational age**; postpone only truly **elective** surgery (to ~6 weeks postpartum). The second trimester is often preferred when surgery can safely wait, but ACOG 775 says not to delay necessary surgery in any trimester.",
       "**The airway is the killer.** Difficult intubation and difficult mask ventilation are both increased; **loss of airway control is the leading cause of anesthesia-related maternal death.** Use **video laryngoscopy**, a **downsized ETT**, and **never nasal intubation**; Mallampati is more predictive than in nonpregnant patients and class-IV airways are ~34% more common. From ~18–20 wk, treat as a full stomach (**aspiration prophylaxis, RSI, left uterine displacement**).",
-      "**Protect the fetus by protecting maternal physiology: avoid hypotension, hypoxia, hypercarbia, and hypo-/hyperthermia.** MAC is reduced (sedatives act at lower doses). **Avoid sugammadex in non-emergent pregnancy** (SOAP 2019 — progesterone binding). NSAIDs are avoided after ~32 wk (premature ductus closure); give antenatal corticosteroids for fetal lung maturity once viable, per MFM.",
+      "**Protect the fetus by protecting maternal physiology: avoid hypotension, hypoxia, hypercarbia, and hypo-/hyperthermia.** MAC is reduced (sedatives act at lower doses). **Avoid sugammadex in non-emergent pregnancy** (SOAP 2019 — progesterone binding). **Avoid NSAIDs from 20 weeks** (FDA 2020: fetal kidney injury and low amniotic fluid; ductus closure is the added risk from about 30). Once viable and preterm, ask obstetrics about steroids. **Screen for clot risk** and give prophylaxis to match.",
       "**Get obstetric/neonatal consultation and plan fetal monitoring.** Previable → Doppler FHR before and after; viable → electronic FHR + contraction monitoring before and after; **intraoperative** monitoring only if the fetus is viable, it is feasible, an OB with cesarean privileges is available, the patient has consented to emergency cesarean, and the surgery permits safe interruption."
     ],
     technique: {
       summary: "Reference card for anesthetizing the pregnant patient for non-obstetric surgery — teratogenicity and timing, the maternal physiology to protect, airway/aspiration, drug caveats, and fetal monitoring. Reference content (not a Jaffe procedure).",
       steps: [
-        "Timing: urgent/emergent surgery is never denied; elective surgery waits until ~6 weeks postpartum; non-elective surgery is best in the second trimester. Major organogenesis is complete by ~8 weeks, but neuro/pulmonary development continues.",
+        "Timing: urgent/emergent surgery is never denied; elective surgery waits until ~6 weeks postpartum; necessary surgery goes ahead in any trimester. Major organogenesis is complete by ~8 weeks, but neuro/pulmonary development continues.",
         "Maternal physiology to defend across trimesters: reduced FRC with increased O₂ consumption (fast desaturation), increased CO/HR with decreased SVR, GERD/aspiration risk, and aortocaval compression in later gestation (left uterine displacement).",
         "Airway/aspiration: anticipate difficult airway, VL first, downsized ETT, no nasal route, advanced airway devices ready, aspiration prophylaxis and RSI once the patient is a full stomach.",
-        "Drugs: limited benzodiazepines are acceptable (no cleft-palate link); reduce doses (lower MAC); avoid sugammadex non-emergently (progesterone binding); avoid NSAIDs after ~32 wk; give corticosteroids for fetal lung maturity when viable.",
+        "Drugs: limited benzodiazepines are acceptable (no cleft-palate link); reduce doses (lower MAC); avoid sugammadex non-emergently (progesterone binding); avoid NSAIDs from 20 wk; give corticosteroids for fetal lung maturity when viable.",
         "Fetal monitoring per the viability-based algorithm above, coordinated with obstetrics/neonatology; intraoperative FHR is reserved for the specific viable-fetus criteria and has not been shown to improve outcomes on its own."
       ]
     },
@@ -11477,13 +11477,13 @@ const PROCEDURES = [
         "Left uterine displacement; VL with a downsized ETT (no nasal); RSI; maintain normotension/oxygenation/normocarbia/normothermia; reduced anesthetic doses; avoid sugammadex non-emergently; FHR per algorithm."
       ],
       post: [
-        "Resume fetal monitoring per viability; multimodal analgesia avoiding NSAIDs after ~32 wk; watch for preterm contractions and coordinate ongoing obstetric care."
+        "Resume fetal monitoring per viability; multimodal analgesia, no NSAIDs from 20 wk; VTE prophylaxis by risk; watch for preterm contractions and coordinate ongoing obstetric care."
       ]
     },
     recall: {
       pimps: [
         "“Are anesthetic agents teratogenic at standard doses?” → no agent in standard use is proven teratogenic at any gestational age; don't delay necessary surgery.",
-        "“Preferred timing for non-elective surgery in pregnancy?” → the second trimester (lowest preterm-delivery risk).",
+        "“Preferred timing for necessary surgery in pregnancy?” → when it is needed, in any trimester. The second is often preferred only if waiting is safe.",
         "“Which reversal agent is cautioned against in pregnancy?” → sugammadex non-emergently (SOAP 2019, progesterone binding)."
       ],
       pearls: [
@@ -11492,7 +11492,7 @@ const PROCEDURES = [
         "From mid-pregnancy: full-stomach precautions, RSI, and left uterine displacement."
       ]
     },
-    source: "OpenAnesthesia: 'Nonobstetric Surgery in Pregnancy' (Blair & Daly, 2023-10-16; ACOG Opinion 775, SOAP 2019 sugammadex statement, OAA/DAS obstetric airway guidance). Cross-cutting reference (not a Jaffe procedure)."
+    source: "OpenAnesthesia: 'Nonobstetric Surgery in Pregnancy' (Blair & Daly, 2023-10-16; ACOG Opinion 775, SOAP 2019 sugammadex statement, OAA/DAS obstetric airway guidance). ACOG Committee Opinion 775: https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2019/04/nonobstetric-surgery-during-pregnancy . FDA NSAID warning: https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic . Cross-cutting reference (not a Jaffe procedure)."
   }
   ,
   {
