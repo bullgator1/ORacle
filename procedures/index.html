@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-d3e49a5">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-6a78be4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -1649,17 +1649,17 @@ const PROCEDURES = [
       mortality: "Procedure-dependent"
     },
     flags: [
-      "**Anticoagulate before cannulation and verify it.** Baseline ACT (normal **90–130 sec**), heparin **3 mg (~300 U)/kg**, recheck ACT 3 min later — must be **>400 sec** before bypass; recheck **q20–30 min** on pump, add heparin 5000–10,000 U as needed.",
-      "**Going on and coming off bypass are the dangerous moments.** Stop ventilation only when there's no pulmonary blood flow; withdraw the PA catheter 4–5 cm; assess **pupils** (unilateral dilation = innominate malperfusion). Rewarm to **≥36°C** before weaning.",
-      "**Reverse with protamine 1–1.3 mg/100 U heparin, given slowly over 10–20 min** — fast push → hypotension, pulmonary HTN, true allergy; confirm ACT back to baseline (90–130).",
+      "**Anticoagulate before cannulation and verify it.** Baseline ACT (normal **90–130 sec**), heparin **3 mg (~300 U)/kg**, recheck ACT 3 min later — aim for **>480 sec** before bypass (2024 European guideline; older teaching was >400); recheck **q20–30 min** on pump, add heparin 5000–10,000 U as needed.",
+      "**Going on and coming off bypass are the dangerous moments.** Stop ventilation only when there's no pulmonary blood flow; withdraw the PA catheter 4–5 cm; assess **pupils** (unilateral dilation = innominate malperfusion). Rewarm to **≥36°C** before weaning, with arterial outlet blood never above **37°C**.",
+      "**Reverse with protamine, less than 1 mg per 100 U heparin, slowly over 10–20 min** (2024 European guideline; older range 1–1.3; too much protamine adds to bleeding) — fast push → hypotension, pulmonary HTN, true allergy; confirm ACT back to baseline (90–130).",
       "**Post-CPB bleeding is common** — rule out surgical cause and inadequate reversal first, then platelets/factors. Antifibrinolytics (aminocaproic acid, tranexamic acid) are routine; **aprotinin carries ↑ CV/renal/CNS risk** and is largely abandoned."
     ],
     technique: {
       summary: "The circuit drains systemic venous blood, oxygenates and rewarms/cools it, and returns it to the aorta, allowing a still bloodless field with the heart arrested by cardioplegia. Communication among surgeon, anesthesiologist, and perfusionist is the safety backbone. This entry is the shared reference for every on-pump cardiac case.",
       steps: [
         "Pre-bypass: baseline ACT, heparinize 300 U/kg, control MAP ~70 for aortic cannulation, inspect arterial line for air.",
-        "On bypass: confirm ACT >400 within 5 min, verify oxygenation (ABG, inline sensors, arterial color), view descending aorta on TEE to exclude dissection.",
-        "Bypass period: flows 1.2–3 L/m²/min, MAP 50–60 (best for cerebral perfusion), α-stat acid-base, Hct ~20 (≥25 preferred), K+ ~4.5, glucose <125–150 (insulin infusion), temp ~28°C, UO >1 mL/kg/h.",
+        "On bypass: confirm ACT >480 within 5 min, verify oxygenation (ABG, inline sensors, arterial color), view descending aorta on TEE to exclude dissection.",
+        "Bypass period: flows 1.2–3 L/m²/min, MAP 50–80, α-stat acid-base, Hct 21–24% acceptable if oxygen delivery is adequate, K+ ~4.5, glucose <125–150 (insulin infusion), temp ~28°C, UO >1 mL/kg/h.",
         "Wean: cross-clamp off ≥30 min, NSR/AV pacing, air maneuvers, gradual volume load, inotropes as needed; return to bypass for distension/dysfunction.",
         "Off bypass: protamine slowly, limit SBP to 120 (aortotomy stress), treat post-CPB coagulopathy by the stepwise table."
       ]
@@ -1671,30 +1671,30 @@ const PROCEDURES = [
     ],
     comorbid: [
       "Whatever the underlying cardiac disease is (ischemic, valvular, aortic) plus its comorbidities — CAD, HTN, diabetes, renal dysfunction.",
-      "Preop antiplatelets/anticoagulants (aspirin, clopidogrel, warfarin) drive bleeding risk — stop or reverse where possible."
+      "Preop antiplatelets/anticoagulants drive bleeding risk. Continue aspirin for CABG. Stop clopidogrel 5 days, ticagrelor 3 days, prasugrel 7 days before elective CABG."
     ],
     phases: {
       pre: [
-        "Coagulation baseline (PT, PTT, platelets); stop/reverse antiplatelets and anticoagulants where feasible.",
+        "Coagulation baseline (PT, PTT, platelets); stop or reverse anticoagulants and P2Y12 inhibitors where feasible; aspirin usually continues for CABG.",
         "Large-bore + central access, arterial line, TEE; confirm blood products available."
       ],
       intra: [
-        "Heparinize and verify ACT >400 before bypass; manage flow/MAP/temp/glucose/Hct per the conduct steps.",
+        "Heparinize and verify ACT >480 before bypass; manage flow/MAP/temp/glucose/Hct per the conduct steps.",
         "Maintain anesthesia/amnesia and relaxation through rewarming to prevent awareness and shivering."
       ],
       post: [
         "Slow protamine reversal, confirm ACT to baseline; limit SBP to 120 to protect the aortotomy.",
-        "**Post-CPB bleeding ladder (Jaffe Table 6.1-3):** rule out surgical cause → more protamine 0.5–1 mg/kg if ACT >150 or aPTT >1.5× control → warm if core <35°C and apply PEEP 5–10 cm H2O → DDAVP 0.3 mcg/kg (prolonged bleeding time) → aminocaproic acid 50 mg/kg then 25 mg/kg/h, or TXA 10 mg/kg then 1 mg/kg/h (elevated D-dimer / teardrop TEG) → platelets 1 U/10 kg (plt <100,000) → FFP 15 mL/kg (PT or aPTT >1.5× control)."
+        "**Post-CPB bleeding ladder (Jaffe Table 6.1-3):** rule out surgical cause → more protamine 0.5–1 mg/kg if ACT >150 or aPTT >1.5× control → warm if core <35°C and apply PEEP 5–10 cm H2O → DDAVP 0.3 mcg/kg (prolonged bleeding time) → aminocaproic acid 50 mg/kg then 25 mg/kg/h, or TXA 10 mg/kg then 1 mg/kg/h (elevated D-dimer / teardrop TEG) → platelets 1 U/10 kg (plt <100,000) → FFP 15 mL/kg (PT or aPTT >1.5× control). Treat bleeding, not numbers: FFP given just to prevent bleeding does not work."
       ]
     },
     caseFlow: [
-      "**Pre-bypass \u2014 heparinize and cannulate:** after sternotomy and heparin, the aorta then right atrium/cava are cannulated; the **ACT must clear ~>400\u2013480 s before going on pump** (the dreaded miss is initiating bypass under-heparinized \u2192 clot in the circuit). Aortic cannulation is hypertension-sensitive \u2014 hold SBP ~100 to avoid dissection.",
+      "**Pre-bypass \u2014 heparinize and cannulate:** after sternotomy and heparin, the aorta then right atrium/cava are cannulated; the **ACT should clear 480 s before going on pump** (the dreaded miss is initiating bypass under-heparinized \u2192 clot in the circuit). Aortic cannulation is hypertension-sensitive \u2014 hold SBP ~100 to avoid dissection.",
       "**On bypass \u2014 the heart is handed off:** the perfusionist takes over the circulation; **stop ventilation at full flow**, expect a non-pulsatile MAP ~50\u201380 and a slack, decompressed heart. Facial swelling, unequal pupils, or a rising CVP = malpositioned cannula, a bogged-down tell.",
       "**Cross-clamp + cardioplegia \u2014 the still, protected heart:** aortic cross-clamp on, cardioplegia arrests the heart \u2014 the surgeon's operating window. Cooling is underway; you are managing anticoagulation, glucose, K+, and hematocrit, not hemodynamics.",
       "**Rewarming + de-airing \u2014 the heart wakes:** as the repair finishes, rewarm to ~36\u201337\u00b0C, resume ventilation, de-air, release the cross-clamp; pace/defibrillate as needed. A heart slow to eject, distending, or needing escalating inotropes warns the separation will be hard.",
       "**Separation + protamine \u2014 the dreaded turn:** wean off pump with TEE for function/de-airing, watching for RV failure and vasoplegia. **Protamine reverses heparin** \u2014 the catastrophe is a protamine reaction (pulmonary hypertension/RV failure/anaphylaxis), so give it slowly. **Runway:** decannulate, hemostasis, sternal closure, ICU intubated."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 348–354 (CPB conduct, anticoagulation, coagulation management). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 348–354 (CPB conduct, anticoagulation, coagulation management). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: 2024 EACTS/EACTAIC/EBCP CPB guidelines https://pmc.ncbi.nlm.nih.gov/articles/PMC11947607/; 2021 ACC/AHA/SCAI coronary revascularization guideline (doi:10.1161/CIR.0000000000001038)."
   },
   {
     id: "cabg",
@@ -1735,7 +1735,8 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Continue beta-blockers/statins; review angiography, LV function, and target vessels.",
+        "Continue aspirin, beta-blockers and statins. Elective: stop clopidogrel 5 days, ticagrelor 3 days, prasugrel 7 days before. Urgent: at least 24 h off clopidogrel or ticagrelor.",
+        "Review angiography, LV function, and target vessels.",
         "Arterial line before induction; large-bore + central access; defib pads on."
       ],
       intra: [
@@ -1748,13 +1749,13 @@ const PROCEDURES = [
       ]
     },
     caseFlow: [
-      "**Harvest + heparinize \u2014 the calm opening:** conduits (LIMA, radial, saphenous vein) are taken while you heparinize to ACT >400\u2013480 s; the LIMA take-down is a long low-stimulation stretch \u2014 watch for hypotension.",
+      "**Harvest + heparinize \u2014 the calm opening:** conduits (LIMA, radial, saphenous vein) are taken while you heparinize to ACT >480 s; the LIMA take-down is a long low-stimulation stretch \u2014 watch for hypotension.",
       "**On pump, cross-clamp, distal anastomoses \u2014 the protected window:** onto CPB with cross-clamp + cardioplegia, then the distal graft-to-coronary sutures on the arrested heart; the perfusionist owns hemodynamics, you own the metabolic/anticoagulation picture.",
       "**Proximals + de-air \u2014 coming back:** a partial-occlusion clamp for the proximal vein-graft aortic anastomoses, rewarming and de-airing, cross-clamp off, the heart restarts (pace/defibrillate).",
       "**Wean off bypass \u2014 the crux:** graft patency and ventricular recovery decide the case \u2014 TEE for a **new wall-motion abnormality** (kinked/occluded graft) and RV function. **Escalating inotropes/pressors, an IABP request, or going back on pump** are the going-long tells.",
       "**Protamine + close \u2014 runway:** reverse heparin slowly (watch the protamine reaction), confirm graft hemostasis, sternal wires, ICU intubated. New ST changes or instability postop point straight back to a graft."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 354–360 (CABG; LV aneurysmectomy; shared anesthetic considerations). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 354–360 (CABG; LV aneurysmectomy; shared anesthetic considerations). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: 2021 ACC/AHA/SCAI coronary revascularization guideline (doi:10.1161/CIR.0000000000001038); 2024 EACTS/EACTAIC/EBCP CPB guidelines https://pmc.ncbi.nlm.nih.gov/articles/PMC11947607/."
   },
   {
     id: "valve-surgery",
@@ -1821,7 +1822,7 @@ const PROCEDURES = [
       "**Wean + TEE assessment \u2014 the crux:** off bypass, **TEE judges the result** \u2014 prosthetic function, a **paravalvular leak**, residual gradient, or SAM after mitral repair/myectomy. A failed wean, new block needing pacing, or a leak sending the team back on pump are the bogged-down signs.",
       "**Protamine + close \u2014 runway:** reverse heparin slowly, hemostasis (coagulopathic after long pump runs), pacing wires, ICU intubated; watch rhythm and the new valve."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 361–375 (aortic valve replacement; mitral repair/replacement; tricuspid repair; septal myectomy/myotomy). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 361–375 (aortic valve replacement; mitral repair/replacement; tricuspid repair; septal myectomy/myotomy). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: ACC/AHA valvular guideline (Otto et al, Circulation 2021); 2025 ESC/EACTS valve guideline (doi:10.1093/eurheartj/ehaf194). Checked against excerpts; no change to the hemodynamic goals."
   },
   {
     id: "pacemaker-icd",
@@ -1834,20 +1835,21 @@ const PROCEDURES = [
       time: "~1 h",
       ebl: "Minimal",
       painScore: "2",
-      anesthesia: "MAC (GA for ICD testing)",
+      anesthesia: "MAC (GA if the ICD is tested)",
       mortality: "0–1%"
     },
     flags: [
       "Patients are here **because their rhythm is unreliable** — have transcutaneous pacing pads and isoproterenol/atropine immediately available; a brady- or tachy-dependent patient can decompensate under sedation.",
-      "**ICD defibrillation-threshold testing induces VF deliberately** — ensure deep enough anesthesia for the shock, external pads ready as backup, and the device confirmed to detect/treat.",
+      "**Ask if the ICD will be tested.** Testing is no longer routine for a first left-sided transvenous ICD. It is still recommended for a subcutaneous ICD, and reasonable for a right-sided ICD or generator change. Do not test with cardiac thrombus, or AF without adequate anticoagulation.",
+      "**Testing induces VF deliberately** — ensure deep enough anesthesia for the shock, external pads ready as backup, and the device confirmed to detect/treat.",
       "Electrocautery can be misinterpreted by an existing device — know the plan for **magnet/reprogramming** and confirm device function before leaving."
     ],
     technique: {
-      summary: "Transvenous leads are placed (subclavian/cephalic) into the right heart under fluoroscopy and connected to a subcutaneous/subpectoral generator; ICDs add defibrillation-threshold testing. Usually MAC with local; brief GA for DFT testing.",
+      summary: "Transvenous leads are placed (subclavian/cephalic) into the right heart under fluoroscopy and connected to a subcutaneous/subpectoral generator; some ICDs are then tested with induced VF. Usually MAC with local; brief GA if testing.",
       steps: [
         "Backup pacing/defibrillation available before sedation; arterial line if hemodynamically fragile.",
         "Sedation titrated to a still, comfortable patient for lead placement.",
-        "For ICD: deepen for VF induction/DFT testing; confirm sensing and successful defibrillation.",
+        "If the ICD is tested: deepen for VF induction; confirm sensing and successful defibrillation.",
         "Verify final device function and interrogate before transport."
       ]
     },
@@ -1857,7 +1859,7 @@ const PROCEDURES = [
     ],
     comorbid: [
       "Usually 50–80 yr, M:F 2:1; ischemic/structural heart disease, heart failure, conduction system disease.",
-      "Often anticoagulated; assess for pocket-hematoma risk."
+      "Often anticoagulated; assess for pocket-hematoma risk. For AF on a DOAC, either continuing or interrupting it is reasonable."
     ],
     phases: {
       pre: [
@@ -1865,7 +1867,7 @@ const PROCEDURES = [
         "Plan for existing-device management with cautery."
       ],
       intra: [
-        "MAC for lead placement; brief GA + readiness for DFT testing (ICD).",
+        "MAC for lead placement; brief GA + external pads if the ICD is tested.",
         "Continuous rhythm monitoring; treat brady/tachy decompensation promptly."
       ],
       post: [
@@ -1873,7 +1875,7 @@ const PROCEDURES = [
         "Low pain; brief observation."
       ]
     },
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 376–379."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 376–379. Updated 12/31/2026 from: 2015 HRS/EHRA/APHRS/SOLAECE ICD testing consensus, recommendation table (https://academic.oup.com/view-large/41612814); SIMPLE trial summary (https://www.acc.org/latest-in-cardiology/clinical-trials/2015/03/04/11/13/simple); 2023 ACC/AHA/ACCP/HRS AF guideline."
   },
   {
     id: "pericardiectomy",
@@ -2067,13 +2069,13 @@ const PROCEDURES = [
       ebl: "Usually <200 mL (more if transaortic)",
       painScore: "2–3 (6–8 transaortic)",
       anesthesia: "GA or MAC (transfemoral)",
-      mortality: "30-day 5–11%; 1-yr 18–27%"
+      mortality: "30-day about 2.2–2.5% (US registry, 2019–2022)"
     },
     flags: [
-      "**This is severe aortic stenosis in a high-risk/inoperable patient** — the AS hemodynamic rules apply throughout (preserve preload, sinus rhythm, afterload; avoid tachycardia/hypotension); arrest is hard to resuscitate until the valve is deployed.",
+      "**This is severe aortic stenosis, now treated at every level of surgical risk** — the AS hemodynamic rules apply throughout (preserve preload, sinus rhythm, afterload; avoid tachycardia/hypotension); arrest is hard to resuscitate until the valve is deployed.",
       "**Rapid ventricular pacing during balloon valvuloplasty/deployment deliberately drops the BP to near-zero** — anticipate it, ensure the heart recovers between runs, and have vasopressors ready.",
       "**Major vascular access complications and annular rupture/tamponade** are the feared events — a right radial arterial line, external defib pads, and surgical/CPB backup should be in place; have blood available.",
-      "Conduction block (new LBBB/complete heart block) is common after deployment — **pacing capability required**."
+      "Conduction block (new LBBB/complete heart block) is common after deployment; about 1 in 10 need a pacemaker — **pacing capability required**."
     ],
     technique: {
       summary: "A bioprosthetic valve mounted on a catheter is delivered (transfemoral, transapical, or transaortic) and deployed within the diseased aortic valve under fluoroscopic/TEE guidance, with rapid ventricular pacing to stabilize the valve during balloon dilation/deployment.",
@@ -2089,7 +2091,7 @@ const PROCEDURES = [
       "Annulus and conduction system are at mechanical risk during deployment."
     ],
     comorbid: [
-      "65–90 yr, M:F 3:2; selected as high/prohibitive surgical risk — frail, multiple comorbidities, prior cardiac surgery.",
+      "65–90 yr, M:F 3:2; once only for high surgical risk; now offered to low-risk patients too. ESC 2025 recommends it from age 70 if anatomy and femoral access suit; US guidance weighs age 65–80 case by case.",
       "Severe AS with CAD, renal dysfunction, PVD (access risk), pulmonary disease."
     ],
     phases: {
@@ -2114,7 +2116,7 @@ const PROCEDURES = [
       "**Cruising vs bogged-down:** prompt BP recovery, good seating, trivial leak = cruising; **failure to recover BP, a new effusion, persistent heart block, or an access bleed** = trouble \u2014 conversion to open/sternotomy is the catastrophe.",
       "**Runway:** access closed (or surgically repaired); many MAC/light-GA cases **extubate on the table or skip intubation**. Watch the groin, telemetry for delayed AV block, and renal function (contrast)."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 394–405 (transcatheter/percutaneous valve procedures; shares port-access considerations). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 394–405 (transcatheter/percutaneous valve procedures; shares port-access considerations). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: 2025 ESC/EACTS valve guideline (doi:10.1093/eurheartj/ehaf194); ACC/AHA valvular guideline (Otto et al, Circulation 2021); STS/ACC TVT registry (PMID 33213729 and doi:10.1001/jamacardio.2024.3453)."
   },
   {
     id: "thoracic-aortic-surgery",
@@ -2200,10 +2202,11 @@ const PROCEDURES = [
       ebl: "Usually minimal (can be 2–3 U)",
       painScore: "3–4",
       anesthesia: "GA, regional, or MAC",
-      mortality: "2–5%"
+      mortality: "Elective EVAR about 1–2%; higher for TEVAR and rupture"
     },
     flags: [
       "**Far less physiologically violent than open repair, but conversion to open (and major hemorrhage) is always possible** — large-bore access, blood available, surgical backup; sudden access-vessel rupture or graft migration can be catastrophic.",
+      "**Ruptured abdominal aneurysm:** EVAR first if anatomy suits, permissive hypotension until control, and consider local anesthesia if the patient tolerates it. Induction can drop the pressure fast.",
       "**Contrast nephropathy** in an often vasculopathic, diabetic, renally-impaired population — hydrate, minimize contrast, monitor UO.",
       "Some deployments need **transient hypotension or rapid pacing** to prevent graft windsock during placement — coordinate with the proceduralist."
     ],
@@ -2241,10 +2244,10 @@ const PROCEDURES = [
     caseFlow: [
       "**Access + positioning \u2014 setup:** femoral (or iliac-conduit) access, the stent-graft advanced over stiff wires under fluoro; access-site bleeding and iliac rupture are the dangers here.",
       "**Precise deployment \u2014 the crux:** the graft must land exactly across the neck without covering key branches; **TEVAR often uses transient hypotension (rapid pacing or adenosine/SNP) to stop the graft 'windsocking'**. Covering the **left subclavian (TEVAR)** or renals/visceral (EVAR) is the malposition dread.",
-      "**Endoleak + spinal cord (TEVAR):** the completion angiogram hunts for an **endoleak**; **TEVAR risks spinal cord ischemia/paraplegia** \u2014 a **CSF drain**, a higher target MAP, and avoiding hypotension are protective. A long, contrast-heavy case with repeated maneuvers = bogged down.",
+      "**Endoleak + spinal cord (TEVAR):** the completion angiogram hunts for an **endoleak**; **TEVAR risks spinal cord ischemia/paraplegia** \u2014 a **CSF drain** in selected high-risk repairs (ESVS 2024 leans toward a drain only if deficits appear for complex abdominal repairs), a higher target MAP, and avoiding hypotension are protective. A long, contrast-heavy case with repeated maneuvers = bogged down.",
       "**Runway:** access closed (often percutaneous), frequently **extubated** \u2014 far gentler than open. Watch the access site, renal function (contrast), and \u2014 after TEVAR \u2014 serial **neuro/leg checks for delayed paraplegia** (raise MAP, drain CSF if it appears)."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.3, p. 412–415 (endovascular stent-grafting; thoracic and abdominal considerations similar). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.3, p. 412–415 (endovascular stent-grafting; thoracic and abdominal considerations similar). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: ESVS 2024 aortic aneurysm guideline (https://esvs.org/wp-content/uploads/2024/02/ESVS-2024-AAA-Guidelines.pdf); SVS guideline summary (https://emedicine.medscape.com/article/1979501-guidelines). The induction warning is common practice."
   },
   {
     id: "peripheral-vascular-surgery",
@@ -2328,8 +2331,9 @@ const PROCEDURES = [
     },
     flags: [
       "**Treat every recipient as a full stomach / emergent case** (organ availability dictates timing) — RSI with strict hemodynamic control in an end-stage heart that tolerates neither tachycardia nor vasodilation.",
-      "**The transplanted heart is denervated:** junctional rhythm is common, and **atropine/neostigmine do NOT change HR** — use **direct-acting** chronotropes/inotropes (isoproterenol 10–75 ng/kg/min, epinephrine, dopamine). Vagal maneuvers and indirect drugs won't work.",
+      "**The transplanted heart is denervated:** junctional rhythm is common, and **atropine does not raise the heart rate**. **Neostigmine usually does little, but severe bradycardia and asystole are reported**, and sugammadex can rarely cause bradycardia too; have epinephrine and pacing ready. For rate, use **direct-acting** chronotropes/inotropes (isoproterenol 10–75 ng/kg/min, epinephrine, dopamine). Vagal maneuvers and indirect drugs won't work.",
       "**Pulmonary HTN with RV failure** is the recipient's and the graft's enemy — avoid hypoxia, hypercarbia, acidosis, and high airway pressures (all raise PVR); have pulmonary vasodilators (inhaled NO/prostacyclin) and RV inotropic support ready.",
+      "**Lung transplant support has moved to VA ECMO.** ISHLT 2022 recommends it over full bypass when support is needed.",
       "**Strict sterility and timed immunosuppression** — methylprednisolone 500 mg IV in the OR after protamine; lung/heart-lung needs **OLV** and a careful reperfusion strategy to avoid graft edema."
     ],
     technique: {
@@ -2370,7 +2374,7 @@ const PROCEDURES = [
       "**Reperfusion + separation \u2014 the crux:** coming off bypass the graft must take over \u2014 the dreaded events are **RV failure** (manage PVR: iNO, milrinone, avoid hypoxia/hypercarbia/acidosis) and **primary graft dysfunction / reperfusion edema** (lung). Escalating inotropes/iNO, a return to bypass, or **ECMO** are the bogged-down tells.",
       "**Runway:** to ICU intubated on tailored inotropes/pulmonary vasodilators and immunosuppression; lung-protective ventilation for lung grafts; watch the denervated heart's rhythm, bleeding (long pump + coagulopathy), and graft function."
     ],
-    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.4, p. 464–478 (heart transplantation; lung and heart/lung transplantation); lung transplant is also covered in Thoracic Surgery §5.0, p. 344 — same anesthetic considerations, kept as this single merged entry. Pediatric variants cross-referenced to p. 1468 (not in this extract). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Cardiovascular Surgery §6.4, p. 464–478 (heart transplantation; lung and heart/lung transplantation); lung transplant is also covered in Thoracic Surgery §5.0, p. 344 — same anesthetic considerations, kept as this single merged entry. Pediatric variants cross-referenced to p. 1468 (not in this extract). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: heart transplant noncardiac surgery review (https://pmc.ncbi.nlm.nih.gov/articles/PMC8253024/); ISHLT 2022 pulmonary hypertension consensus (https://www.ishlt.org/docs/default-source/standards-guidelines/2022_consensus_phandrhfperioperative.pdf)."
   },
 {
     id: "lung-resection",
@@ -2629,7 +2633,8 @@ const PROCEDURES = [
       mortality: "<0.1% (mediastinoscopy)"
     },
     flags: [
-      "**Anterior mediastinal mass can cause CATASTROPHIC airway or cardiovascular collapse on induction** — loss of spontaneous ventilation and muscle tone lets the mass compress the airway, PA, or heart, and the collapse may be unrecoverable. **Maintain spontaneous ventilation; consider awake/upright induction; have rigid bronch and femoral CPB backup.** >50% tracheal compression on CT = high risk.",
+      "**Anterior mediastinal mass can cause CATASTROPHIC airway or cardiovascular collapse on induction** — loss of spontaneous ventilation and muscle tone lets the mass compress the airway, PA, or heart, and the collapse may be unrecoverable. **Traditional plan: keep spontaneous ventilation, consider awake/upright induction, have a rigid bronchoscope and femoral bypass access ready before induction.** >50% tracheal compression on CT = high risk.",
+      "**The evidence has shifted, but not enough to relax.** In a 2022 study of adults with a mediastinal mass, the airway did not narrow with positive pressure or paralysis, and no one collapsed. The authors say this does not prove a standard induction is safe.",
       "**Ask the simple bedside question: can the patient lie flat?** Positional dyspnea, cough, stridor, or SVC syndrome (facial/upper-body edema, distended veins) signals dangerous compression — surgeon may biopsy under local first, or treat with radiation/chemo before any GA.",
       "**Mediastinoscopy compresses the innominate artery** — place the **arterial line / pulse oximeter on the RIGHT** to detect innominate occlusion (otherwise → stroke); risk of massive hemorrhage from great-vessel injury (have blood, large-bore access).",
       "Lung-cancer patients may have **Eaton-Lambert** (relaxant sensitivity); SVC obstruction can raise ICP."
@@ -2676,7 +2681,7 @@ const PROCEDURES = [
       "**The compression crux:** if airway or cardiovascular collapse occurs, **reposition (lateral/prone) immediately** — that, not drugs, is the rescue; femoral-vessel/CPB standby for the highest-risk masses. Mediastinoscopy adds innominate-artery compression — a right-radial line/oximeter reads it.",
       "**Runway:** the risk does not end at the skin — **post-extubation airway collapse** from residual mass effect/edema is real; extubate awake with the rescue position available, watch in a monitored bed.",
     ],
-    source: "Jaffe 5e (2014), Thoracic Surgery §5.0, p. 308–319 (excision of mediastinal tumor; mediastinoscopy). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), Thoracic Surgery §5.0, p. 308–319 (excision of mediastinal tumor; mediastinoscopy). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: Hartigan, Anesthesiology 2022 (doi:10.1097/ALN.0000000000004011); APSF review (https://www.apsf.org/article/anesthetic-considerations-for-the-management-of-patients-with-anterior-mediastinal-mass/)."
   },
   {
     id: "bronchoscopy",
@@ -2990,7 +2995,7 @@ const PROCEDURES = [
     },
     flags: [
       "**The airway is shared with the surgeon and the stimulus is intense but the postop pain is near-zero** — use TIVA (propofol 80–180 + remifentanil 0.1–0.25 mcg/kg/min) with full relaxation; movement/coughing/bucking during endoscopy can be disastrous. Esmolol for breakthrough sympathetic surges (laryngeal/carinal reflexes → severe ↑BP/↑HR; up to 4% myocardial ischemia).",
-      "**LASER airway fire precautions are mandatory:** laser-resistant ETT, **FiO2 ≤0.3** (dilute with air/N2/helium), **avoid N2O**, **methylene-blue-tinged saline in the cuff** (instant leak alert), cuff placed deep. Both O2 and N2O promote combustion.",
+      "**LASER airway fire precautions are mandatory:** laser-resistant ETT, **FiO2 ≤0.3** (dilute with air/N2/helium), **avoid N2O**, **methylene-blue-tinged saline in the cuff** (instant leak alert), cuff placed deep. After lowering the oxygen, **wait a few minutes before the laser fires**. Both O2 and N2O promote combustion.",
       "**A floppy/obstructing supraglottic lesion can completely obstruct after induction** (papillomatosis, epiglottic cancer, large polyps) — surgeon present and ready for rigid bronchoscopy or emergency cricothyrotomy/tracheostomy; stridor at rest implies airway ≤4.5 mm.",
       "Ventilation options when no ETT fits: **jet ventilation** (ensure full chest deflation between puffs; risks barotrauma/pneumothorax) or **intermittent apnea**. With jet ventilation for **laser papilloma** resection, aerosolized **HPV can infect OR staff** — special masks for everyone in the room. Zenker's/obstructing esophageal lesions raise **aspiration risk** (RSI if active reflux; cricoid often ineffective above the cricoid)."
     ],
@@ -3020,7 +3025,7 @@ const PROCEDURES = [
       intra: [
         "TIVA + full relaxation; chosen airway/ventilation mode; esmolol for sympathetic surges.",
         "Laser fire precautions; manage jet-ventilation barotrauma risk; surgeon ready for emergency airway.",
-        "If an airway fire ignites: immediately STOP ventilation and disconnect O2, remove the ETT, and flood the field with saline; then re-establish the airway (mask/re-intubate) and bronchoscope to assess thermal injury. Precautions (FiO2 ≤0.3, no N2O, laser tube, dyed cuff) prevent it; this sequence limits the damage."
+        "If an airway fire ignites: **remove the ETT and stop all airway gases at the same moment**, then flood the field with saline; then re-establish the airway (mask/re-intubate) and bronchoscope to assess thermal injury. Precautions (FiO2 ≤0.3, no N2O, laser tube, dyed cuff) prevent it; this sequence limits the damage."
       ],
       post: [
         "Rapid emergence with intact reflexes; watch for airway edema, bleeding, laryngospasm, and aspiration.",
@@ -3032,7 +3037,7 @@ const PROCEDURES = [
       "**Zenker's diverticulum:** a false pharyngoesophageal (pulsion) diverticulum herniating through **Killian's triangle** at the upper esophageal sphincter → dysphagia, regurgitation of undigested food, halitosis, and a neck mass — a classic aspiration-risk airway. Diagnosis: barium swallow."
     ]
   },
-    source: "Jaffe 5e (2014), Otolaryngology-Head and Neck Surgery §3.0, p. 181–195 (laryngoscopy/bronchoscopy/esophagoscopy; panendoscopy; operative microlaryngoscopy; airway laser surgery; Zenker's diverticulectomy). Overlaps the Thoracic bronchoscopy entry (p. 320) — this is the head-and-neck/laser-focused version. OR-fire response sequence per standard airway-fire management."
+    source: "Jaffe 5e (2014), Otolaryngology-Head and Neck Surgery §3.0, p. 181–195 (laryngoscopy/bronchoscopy/esophagoscopy; panendoscopy; operative microlaryngoscopy; airway laser surgery; Zenker's diverticulectomy). Overlaps the Thoracic bronchoscopy entry (p. 320) — this is the head-and-neck/laser-focused version. OR-fire response sequence per standard airway-fire management. Updated 12/31/2026 from: 2013 ASA Practice Advisory for the Prevention and Management of Operating Room Fires; summary (https://guidelinecentral.com/guideline/8838)."
   },
   {
     id: "tracheostomy",
@@ -5471,7 +5476,7 @@ const PROCEDURES = [
     name: "Kidney & Kidney-Pancreas Transplantation",
     section: "General Surgery",
     page: "694",
-    tags: ["GETA","ESRD/dialysis","Hyperkalemia","RSI","Avoid renally-cleared drugs","Graft perfusion (CVP 10–15)"],
+    tags: ["GETA","ESRD/dialysis","Hyperkalemia","RSI","Avoid renally-cleared drugs","Graft perfusion (MAP)"],
     snapshot: {
       position: "Supine (protect AV fistula)",
       time: "2–6 h",
@@ -5481,17 +5486,17 @@ const PROCEDURES = [
       mortality: "1–2%"
     },
     flags: [
-      "**Check and correct potassium before induction** — these are ESRD patients; **succinylcholine only if K <5.5**, otherwise rocuronium/cisatracurium. Acute hyperkalemia rescue: glucose 50 mL of 50% + 10 U insulin + bicarbonate ± inhaled albuterol. Gastroparesis (diabetic autonomic neuropathy) → **full-stomach RSI**.",
+      "**Check and correct potassium before induction** — these are ESRD patients; **succinylcholine only if K <5.5**, otherwise rocuronium/cisatracurium. Hyperkalemia with ECG changes: **calcium first** (10% calcium chloride 10 mL, or 10% calcium gluconate 30 mL, IV over 5–10 min; repeat if the ECG does not improve). Then 50 mL of 50% glucose + 10 U insulin ± inhaled albuterol; bicarbonate if acidotic. Recheck glucose. Gastroparesis (diabetic autonomic neuropathy) → **full-stomach RSI**.",
       "**Avoid renally-cleared drugs and meperidine** (normeperidine accumulation); anticipate prolonged drug effects; monitor NMB with a stimulator and ensure full reversal. Diabetic pancreas-transplant recipients may have stiff-joint syndrome → **difficult intubation**, plus CAD and silent ischemia.",
-      "**Maintain CVP 10–15 mmHg, especially after graft reperfusion, for renal blood flow** — mannitol, furosemide, and low-dose dopamine are often given at reperfusion. Adequate volume/BP is the graft's lifeline.",
+      "**Protect MAP, not a CVP number.** The ASA transplant committee advises against CVP as a fluid target. Keep MAP at least 70, and many aim for 90 or more at reperfusion. Use a balanced crystalloid rather than large volumes of saline. **Low-dose dopamine does not help the graft; norepinephrine is a better choice.** Many surgeons ask for mannitol and furosemide at reperfusion.",
       "**Protect the AV fistula** — no BP cuff or arterial line on that arm; document the bruit q15 min (pressure → thrombosis). **Pancreas transplant glucose protocol:** check q30 min then q10 min for the first hour post-reperfusion, keep <300 pre-reperfusion, don't over-correct below 150."
     ],
     technique: {
       summary: "Transplantation of a deceased- or living-donor kidney (± simultaneous pancreas for type 1 diabetics) into the iliac fossa with vascular and ureteric/enteric anastomoses. The anesthetic centers on ESRD physiology, graft perfusion, and (for pancreas) tight glucose control.",
       steps: [
         "Correct K and assess dialysis status/volume; full-stomach RSI (succ only if K<5.5).",
-        "Arterial line (avoid fistula side; axillary alternative), CVP; avoid renally-cleared drugs.",
-        "Maintain CVP 10–15, give mannitol/furosemide/dopamine at reperfusion for graft flow.",
+        "Arterial line (avoid fistula side; axillary alternative), central line if needed for access or drugs; avoid renally-cleared drugs.",
+        "Keep MAP up at reperfusion with fluid and norepinephrine; mannitol/furosemide if the surgeon asks.",
         "Pancreas: serial glucose protocol; extubate kidney recipients in OR, pancreas recipients often to ICU."
       ]
     },
@@ -5509,8 +5514,8 @@ const PROCEDURES = [
         "Assess cardiac/diabetic comorbidity; individualize insulin; document fistula."
       ],
       intra: [
-        "RSI (succ if K<5.5); arterial line off fistula side + CVP; avoid renally-cleared drugs/meperidine.",
-        "CVP 10–15 with mannitol/furosemide/dopamine at reperfusion; pancreas glucose protocol."
+        "RSI (succ if K<5.5); arterial line off fistula side; avoid renally-cleared drugs/meperidine.",
+        "MAP at least 70 (often 90 or more at reperfusion); balanced crystalloid; no dopamine for the graft; pancreas glucose protocol."
       ],
       post: [
         "Extubate kidney recipients in OR; pancreas recipients to ICU for glycemic management.",
@@ -5529,7 +5534,7 @@ const PROCEDURES = [
       "**Ureter-to-bladder / exocrine drainage, then watch for urine — early graft function:** brisk urine is the reassuring sign; keep filling pressures up to perfuse the graft.",
       "**Runway:** kidney-alone often wakes up; **SPK** and brittle diabetics get tighter glucose control and ICU selectively. Prolonged cold ischemia → delayed graft function.",
     ],
-    source: "Jaffe 5e (2014), General Surgery §7.13 Transplantation, p. 694–704 (cadaveric and living-donor kidney transplantation; kidney/pancreas transplantation; transplant nephrectomy). Live-donor nephrectomy and the urology renal-transplant context overlap Urology §9.0. Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018)."
+    source: "Jaffe 5e (2014), General Surgery §7.13 Transplantation, p. 694–704 (cadaveric and living-donor kidney transplantation; kidney/pancreas transplantation; transplant nephrectomy). Live-donor nephrectomy and the urology renal-transplant context overlap Urology §9.0. Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: ASA transplant committee fluid consensus 2021 (doi:10.1097/TP.0000000000003581) and summary (doi:10.1097/TP.0000000000003582); kidney transplant ERAS review (https://pmc.ncbi.nlm.nih.gov/articles/PMC9225521/); UK Kidney Association hyperkalemia algorithm (https://www.ukkidney.org/sites/default/files/APPENDIX%206%20-%20HYPERKALAEMIA%20ALGORITHM%20-%20HOSPITAL%20-%20REVISED%20-%20JULY%202022%20-%20V2.pdf)."
   },
   {
     id: "liver-transplant",
@@ -5614,8 +5619,8 @@ const PROCEDURES = [
       mortality: "Very low (living donor); donor already deceased (procurement)"
     },
     flags: [
-      "**Living donors are HEALTHY volunteers undergoing a procedure of no benefit to themselves** — the safety/analgesia/anti-emesis bar is exceptionally high; laparoscopic donor nephrectomy still demands meticulous care, good hydration (mannitol for graft kidney), and gentle pneumoperitoneum management. Reported donor mortality is extremely low but non-zero.",
-      "**Multiorgan procurement (brain-dead donor) is physiology management, not analgesia** — the goal is to preserve organ perfusion until cross-clamp: support BP (often vasopressin/inotropes), manage diabetes insipidus (DDAVP), maintain temperature, oxygenation, and electrolytes. Brain death brings autonomic storm then collapse, hypothermia, DI, and coagulopathy.",
+      "**Living donors are HEALTHY volunteers undergoing a procedure of no benefit to themselves** — the safety/analgesia/anti-emesis bar is exceptionally high; laparoscopic donor nephrectomy still demands meticulous care, good hydration (mannitol for graft kidney), and gentle pneumoperitoneum management. Death within 90 days is about 1 in 10,000 (US, 2013–2022).",
+      "**Multiorgan procurement (brain-dead donor) is physiology management, not analgesia** — the goal is to preserve organ perfusion until cross-clamp: support BP (vasopressin is a good first choice: it also treats diabetes insipidus), manage diabetes insipidus (DDAVP), follow the organ team's temperature target (one trial found better early kidney function at 34–35°C), and maintain oxygenation and electrolytes. Brain death brings autonomic storm then collapse, hypothermia, DI, and coagulopathy.",
       "**Heparinization before cross-clamp** in procurement; anesthesia ends at aortic cross-clamp (organs flushed with preservation solution). Spinal reflexes may persist in the brain-dead donor (movement) — neuromuscular blockade is given for surgical access, not for the donor's benefit."
     ],
     technique: {
@@ -5656,7 +5661,7 @@ const PROCEDURES = [
       "**Kidney out, hemostasis, close:** donor is otherwise well — opioid-sparing/PONV-light, early-recovery focus; wakes up.",
       "**Multiorgan procurement (DBD) has no emergence arc** — the job is **donor physiology maintenance** (lung-protective ventilation, pressors, treat diabetes insipidus/temperature) until **aortic cross-clamp**, after which ventilation is withdrawn. (DCD: withdrawal of support, death declaration, then rapid retrieval.) No wake-up to follow.",
     ],
-    source: "Jaffe 5e (2014), General Surgery §7.13 Transplantation, p. 700–720 (live-donor nephrectomy — laparoscopic and open; multiorgan procurement). Living-donor nephrectomy also relevant to Urology. Procurement heparin 300 U/kg + phentolamine, ventilator-off-post-cross-clamp, and DBD/DCD anesthesia endpoints per Jaffe 5e §7.12 Multiorgan Procurement p. 720. Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018); living-donor nephrectomy arc only — procurement has no emergence arc."
+    source: "Jaffe 5e (2014), General Surgery §7.13 Transplantation, p. 700–720 (live-donor nephrectomy — laparoscopic and open; multiorgan procurement). Living-donor nephrectomy also relevant to Urology. Procurement heparin 300 U/kg + phentolamine, ventilator-off-post-cross-clamp, and DBD/DCD anesthesia endpoints per Jaffe 5e §7.12 Multiorgan Procurement p. 720. Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018); living-donor nephrectomy arc only — procurement has no emergence arc. Updated 12/31/2026 from: living donor mortality, JAMA 2024 (doi:10.1001/jama.2024.14527); brain-dead donor review 2024 (doi:10.1007/s00134-024-07409-4)."
   },
   {
     id: "trauma-surgery",
@@ -5901,17 +5906,18 @@ const PROCEDURES = [
     },
     flags: [
       "**This is the CICO rescue — performed in a hypoxic patient who cannot be mask-ventilated, cannot be LMA-ventilated, and cannot be intubated.** It is the bottom of the difficult-airway algorithm; do not delay once that point is reached.",
-      "**Identify the cricothyroid membrane between the thyroid and cricoid cartilages** — make a **2–3 cm skin incision** (vertical if landmark uncertain, so a finger can palpate by blunt search) and a **2.5 cm stab through the membrane**. For the stab technique, reverse the scalpel, place the handle in the wound and turn 90° to expand it before passing the tube.",
+      "**First choice: scalpel, bougie, tube (DAS 2025).** Number 10 blade, bougie, size **6.0 cuffed tube**. Extend the neck fully and give a **full dose of muscle relaxant** first.",
+      "**Make a vertical midline skin incision.** It works whether or not you can feel the membrane. Find the membrane with a finger, stab through it, pass the bougie, railroad the tube. A sideways stab straight through the skin is only for a membrane you are sure of.",
       "**Confirm with capnography** after passing the tracheostomy tube or ETT and inflating the cuff — a false passage into tissue is the lethal failure mode. Then secure the tube.",
-      "**Pick the technique you've practiced:** four-step (tracheal hook lifts the cricoid ventrally), bougie-guided (Seldinger over a bougie), or guidewire (Melker kit, dilator over wire). All reach the same airway — hesitation, not technique choice, is the killer."
+      "**Use the scalpel technique you have trained in.** Others: four-step (tracheal hook lifts the cricoid ventrally) or guidewire (Melker kit, dilator over wire). Hesitation is the killer."
     ],
     technique: {
       summary: "Emergency surgical/percutaneous front-of-neck airway through the cricothyroid membrane when intubation and supraglottic ventilation have both failed. Several techniques (open 'stab,' four-step, bougie-guided, guidewire/Melker) achieve the same endpoint: a cuffed tube in the trachea below the obstruction.",
       steps: [
         "Position: head/neck extended, bolster between scapulae; prep skin if time permits.",
-        "Identify cricothyroid membrane; 2–3 cm skin incision (vertical if landmark uncertain).",
-        "2.5 cm stab through membrane; expand (scalpel-handle 90° turn, tracheal hook, or bougie/guidewire per technique).",
-        "Pass tracheostomy tube/ETT, inflate cuff, confirm with capnography, secure."
+        "Identify cricothyroid membrane; vertical midline skin incision.",
+        "Stab through the membrane, then bougie into the trachea (or tracheal hook or guidewire, per technique).",
+        "Pass a 6.0 cuffed ETT (or tracheostomy tube), inflate cuff, confirm with capnography, secure."
       ]
     },
     physiology: [
@@ -5929,14 +5935,14 @@ const PROCEDURES = [
       ],
       intra: [
         "Commit without delay; landmark, incise, access, pass cuffed tube, confirm capnography.",
-        "If landmark uncertain, vertical incision + finger palpation."
+        "Vertical incision + finger palpation by default."
       ],
       post: [
         "Secure tube; arrange definitive airway (formal tracheostomy or controlled intubation) and ENT/surgical support.",
         "Watch for bleeding, false passage, subglottic injury; chest imaging."
       ]
     },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1574–1577 (emergency cricothyrotomy — stab, four-step, bougie-guided, and guidewire/Melker techniques). Overlaps the difficult-airway algorithm referenced throughout the airway chapters."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1574–1577 (emergency cricothyrotomy — stab, four-step, bougie-guided, and guidewire/Melker techniques). Overlaps the difficult-airway algorithm referenced throughout the airway chapters. Updated 12/31/2026 from: DAS 2025 guidelines. Children under 8 are not covered by this technique."
   },
   {
     id: "emergency-pericardiocentesis",
@@ -5955,9 +5961,10 @@ const PROCEDURES = [
     },
     flags: [
       "**Suspect tamponade with severe ↓BP unexplained by other causes plus dyspnea, tachypnea, ↑HR** — but first **rule out the mimics: autoPEEP and tension pneumothorax**, which present with the same obstructive-shock picture and have different fixes.",
-      "**Blind subxiphoid landmark: a point 1 inch below and 1 inch left of the xiphoid; advance an 18 g spinal needle at ≤45° to the skin, aimed at the left shoulder**, aspirating continuously. ECG-lead monitoring (or US) helps avoid the myocardium.",
-      "**Ultrasound-guided is preferred when available** — direct visualization of the effusion and needle path is far safer than blind; if you're not skilled in cardiac US, get a stat consult rather than freelancing.",
-      "**Removing even a small volume can dramatically improve output** in acute tamponade (the pressure-volume curve is steep); leave a catheter for re-aspiration and arrange definitive management (pericardial window/surgery)."
+      "**Keep the patient breathing on their own until drained if you can.** Positive pressure ventilation can drop the pressure to nothing. If aortic dissection is the cause, the fix is surgery.",
+      "**Blind is a last resort, for a dying patient with no imaging.** Subxiphoid landmark: a point 1 inch below and 1 inch left of the xiphoid; advance an 18 g spinal needle at ≤45° to the skin, aimed at the left shoulder**, aspirating continuously. ECG-lead monitoring (or US) helps avoid the myocardium.",
+      "**Use imaging guidance (ultrasound or fluoroscopy)** — direct visualization of the effusion and needle path is far safer than blind; if you're not skilled in cardiac US, get a stat consult rather than freelancing.",
+      "**Removing even a small volume can dramatically improve output** in acute tamponade (the pressure-volume curve is steep); drain enough to restore pressure rather than a large volume at once, leave a catheter for re-aspiration and arrange definitive management (pericardial window/surgery)."
     ],
     technique: {
       summary: "Needle drainage of the pericardial space to relieve acute cardiac tamponade — the obstructive-shock emergency where pericardial fluid prevents ventricular filling. Done blind by subxiphoid landmark or, preferably, under ultrasound guidance, often leaving a catheter for ongoing drainage.",
@@ -5996,7 +6003,7 @@ const PROCEDURES = [
       "**Tamponade physiology is preload-dependent** — keep the patient full, fast, and tight (volume, avoid bradycardia, maintain SVR); induction agents that drop preload/SVR can precipitate arrest before the pericardium is drained."
     ]
   },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1578–1581 (emergency blind and ultrasound-guided pericardiocentesis). Tamponade also addressed in the trauma entry (General Surgery §7.14)."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1578–1581 (emergency blind and ultrasound-guided pericardiocentesis). Tamponade also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: 2025 ESC pericarditis guideline (doi:10.1093/eurheartj/ehaf192). The dissection and blind-approach lines are common practice."
   },
   {
     id: "emergency-needle-thoracostomy",
@@ -6014,8 +6021,9 @@ const PROCEDURES = [
       mortality: "High underlying (tension PTX)"
     },
     flags: [
-      "**Tension pneumothorax = severe hypotension + hypoxemia with dyspnea/tachypnea/tachycardia — but rule out autoPEEP FIRST**, especially with apparent bilateral tension PTX (autoPEEP is far more common in the ventilated patient and is fixed by disconnecting the circuit, not by a needle).",
-      "**Decompress at the 2nd intercostal space, midclavicular line — OR the 4th/5th intercostal space, anterior-to-mid axillary line** (the alternative, often preferred in adults). **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
+      "**Tension pneumothorax = severe hypotension + hypoxemia with dyspnea/tachypnea/tachycardia — but disconnect the circuit first to exclude autoPEEP; it takes seconds**, especially with apparent bilateral tension PTX (autoPEEP is far more common in the ventilated patient and is fixed by disconnecting the circuit, not by a needle).",
+      "**Adults: 4th/5th intercostal space, just in front of the mid-axillary line.** The 2nd space at the midclavicular line is the accepted alternative, and the usual site in children. Use a long catheter in adults (14 g, about 8 cm); a 5 cm one may not reach. **Insert just above the rib to avoid the neurovascular bundle that runs below each rib.**",
+      "**If the needle fails, or the patient is ventilated and arresting, do a finger thoracostomy** at the same side site if you are trained in it.",
       "**This is a temporizing bridge, not the definitive fix** — it converts a tension PTX to a simple PTX. A chest tube must still follow; the catheter may be held in place until the tube is placed.",
       "**Lung ultrasound is >90% sensitive/specific for pneumothorax** and can catch a progressive PTX before it tensions — useful when the diagnosis is uncertain and time allows."
     ],
@@ -6023,7 +6031,7 @@ const PROCEDURES = [
       summary: "Emergency needle/angiocatheter decompression of a tension pneumothorax — the obstructive-shock emergency where air under pressure collapses the lung and shifts the mediastinum, impairing venous return. A bridge to definitive tube thoracostomy.",
       steps: [
         "Confirm tension PTX clinically/US; exclude autoPEEP (disconnect ventilator to test).",
-        "Insert large-bore angiocatheter at 2nd ICS midclavicular OR 4th/5th ICS anterior-mid axillary line.",
+        "Adults: long 14 g catheter at the 4th/5th ICS, just in front of the mid-axillary line (or 2nd ICS midclavicular). Children: 2nd ICS midclavicular.",
         "Pass just ABOVE the rib (avoid the subcostal neurovascular bundle); remove needle, leave catheter.",
         "Hold catheter until a chest tube is placed (definitive)."
       ]
@@ -6055,7 +6063,7 @@ const PROCEDURES = [
       "**Tension pneumothorax is a clinical diagnosis — don't wait for a film:** **tracheal deviation (away), absent breath sounds, hyperresonance** on the affected side, with hypotension/distended neck veins. Decompress immediately (needle, then chest tube)."
     ]
   },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14)."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1582–1583 (emergent needle/catheter thoracostomy, including ultrasound-guided). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); needle size and site summary (https://simkit.co/needle-decompression/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
   },
   {
     id: "emergency-tube-thoracostomy",
@@ -6074,6 +6082,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Insert within the 'safe triangle' (lateral border of pectoralis major, anterior border of latissimus dorsi, the nipple line) — typically the 4th–5th intercostal space, anterior-to-mid axillary line.** Go just ABOVE the rib to avoid the neurovascular bundle.",
+      "**Size:** about 28–32 Fr for traumatic hemothorax. A 14 Fr pigtail is an option for a simple pneumothorax in a stable patient. Before draining a large hemothorax, have IV access and blood ready.",
       "**Use finger sweep before inserting the tube** — confirm you're in the pleural space and clear adhesions/lung from the tract; blunt dissection (not the trocar driven blind) avoids visceral injury.",
       "**Chest-tube insertion is genuinely painful** — provide local anesthetic infiltration (and sedation/analgesia if the patient can tolerate it); an awake trauma patient needs real analgesia.",
       "**Connect to an underwater seal/drainage system and confirm position** (swing/bubbling, then chest X-ray); a tube that's subcutaneous or in the fissure won't drain."
@@ -6109,7 +6118,7 @@ const PROCEDURES = [
         "Ongoing analgesia; monitor for re-expansion pulmonary edema, infection, dislodgement."
       ]
     },
-    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14)."
+    source: "Jaffe 5e (2014), Emergency Procedures §15.0, p. 1584–1585 (tube thoracostomy). Chest trauma also addressed in the trauma entry (General Surgery §7.14). Updated 12/31/2026 from: RCEM thoracic trauma (https://www.rcemlearning.co.uk/reference/thoracic-trauma/); ATLS 11th edition skills list (https://www.facs.org/media/thxbmemd/gs_atls_11thed_learninglabs_20x30.pdf). The ATLS manual itself was not read."
   },
   {
     id: "emergency-vascular-access-cutdown-io",
@@ -6242,13 +6251,13 @@ const PROCEDURES = [
       mortality: "Low (high for complicated lead extraction)"
     },
     flags: [
-      "**Cardioversion is briefly very painful — perform under deep sedation/brief GA** (propofol 1–1.5 mg/kg IV slowly to loss of lid reflex). **Confirm adequate anticoagulation (INR 2–3) or a TEE excluding atrial thrombus before cardioverting AF** — cardioverting a thrombus-laden atrium throws emboli.",
-      "**Check for digoxin toxicity before cardioversion (toxic >3 ng/mL), and correct ↓K+** — cardioverting the digitalis-toxic or hypokalemic heart can precipitate refractory ventricular dysrhythmias.",
+      "**Cardioversion is briefly very painful — perform under deep sedation/brief GA** (propofol 1–1.5 mg/kg IV slowly to loss of lid reflex). **AF for 48 h or more: confirm 3 weeks of uninterrupted therapeutic anticoagulation (DOAC, or INR 2–3) or imaging that shows no thrombus, before elective cardioversion. Continue at least 4 weeks after** — cardioverting a thrombus-laden atrium throws emboli.",
+      "**Check for digoxin toxicity before cardioversion (suspect it above 2 ng/mL, or at any level with symptoms), and correct ↓K+** — cardioverting the digitalis-toxic or hypokalemic heart can precipitate refractory ventricular dysrhythmias.",
       "**Lead extraction (especially with a laser sheath) risks catastrophic SVC/vascular/cardiac tear and tamponade** — these are the high-mortality cases: arterial line, large-bore access, blood available, surgical backup, and TEE/echo readiness for sudden hemorrhage.",
       "**These are long radiation-exposure cases in a remote location** — AF ablation and CRT-D implants run hours; secure the airway appropriately for the duration, manage immobility, and have a magnet (and the device interrogation team) for the patient's existing ICD/PM.",
       "**Deliberate VT/VF induction during AF ablation and ICD/defibrillation testing causes transient ↓CO and ↓BP** — anticipate the hemodynamic dips, support pressure, and ensure the defibrillator is primed for prompt rescue.",
    "**Wolff-Parkinson-White / pre-excitation:** in pre-excited AF do NOT give AV-nodal blockers (adenosine, verapamil/diltiazem, \u03b2-blockers, digoxin) \u2014 they can accelerate accessory-pathway conduction to VF. Use procainamide for stable pre-excited AF and synchronized cardioversion if unstable; catheter ablation is definitive.",
-   "**Synchronized cardioversion vs defibrillation.** Synchronized (R-wave-timed, avoids R-on-T) for the unstable patient WITH a pulse \u2014 typical biphasic ~50\u2013100 J for narrow regular SVT/flutter, ~120\u2013200 J for AF; unsynchronized defibrillation (~200 J biphasic) for pulseless VT/VF. Biphasic gives >90% first-shock success at lower energy; if sync cannot be achieved or the pulse is lost, treat as defibrillation."
+   "**Synchronized cardioversion vs defibrillation.** Synchronized (R-wave-timed, avoids R-on-T) for the unstable patient WITH a pulse \u2014 typical biphasic ~50\u2013100 J for narrow regular SVT/flutter, at least 200 J for AF; unsynchronized defibrillation (~200 J biphasic) for pulseless VT/VF. Biphasic gives >90% first-shock success at lower energy; if sync cannot be achieved or the pulse is lost, treat as defibrillation."
     ],
     technique: {
       summary: "The electrophysiology-lab cluster: synchronized DC cardioversion of AF/flutter, implantation of ICDs and biventricular CRT-D devices, transvenous pacemaker/ICD lead extraction (often laser-sheath), and catheter ablation of atrial fibrillation. Anesthetic ranges from a 30-second deep-sedation cardioversion to multi-hour GA cases.",
@@ -6269,7 +6278,7 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Cardioversion: verify anticoagulation (INR 2–3)/TEE, digoxin level, K+; airway assessment.",
+        "Cardioversion: verify 3 weeks of anticoagulation (DOAC or INR 2–3) or imaging, digoxin level, K+; airway assessment.",
         "Plan device management (magnet/interrogation); for extraction, arrange surgical/blood/TEE backup."
       ],
       intra: [
@@ -6281,7 +6290,7 @@ const PROCEDURES = [
         "Watch for tamponade, vascular injury, pneumothorax (implant), and thromboembolism."
       ]
     },
-    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1495–1506 (DC cardioversion; ICD/CRT-D implantation; pacemaker/ICD lead extraction; catheter ablation of atrial fibrillation)."
+    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1495–1506 (DC cardioversion; ICD/CRT-D implantation; pacemaker/ICD lead extraction; catheter ablation of atrial fibrillation). Updated 12/31/2026 from: 2023 ACC/AHA/ACCP/HRS AF guideline. The digoxin level is common teaching, not from that guideline."
   },
   {
     id: "interventional-neuroradiology",
@@ -6300,6 +6309,7 @@ const PROCEDURES = [
     },
     flags: [
       "**Be ready for two opposite catastrophes: vessel rupture (→ acute hemorrhage/↑ICP, reverse heparin with protamine, lower BP) and thromboembolic occlusion (→ stroke, may need induced hypertension).** The interventionalist will call for rapid, large swings in BP and anticoagulation — anticipate them.",
+      "**Stroke thrombectomy (2026 AHA/ASA):** keep BP at or below **180/105** during the case and for 24 h after. Once the vessel is open, do **not** push systolic below **140**; that caused harm. Avoid hypotension at induction. GA or sedation are both acceptable.",
       "**Heparinization is managed to an ACT target intraprocedure** — know the plan, have protamine ready for rupture, and coordinate every anticoagulation change with the proceduralist.",
       "**Immobility is essential during image acquisition/roadmapping** — GA gives a still field for delicate work; if using sedation, the patient must hold still on command. A remote, dark, radiation-exposed environment with limited access to the patient.",
       "**Large iodinated-contrast loads** → watch renal function and contrast reactions; strict neuro checks on emergence (GA can mask a procedural stroke)."
@@ -6335,7 +6345,7 @@ const PROCEDURES = [
         "Watch for hemorrhage, stroke, contrast nephropathy, groin hematoma."
       ]
     },
-    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1489–1494 (interventional neuroradiology). Cerebral aneurysm/AVM also covered in Neurosurgery."
+    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1489–1494 (interventional neuroradiology). Cerebral aneurysm/AVM also covered in Neurosurgery. Updated 12/31/2026 from: 2026 AHA/ASA ischemic stroke guideline (doi:10.1161/STR.0000000000000513); anesthesia review of that guideline (doi:10.1007/s00540-026-03908-4)."
   },
   {
     id: "tips-procedure",
@@ -6353,7 +6363,9 @@ const PROCEDURES = [
       mortality: "Variable (sick cirrhotic population)"
     },
     flags: [
-      "**These are decompensated cirrhotics — expect coagulopathy, thrombocytopenia, ascites, varices, and encephalopathy.** The patient bleeding from varices may be hypovolemic and full-stomach; correct coagulation/volume as able and consider GETA with RSI if actively bleeding or aspiration-prone.",
+      "**These are decompensated cirrhotics — expect coagulopathy, thrombocytopenia, ascites, varices, and encephalopathy.** The patient bleeding from varices may be hypovolemic and full-stomach; restore volume and consider GETA with RSI if actively bleeding or aspiration-prone.",
+      "**Do not chase the INR.** It does not predict bleeding in cirrhosis. Baveno VII advises against FFP in variceal bleeding: it does not correct the coagulopathy and raises portal pressure. Transfuse red cells to a hemoglobin of about 7–8 g/dL, higher with heart disease or ongoing bleeding.",
+      "**Get an echocardiogram first** if time allows, for heart failure and pulmonary hypertension.",
       "**Creating the shunt diverts portal blood past the liver → worsened/new hepatic encephalopathy is a characteristic complication**, and a sudden increase in venous return can stress a cirrhotic (high-output) heart.",
       "**Intrahepatic needle passes risk capsular perforation and intraperitoneal hemorrhage** — large-bore access, blood available, and hemodynamic vigilance during tract creation/balloon dilation.",
       "**CO2 (not iodinated contrast) is often used for the wedged venogram** to limit contrast nephrotoxicity in patients with hepatorenal-prone kidneys; tense ascites can impair ventilation."
@@ -6361,7 +6373,7 @@ const PROCEDURES = [
     technique: {
       summary: "Percutaneous creation of a low-resistance channel between the hepatic and portal veins within the liver (stented), decompressing portal hypertension to control variceal bleeding and refractory ascites in cirrhosis. Done under sedation or GETA in interventional radiology.",
       steps: [
-        "Optimize/accept coagulation and volume; RSI/GETA if actively bleeding or aspiration-prone; large-bore access, blood ready.",
+        "Accept a raised INR; restore volume; RSI/GETA if actively bleeding or aspiration-prone; large-bore access, blood ready.",
         "Support hemodynamics during transhepatic tract creation and balloon dilation (perforation/hemorrhage risk).",
         "Anticipate increased venous return after shunt opens; watch the cirrhotic heart.",
         "Plan for post-procedure encephalopathy and ICU/monitored recovery in the sick patient."
@@ -6378,7 +6390,7 @@ const PROCEDURES = [
     ],
     phases: {
       pre: [
-        "Assess hepatic synthetic function, coags, volume, encephalopathy; correct what's correctable; T&C.",
+        "Assess hepatic synthetic function, coags, volume, encephalopathy, echocardiogram; T&C. Ask hepatology about rifaximin before an elective TIPS.",
         "Decide sedation vs GETA (RSI if bleeding/aspiration risk); plan access and contrast strategy (CO2)."
       ],
       intra: [
@@ -6387,10 +6399,10 @@ const PROCEDURES = [
       ],
       post: [
         "Monitor for encephalopathy, hemorrhage (capsular perforation), and cardiac decompensation; ICU if sick.",
-        "Ongoing coagulation/volume management."
+        "Careful volume management; restrictive transfusion."
       ]
     },
-    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1507–1511 (transjugular intrahepatic portosystemic shunt). Cirrhosis/portal HTN evaluation cross-references General Surgery. MELD context: score originally derived to predict post-TIPS mortality; current US standard MELD 3.0 (UNOS, 2023 — adds albumin + sex adjustment to the MELD-Na variables)."
+    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1507–1511 (transjugular intrahepatic portosystemic shunt). Cirrhosis/portal HTN evaluation cross-references General Surgery. MELD context: score originally derived to predict post-TIPS mortality; current US standard MELD 3.0 (UNOS, 2023 — adds albumin + sex adjustment to the MELD-Na variables). Updated 12/31/2026 from: Baveno VII (https://pmc.ncbi.nlm.nih.gov/articles/PMC11090185/); AASLD 2024 portal hypertension guidance (https://journals.lww.com/hep/fulltext/2024/05000/aasld_practice_guidance_on_risk_stratification_and.22.aspx); AASLD TIPS guidance (doi:10.1097/HEP.0000000000000530)."
   },
   {
     id: "ercp-anesthesia",
@@ -6410,7 +6422,7 @@ const PROCEDURES = [
     flags: [
       "**Prone/semi-prone positioning + a shared upper airway + a duodenoscope in the esophagus makes aspiration and airway rescue the central problem** — for the high-risk or full-stomach patient (cholangitis, obstruction, gastroparesis), favor GETA with a secured airway over deep sedation in the prone position.",
       "**This is a sick population in an isolated location** — obstructive jaundice/cholangitis (possibly septic), pancreatic malignancy, gallstone disease; resuscitate the septic cholangitis patient before the procedure.",
-      "**Post-ERCP pancreatitis is the signature complication** — and sphincter-of-Oddi spasm can complicate cannulation (glucagon is used to relax the duodenum/sphincter; opioid choice can affect spasm).",
+      "**Post-ERCP pancreatitis is the signature complication.** ASGE 2023: rectal indomethacin 100 mg for adults around the procedure (avoid with kidney or ulcer disease), plus generous IV fluid such as lactated Ringer's if the heart and kidneys allow. Ask the endoscopist who is giving it. Also, sphincter-of-Oddi spasm can complicate cannulation (glucagon is used to relax the duodenum/sphincter; opioid choice can affect spasm).",
       "**CO2 insufflation is preferred over air** to reduce bowel distension/discomfort; long cases in the dark prone position need vigilant monitoring and capnography."
     ],
     technique: {
@@ -6444,7 +6456,7 @@ const PROCEDURES = [
         "Airway-vigilant recovery; analgesia."
       ]
     },
-    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1512–1514 (endoscopic retrograde cholangiopancreatography). Biliary disease/sphincter of Oddi also covered in General Surgery (cholecystectomy/biliary entry)."
+    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1512–1514 (endoscopic retrograde cholangiopancreatography). Biliary disease/sphincter of Oddi also covered in General Surgery (cholecystectomy/biliary entry). Updated 12/31/2026 from: ASGE 2023 pancreatitis prevention guideline (PMID 36517310); summary (https://med.emory.edu/departments/medicine/_documents/tran-asge-post-ercp-pancreatitis-prevention-2.2023.pdf)."
   },
   {
     id: "remote-imaging-mri-sedation",
@@ -6465,7 +6477,8 @@ const PROCEDURES = [
       "**The MRI environment is uniquely hazardous: the magnet is ALWAYS on — ferromagnetic objects (laryngoscopes, gas cylinders, pumps, your stethoscope) become projectiles.** Use only MRI-conditional/compatible equipment and monitors, and screen everyone and everything entering Zone IV.",
       "**You are remote from the patient and from help, often watching through glass with limited physical access** — secure the airway and lines before the patient goes into the bore, plan how you'll reach them quickly, and use MRI-compatible monitoring you can actually see.",
       "**Mostly an immobility problem in patients who can't hold still — young children, developmentally delayed, claustrophobic, or in pain.** Choose the lightest technique that guarantees stillness (oral midazolam, IV propofol/dexmedetomidine, or GA); a brief inhalation induction may suffice for a quick LP in a child without IV access.",
-      "**Magnet quench (cryogen release) is a rare emergency** → evacuate (oxygen displacement/cold). Watch contrast (gadolinium) reactions and acoustic-noise ear protection."
+      "**Arrest in the scanner:** start CPR and take the patient **out of Zone IV at once**. Run the code outside. Do not bring the code team or their equipment in.",
+      "**Magnet quench (cryogen release) is a rare emergency** → take the patient out and give oxygen (oxygen displacement/cold). **The field can stay strong after a quench**, so keep metal out. Watch contrast (gadolinium) reactions and acoustic-noise ear protection."
     ],
     technique: {
       summary: "Anesthesia/sedation for diagnostic and image-guided procedures (CT, MRI, lumbar puncture, biopsies) where the patient cannot hold still or tolerate the study. Dominated by the remote, access-limited environment and — for MRI — the ferromagnetic and quench hazards of the always-on magnet.",
@@ -6498,7 +6511,7 @@ const PROCEDURES = [
         "Watch for delayed sedation and contrast reactions."
       ]
     },
-    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1515–1535, 1550–1557 (imaging and image-guided procedures; pediatric MRI/imaging sedation)."
+    source: "Jaffe 5e (2014), Out-of-Operating Room Procedures §13.0, p. 1515–1535, 1550–1557 (imaging and image-guided procedures; pediatric MRI/imaging sedation). Updated 12/31/2026 from: ASA MRI practice advisory (doi:10.1097/ALN.0000000000000458); ACR Manual on MR Safety 2024 (https://mriquestions.com/uploads/3/4/5/7/34572113/manual-on-mr-safety_2024_revised.pdf)."
   },
   {
     id: "pediatric-remote-radiation-cath-ecmo",
@@ -14073,7 +14086,7 @@ const PROCEDURES = [
       "Note that AFE can present atypically as DIC and hemorrhage without preceding cardiovascular collapse — keep it on the differential for unexplained peripartum coagulopathy."
     ]
   },
-  source: "SMFM Clinical Guideline No. 9: Amniotic fluid embolism: diagnosis and management (2016); SMFM Special Statement: checklist for initial management of amniotic fluid embolism (2021)."
+  source: "SMFM Clinical Guideline No. 9: Amniotic fluid embolism: diagnosis and management (2016, reaffirmed 2024; doi:10.1016/j.ajog.2016.03.012); SMFM checklist for initial management of amniotic fluid embolism, 2021 (doi:10.1016/j.ajog.2021.01.001), replaced by the 2026 update (https://publications.smfm.org/publications/636-society-for-maternal-fetal-medicine-special-statement-checklist/)."
 },
 {
   id: "anesthesia-essentials-awake-fiberoptic",

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-d3e49a5">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-6a78be4">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2271,6 +2271,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       src: 'Useful for total IV anesthesia. Plan postop analgesia BEFORE turning off (rapid offset).' });
 
     note('See ' + pl('ref-opioid-conv', 'Opioid conversion table') + ' for IV/PO morphine equivalents. Reduce calculated dose 25–50% for incomplete cross-tolerance when switching opioids.', 'info');
+    note('Sources: fentanyl US label (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bfa8018a-4cbc-434b-e09e-782872b0340a); morphine 0.05–0.1 mg/kg, maximum 10 mg, and fentanyl maximum 100 mcg: Queensland CREDD resuscitation drug book (https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0024/178035/CHQ-Childrens-resuscitation-emergency-drug-dosage-book-how-to-use.pdf); remifentanil US label dosing, ages 1–12 (https://drugs.com/dosage/ultiva.html). Hydromorphone and the higher fentanyl doses are common practice; no source was checked.', 'info');
   }
   registerStep('cat-opioids', 'Opioids', renderOpioids, ['Home']);
 
@@ -2343,6 +2344,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Labetalol / esmolol',sub:'For selected monitored indications; avoid worsening shock or bradycardia'});
     drug({name:'Furosemide',sub:'Use indication-, volume- and renal-specific regimen'});
     note('For bradycardia with compromise see '+pl('em-pals','PALS')+'; for persistent shock see '+pl('cat-vasoactive','vasoactive infusion safety')+'.','info');
+    note('Sources: 2025 AHA CPR/ECC Guidelines for bradycardia and arrest. The one-line drug notes are general knowledge, not from a guideline.', 'info');
   }
   registerStep('cat-hemodynamic', 'Hemodynamic meds', renderHemodynamic, ['Home']);
 
@@ -2351,6 +2353,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     titleWithFav('Vasoactive infusions','Standardized concentrations and pump safety','cat-vasoactive');
     note('<strong>Use pharmacy-standard concentration and smart-pump drug library.</strong> The previous patient-specific Rule of Six mixing recipe is withdrawn pending local pharmacy validation. Confirm weight in kg, drug concentration, ordered units, pump units, line and independent double-check. In an emergency use the institutional pediatric emergency reference and bedside verification.','warn');
     note('Select vasoactive agent and titration by shock phenotype, age and monitoring. Confirm local infusion concentrations and protocols before clinical use.','info');
+    note('Sources: ASHP Standardize 4 Safety, national standard infusion concentrations including pediatrics (https://ashp.org/standardize4safety); FDA infusion pump risk reduction (https://www.fda.gov/medical-devices/infusion-pumps/infusion-pump-risk-reduction-strategies-clinicians).', 'info');
   }
   registerStep('cat-vasoactive', 'Vasoactive infusions', renderVasoactive, ['Home']);
 
@@ -2408,6 +2411,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     tbl.appendChild(tbody); stage.appendChild(tbl);
 
     note('Selection is procedure- and institution-specific — this is a memory aid, not a substitute for your surgical team\'s order or local protocol. Discontinue prophylaxis within 24 h. <strong>Local policy first.</strong>', 'warn');
+    note('Sources: MD Anderson 2025 pediatric algorithm (https://www.mdanderson.org/documents/for-physicians/algorithms/clinical-management/clin-management-surgical-antibiotic-prophylaxis-pedi-web-algorithm.pdf); ASHP/IDSA/SIS/SHEA 2013 guidelines; local practice sheet (unpublished).', 'info');
   }
   registerStep('b-abx-surgery', 'Prophylaxis by surgery type', renderAbxBySurgery, ['Home', 'Bundles']);
 
@@ -2793,6 +2797,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     note('If using succinylcholine for emergency airway securing, refer to '+pl('cat-nmb','muscle relaxant reference')+' for age-specific label guidance, contraindications and boxed warning. No default dose if age is unknown.','warn');
 
     note('In a child who can\'t be preoxygenated or with severe hypoxia risk, modified RSI with gentle mask ventilation (pressure <12 cm H2O) is preferred over apnea.', 'warn');
+    note('Sources: succinylcholine, ANECTINE label; induction doses are on the linked drug pages with their labels; neonatal and infant airway guideline, ESAIC/BJA 2024 (PMID 38018248); 2025 AHA CPR/ECC Guidelines. The preoxygenation and gentle mask ventilation advice is common practice.', 'info');
   }
   registerStep('b-rsi', 'RSI', renderBundleRSI, ['Home', 'Bundles']);
 
@@ -2895,7 +2900,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     renderIVTubingBlock();
     note('Use the device-specific instructions and local policy to select compatible infusion sets, pump, tubing and any burette. Verify programmed rate, volume to infuse, line tracing, connection and patency; independently check high-risk infusions per policy. Watch for unintended free flow, delivery delay and occlusion. A correctly set burette may limit available fluid volume; it does not guarantee the prescribed rate. Avoid age/weight-only drip-set selection. Manual gravity delivery is subject to local policy and monitoring.', 'warn');
     note('For hemorrhage/high-flow delivery use an appropriate access and compatible blood administration system; see ' + pl('em-hemorrhage','Hemorrhage / MTP') + '.', 'info');
-    note('See ' + pl('eq-fluids','Fluids & blood') + ' for maintenance references and resuscitation considerations. Source: FDA Infusion Pump Risk Reduction Strategies for Clinicians.', 'info');
+    note('See ' + pl('eq-fluids','Fluids & blood') + ' for maintenance references and resuscitation considerations. Source: FDA Infusion Pump Risk Reduction Strategies for Clinicians (https://www.fda.gov/medical-devices/infusion-pumps/infusion-pump-risk-reduction-strategies-clinicians).', 'info');
   }
   registerStep('eq-ivsetup', 'IV setup', renderIVSetup, ['Home', 'Equipment']);
 
@@ -2927,6 +2932,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     tbl.appendChild(tbody);
     stage.appendChild(tbl);
     note('Lower limit SBP rule: <strong>70 + 2 × age (yr)</strong> for 1–10 yr. Below this = hypotension.', 'info');
+    note('Sources: Coté, A Practice of Anesthesia for Infants and Children (textbook). Ranges differ between references: PALS allows a faster awake heart rate in the youngest (newborn 100–205, infant 100–180). PALS ranges and low blood pressure cutoffs: https://emedicine.medscape.com/article/2066778-overview', 'info');
   }
   registerStep('ref-vitals', 'Normal vitals by age', renderVitals, ['Home', 'Reference']);
 
@@ -3012,6 +3018,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     drug({name:'Epinephrine — cardiac arrest IV/IO',dose:'0.1 mg/mL',sub:'AHA/AAP 2025 PALS; distinct from IM anaphylaxis preparation'});
     drug({name:'Epinephrine — IM anaphylaxis',dose:'1 mg/mL',sub:'US epinephrine injection label; see anaphylaxis for product and weight bands'});
     note('Do not substitute one concentration for another. See '+pl('em-anaphylaxis','anaphylaxis')+', '+pl('em-pals','PALS')+', '+pl('em-hyperk','hyperkalemia')+' and '+pl('cat-vasoactive','vasoactive infusions')+'.','info');
+    note('Sources: arrest epinephrine, AHA/AAP 2025 arrest algorithm; IM epinephrine, US label (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b27e06aa-5b40-44bc-8de7-80b027580a3b).', 'info');
   }
   registerStep('ref-conc', 'Drug concentrations', renderConcentrations, ['Home', 'Reference']);
 
