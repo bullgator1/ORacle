@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-23f99ed">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-c138277">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -6309,7 +6309,8 @@ const PROCEDURES = [
     },
     flags: [
       "**Be ready for two opposite catastrophes: vessel rupture (→ acute hemorrhage/↑ICP, reverse heparin with protamine, lower BP) and thromboembolic occlusion (→ stroke, may need induced hypertension).** The interventionalist will call for rapid, large swings in BP and anticoagulation — anticipate them.",
-      "**Stroke thrombectomy (2026 AHA/ASA):** keep BP at or below **180/105** during the case and for 24 h after. Once the vessel is open, do **not** push systolic below **140**; that caused harm. Avoid hypotension at induction. GA or sedation are both acceptable.",
+      "**Stroke thrombectomy (2026 AHA/ASA):** bring BP to **185/110** or below before the case, then keep it at or below **180/105** during and for 24 h after. Once the vessel is open, do **not** push systolic below **140**; that caused harm. The exception is another reason for a lower target, such as a tandem carotid lesion: agree it with the proceduralist. Avoid hypotension at induction. GA and sedation gave similar 90-day outcomes in trials.",
+      "**After alteplase or tenecteplase:** hold off on arterial lines, nasogastric tubes and bladder catheters if you can manage safely without them. Watch for tongue, lip or throat swelling. Larynx, palate or mouth-floor swelling that grows within 30 min may need a tube; awake fiberoptic by mouth is preferred, because a nasal tube can bleed. Stop any alteplase still running and hold ACE inhibitors. **Bleeding in the head:** stop the drug, CT, fibrinogen level, cryoprecipitate 10 units to keep fibrinogen at 150 mg/dL or above, and consider TXA 1 g over 10 min.",
       "**Heparinization is managed to an ACT target intraprocedure** — know the plan, have protamine ready for rupture, and coordinate every anticoagulation change with the proceduralist.",
       "**Immobility is essential during image acquisition/roadmapping** — GA gives a still field for delicate work; if using sedation, the patient must hold still on command. A remote, dark, radiation-exposed environment with limited access to the patient.",
       "**Large iodinated-contrast loads** → watch renal function and contrast reactions; strict neuro checks on emergence (GA can mask a procedural stroke)."
@@ -6338,7 +6339,8 @@ const PROCEDURES = [
       ],
       intra: [
         "Immobility; tight BP control; heparin to ACT with protamine ready; manage rupture/occlusion catastrophes.",
-        "Limit contrast; remote-location monitoring vigilance."
+        "Limit contrast; remote-location monitoring vigilance.",
+        "Stroke: treat glucose above 180 or below 60 mg/dL; tight control (80–130) did not help and caused lows. Treat temperature above 37.5 °C; do not cool below normal. Treat hypoxia; extra oxygen has not clearly helped patients who are not hypoxic, though early thrombectomy trials look promising."
       ],
       post: [
         "Prompt neuro checks; manage BP per lesion treated; ICU for ruptured aneurysm/stroke.",
