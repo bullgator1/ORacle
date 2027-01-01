@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-814270d">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-7e9e03a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2819,8 +2819,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Factor Xa inhibitor pre-op hold', 'Elective procedures; assess procedure and patient bleeding risk.');
     stage.appendChild(optGrid([
       {title:'Minimal bleeding risk', sub:'Selected minor dental, skin or ophthalmic procedures', onClick:()=>showDOACRec('minimal')},
-      {title:'Low/moderate bleeding risk', sub:'Confirm actual procedure risk', onClick:()=>showDOACRec('low')},
-      {title:'High bleeding risk', sub:'Major surgery', onClick:()=>showDOACRec('high')}
+      {title:'Low/moderate bleeding risk', sub:'Such as lap chole, hernia, hysterectomy, arthroscopy, endoscopy with biopsy', onClick:()=>showDOACRec('low')},
+      {title:'High bleeding risk', sub:'Such as cancer, major joint, bowel, spine, TURP, polyp removal, most surgery over 45 minutes', onClick:()=>showDOACRec('high')}
     ]));
   }
 
@@ -2833,8 +2833,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else {
       rec({tone:risk === 'low' ? 'success' : 'warn', label:risk === 'low' ? 'Omit the entire preceding calendar day' : 'Omit both preceding calendar days',
         main:risk === 'low' ? 'No doses the day before or on procedure day before surgery' : 'No doses for two days before surgery or on procedure day before surgery',
-        detail:(risk === 'low' ? 'Resume approximately 24 h afterward' : 'Resume 48–72 h afterward') + ' if hemostasis permits. This is a calendar-day schedule, not a fixed number of skipped doses or exactly 24/48 clock hours. Applies to typical elective apixaban/rivaroxaban patients with CrCl ≥30; edoxaban is a guideline extrapolation, not a PAUSE cohort. For advanced renal dysfunction, unusual thrombotic risk, urgent surgery or interacting drugs, individualize with the anticoagulation team.',
-        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022; JAMA 2024 review.'});
+        detail:(risk === 'low' ? 'Resume at least 24 h afterward' : 'Resume 48–72 h afterward') + ' if hemostasis permits. This is a calendar-day schedule, not a fixed number of skipped doses or exactly 24/48 clock hours. Applies to typical elective apixaban/rivaroxaban patients with CrCl ≥30; edoxaban is a guideline extrapolation, not a PAUSE cohort. For advanced renal dysfunction, unusual thrombotic risk, urgent surgery or interacting drugs, individualize with the anticoagulation team.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022; JAMA 2024 review.'});
     }
     rec({tone:'warn', label:'Neuraxial / deep plexus blocks', main:'Separate ASRA 5th edition timing applies; do not use the surgical hold schedule',
       cite:'ASRA 2025 (doi:10.1136/rapm-2024-105766).', related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
@@ -2861,8 +2861,8 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     } else {
       rec({tone:'warn', label:'PAUSE calendar-day schedule',
         main:renal === 'moderate' ? 'Low/moderate: omit 2 preceding days · High: omit 4 preceding days' : 'Low/moderate: omit 1 preceding day · High: omit 2 preceding days',
-        detail:'Also omit doses on procedure day before surgery. Resume about 24 h after low/moderate or 48–72 h after high bleeding risk surgery once hemostasis permits. Minimal-risk procedures may only need omission of one dose or continuation under procedure-specific guidance. Neuraxial/deep blocks require separate ASRA timing.',
-        cite:'PAUSE (prospective cohort, PMID 31380891); CHEST 2022.',
+        detail:'Also omit doses on procedure day before surgery. Resume at least 24 h after low/moderate or 48–72 h after high bleeding risk surgery once hemostasis permits. Minimal-risk procedures may only need omission of one dose or continuation under procedure-specific guidance. Neuraxial/deep blocks require separate ASRA timing.',
+        cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022.',
         related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     }
   }
@@ -2871,7 +2871,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     title('Warfarin pre-op hold');
     rec({tone:'warn', label:'Hold 5 days before surgery',
       main:'Recheck INR day of surgery; for neuraxial, confirm INR within local laboratory normal range',
-      detail:'Most patients\' INR will fall below 1.5 by 5 days. Check the INR the day before if you can. Giving vitamin K for a mildly high INR is usually the surgeon\'s call, and it is not routine. If a block is planned, speak up early: the INR has to be in the normal range first. Recheck it after any vitamin K.',
+      detail:'Most patients\' INR will fall below 1.5 by 5 days; about 1 in 14 will not. Older patients, very low warfarin doses, a higher INR target or a starting INR above 3.5 may need longer. Checking the INR the day before is most useful in them, or before a block. If it is still above 1.5 a day or two before, vitamin K is not routine: the guideline advises against it as a habit, and it is usually the surgeon\'s call. If a block is planned, speak up early: the INR has to be in the normal range first. Recheck it after any vitamin K.',
       cite:'ACCP 2022.',
       related:[
         {label:'Neuraxial timing (ASRA 2025)', render:renderACCath}
@@ -2882,7 +2882,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       cite:'BRIDGE trial NEJM 2015.'});
     rec({tone:'warn', label:'Consider bridging only for very high thrombotic risk',
       main:'Decide with the prescriber',
-      detail:'<ul><li>Mechanical valve: mitral with a risk factor, older-generation valve, or a clot in the last 3 months</li><li>AF: stroke or TIA in the last 3 months, or CHA2DS2-VASc 7 or higher</li><li>VTE in the last 3 months, or severe thrombophilia</li></ul><strong>How:</strong> last LMWH dose about 24 hours before surgery, at half the total daily dose. Restart full dose about 24 hours after low or moderate bleeding-risk surgery, 48–72 hours after high. Restart warfarin within 24 hours.',
+      detail:'<ul><li>Mechanical valve: mitral with a risk factor, older-generation valve, or a stroke, TIA or embolus in the last 3 months</li><li>AF: stroke or TIA in the last 3 months, CHA2DS2-VASc 7 or higher, or rheumatic valve disease</li><li>VTE in the last 3 months, severe thrombophilia, antiphospholipid antibodies, or some active cancers</li><li>Any of these: a stroke around a past surgery</li></ul><strong>How:</strong> last LMWH dose about 24 hours before surgery, at half the total daily dose. Restart full dose at least 24 hours after low or moderate bleeding-risk surgery, 48–72 hours after high. Restart warfarin within 24 hours.',
       cite:'ACCP 2022.'});
     rec({tone:'info', label:'Mechanical valves — recent guidance is more permissive',
       main:'Modern bileaflet aortic valves often don\'t need bridging if no other risk factors',
@@ -2903,7 +2903,7 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
     if (type === 'therapeutic') {
       rec({tone:'warn', label:'Hold 24 h before surgery',
         main:'Last therapeutic dose at least 24 h before surgery',
-        detail:'Reduce dose to half on the day before if BID. Resume therapeutic dose 24-72 h post-op based on bleeding risk.',
+        detail:'The day before, give half the total daily dose: the morning dose only if BID, or about half of a once-daily dose. Resume the therapeutic dose at least 24 h after low or moderate bleeding-risk surgery, 48–72 h after high. Anti-Xa levels are not routine.',
         cite:'ACCP 2022; ASRA 2025.'});
     } else {
       rec({tone:'success', label:'Hold 12 h before surgery',
@@ -2984,14 +2984,14 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
       related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});
     rec({tone:'info', label:'Warfarin',
       main:'Within 24 hours, at the usual dose',
-      detail:'No loading dose. Full effect takes about 5–7 days.',
+      detail:'No loading dose. Full effect takes about 4–8 days.',
       cite:'ACCP 2022.'});
     rec({tone:'info', label:'DOACs',
-      main:'About 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      main:'At least 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
       detail:'These work within hours, so an early dose is full anticoagulation. Do not use a DOAC in place of warfarin for a mechanical valve.',
       cite:'PAUSE (prospective cohort, PMID 31380891); ACCP 2022.'});
     rec({tone:'info', label:'LMWH',
-      main:'Full dose: about 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
+      main:'Full dose: at least 24 hours after low or moderate bleeding-risk surgery; 48–72 hours after high',
       detail:'Low-dose prophylaxis can usually start sooner. Check the neuraxial timing first if there was a block.',
       cite:'ACCP 2022.',
       related:[{label:'Neuraxial timing (ASRA 2025)', render:renderACCath}]});

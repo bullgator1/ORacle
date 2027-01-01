@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-814270d">
+<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-7e9e03a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -8763,7 +8763,7 @@ const PROCEDURES = [
     phases: {
       pre: [
         "Structured bleeding history; medication review; selective labs and VET for high-loss cases. Screen for anemia and treat the cause early (PBM card); Hb <13 g/dL in adult nonpregnant major surgery is a screening definition, not a universal treatment target. IV iron requires iron deficiency and appropriate indication.",
-        "Standardized antithrombotic plan: warfarin stop 5 d; DOAC hold 2–3 d (longer in renal impairment); balance stent/thrombotic risk against bleeding for P2Y12."
+        "Standardized antithrombotic plan: warfarin stop 5 d; DOAC 2 days off before high bleeding-risk surgery (longer in renal impairment or before neuraxial); balance stent/thrombotic risk against bleeding for P2Y12."
       ],
       intra: [
         "High-capacity access, arterial line and point-of-care testing as appropriate; warm patient and blood, restore perfusion, monitor/correct ionized calcium and minimize crystalloid; avoid permissive hypotension with suspected significant TBI.",
@@ -9884,7 +9884,7 @@ const PROCEDURES = [
       "**Aspirin:** continue uninterrupted if **prior coronary/cerebrovascular stent, revascularization, or MI <1 yr**; interrupt ~7 d for stable CAD with no revascularization facing high-bleed surgery; **continue for carotid/vascular surgery and CABG**; resume <24 h. Don't stop dual antiplatelet within **12 months of a stent/MI/stroke** without a specialist.",
       "**P2Y12 hold times: clopidogrel 5 d, ticagrelor 3–5 d, prasugrel 7 d.** For **neuraxial or deep blocks** (ASRA 2025): clopidogrel **5–7 d**, prasugrel **7–10 d**, ticagrelor **5 d**; **superficial blocks can proceed** on antiplatelets.",
       "**Elective noncardiac surgery timing after PCI (2024 AHA/ACC): ≥30 days after a bare-metal stent; ≥6 months after a drug-eluting stent for chronic coronary disease; ≥12 months after a DES for ACS; ≥14 days after balloon angioplasty without a stent.** Time-sensitive surgery may proceed at **3 months** by multidisciplinary decision; **surgery within 30 days of PCI is Class 3 (harm)** (MACE ~10.5% at <30 d vs ~2.8% at 3 mo; MI 7.2% vs 0.5%). **Routine bridging with IV antiplatelets is not recommended** (no proven benefit; reserve for very-high-thrombotic-risk patients after multidisciplinary discussion). Continue aspirin 75–100 mg through surgery whenever possible.",
-      "**Anticoagulants:** DOACs **hold ~2 d**, usually **no bridge**; **warfarin hold 5 d**, bridge with LMWH only for high VTE risk (**CHA₂DS₂-VASc ≥7**, severe thrombophilia, certain mechanical valves). **Hold loop diuretics; continue K-sparing.** Substitute IV/transdermal forms if NPO."
+      "**Anticoagulants:** DOACs: **1 day off before low or moderate bleeding-risk surgery, 2 days off before high** (dabigatran longer if CrCl <50), **no routine bridge**; **warfarin hold 5 d**, bridge with LMWH only for high clot risk (**CHA₂DS₂-VASc ≥7**, severe thrombophilia, certain mechanical valves). **Hold loop diuretics; continue K-sparing.** Substitute IV/transdermal forms if NPO."
     ],
     technique: {
       summary: "Reference card for the continue-vs-hold decision on chronic medications before noncardiac surgery — cardiovascular drugs, antiplatelets, and anticoagulants — with the regional-anesthesia (ASRA) timing. Anchored to the 2024 AHA/ACC perioperative cardiovascular guideline. Reference content (not a Jaffe procedure).",
@@ -9892,7 +9892,7 @@ const PROCEDURES = [
         "Reconcile every chronic medication; the default is to continue cardiovascular optimization unless there is a bleeding, interaction, or fasting reason to hold.",
         "ACEi/ARB: hold ≥24 h in controlled-BP electives (especially hypovolemic, elderly, on multiple antihypertensives, or having neuraxial/blood-loss surgery); continue if HFrEF, uncontrolled HTN, or a short low-risk case — individualize.",
         "Aspirin and P2Y12: decide by surgical bleed risk × thrombotic risk; high-bleed surgery wants no residual effect (4–5 half-lives), minimal-bleed can proceed on therapy; resume both within 24 h when hemostasis allows.",
-        "Warfarin/DOAC: stop by half-life (warfarin 5 d, DOAC ~2 d); bridge only the high-VTE patient; a VTE within 3 months needing urgent surgery is a specialist decision."
+        "Warfarin/DOAC: stop by half-life (warfarin 5 d, DOAC 1–2 d by bleeding risk); bridge only the patient at high clot risk; a VTE within 3 months needing urgent surgery is a specialist decision."
       ]
     },
     physiology: [
@@ -9921,7 +9921,7 @@ const PROCEDURES = [
       pimps: [
         "“Which chronic meds go through the morning of surgery?” → beta-blockers, calcium-channel blockers, statins.",
         "“Induction hypotension resistant to phenylephrine/ephedrine in an ACEi patient — next drug?” → vasopressin.",
-        "“Clopidogrel before a neuraxial?” → hold 7 days (ASRA)."
+        "“Clopidogrel before a neuraxial?” → hold 5–7 days (ASRA 2025)."
       ],
       pearls: [
         "Holding ACEi/ARB trades less intraoperative hypotension for more postoperative hypertension, with no difference in major cardiac events (Stop-or-Not: intraop hypotension 41% held vs 54% continued; SPACE: postop SBP >180 in 24% held vs 12% continued).",
