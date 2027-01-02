@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2027-01-02-9484ca5">
+<meta charset="UTF-8"><meta name="oracle-build" content="2027-01-02-b0bd22b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -1766,7 +1766,7 @@ const PROCEDURES = [
         "**1969:** [Lowenstein](https://doi.org/10.1056/NEJM196912182812503) gave IV morphine 0.5–3 mg/kg for open-heart surgery in over 1,100 patients. Hemodynamics held steady, and high-dose opioid became the standard. Fentanyl and sufentanil later replaced morphine. It was a study of hemodynamics, not outcomes.",
         "**2003:** [Myles](https://doi.org/10.1097/00000542-200310000-00035) pooled 10 trials, 1,800 patients. Lower-dose, fast-track technique was as safe, with extubation about 8 hours sooner and a shorter ICU stay.",
         "**2026:** [OFACAR](https://doi.org/10.1097/ALN.0000000000006164), 320 elective patients, two French centers. Ketamine, lidocaine, magnesium and dexamethasone vs sufentanil. Complications 75.4% vs 84.5% (P = 0.049). Deaths 0 vs 6.",
-        "**Why to be careful:** the fragility index was 1, so one different patient erases the result. Most of the difference was a low troponin cutoff. Four drugs were added as the opioid was removed, so the trial can't say which mattered. The [editorial](https://doi.org/10.1097/ALN.0000000000006218) calls it hypothesis generating."
+        "**Why to be careful:** the fragility index was 1, so one different patient erases the result. Most of the difference came from a low troponin cutoff. Four drugs were added as the opioid was removed, so the trial can't say which mattered. The [editorial](https://doi.org/10.1097/ALN.0000000000006218) calls it hypothesis generating."
       ],
       now: "Opioid-based induction is still reasonable because it blunts the response to laryngoscopy and sternotomy with little myocardial depression. Very high doses are no longer needed. Opioids alone do not ensure amnesia, so add a hypnotic. OFA is an open question that needs a larger trial."
     }],
@@ -14942,7 +14942,11 @@ function pearlBlock(pearls){
 }
 function evidenceBlock(evidence){
   if(!Array.isArray(evidence) || !evidence.length) return '';
-  const link = t => mdBold(t).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const link = t => {
+    const held = [];
+    const s = t.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, text, url) => { held.push(`<a href="${url}" target="_blank" rel="noopener">${text}</a>`); return `\u0001${held.length - 1}\u0001`; });
+    return mdBold(s).replace(/\u0001(\d+)\u0001/g, (m, n) => held[+n]);
+  };
   return evidence.map(e => `
     <div class="caseflow evidence">
       <div class="caseflow-head"><h3>Follow the Evidence</h3><span class="pill-tag">Key trials</span></div>
