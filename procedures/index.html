@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="oracle-build" content="2026-12-31-79d98a1">
+<meta charset="UTF-8"><meta name="oracle-build" content="2027-01-02-b0bd22b">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anesthesia Procedure Reference</title>
 <script>/* boot-error safety net: if the page fails to parse/boot, show a recovery card instead of a blank screen */
@@ -298,6 +298,11 @@ window.addEventListener('error',function(e){if(window.__oracleBooted)return;var 
   .caseflow-body li { font-size: 13.5px; color: var(--ink); line-height: 1.55; margin-bottom: 10px; padding-left: 4px; }
   .caseflow-body li b { color: var(--teal); }
   .caseflow-body a { color: var(--teal); }
+  /* Follow the Evidence — optional landmark-trial block. Guarded; absent on most entries. */
+  .evidence { border-left-color: var(--slate); }
+  .evidence .caseflow-head .pill-tag, .evidence .caseflow-body li b, .evidence .caseflow-body a { color: var(--slate); }
+  .evidence .ev-topic { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .evidence .ev-now { margin: 4px 0 10px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 13.5px; line-height: 1.55; color: var(--ink); }
 
   .topbar-mobile { display: none; }
 
@@ -1755,6 +1760,16 @@ const PROCEDURES = [
       "**Wean off bypass \u2014 the crux:** graft patency and ventricular recovery decide the case \u2014 TEE for a **new wall-motion abnormality** (kinked/occluded graft) and RV function. **Escalating inotropes/pressors, an IABP request, or going back on pump** are the going-long tells.",
       "**Protamine + close \u2014 runway:** reverse heparin slowly (watch the protamine reaction), confirm graft hemostasis, sternal wires, ICU intubated. New ST changes or instability postop point straight back to a graft."
     ],
+    evidence: [{
+      topic: "Opioids for cardiac anesthesia: from high dose to none?",
+      items: [
+        "**1969:** [Lowenstein](https://doi.org/10.1056/NEJM196912182812503) gave IV morphine 0.5–3 mg/kg for open-heart surgery in over 1,100 patients. Hemodynamics held steady, and high-dose opioid became the standard. Fentanyl and sufentanil later replaced morphine. It was a study of hemodynamics, not outcomes.",
+        "**2003:** [Myles](https://doi.org/10.1097/00000542-200310000-00035) pooled 10 trials, 1,800 patients. Lower-dose, fast-track technique was as safe, with extubation about 8 hours sooner and a shorter ICU stay.",
+        "**2026:** [OFACAR](https://doi.org/10.1097/ALN.0000000000006164), 320 elective patients, two French centers. Ketamine, lidocaine, magnesium and dexamethasone vs sufentanil. Complications 75.4% vs 84.5% (P = 0.049). Deaths 0 vs 6.",
+        "**Why to be careful:** the fragility index was 1, so one different patient erases the result. Most of the difference came from a low troponin cutoff. Four drugs were added as the opioid was removed, so the trial can't say which mattered. The [editorial](https://doi.org/10.1097/ALN.0000000000006218) calls it hypothesis generating."
+      ],
+      now: "Opioid-based induction is still reasonable because it blunts the response to laryngoscopy and sternotomy with little myocardial depression. Very high doses are no longer needed. Opioids alone do not ensure amnesia, so add a hypnotic. OFA is an open question that needs a larger trial."
+    }],
     source: "Jaffe 5e (2014), Cardiovascular Surgery §6.1, p. 354–360 (CABG; LV aneurysmectomy; shared anesthetic considerations). Operative-sequence / case-flow per Jaffe technique + Surgical Recall 8e (Blackbourne 2018). Updated 12/31/2026 from: 2021 ACC/AHA/SCAI coronary revascularization guideline (doi:10.1161/CIR.0000000000001038); 2024 EACTS/EACTAIC/EBCP CPB guidelines https://pmc.ncbi.nlm.nih.gov/articles/PMC11947607/."
   },
   {
@@ -9000,6 +9015,17 @@ const PROCEDURES = [
         "**Hypoglycemia under anesthesia may be occult.** Use scheduled POC checks and prompt rescue."
       ]
     },
+    evidence: [{
+      topic: "Tight glucose control: from 80–110 back to under 180",
+      items: [
+        "**2001:** [Van den Berghe](https://doi.org/10.1056/NEJMoa011300), one surgical ICU, 1,548 patients. A target of 80–110 mg/dL cut ICU deaths from 8.0% to 4.6%, and tight control spread widely.",
+        "**2007:** [Gandhi](https://pubmed.ncbi.nlm.nih.gov/17310047/) took it into the cardiac OR, 371 patients. No benefit, and more strokes with tight control (8 vs 1).",
+        "**2009:** [NICE-SUGAR](https://pubmed.ncbi.nlm.nih.gov/19318384/), 6,104 ICU patients in many hospitals. Tight control **raised** 90-day deaths (27.5% vs 24.9%) and severe lows (6.8% vs 0.5%).",
+        "**2018, the other side:** [Duncan](https://pmc.ncbi.nlm.nih.gov/articles/PMC6509049/), 1,439 cardiac surgery patients, two centers. High-dose insulin **with a dextrose infusion** during surgery, aiming for 80–110, had fewer deaths and major complications combined (6.9% vs 11.2%). A specialized technique, not routine practice.",
+        "**2023:** [TGC-Fast](https://pubmed.ncbi.nlm.nih.gov/37754283/), 9,230 ICU patients, no early IV nutrition. Even with a validated insulin algorithm, tight control was no better (90-day deaths 10.5% vs 10.1%)."
+      ],
+      now: "Treat high glucose, but don't chase normal. Most ICU patients: 140–180 mg/dL. General perioperative target: 100–180."
+    }],
     "source": "ADA 2027 Standards of Care §16, https://doi.org/10.2337/dc27-S016; SAMBA 2024 updated ambulatory consensus, https://doi.org/10.1213/ANE.0000000000006791; ISMP Guidelines for Safe Medication Use in Perioperative and Procedural Settings (2022), https://www.ismp.org/system/files/resources/2022-08/ISMP198-Periop-Guidelines-FINAL.pdf; ISMP IV insulin safety (2018), https://www.ismp.org/sites/default/files/attachments/2018-03/20180208.pdf. Local inventory as reported by local clinician; verify formal workflow with pharmacy. Review December 2026. D50 prescribing information: DailyMed (revised 2026). UCSF Diabetes Teaching Center: Calculating Insulin Dose."
   },
   {
@@ -10218,6 +10244,17 @@ const PROCEDURES = [
    "**Pharmacogenetics \u2014 CYP2D6:** codeine and tramadol are prodrugs requiring CYP2D6 activation \u2014 ultrarapid metabolizers risk opioid toxicity, poor metabolizers get little analgesia; ondansetron is also CYP2D6-metabolized (less effective in ultrarapid metabolizers \u2014 use granisetron)."
       ]
     },
+    evidence: [{
+      topic: "Opioid-free anesthesia (OFA): does leaving opioids out help?",
+      items: [
+        "**What it is:** no opioid during the case, replaced by some mix of ketamine, lidocaine, magnesium, dexmedetomidine or clonidine, dexamethasone and blocks. Opioid-sparing means less, not none.",
+        "**2021:** [POFA](https://doi.org/10.1097/ALN.0000000000003725), 314 patients, noncardiac. Dexmedetomidine vs remifentanil, with the same other drugs in both arms. Dexmedetomidine was **worse** on low oxygen, ileus or confusion combined (78% vs 67%), mostly low oxygen. Stopped early for severe bradycardia. It did cut nausea (24% vs 37%) and morphine use.",
+        "**2024:** [SOFA](https://doi.org/10.1097/ALN.0000000000004840), 136 patients, one center. Recovery scores were 6 points better with OFA: statistically real, but too small to matter clinically, per the authors.",
+        "**2026:** [Network meta-analysis](https://doi.org/10.1111/anae.70121), 885 trials. A regional block was what improved pain. With a block, opioid or no opioid made little difference. OFA had less nausea and vomiting.",
+        "**2026:** [OFACAR](https://doi.org/10.1097/ALN.0000000000006164), cardiac surgery. See the CABG page."
+      ],
+      now: "The steady benefit is less nausea and vomiting. Better pain control comes from the block. OFA has not been shown to be safer overall, and dexmedetomidine-based recipes can cause bradycardia and low oxygen. Opioid-sparing with regional is the better-supported middle ground."
+    }],
     source: "OpenAnesthesia: 'Opioids: Basics' (Davis-Sandfoss & Shah, 2024-01-30), 'Opioid Rotation and Equianalgesic Dosing' (Kattail, 2023-05-24), 'Opioid-Related Side Effects' (Ibanez, 2025-06-09), 'Opioid-Induced Ventilatory Impairment' (Ibanez, 2025-04-03), and 'Opioids: Lung first pass' (OA, 2016-06-02). Cross-cutting reference (not a Jaffe procedure). See the Multimodal Analgesia and PONV cards."
   },
   {
@@ -14903,6 +14940,19 @@ function pearlBlock(pearls){
       <div class="caseflow-body"><ul>${p.items.map(i => `<li>${link(i)}</li>`).join("")}</ul></div>
     </div>`).join("");
 }
+function evidenceBlock(evidence){
+  if(!Array.isArray(evidence) || !evidence.length) return '';
+  const link = t => {
+    const held = [];
+    const s = t.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (m, text, url) => { held.push(`<a href="${url}" target="_blank" rel="noopener">${text}</a>`); return `\u0001${held.length - 1}\u0001`; });
+    return mdBold(s).replace(/\u0001(\d+)\u0001/g, (m, n) => held[+n]);
+  };
+  return evidence.map(e => `
+    <div class="caseflow evidence">
+      <div class="caseflow-head"><h3>Follow the Evidence</h3><span class="pill-tag">Key trials</span></div>
+      <div class="caseflow-body"><p class="ev-topic">${e.topic}</p><ul>${e.items.map(i => `<li>${link(i)}</li>`).join("")}</ul><p class="ev-now"><b>Where it stands:</b> ${link(e.now)}</p></div>
+    </div>`).join("");
+}
 function caseFlowBlock(caseFlow){
   if(!Array.isArray(caseFlow) || !caseFlow.length) return '';
   const items = caseFlow.map(i => `<li>${mdBold(i)}</li>`).join("");
@@ -15402,6 +15452,7 @@ function renderProcedure(p){
       </section>
 
       ${pearlBlock(p.clinicalPearls)}
+      ${evidenceBlock(p.evidence)}
       ${drapesBlock(p.recall)}
 
       <div class="source-note">Source: ${window.ORACLE_SRC ? ORACLE_SRC(p.source) : p.source}<br>This is a study/clinical-prep reference, not a substitute for the primary text or institutional protocol. Verify drug doses independently.</div>
